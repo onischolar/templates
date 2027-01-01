@@ -1,0 +1,201 @@
+{
+  "id": "de-economist-submission",
+  "name": {
+    "en": "De Economist",
+    "zh": "经济学家期刊投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for De Economist and related economics journals using APA 7 references.",
+    "zh": "适用于《经济学家》及共版经济学期刊的研究论文投稿，APA 7引文。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "De Economist — Submission guidelines",
+    "url": "https://link.springer.com/journal/10645/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "statements",
+        "complete",
+        "supplement",
+        "cover",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "statements": {
+          "en": "Submission-system author statements",
+          "zh": "投稿系统作者声明"
+        },
+        "captions": {
+          "en": "Separate figure legends",
+          "zh": "独立图说明"
+        }
+      },
+      "description": {
+        "en": "Separate title; ERE abstract 150–250, up to450 if needed; others 150–250 words. RWE ≤30 pages; JCE ≤30 pages incl. figures/tables.",
+        "zh": "独立题页；ERE摘要150–250词、必要时450词；其他150–250词；RWE/JCE不超过30页。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "de",
+      "setup": true,
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "options": [
+        "de",
+        "jru",
+        "jibe",
+        "ebr",
+        "rwe",
+        "jce"
+      ],
+      "optionLabels": {
+        "ebr": {
+          "en": "Eurasian Business Review",
+          "zh": "Eurasian Business Review"
+        },
+        "rwe": {
+          "en": "Review of World Economics",
+          "zh": "Review of World Economics"
+        },
+        "jce": {
+          "en": "Journal of Cultural Economics",
+          "zh": "Journal of Cultural Economics"
+        },
+        "de": {
+          "en": "De Economist",
+          "zh": "De Economist"
+        },
+        "jru": {
+          "en": "Journal of Risk and Uncertainty",
+          "zh": "Journal of Risk and Uncertainty"
+        },
+        "jibe": {
+          "en": "Journal of Industrial and Business Economics",
+          "zh": "Journal of Industrial and Business Economics"
+        }
+      },
+      "description": {
+        "en": "DE/JCE/JIBE data optional; JRU/EBR/RWE original research requires Data. JRU normally ≤40 pages; JIBE normally ≤12,000 words.",
+        "zh": "DE/JCE/JIBE数据可选；JRU/EBR/RWE原创研究须数据声明；JRU≤40页，JIBE≤12000词。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "JEL classifications",
+        "zh": "JEL分类代码"
+      },
+      "description": {
+        "en": "Except ERE, provide appropriate Journal of Economic Literature codes, e.g. G21, G28.",
+        "zh": "除ERE外填写JEL分类代码，例如G21、G28。"
+      }
+    },
+    "original_research": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Original research",
+        "zh": "原始研究"
+      },
+      "description": {
+        "en": "For JRU, EBR and RWE, original research requires a Data availability statement.",
+        "zh": "JRU、EBR和RWE原创研究须数据可用性声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "group-authorship",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind",
+    "funding-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "author-contributions-blind",
+    "materials-availability",
+    "materials-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "group-authorship",
+      "code-availability",
+      "materials-availability"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

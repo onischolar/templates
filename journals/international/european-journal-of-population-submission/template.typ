@@ -137,7 +137,26 @@
       if r.footnotes!=none{r.footnotes}
     }
   }
-  let body()={oni-run-in-headings(s("body"),levels:(4,5));s("figures");s("tables");appendix()}
+  let ai-label(x)={
+    if x.func()==text{x.text}else if x.has("children"){x.children.map(ai-label).join("")}else if x.has("body"){ai-label(x.body)}else{""}
+  }
+  let body-with-ai()={
+    let body=s("body")
+    let key=if named{"ai-declaration"}else{"ai-declaration-blind"}
+    if not has(s(key)){body;return}
+    let items=if has(body){body.at("children",default:(body,))}else{()}
+    let hi=items.position(x=>x.func()==heading and ai-label(x.body).match(regex("(?i)\\b(methods?|methodology)\\b"))!=none)
+    if hi==none{body;heading(numbering:none)[Use of generative AI];s(key);parbreak()}
+    else{
+      let depth=items.at(hi).at("depth",default:1)
+      let stop=range(hi+1,items.len()).find(k=>items.at(k).func()==heading and items.at(k).at("depth",default:1)<=depth)
+      if stop==none{stop=items.len()}
+      items.slice(0,stop).join()
+      heading(level:depth+1)[Use of generative AI];s(key);parbreak()
+      items.slice(stop).join()
+    }
+  }
+  let body()={oni-run-in-headings(body-with-ai(),levels:(4,5));s("figures");s("tables");appendix()}
   let declarations()=if named{
     section("Acknowledgements","acknowledgements")
     heading(numbering:none)[Declarations]
@@ -171,7 +190,6 @@
   section("Abstract","abstract")
   if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(", ")])}
   if mode=="complete"{body()}else{capture(body(),tables:true)}
-  section("Use of generative AI",if named{"ai-declaration"}else{"ai-declaration-blind"})
   if not named{heading(numbering:none)[Data availability];s("data-availability-blind");parbreak();section("Competing interests","conflicts-blind")}
   section("Additional notes","notes")
   refs()

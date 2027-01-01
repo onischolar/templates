@@ -1,0 +1,167 @@
+{
+  "id": "european-management-review-submission",
+  "name": {
+    "en": "European Management Review manuscript",
+    "zh": "《欧洲管理评论》投稿稿"
+  },
+  "description": {
+    "en": "Research, review, theoretical, methodological and perspective submissions for European Management Review, with separate title and artwork files.",
+    "zh": "适用于《欧洲管理评论》研究、综述、理论、方法及观点稿件，含独立题名页和图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-management-review-submission/citation.csl",
+  "reference": {
+    "label": "European Management Review — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17404762/homepage/ForAuthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revision",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        },
+        "revision": {
+          "en": "Revised main manuscript",
+          "zh": "修订主稿"
+        }
+      },
+      "description": {
+        "en": "Enable anonymity for review. Initial main may contain artwork; for revision export tables and figures separately.",
+        "zh": "审稿请开匿名；初投可内嵌图表，修订稿另导出表图。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "All-inclusive limits: research/review/theory 11,000; methods 16,000; perspective 9,000 words.",
+        "zh": "总字数：研究/综述/理论11000，方法16000，观点9000词。"
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Up to 40 characters including spaces; title itself normally 10–12 words.",
+        "zh": "短标题含空格40字符以内；主标题通常10–12词。"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Review Article",
+        "Theoretical Article",
+        "Methodological Article",
+        "Perspective Article"
+      ],
+      "description": {
+        "en": "Abstract up to 250 words, structured or unstructured; up to six keywords. No author identity in abstract.",
+        "zh": "摘要最多250词，可结构化或非结构化；关键词最多6个。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

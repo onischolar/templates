@@ -151,6 +151,8 @@
       }
   }
   let part=g("document_part",d:"main")
+  let ctcp=g("target_journal",d:"general")=="ctcp"
+  let ctox=g("target_journal",d:"general")=="ctox"
   if part in ("figures","tables","captions"){
     set page(numbering:none)
     set footnote.entry(separator:none)
@@ -171,15 +173,14 @@
   if part=="title-page"{
     author-front()
     if not meta.is_blind{
-      sec("acknowledgements",[Acknowledgements])
-      sec("funding",[Funding])
-      sec("author-contributions",[CRediT authorship contribution statement])
-      sec("competing-interests",[Declaration of competing interest])
+      if not ctox{sec("acknowledgements",[Acknowledgements])}
+      if not ctcp and not ctox{sec("funding",[Funding]);sec("author-contributions",[CRediT authorship contribution statement])}
+      if not ctox{sec("competing-interests",[Declaration of competing interest])}
     }
   }
   if part in ("preview","main"){
     show figure.where(kind:image):f=>context{
-      if part=="main" and g("figure_placement",d:"inline")=="separate"{
+      if part=="main" and (ctcp or ctox or g("figure_placement",d:"inline")=="separate"){
         let p=oni-parts(f)
         block(width:100%,breakable:true,{
           if p!=none{block(width:100%,sticky:true,p.captions);if p.note!=none{p.note};p.footnotes}
@@ -203,13 +204,13 @@
     sec("notation",[Nomenclature])
     s("body")
     if not meta.is_blind {sec("funding",[Funding]);sec("author-contributions",[CRediT authorship contribution statement])}
-    if part=="preview" or meta.is_blind{sec("competing-interests",[Declaration of competing interest])}else if has(s("competing-interests")){block(width:100%,[The declaration of competing interest is included in the separate title page.])}
+    if part=="preview" or ctox or meta.is_blind{sec("competing-interests",[Declaration of competing interest])}else if has(s("competing-interests")){block(width:100%,[The declaration of competing interest is included in the separate title page.])}
     sec("data-availability",[Data availability])
     sec("tables",[Tables])
     sec("figures",[Figures])
     render-appendix()
     sec(if meta.is_blind or not has(s("ai-declaration")){"ai-declaration-blind"}else{"ai-declaration"},[Declaration of generative AI and AI-assisted technologies])
-    if not meta.is_blind and part=="preview"{sec("acknowledgements",[Acknowledgements])} else if not meta.is_blind and has(s("acknowledgements")){block(width:100%,[Acknowledgements are included in the separate title page.])}
+    if not meta.is_blind and (part=="preview" or ctox){sec("acknowledgements",[Acknowledgements])} else if not meta.is_blind and has(s("acknowledgements")){block(width:100%,[Acknowledgements are included in the separate title page.])}
     bib([References],11pt,if g("double_spacing",d:false){14.3pt}else if g("review_spacing",d:false){7.98pt}else{4pt})
     if part == "main" {
       if not meta.is_blind and (has(s("cover-letter")) or has(s("cover-related-work"))){block(width:100%,[The cover letter is submitted separately.])}

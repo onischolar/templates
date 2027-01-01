@@ -7,10 +7,11 @@
   let has(x)=x not in (none,"",[],[ ])
   let available(k)=has(s(k))
   let mode=g("document_part",d:"manuscript")
-  let ecr=g("target_journal",d:"ere")=="ecr"
-  let ebr=g("target_journal",d:"ere") in ("ebr","rwe")
-  let data-required=not ecr and (not ebr or g("original_research",d:true))
-  let jfsr=g("target_journal",d:"ere") in ("jfsr","ecr","ebr","rwe")
+  let ecr=g("target_journal",d:"ere") =="ecr"
+  let ebr=g("target_journal",d:"ere") ==""
+  let data-required=not ecr
+  let rqfa=g("target_journal",d:"ere")=="rqfa"
+  let jfsr=g("target_journal",d:"ere") in ("jfsr","ecr","rqfa")
   let named=not meta.is_blind
   let authors=if named{meta.at("authors",default:())}else{()}
   let title=g("title")
@@ -99,7 +100,7 @@
     sect("Author contributions","author-contributions")
     if not data-required{sect("Data availability","data-availability")}else{heading(level:2,numbering:none)[Data availability];s("data-availability")}
     sect("Code availability","code-availability")
-    sect("Use of generative AI","ai-declaration")
+    if not rqfa{sect("Use of generative AI","ai-declaration")}
   }
   let abstract()={
     if available("abstract"){heading(numbering:none)[Abstract];s("abstract");parbreak()}
@@ -135,8 +136,8 @@
   let supplement()={
     title-block(t:[Supplementary information])
     title-block()
-    let journals=(ere:"Environmental and Resource Economics",jfsr:"Journal of Financial Services Research",ecr:"Economic Change and Restructuring",ebr:"Eurasian Business Review",rwe:"Review of World Economics")
-    block(journals.at(g("target_journal",d:"ere")))
+    let journals=(ere:"Environmental and Resource Economics",jfsr:"Journal of Financial Services Research",ecr:"Economic Change and Restructuring",rqfa:"Review of Quantitative Finance and Accounting")
+    block(journals.at(g("target_journal",d:"ere"),default:"Environmental and Resource Economics"))
     if named{
       let units(a)=a.at("affiliation_list",default:()).map(x=>if has(x.at("name_en",default:"")){x.name_en}else{x.at("name",default:"")}).filter(has).dedup()
       for a in authors{block([#a.name#if units(a).len()>0{[; #units(a).join("; ")]}])}
@@ -203,14 +204,32 @@
       if available("body") or available("abstract"){pagebreak(weak:true);title-block()}
     }
     abstract()
-    let main-content()={oni-run-in-headings(s("body"),levels:(4,5));sect("Tables","tables");sect("Figures","figures");appendix()}
+    let body-with-ai()={
+      let b=s("body")
+      let key=if named{"ai-declaration"}else{"ai-declaration-blind"}
+      if not rqfa or not available(key){return b}
+      let bits=if has(b){b.at("children",default:(b,))}else{()}
+      let method=bits.position(x=>x.func()==heading and x.at("depth",default:1)==1 and x.body in ([Methods],[Method],[METHODS],[Materials and Methods],[Materials and methods],[Data and Methodology],[Methodology]))
+      let stop=if method==none{none}else{range(method+1,bits.len()).find(i=>bits.at(i).func()==heading and bits.at(i).at("depth",default:1)==1)}
+      if stop==none{bits.join();heading(level:if method==none{1}else{2},numbering:none)[Use of generative AI];s(key);parbreak()}
+      else{bits.slice(0,stop).join();heading(level:2,numbering:none)[Use of generative AI];s(key);parbreak();bits.slice(stop).join()}
+    }
+    let main-content()={oni-run-in-headings(body-with-ai(),levels:(4,5));sect("Tables","tables");sect("Figures","figures");appendix()}
     if jfsr{main-content()}else{collect(main-content())}
 
     if not named{
+      if rqfa and ((available("body") or available("data-availability-blind")) or ("funding-blind","conflicts-blind","ethics-blind","consent-participate-blind","consent-publication-blind","author-contributions-blind","materials-availability-blind","code-availability-blind").any(available)){
+        heading(numbering:none)[Statements and Declarations]
+        for (label,key) in (("Funding","funding-blind"),("Competing interests","conflicts-blind"),("Ethics approval","ethics-blind"),("Consent to participate","consent-participate-blind"),("Consent for publication","consent-publication-blind"),("Author contributions","author-contributions-blind"),("Code availability","code-availability-blind"),("Materials availability","materials-availability-blind")){sect(label,key)}
+        heading(level:2,numbering:none)[Data availability];s("data-availability-blind")
+      }
+      if not rqfa{
+      for (label,key) in (("Funding","funding-blind"),("Ethics approval","ethics-blind"),("Consent to participate","consent-participate-blind"),("Consent for publication","consent-publication-blind"),("Author contributions","author-contributions-blind"),("Materials availability","materials-availability-blind")){sect(label,key)}
       if not data-required{sect("Data availability","data-availability-blind")}else if available("body") or available("data-availability-blind"){heading(numbering:none)[Data availability];s("data-availability-blind")}
       sect("Code availability","code-availability-blind")
       sect("Competing interests","conflicts-blind")
       sect("Use of generative AI","ai-declaration-blind")
+      }
     }
     refs()
     if jfsr{sect("Additional figure captions","figure-legends")}else{legends()}

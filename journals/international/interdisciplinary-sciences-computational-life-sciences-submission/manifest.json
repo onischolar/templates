@@ -1,0 +1,213 @@
+{
+  "id": "interdisciplinary-sciences-computational-life-sciences-submission",
+  "name": {
+    "en": "Interdisciplinary Sciences: Computational Life Sciences Manuscript",
+    "zh": "《交叉科学：计算生命科学》投稿稿"
+  },
+  "description": {
+    "en": "Interdisciplinary Sciences: Computational Life Sciences research and review manuscripts with double-anonymous submission and separate title page.",
+    "zh": "适用于《交叉科学：计算生命科学》研究及综述稿，支持双盲和独立题名页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/interdisciplinary-sciences-computational-life-sciences-submission/citation.csl",
+  "reference": {
+    "label": "Interdisciplinary Sciences submission guidelines and journal special requirements",
+    "url": "https://link.springer.com/journal/12539/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Inline artwork in the main manuscript; separate supplementary information and original title page are available.",
+        "zh": "主稿随文图表；补材和题名页可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Research Paper",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "150–250 words, 4–6 keywords; decimal headings up to three levels. Results and Discussion may be combined.",
+        "zh": "摘要150–250词、关键词4–6；标题最多三级，建议结果与讨论合节。"
+      }
+    },
+    "equal_group_two": {
+      "type": "string",
+      "label": {
+        "en": "Second equal contributor group",
+        "zh": "第二组共同贡献作者"
+      },
+      "description": {
+        "en": "Comma-separated author positions, e.g. 3,4. Uses & symbol.",
+        "zh": "填写作者序号，以逗号分隔，如3,4。"
+      }
+    },
+    "deceased_authors": {
+      "type": "string",
+      "label": {
+        "en": "Deceased author positions",
+        "zh": "已故作者序号"
+      },
+      "description": {
+        "en": "Comma-separated author positions, e.g. 3. Uses † symbol.",
+        "zh": "填写作者序号，以逗号分隔，如3,4。"
+      }
+    },
+    "consortium_authors": {
+      "type": "string",
+      "label": {
+        "en": "Consortium author positions",
+        "zh": "团体作者序号"
+      },
+      "description": {
+        "en": "Comma-separated author positions, e.g. 4. Uses ^ symbol.",
+        "zh": "填写作者序号，以逗号分隔，如3,4。"
+      }
+    },
+    "equal_group_one": {
+      "type": "string",
+      "label": {
+        "en": "First equal contributor group",
+        "zh": "第一组共同贡献作者"
+      },
+      "description": {
+        "en": "Comma-separated author positions, e.g. 1,2. Uses ¶ symbol.",
+        "zh": "填写作者序号，以逗号分隔，如1,2。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-animal-compliance",
+    "human-animal-compliance-blind",
+    "trial-registration",
+    "reviewer-suggestions",
+    "reviewer-exclusions",
+    "reuse-material"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "reviewer-suggestions",
+      "reviewer-exclusions",
+      "reuse-material",
+      "human-animal-compliance"
+    ],
+    "privateFields": [
+      "equal_group_two",
+      "deceased_authors",
+      "consortium_authors",
+      "equal_group_one"
+    ]
+  }
+}

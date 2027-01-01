@@ -1,0 +1,205 @@
+{
+  "id": "evolution-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Evolution 原创研究投稿",
+    "en": "Evolution original article submission"
+  },
+  "description": {
+    "zh": "Evolution 原创研究投稿，双盲稿、独立具名题页、APA第7版引文和文末图表。",
+    "en": "Evolution original research submission with double-anonymous manuscript, separate named title page, APA 7 references and end displays."
+  },
+  "reference": {
+    "label": "Evolution Author Guidelines",
+    "url": "https://academic.oup.com/evolut/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/evolution-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "原著≤7500正文词、摘要≤200、关键词3–6；可选100词导语。",
+        "en": "Original article ≤7,500 body words, abstract ≤200, 3–6 keywords; optional teaser ≤100 words."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "图件核对稿",
+          "en": "Figure proof"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者邮址与电子邮件。",
+        "en": "Corresponding author mailing and email addresses."
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": true,
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿须开行号。仅无障碍检查可暂时关闭。",
+        "en": "Keep on for submission; switch off only for an accessibility proof."
+      },
+      "default": true,
+      "setup": true
+    },
+    "alternative_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Alternative-language title"
+      },
+      "description": {
+        "zh": "可选提供其他语言题名，排在英文题名下。",
+        "en": "Optional title in another language, below the English title."
+      }
+    },
+    "appendix_location": {
+      "type": "string",
+      "label": {
+        "zh": "附录位置",
+        "en": "Appendix placement"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿短附录",
+          "en": "Short appendix in main"
+        },
+        "supplement": {
+          "zh": "附录作为补材",
+          "en": "Appendix in supplementary material"
+        }
+      },
+      "description": {
+        "zh": "1–2页短附录留主稿；较长内容作为独立补材。",
+        "en": "Short appendices (one or two pages) in main; longer appendix as separate supplement."
+      }
+    }
+  },
+  "slotOrder": [
+    "teaser-text",
+    "abstract",
+    "abstract-translation",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "consent",
+    "consent-blind",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary-legends",
+    "supplementary",
+    "cover-letter",
+    "contact-details",
+    "ai-declaration",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ethics-statement",
+      "ai-research",
+      "cover-letter",
+      "contact-details",
+      "consent",
+      "ai-declaration"
+    ]
+  }
+}

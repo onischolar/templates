@@ -74,7 +74,7 @@
       if p.above{p.captions;v(6pt,weak:true)}
       table-body(p.body,after:if p.above{none}else{[ #v(6pt,weak:true)#p.captions ]})
       if p.note!=none{block(width:100%,above:4pt,p.note)}
-    }else{oni-figure-layout(p);if p.kind==image{let alts=image-description(p.body).filter(has).filter(v=>v!=number-text(p.title));block(width:100%,above:3pt,[Alt text: #if alts.len()>0{alts.join("; ")}else{[Description not supplied.]}])}}
+    }else{oni-figure-layout(p)}
   })
   set math.equation(numbering:"(1)")
   let section(t,k)=if present(k){heading(numbering:none,t);s(k);parbreak()}
@@ -167,7 +167,7 @@
     for (i,r) in rows.enumerate(){
       if not captions-only and ((kind==table and i>0) or (artwork and i>0)){pagebreak(weak:true)}
       let caption=if r.n!=none{block(width:100%,above:6pt,below:5pt,sticky:kind==table,[#if kind==table{[Table ]}else{[Figure ]}#str(r.n). #if r.title!=none{r.title}])}
-      if captions-only{caption;if kind==image{let alts=r.alt-values.filter(has);block([Alt text: #if alts.len()>0{alts.join("; ")}else{[Description not supplied.]}])}}else if kind==table{caption;table-body(r.body)}else if artwork{
+      if captions-only{caption}else if kind==table{caption;table-body(r.body)}else if artwork{
         {
           set figure(supplement:[Figure],numbering:_=>r.n,alt:if has(r.alt){r.alt}else{number-text(r.supplement)+" "+if r.n==none{""}else{str(r.n)}})
           show figure.where(kind:image):set figure(supplement:[Figure])

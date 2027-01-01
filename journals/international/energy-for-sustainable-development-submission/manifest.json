@@ -1,0 +1,213 @@
+{
+  "id": "energy-for-sustainable-development-submission",
+  "name": {
+    "en": "Energy for Sustainable Development manuscript",
+    "zh": "《能源与可持续发展》投稿稿"
+  },
+  "description": {
+    "en": "Research, review, short communication and commentary for Energy for Sustainable Development, with APA 7 references, separate artwork and Highlights.",
+    "zh": "适用于《能源与可持续发展》研究、综述、简报及评论稿，采用APA7引文，含独立图件和亮点。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/energy-for-sustainable-development-submission/citation.csl",
+  "reference": {
+    "label": "Energy for Sustainable Development Guide for authors",
+    "url": "https://www.sciencedirect.com/journal/energy-for-sustainable-development/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "highlights",
+        "figures",
+        "captions",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "具名完整稿",
+          "en": "Complete named manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "en": "Named main for regular single-anonymous review. Separate figures, Highlights and supplementary material.",
+        "zh": "常规单盲投稿使用具名主稿；图件、亮点和补材独立导出。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declaration supplied"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选择无，否则在声明栏目填写。",
+        "en": "Select none only if no conflicts exist; otherwise supply the declaration."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "short",
+        "commentary"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review paper",
+          "zh": "综述"
+        },
+        "short": {
+          "en": "Short communication",
+          "zh": "简短通讯"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        }
+      },
+      "description": {
+        "en": "Research ≤8000 words; review ≤10000; short ≤2500; commentary ≤1500. Abstract ≤250 words, keywords 1–6.",
+        "zh": "研究≤8000词；综述≤10000；简报≤2500；评论≤1500。摘要≤250词，关键词1–6个。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "nomenclature",
+    "body",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary-caption",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "highlights",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

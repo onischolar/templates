@@ -1,0 +1,238 @@
+{
+  "id": "international-orthopaedics-manuscript-submission",
+  "name": {
+    "zh": "《国际骨科学》投稿稿",
+    "en": "International Orthopaedics Manuscript"
+  },
+  "description": {
+    "zh": "适用于国际骨科学原著、综述及学术通信。",
+    "en": "International Orthopaedics clinical research, review and correspondence submissions."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-orthopaedics-manuscript-submission/citation.csl",
+  "reference": {
+    "label": "International Orthopaedics Instructions for Authors",
+    "url": "https://link.springer.com/journal/264/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main manuscript with inline figures/tables; separate title and supplement, or complete copy.",
+        "zh": "主稿内嵌图表；可独立导出题页、补材或完整稿。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "correspondence"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "correspondence": {
+          "en": "Correspondence / Letter",
+          "zh": "通信"
+        }
+      },
+      "description": {
+        "en": "Original ≤2500w/150 abstract (up to250 if needed), 5 figs/3 tables/40 refs; review3500/100; letter500/5.",
+        "zh": "原著≤2500词、摘要150（可250）、5图3表40文献；综述3500/100；通信500/5。"
+      }
+    },
+    "no_clinical_data": {
+      "type": "boolean",
+      "label": {
+        "en": "No clinical studies or patient data",
+        "zh": "无临床研究或患者数据"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if the manuscript does not contain clinical studies or patient data.",
+        "zh": "稿件不含临床研究或患者数据时选择。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if authors declare no conflict of interest.",
+        "zh": "作者声明无利益冲突时选择。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通信传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "通信传真。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通信电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone.",
+        "zh": "通信电话。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Corresponding author postal address.",
+        "zh": "通信地址。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-study-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-discussion",
+    "abstract-case-presentation",
+    "abbreviations",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-care",
+    "animal-care-blind",
+    "preprint",
+    "prior-presentation",
+    "cover-letter",
+    "supplement-legends",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "consent-publication",
+      "animal-care",
+      "preprint",
+      "prior-presentation",
+      "cover-letter",
+      "trial-registration"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_phone",
+      "correspondence_address"
+    ]
+  }
+}

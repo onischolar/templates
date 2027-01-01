@@ -1,0 +1,324 @@
+{
+  "id": "international-journal-health-planning-management-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "International Journal of Health Planning and Management Submission",
+    "zh": "《国际卫生规划与管理杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews, short communications, methodological and perspective articles for The International Journal of Health Planning and Management.",
+    "zh": "适用于 The International Journal of Health Planning and Management 的研究、综述、短报、方法学和观点稿。"
+  },
+  "reference": {
+    "label": "The International Journal of Health Planning and Management Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10991751/homepage/forauthors.html"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main has end tables and legends; figures, appendices, ethics, cover letter and supplements may be exported separately.",
+        "zh": "主稿含文末表和图说明；图、附录、伦理、投稿信及补材另导。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter",
+        "appendix",
+        "ethics-file"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "独立附录"
+        },
+        "ethics-file": {
+          "en": "Ethics statement file",
+          "zh": "独立伦理声明"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Postal address, telephone and fax for correspondence.",
+        "zh": "通讯作者邮政地址、电话和传真。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Disclose all authors’ financial relationships, patents, offices or other interests; choose none only if confirmed.",
+        "zh": "填写所有作者财务关系、专利、职务等利益；确认无则选无。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "short",
+        "methodology",
+        "perspective"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Research Article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "short": {
+          "en": "Short Communication",
+          "zh": "短报"
+        },
+        "methodology": {
+          "en": "Methodological Article",
+          "zh": "方法学"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        }
+      },
+      "description": {
+        "en": "Research/review 5000; short 2000; method 4000; perspective 3000 words. Abstract 300/250. Research/review/perspective: 4×80-char highlights.",
+        "zh": "研究/综述5000词、短2000、方法4000、观点3000。摘要300（250稳妥）；研究/综述/观点4条亮点。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项基金"
+      },
+      "description": {
+        "en": "Select only if the authors confirm that no specific grant was received.",
+        "zh": "作者确认未获专项基金时勾选。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Registry and number",
+        "zh": "注册平台及编号"
+      },
+      "description": {
+        "en": "Name and number of the study/trial registry, or N/A when not applicable.",
+        "zh": "填写研究/试验注册平台及编号；不适用写N/A。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short running title under 70 characters.",
+        "zh": "短标题，少于70个字符。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Main text word count excluding abstract, keywords, highlights, tables, figures and references.",
+        "zh": "正文词数，不含摘要、关键词、亮点、图表和文献。"
+      }
+    },
+    "figure_table_count": {
+      "type": "string",
+      "label": {
+        "en": "Figures and tables",
+        "zh": "图表数量"
+      },
+      "description": {
+        "en": "Total figure and table count, e.g. 3 figures and 2 tables.",
+        "zh": "图表总数，如3图2表。"
+      }
+    },
+    "cover_theme": {
+      "type": "string",
+      "label": {
+        "en": "Cover letter theme",
+        "zh": "投稿信主题"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "financing",
+        "management",
+        "global"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Select theme",
+          "zh": "选择主题"
+        },
+        "financing": {
+          "en": "Health financing and economics",
+          "zh": "卫生筹资与经济"
+        },
+        "management": {
+          "en": "Health management and digital health",
+          "zh": "卫生管理与数字健康"
+        },
+        "global": {
+          "en": "Global health, health planning and interventions",
+          "zh": "全球卫生、规划与干预"
+        }
+      },
+      "description": {
+        "en": "Select the matching journal theme in the mandatory cover letter.",
+        "zh": "投稿信须选对应的期刊主题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "highlights",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "cover-letter",
+    "reporting-checklist"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "cover_theme"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "animal-studies"
+    ]
+  }
+}

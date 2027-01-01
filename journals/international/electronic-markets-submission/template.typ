@@ -103,8 +103,11 @@
     form-section("Author note","author-note")
   }
   let declarations()={
-    for (label,k) in (("Funding","funding"),("Competing Interests","conflicts"),("Author Contributions","author-contributions"),("Ethics approval","ethics"),("Consent to participate","consent"),("Consent to publish","consent-publication"),("Data availability","data-availability")){
-      section(label,if named{k}else{k+"-blind"})
+    let items=(("Funding","funding"),("Competing Interests","conflicts"),("Author Contributions","author-contributions"),("Ethics approval","ethics"),("Consent to participate","consent"),("Consent to publish","consent-publication"),("Data availability","data-availability"))
+    let chosen=items.map(((label,k))=>(label,if named{k}else{k+"-blind"})).filter(p=>present(p.at(1)) or (named and p.at(0) in ("Funding","Competing Interests")))
+    if chosen.len()>0{
+      heading(numbering:none)[Statements and Declarations]
+      for (label,k) in chosen{heading(level:2,numbering:none,label);s(k);parbreak()}
     }
   }
   let title-sheet()={

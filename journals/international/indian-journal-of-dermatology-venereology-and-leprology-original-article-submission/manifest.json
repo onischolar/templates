@@ -1,0 +1,242 @@
+{
+  "id": "indian-journal-of-dermatology-venereology-and-leprology-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Indian Journal of Dermatology, Venereology and Leprology original article",
+    "zh": "《印度皮肤病学、性病学与麻风病学杂志》原创论文投稿稿"
+  },
+  "description": {
+    "en": "Indian Journal of Dermatology, Venereology and Leprology original article submissions with separate cover and original artwork files.",
+    "zh": "适用于《印度皮肤病学、性病学与麻风病学杂志》原创论文投稿，支持独立封面和原始图件。"
+  },
+  "reference": {
+    "label": "Indian Journal of Dermatology, Venereology and Leprology Instructions for Authors",
+    "url": "https://ijdvl.com/contributors/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/indian-journal-of-dermatology-venereology-and-leprology-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "present-addresses",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-limitations",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-description",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "ai-disclosure",
+      "author-contributions",
+      "present-addresses",
+      "cover-letter",
+      "ai-writing",
+      "trial-registration"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "en": "Cover page",
+          "zh": "独立封面"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "en": "Original ≤3,000 words; abstract ≤500; ≤5 keywords, ≤35 references, ≤10 figure panels, ≤4 tables. Separate cover and original images.",
+        "zh": "原创≤3000词，摘要≤500，关键词≤5，文献≤35，图及子图≤10，表≤4；封面及原图另交。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Text word count",
+        "zh": "正文词数"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "图数"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Table count",
+        "zh": "表数"
+      }
+    },
+    "no_ai": {
+      "type": "boolean",
+      "label": {
+        "en": "Confirm no AI use",
+        "zh": "确认未用AI"
+      },
+      "description": {
+        "en": "Select only when AI tools were not used; otherwise supply the disclosure statement.",
+        "zh": "未使用AI工具时勾选；使用时填写披露声明。"
+      },
+      "default": false
+    }
+  }
+}

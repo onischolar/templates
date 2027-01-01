@@ -1,0 +1,197 @@
+{
+  "id": "food-and-bioprocess-technology-submission",
+  "name": {
+    "en": "Food and Bioprocess Technology Manuscript",
+    "zh": "《食品与生物加工技术》投稿稿"
+  },
+  "description": {
+    "en": "Original and review manuscripts for Food and Bioprocess Technology and Environmental Geochemistry and Health, with journal-specific formatting.",
+    "zh": "适用于《食品与生物加工技术》和《环境地球化学与健康》投稿，支持各刊版式。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/food-and-bioprocess-technology-submission/citation.csl",
+  "reference": {
+    "label": "Food and Bioprocess Technology – Submission guidelines",
+    "url": "https://link.springer.com/journal/11947/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Inline artwork in the main manuscript; separate supplementary information and original title page are available.",
+        "zh": "主稿随文图表；补材和题名页可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "editorial",
+        "communication"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original paper",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "communication": {
+          "en": "Communication",
+          "zh": "通讯"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words, 4–6 keywords. FABT uses combined Results and Discussion; EGH original/review, review consult editor.",
+        "zh": "摘要150–250词、4–6关键词；FABT结果与讨论合段；EGH原著/综述，综述先咨询编辑。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "fabt",
+      "setup": true,
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "options": [
+        "fabt",
+        "egh"
+      ],
+      "optionLabels": {
+        "fabt": {
+          "en": "Food and Bioprocess Technology",
+          "zh": "Food and Bioprocess Technology"
+        },
+        "egh": {
+          "en": "Environmental Geochemistry and Health",
+          "zh": "Environmental Geochemistry and Health"
+        }
+      },
+      "description": {
+        "en": "FABT acknowledgments/declarations before refs; EGH acknowledgments on title page and declarations after refs. EGH reviews: consult editor.",
+        "zh": "FABT致谢、声明位于文献前；EGH致谢在题页，声明在文献后；综述先咨询编辑。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "materials-methods",
+    "results-discussion",
+    "conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "measurement-calibration",
+    "reagents",
+    "analytical-qc"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  }
+}

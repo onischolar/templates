@@ -1,0 +1,188 @@
+{
+  "id": "international-journal-of-auditing-submission",
+  "name": {
+    "en": "International Journal of Auditing manuscript",
+    "zh": "《国际审计杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research for International Journal of Auditing and Creativity and Innovation Management, with title page and separate supporting files.",
+    "zh": "适用于《国际审计杂志》和《创造力与创新管理》原创研究稿，含独立题名页和补材。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "International Journal of Auditing — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10991123/homepage/forauthors.html"
+  },
+  "params": {
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "description": {
+        "en": "IJA: up to 7 keywords and optional Practitioner Points. CIM: up to 10,000 words and 10 keywords; figures and tables remain inline.",
+        "zh": "IJA最多7关键词，可填实务要点；CIM最多10000词、10关键词，表图原位。"
+      },
+      "default": "ija",
+      "setup": true,
+      "options": [
+        "ija",
+        "cim"
+      ],
+      "optionLabels": {
+        "ija": {
+          "en": "International Journal of Auditing",
+          "zh": "国际审计杂志"
+        },
+        "cim": {
+          "en": "Creativity and Innovation Management",
+          "zh": "创造力与创新管理"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revision",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "appendix",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        },
+        "revision": {
+          "en": "Revised main manuscript",
+          "zh": "修订主稿"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "附录"
+        }
+      },
+      "description": {
+        "en": "Enable anonymity for review; title, appendix and supplements separate. IJA revision artwork separate; CIM retains inline artwork.",
+        "zh": "审稿开匿名，题名页/附录/补材分件。IJA修订表图另交；CIM保原位。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running head",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Running title shorter than 40 characters.",
+        "zh": "短标题少于40字符。"
+      }
+    },
+    "practitioner_points": {
+      "type": "string",
+      "label": {
+        "en": "Practitioner Points",
+        "zh": "实务要点"
+      },
+      "description": {
+        "en": "Optional for IJA: up to three practitioner points, one per line. Not required for CIM.",
+        "zh": "IJA选填，最多3条、每行一条；CIM不要求。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "present-address",
+    "consent",
+    "consent-blind",
+    "reproduction-permission",
+    "reproduction-permission-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "present-address",
+      "consent",
+      "reproduction-permission"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

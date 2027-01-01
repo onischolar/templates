@@ -1,0 +1,259 @@
+{
+  "id": "indian-journal-of-ophthalmology-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Indian Journal of Ophthalmology 原创研究投稿稿",
+    "en": "Indian Journal of Ophthalmology Original Articles"
+  },
+  "description": {
+    "zh": "适用于 Indian Journal of Ophthalmology 原创研究，独立题名页、文末表格及图题，图件单独导出。",
+    "en": "Original Articles for Indian Journal of Ophthalmology, with separate title page, end tables, figure legends and separate figures."
+  },
+  "reference": {
+    "label": "Indian Journal of Ophthalmology Information for Authors",
+    "url": "https://journals.lww.com/ijo/documents/instructions.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/indian-journal-of-ophthalmology-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-credentials",
+    "author-note",
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "presentation",
+    "funding-blind",
+    "conflict-of-interest-blind",
+    "author-approval",
+    "guarantor",
+    "prior-publication",
+    "author-degrees-and-designations"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "short_title",
+      "intro_discussion_count",
+      "text_word_count",
+      "abstract_word_count",
+      "photo_count",
+      "page_count"
+    ],
+    "privateSlots": [
+      "author-credentials",
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "presentation",
+      "author-approval",
+      "guarantor",
+      "prior-publication",
+      "author-degrees-and-designations",
+      "trial-registration"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "zh": "主稿含文末表格和图题；独立题页、图件、补材和完整核对稿。",
+        "en": "Main includes end tables and legends. Export title page, figures, supplement or complete manuscript separately."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": "Short title for the manuscript header."
+    },
+    "intro_discussion_count": {
+      "type": "string",
+      "label": {
+        "en": "Introduction + discussion word count",
+        "zh": "引言与讨论词数"
+      },
+      "description": "Combined word count of the introduction and discussion."
+    },
+    "text_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": "Text word count excluding abstract, references, tables and figures."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": "Structured abstract word count, maximum 250."
+    },
+    "photo_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of photographs",
+        "zh": "照片数量"
+      },
+      "description": "Total photographs submitted with this manuscript."
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of pages",
+        "zh": "总页数"
+      },
+      "description": "Total number of manuscript pages."
+    }
+  }
+}

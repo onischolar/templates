@@ -1,0 +1,280 @@
+{
+  "id": "explore-science-and-healing-submission",
+  "name": {
+    "zh": "《探索：科学与疗愈》投稿稿",
+    "en": "EXPLORE: The Journal of Science & Healing Manuscript"
+  },
+  "description": {
+    "zh": "适用于 EXPLORE: The Journal of Science & Healing 的原著、简报、综述及其他文章投稿。",
+    "en": "For original research, brief reports, reviews and other article types submitted to EXPLORE: The Journal of Science & Healing."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "EXPLORE Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/explore/publish/guide-for-authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "highlights",
+        "supplement",
+        "cover",
+        "disclosure"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图题"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "亮点"
+        },
+        "disclosure": {
+          "en": "Competing interests declaration",
+          "zh": "利益冲突声明"
+        }
+      },
+      "description": {
+        "zh": "主稿保留正文和表格，图片单独提交；双盲时分别导出具名题名页和匿名主稿。",
+        "en": "Main includes article and tables; submit artwork separately. For double-anonymous review, export a named title page and blinded main."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "brief",
+        "review",
+        "hypothesis",
+        "reflection",
+        "case",
+        "research-letter",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原著"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "简报"
+        },
+        "review": {
+          "en": "Review / systematic review",
+          "zh": "综述"
+        },
+        "hypothesis": {
+          "en": "Hypothesis",
+          "zh": "假说"
+        },
+        "reflection": {
+          "en": "Reflection",
+          "zh": "随笔"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例报告"
+        },
+        "research-letter": {
+          "en": "Research letter",
+          "zh": "研究来信"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "编辑来信"
+        }
+      },
+      "description": {
+        "zh": "原著2500–5000词、简报750–1600词、综述3000–7000词。结构式摘要≤250词。",
+        "en": "Original 2500–5000 words; brief 750–1600; review 3000–7000. Structured abstract ≤250 words; 1–7 keywords."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Corresponding author postal address.",
+        "zh": "通信地址。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通信电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone.",
+        "zh": "通信电话。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通信传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "通信传真。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees and designations",
+        "zh": "学位及职称"
+      },
+      "default": "",
+      "description": {
+        "en": "Highest degrees and designations in author order.",
+        "zh": "学位及职称。"
+      }
+    },
+    "group_name": {
+      "type": "string",
+      "label": {
+        "en": "Collaborative author group",
+        "zh": "合作作者组"
+      },
+      "description": {
+        "en": "Consortium or group name.",
+        "zh": "协作组或联盟名称。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Main manuscript word count.",
+        "zh": "主稿字数。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "animal-care",
+    "animal-care-blind",
+    "conflicts",
+    "conflicts-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "contact-details",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "notes",
+    "abstract-objectives",
+    "abstract-interventions",
+    "abstract-outcomes",
+    "highlights",
+    "group-members",
+    "reporting-guidelines"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "animal-care",
+      "conflicts",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ai-declaration",
+      "data-availability",
+      "contact-details",
+      "cover-letter",
+      "group-members"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "author_degrees",
+      "group_name"
+    ]
+  }
+}

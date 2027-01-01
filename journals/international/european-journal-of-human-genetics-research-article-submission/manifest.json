@@ -1,0 +1,206 @@
+{
+  "id": "european-journal-of-human-genetics-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "European Journal of Human Genetics 原创研究投稿",
+    "en": "European Journal of Human Genetics research article"
+  },
+  "description": {
+    "zh": "适用于 European Journal of Human Genetics 原创研究，含变异资料、图表及补充材料独立导出。",
+    "en": "Research article submissions to European Journal of Human Genetics with separate variant details, display and supplementary files."
+  },
+  "reference": {
+    "label": "European Journal of Human Genetics Guide to Authors",
+    "url": "https://www.nature.com/ejhg/authors-and-referees/gta"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-human-genetics-research-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "affiliation-addresses",
+    "author-note",
+    "equal-contribution",
+    "consortium",
+    "funding",
+    "funding-blind",
+    "abstract",
+    "body",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "bibliography",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "related-manuscript",
+    "graphical-abstract",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "affiliation-addresses",
+      "author-note",
+      "equal-contribution",
+      "consortium",
+      "funding",
+      "ai-disclosure",
+      "data-availability",
+      "code-availability",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "conflict-of-interest",
+      "related-manuscript",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "complete",
+        "main",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "related-file",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "related-file": {
+          "zh": "基因变异审阅资料",
+          "en": "Related manuscript file"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "主稿含正文和图注；图表原件、补材、变异审阅文件及投稿信另交。",
+        "en": "Main contains text and legends. Supply original artwork, editable tables, supplement, related manuscript and cover separately."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "全文词数",
+        "en": "Total word count"
+      },
+      "description": {
+        "zh": "正文≤4000词（不含摘要、图表和文献），图4表4，文献≤50。",
+        "en": "Main text ≤4,000 words excluding abstract, displays and references; up to four figures, four tables, and 50 references."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "投稿稿保留连续行号；无障碍阅览副本可关闭。",
+        "en": "Keep continuous line numbering for submission; turn off for an accessible reading copy."
+      }
+    }
+  }
+}

@@ -13,19 +13,22 @@
   let lead=3.8pt
   let kind=g("article_type",d:"research")
   let ps=g("journal",d:"Global Public Policy and Governance")=="Policy Sciences"
+  let iemj=g("journal",d:"")=="International Entrepreneurship and Management Journal"
+  let jmg=g("journal",d:"")=="Journal of Management and Governance"
+  let data-required=(ps and kind=="research") or (iemj and kind in ("research","empirical","case-study","theoretical"))
   
   set document(title:meta.title,author:au.map(a=>a.name),keywords:meta.keywords_list)
   set page(paper:"a4",margin:1in,numbering:"1",number-align:top+right)
   set text(font:("Times New Roman",)+latin-serif,size:10pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:0.5in,leading:lead,spacing:6pt,justify:false)
-  set heading(numbering:if ps{none}else{(..n)=>if n.pos().len()<=3{numbering("1.1.1",..n.pos())}else{none}})
+  set heading(numbering:if ps or iemj{none}else{(..n)=>if n.pos().len()<=3{numbering("1.1.1",..n.pos())}else{none}})
   show heading:set text(size:10pt,weight:"bold")
   show heading:set block(above:lead+12pt,below:lead,sticky:true)
   show heading.where(level:2):set text(size:10pt,weight:"regular")
   show heading.where(level:3):set text(size:10pt,weight:"regular",style:"italic")
   show heading.where(level:4).or(heading.where(level:5),heading.where(level:6)):set heading(numbering:none)
-  show heading.where(level:4):h=>if ps{strong([#h.body. ])}else{h}
-  show heading.where(level:5):h=>if ps{strong(emph([#h.body. ]))}else{h}
+  show heading.where(level:4):h=>if ps or iemj or jmg{strong([#h.body. ])}else{h}
+  show heading.where(level:5):h=>if ps or iemj or jmg{strong(emph([#h.body. ]))}else{h}
   set figure(gap:6pt)
   show figure.where(kind:table):set figure(supplement:[Table])
   show figure.where(kind:image):set figure(supplement:[Fig.])
@@ -156,26 +159,26 @@
       let statements={for (j,k) in fields.enumerate(){if k in method-info and has(s(k)){block(width:100%,[#strong[#labels.at(j):] #s(k)])}}}
       if i==none{body;statements}else{children.slice(0,i+1).join();statements;children.slice(i+1).join()}
     }else{body}}
-    if ps{oni-run-in-headings(content,levels:(4,5))}else{content}
+    if ps or iemj or jmg{oni-run-in-headings(content,levels:(4,5))}else{content}
     s("tables");s("figures")
   }
   let statement-headings=(("acknowledgements","Acknowledgments"),("funding","Funding"),("conflicts","Competing interests"),("ethics","Ethics approval"),("consent","Consent to participate"),("consent-publication","Consent for publication"),("author-contributions","Author contributions"),("data-availability","Data availability"),("ai-disclosure","AI disclosure"))
   let statement(k)=if named{s(k)}else if k=="acknowledgements"{none}else{s(k+"-blind")}
   let statement-list()={
-    if statement-headings.any(((k,t))=>has(statement(k))) or mode=="title" or (ps and kind=="research" and (has(s("body")) or has(s("abstract")))){heading(numbering:none,outlined:false)[Statements and Declarations]}
+    if statement-headings.any(((k,t))=>has(statement(k))) or mode=="title" or (data-required and (has(s("body")) or has(s("abstract")))){heading(numbering:none,outlined:false)[Statements and Declarations]}
     for (i,(k,t)) in statement-headings.enumerate(){
       let val=statement(k)
-      if has(val) or k=="conflicts" and mode=="title" or (ps and kind=="research" and k=="data-availability" and (has(s("body")) or has(s("abstract")))){heading(numbering:none,outlined:false,t);if has(val){val;parbreak()}}
+      if has(val) or k=="conflicts" and mode=="title" or (data-required and k=="data-availability" and (has(s("body")) or has(s("abstract")))){heading(numbering:none,outlined:false,t);if has(val){val;parbreak()}}
     }
   }
   let details()=if has(g("word_count")) or ps{block([Word count: #g("word_count")])}
   if mode=="supplement"{title();block(g("journal",d:"Global Public Policy and Governance"));identity();sec("supplement",[Supplementary material]);s("supplementary");sec("supplement-references",[Supplementary references]);return}
-  if mode=="title"{title();if kind=="book-review"{block([Book review])}else if kind=="review"{block([Review article])}else if kind=="discussion"{block([Discussion])}else if ps and kind=="analysis"{block([Analysis article])}else if ps and kind=="comment"{block([Comment])}else{block([Research article])};identity();if named{sec("biography",[Author biography])};details();statement-list();return}
+  if mode=="title"{title();if kind=="book-review"{block([Book review])}else if kind=="review"{block([Review article])}else if kind=="discussion"{block([Discussion])}else if ps and kind=="analysis"{block([Analysis article])}else if ps and kind=="comment"{block([Comment])}else if iemj and kind=="empirical"{block([Empirical article])}else if iemj and kind=="case-study"{block([Case study])}else if iemj and kind=="theoretical"{block([Theoretical article])}else{block([Research article])};identity();if named{sec("biography",[Author biography])};details();statement-list();return}
   if mode=="cover"{title();if named{identity();sec("cover-letter",[Cover letter])}else{sec("cover-letter-blind",[Cover letter])};return}
   if mode in ("artwork","figures","tables"){set heading(bookmarked:false,outlined:false);set footnote.entry(separator:none);capture({contents();render-appendix()},only:true);replay();return}
   title();identity();if ps and named{details()};if kind=="book-review" and has(s("book-details")){block(width:100%,s("book-details"));parbreak()};abstract();if kind!="book-review"{sec("book-details",[Reviewed book])};sec("abbreviations",[Abbreviations])
   if inline{contents();render-appendix()}else{capture(contents());capture(render-appendix())}
-  sec("notes",[Additional notes]);if mode=="complete"{statement-list()}else if named and (has(s("biography")) or statement-headings.any(((k,t))=>has(statement(k)))){block([Author declarations and acknowledgments are supplied separately.])}else if not named{statement-list()}
+  sec("notes",[Additional notes]);if mode=="complete"{statement-list()}else if iemj and named{if has(s("data-availability")) or (data-required and (has(s("body")) or has(s("abstract")))){heading(numbering:none,outlined:false)[Statements and Declarations];heading(numbering:none,outlined:false)[Data availability];if has(s("data-availability")){s("data-availability");parbreak()}};if statement-headings.any(((k,t))=>k!="data-availability" and has(statement(k))){block([Author declarations and acknowledgments are supplied separately.])}}else if named and (has(s("biography")) or statement-headings.any(((k,t))=>has(statement(k)))){block([Author declarations and acknowledgments are supplied separately.])}else if not named{statement-list()}
   sec("archival-sources",[Archival sources]);refs()
   sec("figure-legends",[Additional figure captions])
   sec("table-legends",[Additional table notes])

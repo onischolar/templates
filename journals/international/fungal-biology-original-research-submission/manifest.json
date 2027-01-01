@@ -1,0 +1,230 @@
+{
+  "id": "fungal-biology-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Fungal Biology 原创研究投稿",
+    "en": "Fungal Biology original research submission"
+  },
+  "description": {
+    "zh": "Fungal Biology 原创研究稿，双倍行距、连续行号、独立图表和Harvard引文。",
+    "en": "Fungal Biology original manuscript with double spacing, continuous lines, separate displays and Harvard references."
+  },
+  "reference": {
+    "label": "Fungal Biology Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/fungal-biology/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/fungal-biology-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "摘要简明、5个关键词；亮点必交；图表分别上传。",
+        "en": "Concise abstract and five keywords; required highlights; upload figures and tables separately."
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter",
+        "declaration"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Competing interests declaration"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "指定一位通讯作者，填写邮址和电子邮件。",
+        "en": "Designate one corresponding author; provide postal address and email."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "原著无固定字数上限；摘要简明。",
+        "en": "No stated fixed word limit for original research; concise abstract."
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "funding_status": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项基金",
+        "en": "No specific funding"
+      },
+      "default": false,
+      "description": {
+        "zh": "确认本研究无专项资助时启用。",
+        "en": "Enable only if this research received no specific funding."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbering"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "zh": "投稿主稿要求连续行号，关闭仅用于无障碍核对。",
+        "en": "Continuous line numbering required for submission; off for accessible proof only."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "notation",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "cover-related-work",
+    "group-authorship",
+    "group-members",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "funding-blind",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "cover-related-work",
+      "group-authorship",
+      "group-members",
+      "ethics-statement",
+      "consent",
+      "trial-registration",
+      "ai-research"
+    ]
+  }
+}

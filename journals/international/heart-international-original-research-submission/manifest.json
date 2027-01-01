@@ -1,0 +1,196 @@
+{
+  "id": "heart-international-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Heart International 原创研究投稿稿",
+    "en": "Heart International Original Research"
+  },
+  "description": {
+    "zh": "适用于 Heart International 原创研究投稿，含四段式摘要、独立题名页及补充材料。",
+    "en": "Original Research for Heart International, with four-part abstract, separate title page and supplementary material."
+  },
+  "reference": {
+    "label": "touchCARDIO Instructions for Authors",
+    "url": "https://touchcardio.com/wp-content/uploads/sites/4/2024/02/Instructions-for-Authors-updated-January-2024.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/heart-international-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "abstract",
+    "abstract-methods",
+    "abstract-results",
+    "trial-registration",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "funding-blind",
+    "conflict-of-interest-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "supplementary-description",
+    "abstract-introduction",
+    "abstract-conclusion",
+    "author-positions",
+    "social-media",
+    "disclosures",
+    "writing-assistance",
+    "plain-language-summary",
+    "acknowledgements-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "consent-publication",
+      "code-availability",
+      "materials-availability",
+      "author-positions",
+      "social-media",
+      "disclosures",
+      "writing-assistance"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "en": "Original research: 2,000–4,000 words; 150–200-word abstract; 6–8 keywords; maximum five graphics/tables.",
+        "zh": "原创研究2000–4000词，摘要150–200词，关键词6–8个，图表最多5项。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Choose None only if no funding was received.",
+        "zh": "确无资助时选择无。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "For titles over 12 words, enter a short title of at most 12 words.",
+        "zh": "题名超过12个单词时，填写不超过12个单词的短题名。"
+      },
+      "default": "",
+      "setup": false
+    }
+  }
+}

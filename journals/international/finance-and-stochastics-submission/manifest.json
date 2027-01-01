@@ -1,0 +1,176 @@
+{
+  "id": "finance-and-stochastics-submission",
+  "name": {
+    "en": "Finance and Stochastics",
+    "zh": "金融与随机分析期刊投稿稿"
+  },
+  "description": {
+    "en": "Finance and Stochastics submissions using the editorial office’s Springer svjour3 smallextended layout.",
+    "zh": "适用于 Finance and Stochastics 投稿，采用编辑部指定的 Springer svjour3 smallextended 版式。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/finance-and-stochastics-submission/citation.csl",
+  "reference": {
+    "label": "Finance and Stochastics — Editorial instructions",
+    "url": "https://people.math.ethz.ch/~finasto/instructions/instructions.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "abstract",
+        "supplement",
+        "statements"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        },
+        "statements": {
+          "en": "Declarations",
+          "zh": "声明"
+        }
+      },
+      "description": {
+        "en": "svjour3 smallextended; abstract 100–150 words, 4–6 keywords; MSC and JEL codes required.",
+        "zh": "svjour3 smallextended；摘要100–150词、关键词4–6个；须MSC及JEL分类。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL 分类号"
+      },
+      "description": {
+        "en": "JEL classification codes, e.g. C02; G10; G11.",
+        "zh": "JEL分类号，例如C02、G10、G11。"
+      }
+    },
+    "msc_codes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "MSC classification",
+        "zh": "MSC 数学分类号"
+      },
+      "description": {
+        "en": "Mathematics Subject Classification codes, e.g. 60G44; 91G15.",
+        "zh": "数学主题分类号，例如60G44、91G15。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short article title for the running header.",
+        "zh": "页眉使用的短标题。"
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding author telephone",
+        "zh": "通信作者电话"
+      },
+      "description": {
+        "en": "Number including country code, if applicable.",
+        "zh": "如适用，填写含国际区号的号码。"
+      }
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding author fax",
+        "zh": "通信作者传真"
+      },
+      "description": {
+        "en": "Number including country code, if applicable.",
+        "zh": "如适用，填写含国际区号的号码。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration"
+    ],
+    "privateFields": [
+      "corresponding_phone",
+      "corresponding_fax"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -224,6 +224,38 @@
         "zh": "目标期刊要求时填写最多六个标准 INSPEC 分类号，逗号分隔。",
         "en": "When the journal requires them, enter up to six standard INSPEC classification codes, separated by commas."
       }
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "default": "general",
+      "options": [
+        "general",
+        "ctcp",
+        "ctox"
+      ],
+      "optionLabels": {
+        "general": {
+          "zh": "通用格式",
+          "en": "Shared format"
+        },
+        "ctcp": {
+          "en": "Complementary Therapies in Clinical Practice",
+          "zh": "《临床实践中的补充疗法》"
+        },
+        "ctox": {
+          "en": "Computational Toxicology",
+          "zh": "Computational Toxicology"
+        }
+      },
+      "description": {
+        "en": "CTCP: 250 words, 1–6 keywords. Computational Toxicology: 250 words, 1–7 keywords. Both use separate artwork.",
+        "zh": "CTCP摘要250词、关键词1–6；CTox摘要250词、关键词1–7。两刊图件另交。"
+      },
+      "setup": true
     }
   },
   "slotOrder": [

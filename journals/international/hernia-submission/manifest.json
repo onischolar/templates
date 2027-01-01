@@ -1,0 +1,190 @@
+{
+  "id": "hernia-submission",
+  "name": {
+    "en": "Hernia",
+    "zh": "《疝》投稿稿"
+  },
+  "description": {
+    "en": "Original articles, reviews, case reports, letters and How-I-Do-It surgical technique articles for Hernia.",
+    "zh": "适用于《疝》的原创研究、综述、病例报告、致编辑信与手术技术稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/hernia-submission/citation.csl",
+  "reference": {
+    "label": "Hernia submission guidelines",
+    "url": "https://link.springer.com/journal/10029/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Select a main manuscript, complete copy, separate author title page, or supplementary information.",
+        "zh": "选择主稿、完整稿、独立题名页或补充材料。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "case",
+        "letter",
+        "how"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Research Article",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例报告"
+        },
+        "how": {
+          "en": "How-I-Do-It article",
+          "zh": "手术技术稿"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "致编辑信"
+        }
+      },
+      "description": {
+        "en": "Original ≤18 pages, review ≤20. Case reports ≤7500 characters, ≤5 authors, ≤1 figure/table. Letters ≤500 words, ≤5 refs.",
+        "zh": "原著≤18页，综述≤20页；病例≤7500字符、5作者、1图/表，致编辑信≤500词、5文献。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Trial registry number and date, last line of the abstract.",
+        "zh": "试验注册号及日期，印在摘要末行。"
+      }
+    },
+    "twitter_handles": {
+      "type": "string",
+      "label": {
+        "en": "Twitter handles",
+        "zh": "社交账号"
+      },
+      "default": "",
+      "description": {
+        "en": "Author social media handles when available, e.g. @AuthorName.",
+        "zh": "作者社交媒体账户，如 @AuthorName。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "consent-publication",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "laws-compliance",
+    "laws-compliance-blind",
+    "animal-welfare",
+    "animal-welfare-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication",
+      "materials-availability",
+      "code-availability",
+      "laws-compliance",
+      "animal-welfare"
+    ]
+  }
+}

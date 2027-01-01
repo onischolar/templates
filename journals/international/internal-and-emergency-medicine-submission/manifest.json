@@ -1,0 +1,165 @@
+{
+  "id": "internal-and-emergency-medicine-submission",
+  "name": {
+    "en": "Internal and Emergency Medicine",
+    "zh": "《内科与急诊医学》投稿稿"
+  },
+  "description": {
+    "en": "Original articles, systematic reviews, letters, narrative medicine and medical illustrations for Internal and Emergency Medicine.",
+    "zh": "适用于《内科与急诊医学》原创、系统综述、来信、叙事医学及医学图像。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/internal-and-emergency-medicine-submission/citation.csl",
+  "reference": {
+    "label": "Internal and Emergency Medicine submission guidelines",
+    "url": "https://link.springer.com/journal/11739/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words, 4–6 keywords. Letters, Inside Out and medical illustrations do not require abstracts or keywords.",
+        "zh": "摘要150–250词，关键词4–6；来信、叙事及医学图像无需摘要和关键词。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "systematic",
+        "letter",
+        "inside-out",
+        "illustration"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article",
+          "zh": "原创研究"
+        },
+        "systematic": {
+          "en": "Systematic review (meta-analysis)",
+          "zh": "系统综述"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "致编辑来信"
+        },
+        "inside-out": {
+          "en": "Narrative Medicine: Inside Out",
+          "zh": "叙事医学"
+        },
+        "illustration": {
+          "en": "Medical illustrations",
+          "zh": "医学图像"
+        }
+      },
+      "description": {
+        "en": "Original ≤25k chars/50 refs; systematic ≤30k/80 (title: A systematic review); letters/illustrations ≤7500/5; Inside Out ≤2000/5.",
+        "zh": "字符：原创≤25k/50；综述≤30k/80题名含A systematic review；来信图像≤7500；叙事≤2k"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability"
+    ]
+  }
+}

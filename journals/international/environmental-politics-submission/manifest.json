@@ -1,0 +1,172 @@
+{
+  "id": "environmental-politics-submission",
+  "name": {
+    "en": "Environmental Politics manuscript",
+    "zh": "《环境政治》投稿稿"
+  },
+  "description": {
+    "en": "Initial research submissions to Environmental Politics, with anonymous review and the mandatory separate disclosure of AI use.",
+    "zh": "适用于《环境政治》普通研究论文初投，支持匿名审稿与必需的独立AI使用声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/environmental-politics-submission/citation.csl",
+  "reference": {
+    "label": "Environmental Politics — Guidance on the use of artificial intelligence",
+    "url": "https://environmentalpoliticsjournal.net/ai-policy/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover",
+        "ai-statement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        },
+        "ai-statement": {
+          "en": "Separate AI statement",
+          "zh": "独立AI声明"
+        }
+      },
+      "description": {
+        "en": "Select the mandatory separate AI statement for that file. Use the anonymity switch for review; supporting material can also be separate.",
+        "zh": "投稿需单独导出AI声明；匿名开关管理身份，补材可独立导出。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Optional manuscript word count.",
+        "zh": "稿件总字数，可选填。"
+      },
+      "default": ""
+    },
+    "ai_use": {
+      "type": "string",
+      "setup": true,
+      "default": "unspecified",
+      "label": {
+        "en": "AI use",
+        "zh": "AI使用"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "disclosed"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not yet declared",
+          "zh": "尚未声明"
+        },
+        "none": {
+          "en": "No AI used",
+          "zh": "未使用AI"
+        },
+        "disclosed": {
+          "en": "AI used",
+          "zh": "使用过AI"
+        }
+      },
+      "description": {
+        "en": "Select no AI only if true. If AI was used, enter tool name/version, use, purpose and author responsibility in the separate AI statement.",
+        "zh": "按实际情况选择。使用过AI则在AI声明栏填写工具名/版本、用途、原因和作者责任。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "author-contributions",
+    "author-contributions-blind",
+    "endnotes"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "author-contributions"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

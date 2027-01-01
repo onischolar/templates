@@ -123,16 +123,26 @@
       }
     }
   }
-  let main-content()={
-    let body=s("body")
-    let ai=s(safe("ai-declaration"))
-    if has(body) and has(ai){
-      let items=body.at("children",default:(body,))
-      let i=items.position(x=>x.func()==heading and x.depth<=2 and x.body in ([Methods],[METHODS],[Materials and Methods],[Materials and methods]))
-      if i==none{body;section(safe("ai-declaration"),[AI use])}else{items.slice(0,i+1).join();section(safe("ai-declaration"),[AI use]);items.slice(i+1).join()}
-    }else if has(body){body}else{section(safe("ai-declaration"),[AI use])}
-    s("tables");s("figures")
+  let ai-label(x)={
+    if x.func()==text{x.text}else if x.has("children"){x.children.map(ai-label).join("")}else if x.has("body"){ai-label(x.body)}else{""}
   }
+  let body-with-ai()={
+    let body=s("body")
+    let key=if named{"ai-declaration"}else{"ai-declaration-blind"}
+    if not has(s(key)){body;return}
+    let items=if has(body){body.at("children",default:(body,))}else{()}
+    let hi=items.position(x=>x.func()==heading and ai-label(x.body).match(regex("(?i)\\b(methods?|methodology)\\b"))!=none)
+    if hi==none{body;heading(numbering:none)[AI use];s(key);parbreak()}
+    else{
+      let depth=items.at(hi).at("depth",default:1)
+      let stop=range(hi+1,items.len()).find(k=>items.at(k).func()==heading and items.at(k).at("depth",default:1)<=depth)
+      if stop==none{stop=items.len()}
+      items.slice(0,stop).join()
+      heading(level:depth+1)[AI use];s(key);parbreak()
+      items.slice(stop).join()
+    }
+  }
+  let main-content()={body-with-ai();s("tables");s("figures")}
   let supplement()={
     section("supplement",[Supplementary information])
     section("supplement-legends",[Supplementary captions])

@@ -1,0 +1,176 @@
+{
+  "id": "frontline-gastroenterology-original-research-submission",
+  "name": {
+    "zh": "Frontline Gastroenterology 原创研究",
+    "en": "Frontline Gastroenterology Original Research"
+  },
+  "description": {
+    "zh": "适用于 Frontline Gastroenterology 原创研究和系统综述，结构摘要、关键讯息、独立图件和视觉摘要预览。",
+    "en": "Original Research and systematic reviews for Frontline Gastroenterology, with structured abstract, key messages and visual abstract preview."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/frontline-gastroenterology-original-research-submission/locator.csl",
+  "reference": {
+    "label": "Frontline Gastroenterology Author Instructions",
+    "url": "https://fg.bmj.com/pages/authors"
+  },
+  "params": {
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Enter the word count of the main text."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含表和图题；视觉摘要PDF为预览，投稿须另用官方PowerPoint。",
+        "en": "Main text includes tables and figure legends. Visual abstract PDF is a preview; submit the official PowerPoint separately."
+      },
+      "setup": true,
+      "options": [
+        "manuscript",
+        "review-copy",
+        "supplement",
+        "figures",
+        "visual-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript (figure legends only)",
+          "zh": "投稿稿（图题）"
+        },
+        "review-copy": {
+          "en": "Complete review copy (includes figures)",
+          "zh": "完整核对稿（含图）"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "visual-abstract": {
+          "zh": "视觉摘要预览（PDF）",
+          "en": "Visual abstract preview (PDF)"
+        }
+      },
+      "default": "manuscript"
+    },
+    "visual_year": {
+      "type": "string",
+      "label": {
+        "zh": "视觉摘要年份",
+        "en": "Visual abstract year"
+      },
+      "description": {
+        "zh": "填投稿年份。",
+        "en": "Year of manuscript submission."
+      }
+    },
+    "visual_doi": {
+      "type": "string",
+      "label": {
+        "zh": "视觉摘要 DOI",
+        "en": "Visual abstract DOI"
+      },
+      "description": {
+        "zh": "填写已分配的DOI，或按官方PPTX填写稿号。",
+        "en": "DOI or manuscript identifier according to the official PowerPoint template."
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-objective",
+    "abstract-design-method",
+    "abstract-results",
+    "abstract-conclusion",
+    "key-known",
+    "key-adds",
+    "key-implications",
+    "introduction",
+    "methods",
+    "patient-public-involvement",
+    "patient-public-involvement-blind",
+    "dissemination",
+    "dissemination-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "results",
+    "body",
+    "discussion",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "transparency",
+    "transparency-blind",
+    "provenance",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "visual-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address",
+      "visual_doi"
+    ],
+    "privateSlots": [
+      "patient-public-involvement",
+      "dissemination",
+      "ethics",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "transparency",
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ai-disclosure"
+    ]
+  },
+  "requires": "0.18.4"
+}

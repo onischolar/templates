@@ -11,7 +11,7 @@
   let s(k)=slots.at(k,default:none)
   let g(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in (none,"",[],[ ],())
-  let mode=g("document_part",d:"complete")
+  let mode=g("document_part",d:"main")
   let type-name=g("article_type",d:"original")
   let article=("original":"Original Article","review":"Invited Review","letter":"Letter to the Editor","short":"Short Communication","epidemiology":"Epidemiology Communication","invited":"Invited Article","case":"Case Report","brief":"Brief Communication","perspective":"Perspective","correspondence":"Correspondence").at(type-name,default:"Original Article")
   let named=not meta.is_blind and mode in ("complete","main","title")

@@ -1,0 +1,155 @@
+{
+  "id": "endocrine-pathology-submission",
+  "name": {
+    "en": "Endocrine Pathology",
+    "zh": "《内分泌病理学》投稿稿"
+  },
+  "description": {
+    "en": "Endocrine Pathology original research, reviews, diagnostic images, correspondence and case reports.",
+    "zh": "适用于《内分泌病理学》原创研究、综述、诊断图像、通信及病例报告。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/endocrine-pathology-submission/citation.csl",
+  "reference": {
+    "label": "Endocrine Pathology submission guidelines",
+    "url": "https://link.springer.com/journal/12022/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Unstructured 150–250 word abstract, 4–6 keywords; diagnostic images use four prescribed text sections and no abstract.",
+        "zh": "非结构摘要150–250词、4–6关键词；诊断图像稿设四个规定小节、无摘要。"
+      }
+    },
+    "article_format": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review",
+        "images",
+        "correspondence",
+        "case"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原创"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "images": {
+          "en": "Images in Endocrine Pathology",
+          "zh": "诊断图像"
+        },
+        "correspondence": {
+          "en": "Correspondence",
+          "zh": "通信"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例报告"
+        }
+      },
+      "description": {
+        "en": "Original ≈3,500/50 refs; review ≤4,500/75; images ≤750/≤5 authors/3–5 refs; correspondence ≤1,000; case ≤1,500.",
+        "zh": "原创约3500词/50文献；综述4500/75；图像750词/5作者/3–5文献；通信1000；病例1500词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "case-history",
+    "diagnostic-question",
+    "diagnosis",
+    "diagnostic-comment",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication"
+    ]
+  }
+}

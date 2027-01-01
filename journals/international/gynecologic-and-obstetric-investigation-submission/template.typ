@@ -41,13 +41,14 @@
     }
   }
   let equal=a.filter(x=>x.at("equal_contribution",default:false))
+  let corresponding=a.filter(x=>x.at("corresponding",default:false))
+  if corresponding.len()==0{let e=a.filter(x=>has(x.at("email",default:"")));corresponding=e.slice(0,calc.min(1,e.len()))}
+  let equal-text()=if equal.len()==2{[#equal.map(x=>x.name).join(" and ") were #if g("equal_role",d:"dual-first")=="dual-first"{[dual first authors]}else{[co-senior authors]} and contributed equally to this work.]}else{[Equal contribution: #equal.map(x=>x.name).join(", ")]}
   let author-front()={
     if has(meta.title){block(width:100%,below:10pt,text(weight:"bold",size:12pt,meta.title))}
     if a.len()>0{
-      block(width:100%,below:8pt,a.map(x=>[#x.name#if has(x.at("degree",default:"")){[, #x.degree]}#if has(x.at("position",default:"")){[, #x.position]}#if has(marks(x)){super(marks(x))}#if x in equal{super("*")}#if x in author-notes{footnote([#if has(x.at("note",default:"")){x.note}#if has(x.at("present_address",default:"")){[ Present address: #x.present_address]}])}]).join(", "))
+      block(width:100%,below:8pt,a.map(x=>[#x.name#if has(x.at("degree",default:"")){[, #x.degree]}#if has(x.at("position",default:"")){[, #x.position]}#if has(marks(x)){super(marks(x))}#if x in corresponding{super("*")}#if x in equal{if x==equal.first(){footnote(numbering:n=>"†",equal-text())}else{super("†")}}#if x in author-notes{footnote([#if has(x.at("note",default:"")){x.note}#if has(x.at("present_address",default:"")){[ Present address: #x.present_address]}])}]).join(", "))
       for (i,u) in orgs.enumerate(){block(width:100%,text(size:12pt,[#super(numbering("a",i+1)) #u.name]))}
-      if equal.len()==2{block([#text("*") #equal.map(x=>x.name).join(" and ") were #if g("equal_role",d:"dual-first")=="dual-first"{[dual first authors]}else{[co-senior authors]} and contributed equally to this work.])}
-      else if equal.len()>0{block([#text("*") Equal contribution: #equal.map(x=>x.name).join(", ")])}
     }
     contact()
   }

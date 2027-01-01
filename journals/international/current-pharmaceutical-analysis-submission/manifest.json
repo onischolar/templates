@@ -1,0 +1,278 @@
+{
+  "id": "current-pharmaceutical-analysis-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《当代药物分析》投稿稿",
+    "en": "Current Pharmaceutical Analysis Submission"
+  },
+  "description": {
+    "zh": "适用于 Current Pharmaceutical Analysis 原创、综述、短报、通信、评论及来信。",
+    "en": "Research, reviews, short communications, correspondence, commentaries and letters for Current Pharmaceutical Analysis."
+  },
+  "reference": {
+    "label": "Current Pharmaceutical Analysis Guide for Authors (KeAi)",
+    "url": "https://www.keaipublishing.com/en/journals/current-pharmaceutical-analysis/guide-for-authors/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/current-pharmaceutical-analysis-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿图件另交、300词结构摘要/3–7关键词；通信/评论无摘要，完整稿保留；利益声明用官网工具。",
+        "en": "Main: captions, art separate. Abstract ≤300, 3–7 keywords. Correspondence/commentary omit abstract; proof retains it. Official COI tool."
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter",
+        "declaration"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "declaration": {
+          "zh": "利益声明核对稿",
+          "en": "Competing interests proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "稿件字数。",
+        "en": "Manuscript word count."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "启用后使用双倍行距。",
+        "en": "Use double line spacing."
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "funding_status": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项基金",
+        "en": "No specific funding"
+      },
+      "default": false,
+      "description": {
+        "zh": "确认本研究无专项资助时启用。",
+        "en": "Enable only if this research received no specific funding."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "original",
+        "review",
+        "short",
+        "correspondence",
+        "commentary",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创",
+          "en": "Full Length Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "short": {
+          "zh": "短报",
+          "en": "Short Communication"
+        },
+        "correspondence": {
+          "zh": "通信",
+          "en": "Correspondence"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter to the Editor"
+        }
+      },
+      "default": "original",
+      "setup": true,
+      "description": {
+        "zh": "原创4000–8000词、综述3000–12000、短报1500–3000；通信/评论/来信800–3000。",
+        "en": "Research 4000–8000, review 3000–12000, short 1500–3000, correspondence/commentary/letter 800–3000 words."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "cover-related-work",
+    "group-authorship",
+    "group-members",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "funding-blind",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "cover-related-work",
+      "group-authorship",
+      "group-members",
+      "ethics-statement",
+      "consent",
+      "trial-registration",
+      "sponsor-role"
+    ]
+  }
+}

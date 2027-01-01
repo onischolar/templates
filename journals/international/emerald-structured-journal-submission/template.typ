@@ -89,15 +89,15 @@
         let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},supplement:f.supplement,alt:f.at("alt",default:none)))<submission-art>])
         if not source-only{
-          if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert Table #n here — #{if mode=="review-copy"{[see the tables after References]}else{[select Separate tables to export it]}}\]]))}
-          else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here — select Separate figures to export it.]))}
+          if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert Table #n here#if mode=="review-copy"{[ — see the tables after References]}\]]))}
+          else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here.]))}
         }
       }else if not source-only{f}
     }
     if tables or source-only{
       show table:t=>pdf.artifact([
         #if tables{[#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:none,supplement:[Table],alt:none))<submission-art>]}
-        #if tables and not source-only{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert table here — #{if mode=="review-copy"{[see the tables after References]}else{[select Separate tables to export it]}}\]]))}
+        #if tables and not source-only{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert table here#if mode=="review-copy"{[ — see the tables after References]}\]]))}
       ])
       if source-only{
         show text:none
@@ -219,6 +219,6 @@
     refs()
     if mode=="review-copy"{deferred(table,artwork:true);section("Supplementary material","supplement");section("Cover letter",if named{"cover-letter"}else{"cover-letter-blind"})}
     else if present(if named{"cover-letter"}else{"cover-letter-blind"}){notice("The cover letter is supplied separately.","投稿信另行提交。","投稿信另行提交。")}
-    if mode!="review-copy" and present("supplement"){notice("Select Separate supplementary material to export supplemental files.","请选择独立补充材料导出补材。","請選擇獨立補充資料匯出補材。")}
+    if mode!="review-copy" and present("supplement"){notice("Supplementary material is supplied separately.","补充材料另行提交。","補充資料另行提交。")}
   }
 }

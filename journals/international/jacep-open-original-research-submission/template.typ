@@ -7,13 +7,14 @@
   let s(k)=slots.at(k,default:none)
   let g(k)=meta.at(k,default:"")
   let has(v)=v not in (none,"",[],[ ],())
-  let selected-file=meta.at("document_mode",default:"main")
-  let mode=selected-file
+  let mode=meta.at("document_mode",default:"main")
   let complete=mode=="complete"
   let named=not meta.is_blind and mode in ("complete","title-page","cover-letter","main")
   let authors=if named {meta.authors} else {()}
   let units(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(has).dedup()
   let orgs=authors.map(units).flatten().dedup()
+  let current(a)=a.at("present_address",default:"")
+  let current-units=authors.map(current).filter(has).filter(v=>not orgs.contains(v)).dedup()
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:top+right)
   set text(font:latin-serif,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
@@ -39,7 +40,6 @@
     parbreak()
   }
   let pair(label,value)=if has(value) {[*#label:* #value];parbreak()}
-  let section(label,key)=field(label,s(key))
   let title-top()=if has(meta.title) {block(width:100%,below:12pt,sticky:true,text(size:14pt,weight:"bold",meta.title))}
   let refs()=if has(s("bibliography")) or has(s("bib_manual")) {
     pagebreak(weak:true)
@@ -52,7 +52,7 @@
     if not has(doc) {return}
     let saved=(counter(heading),counter(figure.where(kind:image)),counter(figure.where(kind:table)),counter(math.equation)).map(c=>(c,c.get()))
     counter(heading).update(0)
-    set heading(numbering:"A.1",supplement:[Appendix])
+    set heading(numbering:(..args)=>{let n=args.pos();if n.len()==1{[Appendix #numbering("A",n.first())]}else{numbering("A.1",..n)}},supplement:[Appendix])
     let parts=doc.at("children",default:(doc,))
     let arm=0
     if not parts.any(e=>e.func()==heading and e.depth==1) {heading[Additional material]}
@@ -76,15 +76,21 @@
       let degrees=g("author_degrees").split(";")
       for (i,a) in authors.enumerate() {
         let degree=degrees.at(i,default:"")
-        [#a.name#if has(degree) {[, #degree]}#if units(a).len()>0 and true {super(units(a).map(u=>numbering("a",orgs.position(v=>v==u)+1)).join(","))}]
+        let marks=units(a).map(u=>numbering("a",orgs.position(v=>v==u)+1))
+        if current-units.contains(current(a)) {marks.push(str(current-units.position(v=>v==current(a))+1))}
+        [#a.name#if has(degree) {[, #degree]}#if marks.len()>0 {super(marks.join(","))}]
         parbreak()
         if has(a.at("address",default:"")) {a.address;parbreak()}
       }
-      for (i,u) in orgs.enumerate() {
-        [#super(numbering("a",i+1)) #u]
+      let affiliations=orgs.enumerate().map(((i,u))=>(numbering("a",i+1),u))
+      let current-addresses=current-units.enumerate().map(((i,u))=>(str(i+1),[Present address: #u]))
+      for (mark,u) in affiliations+current-addresses {
+        [#super(mark) #u]
         parbreak()
       }
-      for a in authors.filter(a=>a.at("corresponding",default:false)) {
+      let corresponding=authors.filter(a=>a.at("corresponding",default:false))
+      let contacts=if corresponding.len()>0 {corresponding} else {authors.filter(a=>has(a.at("email",default:""))).slice(0,calc.min(1,authors.filter(a=>has(a.at("email",default:""))).len()))}
+      for a in contacts {
         pair([Corresponding author],a.name)
         pair([Email],a.at("email",default:""))
       }
@@ -93,11 +99,13 @@
     }
   }
   let abs-labs=((("abstract-background", "abstract-objective",),[Objectives]), (("abstract-methods",),[Methods]), (("abstract-results",),[Results]), (("abstract-conclusion", "abstract-conclusions",),[Conclusion]),)
+  let has-abstract=has(s("abstract")) or abs-labs.any(x=>x.first().any(k=>has(s(k))))
   let abstract-block()={
-    if has(s("abstract")) or abs-labs.any(x=>x.first().any(k=>has(s(k)))) {
+    if has-abstract {
       heading(numbering:none)[Abstract]
       if has(s("abstract")) {s("abstract");parbreak()}
       for (keys,label) in abs-labs {pair(label,keys.map(s).filter(has).join([ ]))}
+      pair([Trial registration],g("trial_registration"))
     }
     if meta.keywords_list.len()>0 {pair([Keywords],meta.keywords_list.join("; "))}
     if has(s("bottom-line")) {block(width:100%,inset:10pt,stroke:.5pt,[*The Bottom Line*#parbreak()#s("bottom-line")])}
@@ -138,8 +146,7 @@
   show footnote.entry:e=>context if (mode not in ("figures-file","tables-file") or not query(<art-source-note>).any(m=>m.value==e.note.location())) {e}
   let record(f)=context {
     art-data(f)
-    let number=if f.numbering!=none {numbering(f.numbering,f.counter.at(f.location()).first())} else {[]}
-    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {[is included automatically in Export mode → Separate figures; the legend follows the references.]} else {[follows the references in this manuscript.]}]))
+    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #if f.numbering!=none {numbering(f.numbering,f.counter.at(f.location()).first())} #if f.kind==image {[is supplied as a separate figure file; its legend follows the references.]} else {[follows the references in this manuscript.]}]))
   }
   let raw-record(t)=pdf.artifact([#metadata((kind:table,n:none,numbering:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<art-item>#block(above:6pt)[Unnumbered table follows the references.]])
   let body-art(kind,legend:false)=context {
@@ -154,15 +161,10 @@
       if legend and has(s("figure-legends")) {s("figure-legends")}
     }
   }
-  let methods-notes()={
-    if not named or not has(s("ethics")){field([Ethics approval],s("anonymous-ethics"),level:2)}
-    if not named or not has(s("consent")){field([Informed consent],s("anonymous-consent"),level:2)}
-  }
   let text-body()={
     let intro-parts=(([Background],"background"),([Importance],"importance"),([Goals of This Investigation],"goals"))
     let method-parts=(([Study design],"study-design"),([Setting],"study-setting"),([Selection of participants],"participant-selection"),([Interventions],"interventions"),([Exposures],"exposures"),([Measurements],"measurements"),([Outcomes],"outcomes"),([Data Analyses],"data-analysis"))
-    let body=s("body")
-    let parts=if has(body) {body.at("children",default:(body,))} else {()}
+    let parts=if has(s("body")) {s("body").at("children",default:(s("body"),))} else {()}
     let locate(t)=parts.position(e=>e.func()==heading and e.depth==1 and e.body in t)
     let a=locate(([Introduction],[INTRODUCTION]))
     let b=locate(([Methods],[METHODS],[Materials and Methods],[Materials and methods]))
@@ -174,10 +176,11 @@
       for (label,k) in intro-parts {field(label,s(k),level:2)}
     }
     let methods={
-      pair([Trial registration],g("trial_registration"))
+      if not has-abstract {pair([Trial registration],g("trial_registration"))}
       s("methods")
       for (label,k) in method-parts {field(label,s(k),level:2)}
-      methods-notes()
+      if not named or not has(s("ethics")){field([Ethics approval],s("anonymous-ethics"),level:2)}
+      if not named or not has(s("consent")){field([Informed consent],s("anonymous-consent"),level:2)}
     }
     if a==none and has(intro) {heading[Introduction];intro;parbreak()}
     if b==none and has(methods) {heading[Methods];methods;parbreak()}
@@ -185,8 +188,8 @@
       show heading.where(level:1):h=>if h.body in ([Conclusion],[Conclusions],[CONCLUSION],[CONCLUSIONS]) {[]} else {h}
       for (i,el) in parts.enumerate() {
         if i==e {
-          if c==none {section([Results],"results")}
-          if d==none {section([Limitations],"limitations")}
+          if c==none {field([Results],s("results"))}
+          if d==none {field([Limitations],s("limitations"))}
         }
         el
         if i==a {intro;parbreak()}
@@ -196,15 +199,14 @@
       }
     }
     if e==none {
-      if c==none {section([Results],"results")}
-      if d==none {section([Limitations],"limitations")}
+      if c==none {field([Results],s("results"))}
+      if d==none {field([Limitations],s("limitations"))}
       if has(s("discussion")) or has(s("conclusions")) {heading[Discussion]}
     }
     if has(s("discussion")) {parbreak();s("discussion")}
     if has(s("conclusions")) {parbreak();s("conclusions")}
     parbreak()
   }
-  let has-supp=("supplementary", "supplementary-references", "appendix",).any(k=>has(s(k)))
   let supplements()={
     appendices()
     field([Supporting information],s("supplementary"))
@@ -243,17 +245,15 @@
     if not complete {body-art(table);body-art(image,legend:true)}
     if complete {field([Figure legends],s("figure-legends"))}
     if complete {s("tables");field([Figures],s("figures"))}
-    if has-supp {
+    if ("supplementary", "supplementary-references", "appendix").any(k=>has(s(k))) {
       if complete {supplements()}
-      else {block(above:8pt)[Supplementary content is included automatically in Export mode → Supplementary material.]}
+      else {block(above:8pt)[Supplementary content is supplied as a separate file.]}
     }
-    if has(s("highlights")) {
-      if complete {field([Highlights],s("highlights"))}
-      else {block[Highlights are included automatically in Export mode → Highlights.]}
-    }
-    if named and has(s("cover-letter")) {
-      if complete {field([Cover letter],s("cover-letter"))}
-      else {block(above:8pt)[Cover letter is included automatically in Export mode → Cover letter.]}
+    for (label,k) in (([Highlights],"highlights"),([Cover letter],"cover-letter")) {
+      if has(s(k)) and (k!="cover-letter" or named) {
+        if complete {field(label,s(k))}
+        else {block(above:8pt)[#label is supplied as a separate file.]}
+      }
     }
   }
 }

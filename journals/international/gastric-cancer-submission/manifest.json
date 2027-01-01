@@ -1,0 +1,204 @@
+{
+  "id": "gastric-cancer-submission",
+  "name": {
+    "en": "Gastric Cancer Submission",
+    "zh": "《胃癌》投稿稿"
+  },
+  "description": {
+    "en": "Gastric Cancer original research, reviews, case reports, short communications and technical notes. Includes title page, mini-abstract, tables and figure legends.",
+    "zh": "适用于《胃癌》原著、综述、病例报告、简讯及技术报告，含题名页、迷你摘要、表格及图注。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/gastric-cancer-submission/references.csl",
+  "reference": {
+    "label": "Gastric Cancer Instructions for Authors",
+    "url": "https://link.springer.com/journal/10120/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figure artwork",
+          "zh": "独立图片稿"
+        }
+      },
+      "description": {
+        "en": "Main includes numbered tables and figure legends after references; artwork and online supplements are separate.",
+        "zh": "主稿参考文献后排表格及图注，图片和在线补材另交。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "case",
+        "short",
+        "technical"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "case": {
+          "en": "Case Report",
+          "zh": "病例报告"
+        },
+        "short": {
+          "en": "Short Communication",
+          "zh": "简讯"
+        },
+        "technical": {
+          "en": "Technical Note",
+          "zh": "技术报告"
+        }
+      },
+      "description": {
+        "en": "Excluding refs: original 4000, review 5000, case/short/technical 1500 words; case abstract ≤150, others ≤250.",
+        "zh": "不含文献：原著4000、综述5000、病例/简讯/技术1500词；病例摘要≤150，其余≤250。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Up to 40 characters including spaces.",
+        "zh": "含空格不超过40字符。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Article word count excluding references.",
+        "zh": "正文词数，不含文献。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding author telephone",
+        "zh": "通讯作者电话"
+      },
+      "description": {
+        "en": "Sole corresponding author telephone including country code.",
+        "zh": "唯一通讯作者的电话，含国家代码。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "trial-registration",
+    "trial-registration-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "code-availability",
+    "code-availability-blind",
+    "mini-abstract",
+    "trial-registration-url",
+    "trial-registration-url-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "trial-registration",
+      "consent-publication",
+      "code-availability",
+      "trial-registration-url"
+    ]
+  }
+}

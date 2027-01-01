@@ -66,9 +66,9 @@
       field([Abbreviations],s("abbreviations"))
       field([Data Sharing Statement],priv("data-availability"))
       if has(s("author-contributions")){pagebreak(weak:true);field([Contributors’ Statements],s("author-contributions"))}
-      if has(s("acknowledgements")) or has(priv("ai-declaration")){
+      if has(s("acknowledgements")) or has(s("ai-writing")){
         heading(numbering:none,[Acknowledgments]);s("acknowledgements");parbreak()
-        field([AI use],priv("ai-declaration"),level:2)
+        field([AI-assisted writing],s("ai-writing"),level:2)
       }
     }
   }
@@ -86,8 +86,8 @@
   let methods-extra()={
     field([Ethics approval],priv("ethics"),level:2)
     field([Informed consent],priv("consent"),level:2)
-    field([AI use],priv("ai-declaration"),level:2)
   }
+  let research-ai()=if has(priv("ai-declaration")){field([AI use in the research],priv("ai-declaration"),level:2)}
   let sections()={
     let body=s("body")
     let nodes=if has(body){body.at("children",default:(body,))}else{()}
@@ -95,20 +95,24 @@
     let labels=([Introduction],[Methods],[Results],[Discussion],[Conclusions])
     let idx=labels.map(l=>nodes.position(e=>e.func()==heading and e.depth==1 and (e.body==l or (l==[Methods] and e.body in ([Methods],[Materials and Methods],[Materials and methods],[Patients and Methods],[Patients and methods])) or (l==[Conclusions] and e.body==[Conclusion]))))
     let done=()
+    let in-methods=false
     let emit(i)=if has(s(keys.at(i))) or (i==1 and ("ethics","consent","ai-declaration").any(k=>has(priv(k)))){
       heading(level:1,numbering:none,labels.at(i))
       if i==1{methods-extra()}
       s(keys.at(i));parbreak()
+      if i==1{research-ai()}
     }
     for (n,e) in nodes.enumerate(){
+      if in-methods and e.func()==heading and e.depth==1{research-ai();in-methods=false}
       if n in idx{
         let i=idx.position(v=>v==n)
         for j in range(i){if idx.at(j)==none and j not in done{emit(j);done.push(j)}}
         e
-        if i==1{methods-extra()}
+        if i==1{methods-extra();in-methods=true}
         s(keys.at(i));parbreak();done.push(i)
       }else{e}
     }
+    if in-methods{research-ai()}
     for i in range(keys.len()){if i not in done{emit(i)}}
   }
   let combined()={sections();s("tables");s("figures")}
@@ -210,7 +214,7 @@
     field([Supplementary captions],s("supplementary-caption"))
   }
   if mode=="title-page"{title-page()}
-  else if mode=="cover-letter"{title();if named{s("cover-letter");field([AI use],priv("ai-declaration"))}}
+  else if mode=="cover-letter"{title();if named{s("cover-letter");field([AI-assisted writing],s("ai-writing"))}}
   else if mode=="supplement"{title();supplement();refs()}
   else if mode in ("tables","figures","legends"){
     capture(combined(),source-only:true)

@@ -1,0 +1,213 @@
+{
+  "id": "eating-and-weight-disorders-submission",
+  "name": {
+    "en": "Eating and Weight Disorders – Studies on Anorexia, Bulimia and Obesity",
+    "zh": "《进食与体重障碍》投稿稿"
+  },
+  "description": {
+    "en": "Manuscripts for Eating and Weight Disorders – Studies on Anorexia, Bulimia and Obesity.",
+    "zh": "适用于《进食与体重障碍》投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/eating-and-weight-disorders-submission/citation.csl",
+  "reference": {
+    "label": "Eating and Weight Disorders – Studies on Anorexia, Bulimia and Obesity Submission Guidelines",
+    "url": "https://link.springer.com/journal/40519/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Structured abstract 150–250 words, 4–6 keywords; declarations after references. Correspondence has no abstract or graphics.",
+        "zh": "结构摘要150–250词、关键词4–6；声明在文献后；短通信不含摘要图表。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registry name, identifier and date for applicable trials; included on title page and abstract end.",
+        "zh": "适用试验注册平台、编号、日期；题页及摘要末行。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if authors declare no conflict of interest.",
+        "zh": "作者声明无利益冲突时选择。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "case",
+        "correspondence",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Article (≤5000 words)",
+          "zh": "原创（≤5000词）"
+        },
+        "review": {
+          "en": "Review Article (≤7500 words)",
+          "zh": "综述（≤7500词）"
+        },
+        "brief": {
+          "en": "Brief Report (≤2500 words/10 refs/1–2 items)",
+          "zh": "简报（≤2500词/10文献/1–2图表）"
+        },
+        "case": {
+          "en": "Case Report (≤2000 words/10 refs/1–2 items)",
+          "zh": "病例（≤2000词/10文献/1–2图表）"
+        },
+        "correspondence": {
+          "en": "Correspondence (≤500 words/no graphics)",
+          "zh": "通信（≤500词/无图表）"
+        },
+        "letter": {
+          "en": "Letter to the Editor (≤1000 words/3 refs/3 authors)",
+          "zh": "致编辑来信（≤1000词/3文献/3作者）"
+        }
+      },
+      "description": {
+        "en": "Original/review limits include abstract, references and graphics. Review proposals may need editorial approval.",
+        "zh": "原创、综述词数含摘要、文献和图表；综述选题可能需编辑认可。"
+      }
+    },
+    "evidence_level": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Level of evidence",
+        "zh": "证据等级"
+      },
+      "description": {
+        "en": "Level and study design where applicable, e.g. Level II, controlled trial without randomization.",
+        "zh": "如 Level II, controlled trial without randomization。"
+      }
+    },
+    "evidence_applicable": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Evidence ranking applicable",
+        "zh": "适用证据等级"
+      },
+      "description": {
+        "en": "Uncheck for basic science, animal or cadaver studies where the journal does not assign an evidence level.",
+        "zh": "基础科学、动物或尸体研究不评级时取消选择。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "strength-limitations",
+    "what-known",
+    "what-adds"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability"
+    ]
+  }
+}

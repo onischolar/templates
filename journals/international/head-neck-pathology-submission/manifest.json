@@ -1,0 +1,430 @@
+{
+  "id": "head-neck-pathology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Head and Neck Pathology Submission",
+    "zh": "《头颈病理学》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews, correspondence, case reports, comments, perspectives, images and invited meeting reports for Head and Neck Pathology.",
+    "zh": "适用于《头颈病理学》研究、综述、通信、病例、评论、观点、图像及邀稿会议报告。"
+  },
+  "reference": {
+    "title": "Head and Neck Pathology Submission Guidelines",
+    "url": "https://link.springer.com/journal/12105/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/head-neck-pathology-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main contains title page, end tables and figure legends. Figures, supporting materials and cover letter are separate.",
+        "zh": "主稿含题名页、文末表格及图例，图件、补材、投稿信独立导出。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure legends",
+          "zh": "图例"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Corresponding author name, address, e-mail, telephone and fax.",
+        "zh": "通讯作者姓名、地址、邮箱、电话和传真。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Disclose all authors’ financial relationships, patents, offices or other interests; choose none only if confirmed.",
+        "zh": "填写所有作者财务关系、专利、职务等利益；确认无则选无。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "correspondence",
+        "case",
+        "comment",
+        "perspective",
+        "image",
+        "meeting"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Research",
+          "zh": "研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "correspondence": {
+          "en": "Correspondence",
+          "zh": "通信"
+        },
+        "case": {
+          "en": "Case Report",
+          "zh": "病例报告"
+        },
+        "comment": {
+          "en": "Comment",
+          "zh": "评论"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        },
+        "image": {
+          "en": "Image",
+          "zh": "图像"
+        },
+        "meeting": {
+          "en": "Invited Meeting Report",
+          "zh": "邀稿会议报告"
+        }
+      },
+      "description": {
+        "en": "Research/review structured abstract ≤350 words; others unstructured ≤250, comment optional. 4–6 keywords.",
+        "zh": "研究/综述结构摘要≤350词，其余非结构≤250词，评论可无摘要；关键词4–6个。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项基金"
+      },
+      "description": {
+        "en": "Confirm that no funding was received.",
+        "zh": "确认未获资助。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Registry and number",
+        "zh": "注册平台及编号"
+      },
+      "description": {
+        "en": "Name and number of the study/trial registry, or N/A when not applicable.",
+        "zh": "填写研究/试验注册平台及编号；不适用写N/A。"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone.",
+        "zh": "通讯作者电话。"
+      }
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of text pages",
+        "zh": "正文总页数"
+      },
+      "description": {
+        "en": "Include the title page, reference list and figure legends in the total text pages.",
+        "zh": "总页数含题名页、参考文献、图例。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表格数"
+      },
+      "description": {
+        "en": "Enter the applicable value.",
+        "zh": "填写适用的数值或内容。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图片数"
+      },
+      "description": {
+        "en": "Enter the applicable value.",
+        "zh": "填写适用的数值或内容。"
+      }
+    },
+    "anatomic_site": {
+      "type": "string",
+      "label": {
+        "en": "Anatomic site",
+        "zh": "解剖部位"
+      },
+      "description": {
+        "en": "Enter the applicable value.",
+        "zh": "填写适用的数值或内容。"
+      }
+    },
+    "invited": {
+      "type": "string",
+      "label": {
+        "en": "Invited paper",
+        "zh": "邀稿"
+      },
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "en": "Unspecified",
+          "zh": "未填写"
+        },
+        "yes": {
+          "en": "Yes",
+          "zh": "是"
+        },
+        "no": {
+          "en": "No",
+          "zh": "否"
+        }
+      }
+    },
+    "ethics_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No human or animal studies",
+        "zh": "无人或动物研究"
+      },
+      "description": {
+        "en": "Select only if confirmed by the authors.",
+        "zh": "仅作者确认属实时勾选。"
+      }
+    },
+    "consent_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Consent not required",
+        "zh": "无需参与者同意"
+      },
+      "description": {
+        "en": "Select only if confirmed by the authors.",
+        "zh": "仅作者确认属实时勾选。"
+      }
+    },
+    "publication_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Publication consent not required",
+        "zh": "无需发表同意"
+      },
+      "description": {
+        "en": "Select only if confirmed by the authors.",
+        "zh": "仅作者确认属实时勾选。"
+      }
+    },
+    "data_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Data availability not applicable",
+        "zh": "数据可用性不适用"
+      },
+      "description": {
+        "en": "Select only if confirmed by the authors.",
+        "zh": "仅作者确认属实时勾选。"
+      }
+    },
+    "code_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Code availability not applicable",
+        "zh": "代码可用性不适用"
+      },
+      "description": {
+        "en": "Select only if confirmed by the authors.",
+        "zh": "仅作者确认属实时勾选。"
+      }
+    },
+    "stat_none": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No statistical analysis",
+        "zh": "未做统计分析"
+      },
+      "description": {
+        "en": "Select only if confirmed by the authors.",
+        "zh": "仅作者确认属实时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "cover-letter",
+    "reporting-checklist",
+    "methods-ethics-statement",
+    "methods-ethics-statement-blind",
+    "code-availability",
+    "code-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "prisma-statement",
+    "prisma-statement-blind",
+    "statistical-declaration",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "phone",
+      "fax"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "animal-studies",
+      "methods-ethics-statement",
+      "code-availability",
+      "materials-availability",
+      "prisma-statement",
+      "statistical-declaration",
+      "reviewer-suggestions"
+    ]
+  }
+}

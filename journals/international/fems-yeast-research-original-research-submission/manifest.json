@@ -1,0 +1,193 @@
+{
+  "id": "fems-yeast-research-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "FEMS Yeast Research 原创研究投稿",
+    "en": "FEMS Yeast Research original research"
+  },
+  "description": {
+    "zh": "适用于 FEMS Yeast Research 原创研究初投与修回，独立文末表页、补充材料、投稿信与图件。",
+    "en": "Research submissions and revisions to FEMS Yeast Research with end tables, supporting files, cover letter and separate artwork."
+  },
+  "reference": {
+    "label": "FEMS Yeast Research Manuscript Preparation",
+    "url": "https://academic.oup.com/femsyr/pages/Manuscript_Preparation"
+  },
+  "citationStyle": "oxford-journals-scimed-author-date",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "摘要≤200词，初投图文同稿、表格独页，修回图件另交；补材与投稿信另交。",
+        "en": "Abstract max 200 words. Initial figures in main, tables on separate pages; revised figures, support, and cover supplied separately."
+      },
+      "options": [
+        "complete",
+        "main",
+        "revision-main",
+        "supplement",
+        "captions",
+        "supplement-captions",
+        "title-page",
+        "figures",
+        "cover-letter",
+        "featured-image"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "revision-main": {
+          "zh": "修回正文（图件另交）",
+          "en": "Revised text (separate figures)"
+        },
+        "supplement-captions": {
+          "zh": "独立补材说明",
+          "en": "Supplementary-file captions"
+        },
+        "featured-image": {
+          "zh": "独立精选图",
+          "en": "Featured image"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": true,
+      "setup": true
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "联系电话"
+      },
+      "description": {
+        "en": "Corresponding author’s telephone number including country code.",
+        "zh": "通讯作者联系电话，含国家区号。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author’s fax number.",
+        "zh": "通讯作者传真号码。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "one-sentence-summary",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "accession-numbers",
+    "accession-numbers-blind",
+    "ai-research",
+    "ai-research-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "ai-writing",
+    "ai-writing-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-legends",
+    "featured-image",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ethics-statement",
+      "consent",
+      "ai-research",
+      "cover-letter",
+      "contact-details",
+      "accession-numbers",
+      "ai-writing"
+    ]
+  }
+}

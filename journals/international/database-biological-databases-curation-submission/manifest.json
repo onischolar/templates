@@ -1,0 +1,181 @@
+{
+  "id": "database-biological-databases-curation-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Database 生物数据库与数据整理投稿",
+    "en": "Database research submission"
+  },
+  "description": {
+    "zh": "Database 生物数据库与数据整理研究稿，摘要下数据库链接、独立图表、图说明和替代文字。",
+    "en": "Database research manuscripts with database URL below abstract, separate displays, figure captions and alt text."
+  },
+  "reference": {
+    "label": "Database Instructions to Authors",
+    "url": "https://academic.oup.com/database/pages/instructions_for_authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/database-biological-databases-curation-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "摘要下方填写数据库网址；图原件及可编辑表格分开提交。",
+        "en": "Give the database URL below the abstract; submit separate native artwork and editable tables."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "tables"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "图件核对稿",
+          "en": "Figure proof"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "tables": {
+          "zh": "独立表格核对稿",
+          "en": "Separate table proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者姓名、完整邮址、电话、传真和电子邮件。",
+        "en": "Corresponding author name, full postal address, telephone, fax and email."
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": true,
+      "setup": true
+    },
+    "database_url": {
+      "type": "string",
+      "label": {
+        "zh": "数据库网址",
+        "en": "Database URL"
+      },
+      "description": {
+        "zh": "填写数据库或在线资源的完整网址。",
+        "en": "Full URL of the database or online resource."
+      }
+    },
+    "database_url_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据库网址",
+        "en": "Anonymous database URL"
+      },
+      "description": {
+        "zh": "匿名稿可公开、不指认作者的数据库网址。",
+        "en": "A non-identifying database URL safe for an anonymised manuscript."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "accession-numbers",
+    "ai-research",
+    "ai-research-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "consent",
+    "consent-blind",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary-legends",
+    "supplementary",
+    "cover-letter",
+    "contact-details",
+    "ai-declaration",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "database_url"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ethics-statement",
+      "ai-research",
+      "cover-letter",
+      "contact-details",
+      "consent",
+      "ai-declaration"
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "id": "fractional-calculus-and-applied-analysis-submission",
+  "name": {
+    "en": "Fractional Calculus and Applied Analysis",
+    "zh": "《分数阶微积分与应用分析》投稿稿"
+  },
+  "description": {
+    "en": "FCAA single-column manuscript matching the official svjour3 author kit. Submission requires the journal’s LaTeX source.",
+    "zh": "按FCAA官方svjour3作者包排一栏投稿稿；刊方要求另交LaTeX源文件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/fractional-calculus-and-applied-analysis-submission/citation.csl",
+  "reference": {
+    "label": "FCAA submission guidelines and official AuthorsKit",
+    "url": "https://link.springer.com/journal/13540/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Official svjour3 single-column review layout. Initial PDF and required official LaTeX source follow journal rules.",
+        "zh": "官方svjour3审稿版式；投稿PDF及另交LaTeX源文件须遵须知。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "short"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Paper",
+          "zh": "原创论文"
+        },
+        "review": {
+          "en": "Review Paper",
+          "zh": "综述论文"
+        },
+        "short": {
+          "en": "Short Paper",
+          "zh": "短论文"
+        }
+      },
+      "description": {
+        "en": "Original 24–30 pages, Review 30–50 pages, Short Paper ~10–12 pages.",
+        "zh": "原创24–30页、综述30–50页、短论文约10–12页。"
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "Mathematics Subject Classification",
+        "zh": "数学主题分类"
+      },
+      "description": {
+        "en": "Required MSC codes, e.g. 35Q55, 65M12.",
+        "zh": "填写必需MSC分类编号，如35Q55、65M12。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short running title",
+        "zh": "页眉短题名"
+      },
+      "description": {
+        "en": "Enter a short running title.",
+        "zh": "如已获得对应信息，请填写。"
+      }
+    },
+    "running_author": {
+      "type": "string",
+      "label": {
+        "en": "Short author running line",
+        "zh": "页眉作者简称"
+      },
+      "description": {
+        "en": "Enter abbreviated author names, e.g. A. Smith, B. Lee.",
+        "zh": "如已获得对应信息，请填写。"
+      }
+    },
+    "manuscript_number": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript number",
+        "zh": "稿件编号"
+      },
+      "description": {
+        "en": "Enter the editor-assigned manuscript number if available.",
+        "zh": "如已获得对应信息，请填写。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-animal-compliance",
+    "human-animal-compliance-blind",
+    "trial-registration",
+    "reviewer-suggestions",
+    "reviewer-exclusions",
+    "reuse-material"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "reviewer-suggestions",
+      "reviewer-exclusions",
+      "reuse-material",
+      "human-animal-compliance"
+    ],
+    "privateFields": [
+      "running_author"
+    ]
+  }
+}

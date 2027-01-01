@@ -138,6 +138,25 @@
     s("supplement")
     sect("Supplementary file captions","supplementary-caption")
   }
+  let ai-label(x)={
+    if x.func()==text{x.text}else if x.has("children"){x.children.map(ai-label).join("")}else if x.has("body"){ai-label(x.body)}else{""}
+  }
+  let body-with-ai()={
+    let body=s("body")
+    let key=if named{"ai-declaration"}else{"ai-declaration-blind"}
+    if not has(s(key)){body;return}
+    let items=if has(body){body.at("children",default:(body,))}else{()}
+    let hi=items.position(x=>x.func()==heading and ai-label(x.body).match(regex("(?i)\\b(methods?|methodology)\\b"))!=none)
+    if hi==none{body;heading(numbering:none)[Use of generative AI];s(key);parbreak()}
+    else{
+      let depth=items.at(hi).at("depth",default:1)
+      let stop=range(hi+1,items.len()).find(k=>items.at(k).func()==heading and items.at(k).at("depth",default:1)<=depth)
+      if stop==none{stop=items.len()}
+      items.slice(0,stop).join()
+      heading(level:depth+1)[Use of generative AI];s(key);parbreak()
+      items.slice(stop).join()
+    }
+  }
   let declarations()={
     heading(numbering:none)[Statements and Declarations]
     let decl(t,k,required:false)=if required or available(k){heading(level:2,numbering:none,t);s(k);parbreak()}
@@ -148,14 +167,12 @@
     decl("Consent to publish","consent-publication")
     decl("Author contributions","author-contributions")
     decl("Data availability","data-availability")
-    decl("Use of generative AI","ai-declaration")
   }
   let blind-declarations()={
     sect("Ethics approval","ethics-blind")
     sect("Consent to participate","consent-participate-blind")
     sect("Consent for publication","consent-publication-blind")
     sect("Data availability","data-availability-blind")
-    sect("Use of generative AI","ai-declaration-blind")
   }
   let has-private=authors.len()>0 or ("author-note","contact-details","acknowledgements","funding","conflicts","ethics","consent-participate","consent-publication","author-contributions","data-availability","ai-declaration").any(available)
   if mode=="title"{title-block();if named{author-details();declarations()}}
@@ -172,8 +189,7 @@
     abstract()
     if available("abstract") and available("body"){pagebreak(weak:true);title-block()}
     {
-      show heading.where(level:1):h=>if h.body==[Introduction]{none}else{h}
-      oni-run-in-headings(s("body"),levels:(4,5))
+      oni-run-in-headings(body-with-ai(),levels:(4,5))
     }
     sect("Tables","tables")
     sect("Figures","figures")

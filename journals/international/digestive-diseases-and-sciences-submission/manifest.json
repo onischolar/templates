@@ -1,0 +1,273 @@
+{
+  "id": "digestive-diseases-and-sciences-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《消化疾病与科学》投稿稿",
+    "en": "Digestive Diseases and Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于《消化疾病与科学》原著、综述、通信和本月图像稿。",
+    "en": "Original articles, reviews, correspondence and Image of the Month for Digestive Diseases and Sciences."
+  },
+  "reference": {
+    "title": "Digestive Diseases and Sciences Submission Guidelines",
+    "url": "https://link.springer.com/journal/10620/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/digestive-diseases-and-sciences-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "12pt双倍；文末文献→表→图注→图；单幅图摘，图注140–200字符；建议4–6位审稿人。",
+        "en": "12pt double; refs, tables, legends, figures. Graph: single panel, optional 140–200-character legend. Suggest 4–6 reviewers."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "reporting-checklist",
+        "response-letter",
+        "captions",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "reporting-checklist": {
+          "zh": "报告核对表及附件",
+          "en": "Reporting checklists and attachments"
+        },
+        "response-letter": {
+          "zh": "返修回复信",
+          "en": "Response to reviewers"
+        },
+        "captions": {
+          "zh": "图注",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "独立在线图摘",
+          "en": "Online abstract figure"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著/综述摘要≤250；通信≤500词并须列近3年相关原创文献；本月图像≤150词/4图/3文献。",
+        "en": "Original/review abstract ≤250. Correspondence ≤500 words plus recent relevant research publications. Image ≤150/4 images/3 refs."
+      },
+      "options": [
+        "original",
+        "review",
+        "correspondence",
+        "image"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创论文",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "correspondence": {
+          "zh": "通信",
+          "en": "Correspondence"
+        },
+        "image": {
+          "zh": "本月图像",
+          "en": "Image of the Month"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通讯作者限一位，填写机构邮箱及邮寄地址。",
+        "en": "One corresponding author, institutional email and postal address."
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "临床试验注册号、日期及回顾性说明（如适用）。",
+        "en": "Trial registry number and date; indicate retrospective registration if applicable."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "审阅时可显示连续行号。",
+        "en": "Optional continuous line numbers for review."
+      },
+      "default": false,
+      "setup": true
+    },
+    "trial_registration_url": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册网址",
+        "en": "Trial registration URL"
+      },
+      "description": {
+        "zh": "适用时填写真实的公开试验登记页面。",
+        "en": "Public URL for the author’s actual registered trial, when applicable."
+      }
+    },
+    "author_credentials": {
+      "type": "string",
+      "label": {
+        "zh": "作者最高学位",
+        "en": "Authors’ highest degrees"
+      },
+      "description": {
+        "zh": "逐位列作者姓名和最高学位，如 Jane Doe, MD；Alex Lee, PhD。",
+        "en": "List each author and their highest degree, e.g. Jane Doe, MD; Alex Lee, PhD."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "abbreviations",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "reporting-checklist",
+    "contact-details",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind",
+    "response-letter",
+    "previous-publications",
+    "reviewer-suggestions",
+    "graphical-abstract",
+    "graphical-abstract-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "corresponding_phone",
+      "author_credentials"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent-participate",
+      "animal-studies",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "sponsor-role",
+      "author-contributions",
+      "ai-methods",
+      "acknowledgements",
+      "contact-details",
+      "cover-letter",
+      "code-availability",
+      "response-letter",
+      "previous-publications",
+      "reviewer-suggestions"
+    ]
+  }
+}

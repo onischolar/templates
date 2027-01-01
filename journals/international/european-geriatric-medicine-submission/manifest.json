@@ -1,0 +1,195 @@
+{
+  "id": "european-geriatric-medicine-submission",
+  "name": {
+    "en": "European Geriatric Medicine",
+    "zh": "《欧洲老年医学》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews, brief reports, letters and medical humanities for European Geriatric Medicine.",
+    "zh": "适用于《欧洲老年医学》的研究、综述、简报、来信及医学人文投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-geriatric-medicine-submission/citation.csl",
+  "reference": {
+    "label": "European Geriatric Medicine Submission Guidelines",
+    "url": "https://link.springer.com/journal/41999/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "graphical"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      },
+      "description": {
+        "en": "Main includes author details; graphical abstract image and supplements separate. Research/review key summary points precede abstract.",
+        "zh": "主稿含作者信息；图文摘要原图及补材另交；研究与综述的要点在摘要前。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if authors declare no conflict of interest.",
+        "zh": "作者声明无利益冲突时选择。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "brief",
+        "review",
+        "special",
+        "letter",
+        "humanities"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research (≤5000 words/50 refs/6 items)",
+          "zh": "研究（≤5000词/50文献/6图表）"
+        },
+        "brief": {
+          "en": "Brief Report (≤1500 words/15 refs; abstract ≤150)",
+          "zh": "简报（≤1500词/15文献；摘要≤150）"
+        },
+        "review": {
+          "en": "Review (≤5000 words/80 refs)",
+          "zh": "综述（≤5000词/80文献）"
+        },
+        "special": {
+          "en": "Special Article (consult editor)",
+          "zh": "特殊论文（咨询编辑）"
+        },
+        "letter": {
+          "en": "Letter (≤1000 words/5 refs; no graphics)",
+          "zh": "来信（≤1000词/5文献；无图表）"
+        },
+        "humanities": {
+          "en": "Humanities & Geriatric Medicine (≤1000 words/5 refs)",
+          "zh": "医学人文（≤1000词/5文献）"
+        }
+      },
+      "description": {
+        "en": "Research/review: structured abstract ≤250 words, 4–6 keywords; three Key summary points above abstract. No case studies.",
+        "zh": "研究及综述结构摘要≤250词、4–6关键词；摘要前三项要点。不收病例。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "summary-aim",
+    "summary-findings",
+    "summary-message",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability"
+    ]
+  }
+}

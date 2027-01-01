@@ -1,0 +1,226 @@
+{
+  "id": "discover-nano-submission",
+  "name": {
+    "en": "Discover Nano, Sustainability & Applied Sciences",
+    "zh": "Discover 纳米、可持续性与应用科学投稿稿"
+  },
+  "description": {
+    "en": "Discover Nano, Discover Sustainability and Discover Applied Sciences manuscripts and prescribed Data Note format.",
+    "zh": "适用于 Discover 纳米、可持续性与应用科学三刊常规稿和官方数据简报。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/discover-nano-submission/citation.csl",
+  "reference": {
+    "label": "Discover Nano submission guidelines and Data Note template",
+    "url": "https://link.springer.com/journal/11671/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Required cover letter confirms all co-authors approve the final manuscript. Three highlights, each ≤120 characters.",
+        "zh": "必交投稿信须全体作者同意最终稿；三条亮点各≤120字符。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "brief",
+        "case",
+        "methodology",
+        "perspective",
+        "review",
+        "data-note"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "研究论文"
+        },
+        "brief": {
+          "en": "Brief Report",
+          "zh": "简报"
+        },
+        "case": {
+          "en": "Case Study",
+          "zh": "案例研究"
+        },
+        "methodology": {
+          "en": "Methodology",
+          "zh": "方法学"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "data-note": {
+          "en": "Data Note (official form)",
+          "zh": "数据简报（官方格式）"
+        }
+      },
+      "description": {
+        "en": "Cover letter required. Abstract <250 words; Data Note ≤200, Objective ≤300, Data description ≤500, Limitations ≤300.",
+        "zh": "须投稿信；摘要<250词。数据简报摘要≤200、目标≤300、描述≤500、局限≤300词。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "nano",
+      "setup": true,
+      "options": [
+        "nano",
+        "sustainability",
+        "applied"
+      ],
+      "optionLabels": {
+        "nano": {
+          "en": "Discover Nano",
+          "zh": "探索纳米"
+        },
+        "sustainability": {
+          "en": "Discover Sustainability",
+          "zh": "探索可持续性"
+        },
+        "applied": {
+          "en": "Discover Applied Sciences",
+          "zh": "探索应用科学"
+        }
+      },
+      "description": {
+        "en": "The three journals use the same current Discover manuscript and Data Note instructions.",
+        "zh": "三刊使用现行Discover同版稿件与数据简报须知。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-data-description",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "data-objective",
+    "data-description",
+    "body",
+    "data-index",
+    "figures",
+    "tables",
+    "data-limitations",
+    "abbreviations",
+    "appendix",
+    "notes",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-animal-compliance",
+    "human-animal-compliance-blind",
+    "trial-registration",
+    "reviewer-suggestions",
+    "reviewer-exclusions",
+    "reuse-material"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "reviewer-suggestions",
+      "reviewer-exclusions",
+      "reuse-material",
+      "human-animal-compliance"
+    ]
+  }
+}

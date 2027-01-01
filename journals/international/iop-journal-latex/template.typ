@@ -6,13 +6,20 @@
   let serif=latin-serif.slice(4)
   let sans=latin-sans
   let rule(w:100%,s:.5pt)=line(length:w,stroke:s+rgb("#808080"))
+  let safe(k)=slots.at(if named{k}else{k+"-blind"},default:none)
+  let has(v)=v not in (none,[],[ ],"")
+  let emit-references(size,lead,space)=if slots.at("bibliography",default:none)!=none or slots.at("bib_manual",default:none)!=none {
+    heading(numbering:none)[References]
+    if slots.at("bibliography",default:none)!=none {render-bib(slots.bibliography,size:size,leading:lead,entry-spacing:space)}
+    else{slots.at("bib_manual")}
+  }
   let aff(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(t=>t!="").dedup()
   let places=aa.map(aff).flatten().dedup()
   let corr(a)=a.at("corresponding",default:false)
   let mails=aa.filter(a=>a.at("email",default:"")!="")
-  let journal=meta.at("journal",default:"")
+  let jbr=meta.at("journal_profile",default:"standard")=="jbr"
+  let journal=if jbr and meta.at("journal",default:"")==""{"Journal of Breath Research"}else{meta.at("journal",default:"")}
   let type-name=meta.at("article_type",default:"")
-  let running=if named {meta.at("running_head",default:"")} else {""}
   let vol=meta.at("volume_label",default:"")
   let year=meta.at("volume_year",default:"")
   let article=meta.at("article_number",default:"")
@@ -32,6 +39,7 @@
     if meta.title!="" {block(text(weight:"bold",meta.title))}
     if named and aa.len()>0 {block(aa.map(a=>a.name).join(", ",last:" and "))}
     if cover not in (none,[],[ ],"") {cover}
+    if jbr and named and has(safe("competing-interests")){heading(numbering:none)[Conflict of interest];safe("competing-interests")}
     if justification not in (none,[],[ ],"") {
       heading(numbering:none)[Justification statement]
       justification
@@ -40,7 +48,6 @@
   }
   let main-size=if mode=="main"{12pt}else{10pt}
   let front-size=if mode=="main"{12pt}else{8pt}
-  let bib-size=if mode=="main"{12pt}else{9pt}
   let supplementary=slots.at("supplementary-data",default:none)
   let has-supplement=supplementary not in (none,[],[ ],"")
   if mode=="supplement" {
@@ -53,13 +60,7 @@
       heading(numbering:none)[#if st!=""{st}else{[Supplementary material]}]
       if sd!="" {block(below:8pt,sd)}
       supplementary
-      if slots.at("bibliography",default:none)!=none {
-        heading(numbering:none)[References]
-        render-bib(slots.bibliography,size:9pt,leading:3.6pt,entry-spacing:3pt)
-      } else if slots.at("bib_manual",default:none)!=none {
-        heading(numbering:none)[References]
-        slots.at("bib_manual")
-      }
+      emit-references(9pt,3.6pt,3pt)
     }
     return
   }
@@ -74,7 +75,7 @@
         #if vol!="" {[ #strong(vol)]}
         #if year!="" {[ (#year)]}
         #if article!="" {[ #article]}],
-        align(right,running))
+        align(right,if named{meta.at("running_head",default:"")}else{""}))
       v(2pt); rule()
     })),
     footer:context move(dx:-27mm,block(width:180mm,{
@@ -162,14 +163,15 @@
     }
     if meta.keywords_list.len()>0 {v(9pt);block(text(size:front-size)[#strong[Keywords:] #meta.keywords_list.join(", ")])}
   })
-  if "abstract" in slots {
+  if "abstract" in slots or has(safe("trial-registration")) {
     v(15pt)
     rule(s:.4pt); v(4pt)
     block(sticky:true,text(size:calc.max(11pt,main-size),weight:"bold")[Abstract])
     block({
       set text(size:calc.max(11pt,main-size))
       set par(first-line-indent:0pt,leading:3.25pt,justify:false)
-      slots.abstract
+      slots.at("abstract",default:[])
+      if has(safe("trial-registration")){parbreak();[Trial registration: #safe("trial-registration")]}
     })
     v(8pt); rule(s:.4pt)
   }
@@ -201,31 +203,36 @@
     }
     if h3!=none {finish(h3,para)}
   }
-  if "body" in slots {flow(slots.body)}
-  let sec(title,b,masked:false)={
-    if not masked or named {
-      heading(numbering:none,title)
-      b
-    }
+  let research()={
+    if jbr and has(safe("safety-procedures")){heading(level:2,numbering:none)[Safety procedures];safe("safety-procedures")}
+    if has(safe("ethics")){heading(level:2,numbering:none,[Ethical statement]);safe("ethics")}
+    if has(safe("ai-research")){heading(level:2,numbering:none,[Use of artificial intelligence in the research]);safe("ai-research")}
+  }
+  if has(safe("ethics")) or has(safe("ai-research")) or (jbr and has(safe("safety-procedures"))){
+    let doc=slots.at("body",default:[])
+    let nodes=doc.at("children",default:(doc,))
+    let start=nodes.position(x=>x.func()==heading and x.depth==1 and lower(number-text(x.body)).contains("method"))
+    let next=if start!=none{nodes.slice(start+1).position(x=>x.func()==heading and x.depth==1)}
+    let end=if start==none or next==none{nodes.len()}else{start+1+next}
+    flow(nodes.slice(0,end).join());research();flow(nodes.slice(end).join())
+  }else if "body" in slots {flow(slots.body)}
+  let sec(title,b,masked:false)=if not masked or named {
+    heading(numbering:none,title)
+    b
   }
   for (k,t) in (("acknowledgements",[Acknowledgments]),("funding",[Funding])) {
     if k in slots {sec(t,slots.at(k),masked:true)}
   }
   let contributions=("author-contributions","author-contribution").filter(k=>k in slots).map(k=>slots.at(k)).dedup()
   if contributions.len()>0 {sec([Author contributions],contributions.join(parbreak()),masked:true)}
-  let data-key=if named {"data-availability"}else{"data-availability-blind"}
-  let code-key=if named {"code-availability"}else{"code-availability-blind"}
-  let conflict-key=if named {"competing-interests"}else{"competing-interests-blind"}
-  sec([Data availability],slots.at(data-key,default:none))
-  if code-key in slots {sec([Code availability],slots.at(code-key))}
-  if conflict-key in slots {sec([Conflict of interest],slots.at(conflict-key))}
-  if (if meta.is_blind {"ai-declaration-blind"} else {"ai-declaration"}) in slots {sec([AI use disclosure],slots.at(if meta.is_blind {"ai-declaration-blind"} else {"ai-declaration"}))}
-  if cover not in (none,[],[ ],"") or justification not in (none,[],[ ],"") {block(width:100%,above:6pt,below:6pt,text(style:"italic",[Cover letter supplied separately.]))}
-  if has-supplement {
-    if mode=="main" {
-      block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supplementary material is supplied separately.]))
-    } else {sec([Supplementary data],supplementary)}
+  sec([Data availability],safe("data-availability"))
+  for (k,t) in (("code-availability",[Code availability]),("competing-interests",[Conflict of interest]),("ai-declaration",[AI use disclosure])){
+    if (if named{k}else{k+"-blind"}) in slots {sec(t,safe(k))}
   }
+  if cover not in (none,[],[ ],"") or justification not in (none,[],[ ],"") {block(width:100%,above:6pt,below:6pt,text(style:"italic",[Cover letter supplied separately.]))}
+  if has-supplement and mode=="main" {
+    block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supplementary material is supplied separately.]))
+  }else if has-supplement {sec([Supplementary data],supplementary)}
   if "appendix" in slots {
     let a=slots.appendix
     let pieces=if a.has("children"){a.children}else{(a,)}
@@ -249,11 +256,5 @@
       }
     }
   }
-  if slots.at("bibliography",default:none)!=none {
-    heading(numbering:none)[References]
-    render-bib(slots.bibliography,size:bib-size,leading:if mode=="main"{4pt}else{3.6pt},entry-spacing:if mode=="main"{4pt}else{3pt})
-  }else if slots.at("bib_manual",default:none)!=none{
-    heading(numbering:none)[References]
-    slots.at("bib_manual")
-  }
+  emit-references(if mode=="main"{12pt}else{9pt},if mode=="main"{4pt}else{3.6pt},if mode=="main"{4pt}else{3pt})
 }

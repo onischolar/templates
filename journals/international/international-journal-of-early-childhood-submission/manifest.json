@@ -1,0 +1,208 @@
+{
+  "id": "international-journal-of-early-childhood-submission",
+  "name": {
+    "en": "International Journal of Early Childhood Submission",
+    "zh": "《国际幼儿期刊》投稿稿"
+  },
+  "description": {
+    "en": "Research and essay manuscripts for International Journal of Early Childhood, including optional French and Spanish abstracts.",
+    "zh": "适用于 International Journal of Early Childhood 研究和论说文，支持法语、西语摘要。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "International Journal of Early Childhood Submission Guidelines",
+    "url": "https://link.springer.com/journal/13158/submission-guidelines"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "Research up to 6500 words including references; essays up to 2500. Abstract 150–200 words, 4–6 keywords.",
+        "zh": "研究稿含参考文献≤6500词，论说文≤2500；摘要150–200词，4–6关键词。"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "essay",
+        "book-review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "研究论文"
+        },
+        "essay": {
+          "en": "Essay",
+          "zh": "论说文"
+        },
+        "book-review": {
+          "en": "Book review (send to editor)",
+          "zh": "书评（交编辑）"
+        }
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select if the authors confirm no funds, grants or other support were received.",
+        "zh": "作者确认未获经费、基金或其他资助时勾选。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Competing interests",
+        "zh": "竞争利益"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Unspecified",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        },
+        "declared": {
+          "en": "Declared",
+          "zh": "有声明"
+        }
+      },
+      "description": {
+        "en": "Select none if confirmed or enter the competing interests statement, and provide it in the submission interface.",
+        "zh": "确认无则选无，否则填写竞争利益声明，并在投稿界面提供。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Select the manuscript, complete proof, title page, supplementary material or cover letter.",
+        "zh": "选择主稿、完整稿、题名页、独立补材或投稿信。"
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "acknowledgements",
+    "abstract",
+    "abstract-fr",
+    "abstract-es",
+    "introduction",
+    "methods",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "body",
+    "results",
+    "discussion",
+    "conclusions",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent-to-participate",
+    "consent-to-participate-blind",
+    "consent-to-publish",
+    "consent-to-publish-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-approval",
+      "consent-to-participate",
+      "consent-to-publish",
+      "data-availability",
+      "code-availability",
+      "materials-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

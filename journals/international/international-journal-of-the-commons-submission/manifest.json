@@ -1,0 +1,110 @@
+{
+  "id": "international-journal-of-the-commons-submission",
+  "name": {
+    "zh": "国际共有资源期刊投稿稿",
+    "en": "International Journal of the Commons"
+  },
+  "description": {
+    "zh": "适用于《国际共有资源期刊》研究论文、综述（8000词内）和观点文章（4000词内）的投稿。",
+    "en": "Research and review manuscripts (up to 8,000 words) and Perspectives (up to 4,000 words)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-the-commons-submission/citation.csl",
+  "reference": {
+    "label": "International Journal of the Commons — Submission guidelines",
+    "url": "https://www.thecommonsjournal.org/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "manuscript",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title and author metadata",
+          "zh": "题名与作者信息"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main file includes tables, figure captions/alt text; figures separate. Abstract ≤250 words, ≤6 keywords; complete previews all content.",
+        "zh": "主稿印表格和图题/替代文字，图像另交；摘要250词、关键词最多6个；完整稿预览全部。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "biography",
+    "contact-details",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "biography",
+      "contact-details",
+      "data-availability",
+      "ethics",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

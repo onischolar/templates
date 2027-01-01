@@ -169,7 +169,7 @@
     sect("Use of generative AI","ai-declaration-blind")
   }
   let has-private=authors.len()>0 or ("author-note","contact-details","acknowledgements","funding","conflicts","ethics","consent-participate","consent-publication","author-contributions","data-availability","ai-declaration").any(available)
-  if mode=="title"{title-block();if named{author-details()}}
+  if mode=="title"{title-block();if named{author-details();declarations()}}
   else if mode=="statements"{title-block();if named{author-details();declarations()}else{blind-declarations()}}
   else if mode=="abstract"{title-block();abstract()}
   else if mode=="supplement"{supplement();refs()}

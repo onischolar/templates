@@ -8,7 +8,7 @@
   let mode=g("document_part",d:"manuscript")
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
-  let lead=4pt
+  let lead=15.6pt
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:2.5cm,numbering:"1",number-align:top+right)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
@@ -206,6 +206,7 @@
     if named{ident();title-disclosures()}
     if named and authors.len()>0 and (has(s("abstract")) or has(s("body")) or meta.keywords_list.len()>0){pagebreak(weak:true)}
     abstract()
+    if (("abstract","abstract-background","abstract-objectives","abstract-methods","abstract-results","abstract-case-presentation","abstract-discussion","abstract-conclusions").any(k=>has(s(k))) or meta.keywords_list.len()>0) and has(s("body")){pagebreak(weak:true)}
     collect(main-content(),images:true,tables:true,move:true,tail:false)
     if not named{section("conflicts-blind",[Disclosure of interest]);section("funding-blind",[Funding])}
     refs()

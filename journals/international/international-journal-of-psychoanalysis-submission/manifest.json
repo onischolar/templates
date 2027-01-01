@@ -118,9 +118,10 @@
         "zh": "患者匿名声明"
       },
       "description": {
-        "en": "Paste the journal’s required anonymization statement after verifying the facts.",
-        "zh": "核实患者匿名情况后填写须知要求的声明。"
-      }
+        "en": "Enter the verified anonymization statement; required for original and research articles.",
+        "zh": "原始与研究论文必填，经核实后填写匿名化声明。"
+      },
+      "setup": true
     },
     "patient_privacy_method": {
       "type": "string",
@@ -173,6 +174,19 @@
         "en": "Original/research submissions normally 6,000–10,000 words; film essays do not require an abstract.",
         "zh": "原始与研究论文通常6000–10000词，电影评论无需摘要。"
       },
+      "setup": true
+    },
+    "anonymization_confirmed": {
+      "type": "boolean",
+      "label": {
+        "en": "Anonymization confirmed",
+        "zh": "已确认匿名化"
+      },
+      "description": {
+        "en": "Confirm only after changing personally identifying details in accordance with the journal policy.",
+        "zh": "按本刊政策处理可识别的个人信息后方可确认。"
+      },
+      "default": false,
       "setup": true
     }
   },

@@ -1,0 +1,183 @@
+{
+  "id": "hepatology-international-submission",
+  "name": {
+    "en": "Hepatology International Submission",
+    "zh": "《国际肝病学》投稿稿"
+  },
+  "description": {
+    "en": "Original, review and mini-review submissions to Hepatology International, structured or running abstract and mandatory graphical abstract.",
+    "zh": "适用于《国际肝病学》原著、综述及小综述，结构/非结构摘要和必需图文摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/hepatology-international-submission/references.csl",
+  "reference": {
+    "label": "Hepatology International Submission Guidelines",
+    "url": "https://link.springer.com/journal/12072/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "declarations",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "declarations": {
+          "zh": "独立申报声明",
+          "en": "Separate submission declarations"
+        }
+      },
+      "description": {
+        "en": "Submission includes the required graphical abstract immediately after the abstract, with ordinary figures and tables in text.",
+        "zh": "主稿摘要后紧接必需图文摘要，正文图表内嵌。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "mini"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "mini": {
+          "en": "Mini Review",
+          "zh": "小综述"
+        }
+      },
+      "description": {
+        "en": "Original 4000 words incl. refs, 250-word abstract; Review 5000 incl. refs/250 abstract; Mini 2500 excl. refs/150 abstract.",
+        "zh": "原著4000词含文献/摘要250；综述5000含文献/摘要250；小综述2500不含文献/摘要150。"
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "en": "Abstract format",
+        "zh": "摘要格式"
+      },
+      "default": "auto",
+      "options": [
+        "auto",
+        "structured",
+        "running"
+      ],
+      "optionLabels": {
+        "auto": {
+          "en": "By article type",
+          "zh": "按稿型"
+        },
+        "structured": {
+          "en": "Structured",
+          "zh": "结构化"
+        },
+        "running": {
+          "en": "Running text",
+          "zh": "非结构化"
+        }
+      },
+      "description": {
+        "en": "Original and Mini use structured; Review defaults to running text per detailed guidelines.",
+        "zh": "原著及小综述结构化；综述按详细须知默认非结构化。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "graphical-abstract",
+    "trial-registration",
+    "trial-registration-blind",
+    "human-animal-rights",
+    "human-animal-rights-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "trial-registration",
+      "human-animal-rights"
+    ]
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "id": "drug-target-insights-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Drug Target Insights Original Research Submission",
+    "zh": "《药物靶点洞察》原创研究投稿"
+  },
+  "description": {
+    "en": "Original research manuscript for Drug Target Insights with structured abstract, inline figures, end tables and separate high-resolution artwork for revision.",
+    "zh": "适用于 Drug Target Insights 原创研究，四段摘要、正文图件、文后表格及修订独立图件。"
+  },
+  "reference": {
+    "label": "Drug Target Insights Guidelines for Authors",
+    "url": "https://journals.aboutscience.eu/index.php/dti/Authors_guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/drug-target-insights-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "affiliation-addresses",
+    "abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "funding-role",
+    "funding-role-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "abbreviations",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-description",
+    "cover-letter",
+    "author-contributions-blind",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "author-degrees"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "author-note",
+      "affiliation-addresses",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "trial-registration",
+      "acknowledgements",
+      "funding",
+      "funding-role",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-writing",
+      "cover-letter",
+      "author-degrees"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "revision"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "revision": {
+          "en": "Revision, figures supplied separately",
+          "zh": "修订（图件独立）"
+        }
+      },
+      "description": {
+        "en": "Original research ≤3000 words, structured abstract ≤250, ≤6 keywords/displays; up to 50 refs (quick guide recommends ≤30).",
+        "zh": "原著≤3000词、结构摘要≤250、关键词/图表≤6；文献≤50（快速指南建议≤30）。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "setup": false,
+      "description": {
+        "en": "Short title, maximum 75 characters; full title maximum 135 characters.",
+        "zh": "短标题最多75字符，完整题名最多135字符。"
+      }
+    },
+    "number_tables": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表格数"
+      },
+      "setup": false
+    },
+    "number_figures": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图件数"
+      },
+      "setup": false
+    },
+    "number_references": {
+      "type": "string",
+      "label": {
+        "en": "Number of references",
+        "zh": "文献数"
+      },
+      "setup": false
+    },
+    "text_pages": {
+      "type": "string",
+      "label": {
+        "en": "Text pages",
+        "zh": "正文页数"
+      },
+      "setup": false
+    },
+    "abstract_words": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "setup": false
+    },
+    "introduction_words": {
+      "type": "string",
+      "label": {
+        "en": "Introduction word count",
+        "zh": "引言词数"
+      },
+      "setup": false
+    },
+    "discussion_words": {
+      "type": "string",
+      "label": {
+        "en": "Discussion word count",
+        "zh": "讨论词数"
+      },
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required for submission; disable only for an accessible working proof.",
+        "zh": "投稿要求连续行号；仅无障碍核对稿可关闭。"
+      },
+      "setup": true
+    }
+  }
+}

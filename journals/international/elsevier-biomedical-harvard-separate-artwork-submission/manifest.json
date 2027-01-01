@@ -1,0 +1,290 @@
+{
+  "id": "elsevier-biomedical-harvard-separate-artwork-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Elsevier 生物医学著者出版年投稿稿（图件另交）",
+    "en": "Elsevier Biomedical Harvard Manuscript (Separate Artwork)"
+  },
+  "description": {
+    "en": "For specified Elsevier biomedical author–date submissions with separate artwork; includes Journal of Biotechnology original research.",
+    "zh": "适用于相应 Elsevier 生物医学著者-出版年投稿，图件另交；含 Journal of Biotechnology 原著。"
+  },
+  "reference": {
+    "label": "Molecular and Cellular Endocrinology: Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/molecular-and-cellular-endocrinology/publish/guide-for-authors"
+  },
+  "citationStyle": "elsevier-harvard",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿保留图题，图原文件另交。亮点、补材、图摘要、利益声明可独立导出。",
+        "en": "Main keeps figure captions. Export artwork, highlights, supplement, graphical abstract or declarations separately."
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter",
+        "declaration"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Competing interests declaration"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "稿件字数。",
+        "en": "Manuscript word count."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "en": "Use double line spacing; required for TAAP regardless of this option.",
+        "zh": "启用双倍行距；TAAP 始终双倍。"
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "options": [
+        "mce",
+        "mcn",
+        "virus",
+        "virus-short",
+        "mi",
+        "taap",
+        "jbiotech",
+        "ejcb",
+        "fgb",
+        "gene"
+      ],
+      "default": "mce",
+      "setup": true,
+      "optionLabels": {
+        "mce": {
+          "zh": "Molecular and Cellular Endocrinology 原著",
+          "en": "Molecular and Cellular Endocrinology Research"
+        },
+        "virus": {
+          "zh": "Virus Research 原著",
+          "en": "Virus Research Research"
+        },
+        "virus-short": {
+          "zh": "Virus Research 短通信",
+          "en": "Virus Research Short Communication"
+        },
+        "mcn": {
+          "zh": "Molecular and Cellular Neuroscience 原著",
+          "en": "Molecular and Cellular Neuroscience Research"
+        },
+        "mi": {
+          "en": "Molecular Immunology Research / Short Communication",
+          "zh": "Molecular Immunology 原著/短通信"
+        },
+        "taap": {
+          "en": "Toxicology and Applied Pharmacology Research",
+          "zh": "Toxicology and Applied Pharmacology 原著"
+        },
+        "jbiotech": {
+          "en": "Journal of Biotechnology (≤200 words abstract; 3–6 keywords; ~15 draft pages)",
+          "zh": "Journal of Biotechnology 原著（摘要≤200，3–6关键词）"
+        },
+        "ejcb": {
+          "en": "European Journal of Cell Biology (full-length research, usually 5,000–8,000 words; required Highlights)",
+          "zh": "European Journal of Cell Biology 原著（通常5000–8000词，必交亮点）"
+        },
+        "fgb": {
+          "en": "Fungal Genetics and Biology (abstract ≤250, 1–7 keywords; highlights required)",
+          "zh": "Fungal Genetics and Biology 原著（摘要≤250、1–7关键词、必交亮点）"
+        },
+        "gene": {
+          "zh": "Gene 原著（摘要≤250、1–7关键词、必交亮点）",
+          "en": "Gene original research (abstract ≤250, 1–7 keywords; highlights required)"
+        }
+      },
+      "description": {
+        "zh": "选择目标期刊，采用相应投稿格式及独立文件要求。",
+        "en": "Choose the target journal to apply its submission format and separate-file requirements."
+      }
+    },
+    "funding_status": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项基金",
+        "en": "No specific funding"
+      },
+      "default": false,
+      "description": {
+        "zh": "确认本研究无专项资助时启用。",
+        "en": "Enable only if this research received no specific funding."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "cover-related-work",
+    "group-authorship",
+    "group-members",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "funding-blind",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "cover-related-work",
+      "group-authorship",
+      "group-members",
+      "ethics-statement",
+      "consent",
+      "trial-registration"
+    ]
+  }
+}

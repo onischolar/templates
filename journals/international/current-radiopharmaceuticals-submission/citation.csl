@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" page-range-format="expanded">
+<info><title>Current Radiopharmaceuticals — ACS numbered</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/current-radiopharmaceuticals-submission/citation.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/current-radiopharmaceuticals-submission/citation.csl" rel="self"/><link href="https://www.benthamscience.com/public/journals/CRP/author-guidelines" rel="documentation"/><category citation-format="numeric"/><updated>2026-12-30T00:00:00+00:00</updated></info>
+<macro name="authors"><names variable="author"><name initialize-with="." name-as-sort-order="all" sort-separator=", " delimiter="; "/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+<macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+<macro name="journal"><choose><if variable="container-title-short"><text variable="container-title-short"/></if><else><text variable="container-title" form="short"/></else></choose></macro>
+<macro name="volume"><group delimiter=""><text variable="volume" font-style="italic"/><text variable="issue" prefix="(" suffix=")"/></group></macro>
+<macro name="publisher"><group delimiter=": "><text variable="publisher"/><text variable="publisher-place"/></group></macro>
+<macro name="doi"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else><text variable="URL"/></else></choose></macro>
+<citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=", "><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+<bibliography second-field-align="flush"><layout><text variable="citation-number" prefix="[" suffix="] "/><group delimiter=". "><text macro="authors"/><choose>
+<if type="article-journal article-magazine article-newspaper" match="any"><text variable="title"/><group delimiter=", "><text macro="journal" font-style="italic"/><text macro="year" font-weight="bold"/><text macro="volume"/><text variable="page"/></group><text macro="doi"/></if>
+<else-if type="book"><group delimiter=", "><text variable="title" font-style="italic"/><number variable="edition" form="ordinal" suffix=" ed."/></group><group delimiter=", "><text macro="publisher"/><text macro="year"/></group><text macro="doi"/></else-if>
+<else-if type="chapter paper-conference" match="any"><text variable="title"/><group delimiter="; "><text variable="container-title" prefix="In: " font-style="italic"/><names variable="editor"><name initialize-with="." name-as-sort-order="all" sort-separator=", " delimiter="; "/><label prefix=", " form="short"/></names><group delimiter=", "><text macro="publisher"/><text macro="year"/></group><group delimiter=", "><text variable="volume" prefix="Vol. "/><text variable="page" prefix="pp. "/></group></group><text macro="doi"/></else-if>
+<else-if type="dataset"><text variable="title"/><group delimiter=", "><text variable="publisher"/><text variable="version" prefix="Version "/><text macro="year"/></group><text macro="doi"/></else-if>
+<else-if type="webpage post report" match="any"><text variable="title"/><text macro="year"/><text macro="doi"/><date variable="accessed" prefix="Accessed " form="text"/></else-if>
+<else><text variable="title"/><group delimiter=", "><text variable="genre"/><text macro="publisher"/><text macro="year"/><text variable="page"/></group><text macro="doi"/></else>
+</choose></group><text value="."/></layout></bibliography>
+</style>

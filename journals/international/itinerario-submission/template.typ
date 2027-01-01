@@ -19,14 +19,14 @@
   show quote.where(block:true):set block(above:lead,below:lead)
   show quote.where(block:true):set par(leading:lead,spacing:paragraph-gap,first-line-indent:0pt)
   set heading(numbering:none)
-  show heading:set text(size:12pt,weight:"regular")
+  show heading:set text(size:12pt,weight:"bold")
   show heading:set block(width:100%,above:lead*2,below:lead,sticky:true)
   show heading:set par(first-line-indent:0pt)
   show heading.where(level:1):set align(left)
-  show heading.where(level:2):set text(size:12pt,style:"normal",weight:"regular")
-  show heading.where(level:3):set text(size:12pt,style:"normal",weight:"regular")
+  show heading.where(level:2):set text(size:12pt,style:"normal",weight:"bold")
+  show heading.where(level:3):set text(size:12pt,style:"normal",weight:"bold")
   show heading.where(level:4):set text(style:"normal")
-  show heading.where(level:5):set text(style:"italic",weight:"regular")
+  show heading.where(level:5):set text(style:"italic",weight:"bold")
   set figure(gap:6pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure.caption(position:bottom)
@@ -79,7 +79,7 @@
   })
   set math.equation(numbering:"(1)")
   let section(t,k)=if present(k){heading(numbering:none,t);s(k);parbreak()}
-  let title(t:meta.title)=if has(t){block(width:100%,below:paragraph-gap,sticky:true,align(left,text(size:12pt,weight:"regular",t)))}
+  let title(t:meta.title)=if has(t){block(width:100%,below:paragraph-gap,sticky:true,align(left,text(size:12pt,weight:"bold",t)))}
   let notice(t)=block(width:100%,above:6pt,below:6pt,text(style:"italic",t))
   let notes(include-manual:true)=if include-manual{section("Additional notes","notes")}
   let refs()={

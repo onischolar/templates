@@ -8,7 +8,8 @@
   let available(k) = has(s(k))
   let selected-file=g("document_part",d:"manuscript")
   let mode=selected-file
-  let end-ack=g("acknowledgments_placement",d:"title-page")=="end-of-manuscript"
+  let neurotox=g("target_journal",d:"generic")=="neurotox"
+  let end-ack=neurotox or g("acknowledgments_placement",d:"title-page")=="end-of-manuscript"
   let named = not meta.is_blind
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
@@ -40,7 +41,7 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show raw.where(block:true): oni-raw-block
-  let letter-notes=g("table_note_style",d:"number")=="letter"
+  let letter-notes=neurotox or g("table_note_style",d:"number")=="letter"
   show footnote.entry:e=>context {if not letter-notes or not query(<harvard-table-note>).any(m=>m.value.loc==e.note.location()){e}}
   let table-body(body)=context{
     let owner=here()
@@ -207,7 +208,7 @@
     let pairs=(("Word count (excluding references)","cover_word_count"),("Number of figures","cover_figure_count"),("Number of tables","cover_table_count"),("Number of references","cover_reference_count"))
     set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
     let selected=if g("cover_count_style",d:"four")=="word-only"{pairs.slice(0,1)}else{pairs}
-    for (name,key) in selected {block([#strong[#name:] #g(key)])}
+    for (name,key) in selected {if has(g(key)){block([#strong[#name:] #g(key)])}}
   }
   let has-cover=available("cover-letter") or ("cover_word_count","cover_figure_count","cover_table_count","cover_reference_count").any(k=>has(g(k)))
   if mode=="title" {first-title(); if named {ident();private()}}
@@ -233,7 +234,7 @@
     abstract()
     if available("nomenclature"){pagebreak(weak:true);section("Nomenclature","nomenclature");pagebreak(weak:true)}
     let manuscript()={flow(s("body"));if available("policy-implications"){heading(numbering:"1.1")[Policy implications];s("policy-implications");parbreak()};s("tables");s("figures");appendix()}
-    if mode=="manuscript" and g("figure_placement",d:"separate")=="separate"{figures-only(manuscript())}else{manuscript()}
+    if mode=="manuscript" and (neurotox or g("figure_placement",d:"separate")=="separate"){figures-only(manuscript())}else{manuscript()}
     section("Additional figure captions","figure-legends")
     if not named or not available("data-availability"){section("Data availability","data-availability-blind")}
     if named{private()}

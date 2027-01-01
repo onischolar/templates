@@ -1,0 +1,234 @@
+{
+  "id": "equine-veterinary-journal-submission",
+  "name": {
+    "en": "Equine Veterinary Journal",
+    "zh": "《马兽医学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Equine Veterinary Journal original research, clinical audits, evidence and narrative reviews and registered reports, with separate title and artwork files.",
+    "zh": "适用于《马兽医学杂志》原创研究、临床审计、循证和叙述综述及注册报告，含独立题页与图件。"
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/equine-veterinary-journal-submission/citation.csl",
+  "reference": {
+    "label": "Equine Veterinary Journal — Author Guidelines",
+    "url": "https://beva.onlinelibrary.wiley.com/hub/journal/20423306/homepage/forauthors.html"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Main includes tables, figure legends and separate supplementary legends. Export title declarations, figures and supporting items separately.",
+        "zh": "主稿含表及图例、补材说明；题页声明、图和补材独立导出。"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "tables",
+        "figures",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and declarations",
+          "zh": "题页及声明"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图例"
+        },
+        "supplement": {
+          "en": "Supplementary item",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名 | 现址；多位作者用分号分开。",
+        "en": "Author full name | present address; separate authors with semicolons."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "audit",
+        "evidence",
+        "review",
+        "registered-1",
+        "registered-2",
+        "correspondence"
+      ],
+      "setup": true,
+      "description": {
+        "en": "Research summary ~300 words; original work typically 4,500–5,500 total, reviews ~10,000. Narrative reviews use an unstructured abstract.",
+        "zh": "研究摘要约300词；原创通常4500–5500总词；综述约10000，叙述综述摘要不分栏。"
+      },
+      "optionLabels": {
+        "original": {
+          "en": "Original article",
+          "zh": "原创研究"
+        },
+        "audit": {
+          "en": "Clinical audit",
+          "zh": "临床审计"
+        },
+        "evidence": {
+          "en": "Evidence review",
+          "zh": "循证综述"
+        },
+        "review": {
+          "en": "Narrative review",
+          "zh": "叙述综述"
+        },
+        "registered-1": {
+          "en": "Registered report, Stage 1",
+          "zh": "注册报告第一阶段"
+        },
+        "registered-2": {
+          "en": "Registered report, Stage 2",
+          "zh": "注册报告第二阶段"
+        },
+        "correspondence": {
+          "en": "Correspondence",
+          "zh": "通信"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Required for main manuscript and supplementary text.",
+        "zh": "投稿主稿及补材正文须连续行号。"
+      },
+      "setup": true
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicting interests",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors have confirmed no conflicting interests.",
+        "zh": "全体作者确认无利益冲突时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-limitations",
+    "abstract-conclusions",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary-description",
+    "appendix",
+    "supplement",
+    "bibliography",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-integrity",
+    "data-integrity-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "present_address"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-integrity",
+      "ethics",
+      "consent",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "class": "article",
+  "requires": "0.19.0"
+}

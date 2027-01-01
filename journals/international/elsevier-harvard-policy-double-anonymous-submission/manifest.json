@@ -5,8 +5,8 @@
     "en": "Elsevier Harvard Research Manuscript (Single/Double Anonymous)"
   },
   "description": {
-    "zh": "适用于采用 Elsevier 哈佛作者—年份制的期刊研究论文投稿，支持单盲／双盲、独立题页、图件和亮点。",
-    "en": "For Elsevier Harvard author–date research submissions, with single- or double-anonymous layouts and separate title page, artwork, and highlights."
+    "en": "For Elsevier Harvard author–date research submissions, with single- or double-anonymous layouts and independent artwork or supplementary files.",
+    "zh": "适用于 Elsevier Harvard 著者年份引文研究稿，可具名或匿名输出及独立图件、补材。"
   },
   "class": "article",
   "category": "journal",
@@ -212,8 +212,8 @@
         }
       },
       "description": {
-        "zh": "IJPM 选择25毫米，其他期刊按须知。",
-        "en": "Choose 25 mm for IJPM; follow the target journal's guide."
+        "zh": "按目标期刊须知选择页边距。",
+        "en": "Choose the margins specified in the target journal instructions."
       }
     },
     "cover_count_style": {
@@ -238,8 +238,8 @@
         }
       },
       "description": {
-        "zh": "IJPM 仅印字数，GFS 印四项。",
-        "en": "Word count only for IJPM; four counts for GFS."
+        "zh": "按须知选择仅字数或字数、图、表及文献数量。",
+        "en": "Choose word count only or word, figure, table and reference counts as required."
       }
     },
     "jel_codes": {
@@ -413,8 +413,8 @@
         }
       },
       "description": {
-        "zh": "Travel Behaviour and Society 投稿初稿选择表题下方、随文图件并开启连续行号。",
-        "en": "For Travel Behaviour and Society initial submissions, choose below table, inline figures and continuous line numbers."
+        "zh": "按期刊须知选择表题在表上方或下方。",
+        "en": "Choose whether table captions appear above or below tables as required by the journal."
       }
     },
     "acknowledgements_status": {
@@ -469,11 +469,38 @@
         }
       },
       "description": {
-        "zh": "按目标期刊规定设置；European Journal of Mechanics A/Solids 允许单倍或1.5倍。",
-        "en": "Choose the journal's required spacing; European Journal of Mechanics A/Solids permits single or 1.5 lines."
+        "zh": "按目标期刊须知选择单倍、1.5倍或双倍行距。",
+        "en": "Choose single, 1.5 or double spacing according to the target journal instructions."
       },
       "default": "double",
       "setup": false
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "generic",
+      "setup": true,
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "options": [
+        "generic",
+        "neurotox"
+      ],
+      "optionLabels": {
+        "generic": {
+          "en": "Generic Elsevier Harvard",
+          "zh": "通用 Elsevier Harvard"
+        },
+        "neurotox": {
+          "en": "NeuroToxicology / International Journal of Medical Microbiology",
+          "zh": "NeuroToxicology / International Journal of Medical Microbiology"
+        }
+      },
+      "description": {
+        "en": "Use the named journals profile for acknowledgments before references, separate artwork, and lettered notes below tables.",
+        "zh": "所列两刊：致谢置于书目前、图件另交、字母表注置表下。"
+      }
     }
   },
   "slotOrder": [

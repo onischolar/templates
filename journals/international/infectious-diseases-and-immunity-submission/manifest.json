@@ -1,0 +1,298 @@
+{
+  "id": "infectious-diseases-and-immunity-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Infectious Diseases & Immunity Submission",
+    "zh": "《传染病与免疫》英文投稿稿"
+  },
+  "description": {
+    "en": "Original articles, meta-analyses, study protocols, case reports, short reports, perspectives and research letters for Infectious Diseases & Immunity.",
+    "zh": "适用于《传染病与免疫》原创研究、荟萃分析、研究方案、病例、短报告、观点及研究简信。"
+  },
+  "reference": {
+    "label": "Infectious Diseases & Immunity Instructions for Authors",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13412661/pdf/#page=1"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/infectious-diseases-and-immunity-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "abstract",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "abbreviations",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "funding-blind",
+    "conflict-of-interest-blind",
+    "author-approval",
+    "prior-publication",
+    "abstract-background",
+    "abstract-objectives",
+    "meeting-presentation",
+    "supplementary-references",
+    "permissions",
+    "consent-to-publish",
+    "consent-to-publish-blind",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "text_word_count"
+    ],
+    "privateSlots": [
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "author-approval",
+      "prior-publication",
+      "trial-registration",
+      "meeting-presentation",
+      "permissions",
+      "consent-to-publish"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "en": "Title page",
+          "zh": "独立题名页"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "en": "Main with end tables/legends; title page, figures, supplement and cover separately. Complete retains all supplied material.",
+        "zh": "主稿末排表与图题；题页、图、补材和投稿信另件；完整稿保留全部。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "text_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Text word count excluding abstract, figure legends and references. Original and meta-analysis ≤5,000 words.",
+        "zh": "正文词数不含摘要、图题及文献，原著和荟萃分析≤5000词。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of photographs",
+        "zh": "照片数"
+      },
+      "description": {
+        "en": "Number of photographs included in the manuscript.",
+        "zh": "稿件包含的照片总数。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "en": "Original/Meta-analysis ≤500 words; Study Protocol/Case Report/Research Letter ≤150.",
+        "zh": "原著、荟萃分析摘要≤500词；方案、病例和研究简信≤150词。"
+      }
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件页数",
+        "en": "Manuscript page count"
+      },
+      "description": {
+        "zh": "填写文稿总页数。",
+        "en": "Enter total manuscript pages."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "meta",
+        "protocol",
+        "case",
+        "short",
+        "perspective",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原创研究"
+        },
+        "meta": {
+          "en": "Meta-analysis",
+          "zh": "荟萃分析"
+        },
+        "protocol": {
+          "en": "Study Protocol",
+          "zh": "研究方案"
+        },
+        "case": {
+          "en": "Case Report",
+          "zh": "病例报告"
+        },
+        "short": {
+          "en": "Short Report",
+          "zh": "短报告"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        },
+        "letter": {
+          "en": "Research Letter",
+          "zh": "研究简信"
+        }
+      },
+      "description": {
+        "en": "Original/Meta 5,000 words; Protocol 1,000; Case/Short/Perspective 1,500; Research Letter 500.",
+        "zh": "原著/荟萃5000词，方案1000，病例/短报/观点1500，研究简信500。"
+      },
+      "setup": true
+    }
+  }
+}

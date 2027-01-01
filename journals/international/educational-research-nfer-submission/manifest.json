@@ -1,0 +1,167 @@
+{
+  "id": "educational-research-nfer-submission",
+  "name": {
+    "en": "Educational Research (NFER) manuscript",
+    "zh": "《教育研究》（NFER）投稿稿"
+  },
+  "description": {
+    "en": "Research articles for Educational Research (NFER), with structured abstract, author details and anonymous review.",
+    "zh": "适用于英国教育研究基金会《教育研究》普通研究论文初投，含结构式摘要、作者信息及匿名审稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/educational-research-nfer-submission/citation.csl",
+  "reference": {
+    "label": "National Foundation for Educational Research — Educational Research journal",
+    "url": "https://www.nfer.ac.uk/publications-research/educational-research-journal/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        }
+      },
+      "description": {
+        "en": "Enable anonymous review for the main manuscript. Export the title page, figures, tables or supporting material separately as needed.",
+        "zh": "同行评审请开启匿名；题名页、图表和补材可独立导出。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Optional manuscript word count.",
+        "zh": "稿件总字数，可选填。"
+      },
+      "default": ""
+    },
+    "abstract_labels": {
+      "type": "string",
+      "setup": true,
+      "default": "method-findings",
+      "label": {
+        "en": "Abstract headings",
+        "zh": "摘要小标题"
+      },
+      "options": [
+        "method-findings",
+        "design-results"
+      ],
+      "optionLabels": {
+        "method-findings": {
+          "en": "Method / Findings / Conclusion",
+          "zh": "方法 / 发现 / 结论"
+        },
+        "design-results": {
+          "en": "Design and methods / Results / Conclusions",
+          "zh": "设计与方法 / 结果 / 结论"
+        }
+      },
+      "description": {
+        "en": "Choose structured abstract labels for your study. Add your own headings in Abstract when a different structure is appropriate.",
+        "zh": "按研究设计选择结构式摘要标题；其他结构可在摘要中自行写标题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-purpose",
+    "abstract-sample",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "author-contributions",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "author-contributions"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

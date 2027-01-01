@@ -1,0 +1,214 @@
+{
+  "id": "human-technology-submission",
+  "name": {
+    "en": "Human Technology",
+    "zh": "《人类技术》投稿稿"
+  },
+  "description": {
+    "en": "Human Technology submission/revised manuscript, modified APA 6, required Implications and author note; matches official Word.",
+    "zh": "适用《人类技术》投稿及修订稿，修改版APA6，含必要启示及作者注，依官方Word。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/human-technology-submission/citation.csl",
+  "reference": {
+    "label": "Human Technology manuscript preparation details and official Word template",
+    "url": "https://www.ht.csr-pub.eu/index.php/ht/instructions-for-authors/manuscript-preparation-details"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Choose manuscript, complete manuscript, title page, cover letter or separate supplement.",
+        "zh": "选择主稿、完整稿、题名页、投稿信或补材。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "页眉短题名"
+      },
+      "description": {
+        "en": "At most 50 characters including spaces, taken from manuscript title.",
+        "zh": "来自论文题名，最多50字符含空格。"
+      }
+    },
+    "running_author": {
+      "type": "string",
+      "label": {
+        "en": "Running author names",
+        "zh": "页眉作者简称"
+      },
+      "description": {
+        "en": "Author surname(s) for even-page running header.",
+        "zh": "填写偶数页页眉的作者姓氏。"
+      }
+    },
+    "implications_heading": {
+      "type": "string",
+      "label": {
+        "en": "Implications heading",
+        "zh": "启示标题"
+      },
+      "description": {
+        "en": "Adapt heading to the actual contribution, e.g. Implications for Practice.",
+        "zh": "按实际贡献选择标题，如Implications for Practice。"
+      }
+    },
+    "paper_size": {
+      "type": "string",
+      "default": "a4",
+      "setup": true,
+      "label": {
+        "en": "Paper size",
+        "zh": "纸张"
+      },
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "en": "A4",
+          "zh": "A4"
+        },
+        "us-letter": {
+          "en": "US Letter",
+          "zh": "US Letter"
+        }
+      },
+      "description": {
+        "en": "A4 3.8/3.7 cm top/bottom; Letter 1.5/.75 in; sides 1 in.",
+        "zh": "A4上3.8/下3.7厘米；Letter上1.5/下0.75英寸，左右均1英寸。"
+      }
+    },
+    "artwork_at_end": {
+      "type": "boolean",
+      "default": false,
+      "setup": true,
+      "label": {
+        "en": "Tables and figures at end",
+        "zh": "图表集中在文末"
+      },
+      "description": {
+        "en": "Official example places graphics in text; enable end placement for the final checklist ordering.",
+        "zh": "官方原件图表随文；按最终清单也可集中排文末。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-animal-compliance",
+    "human-animal-compliance-blind",
+    "trial-registration",
+    "reviewer-suggestions",
+    "reviewer-exclusions",
+    "reuse-material",
+    "implications",
+    "endnotes"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "reviewer-suggestions",
+      "reviewer-exclusions",
+      "reuse-material",
+      "human-animal-compliance"
+    ],
+    "privateFields": [
+      "running_author"
+    ]
+  }
+}

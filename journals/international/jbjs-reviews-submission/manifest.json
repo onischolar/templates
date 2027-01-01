@@ -1,0 +1,193 @@
+{
+  "id": "jbjs-reviews-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "JBJS Reviews narrative and systematic review manuscript",
+    "zh": "《骨与关节外科杂志·综述》投稿稿"
+  },
+  "description": {
+    "en": "Narrative and systematic reviews for JBJS Reviews, with take-home points or structured abstract and separate displays.",
+    "zh": "适用于 JBJS Reviews 叙述及系统综述投稿，含核心要点或结构化摘要及独立图表。"
+  },
+  "reference": {
+    "label": "JBJS Reviews Instructions for Authors",
+    "url": "https://www.jbjs.org/reviews-ifa.php"
+  },
+  "citationStyle": "the-journal-of-bone-and-joint-surgery",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-credentials",
+    "institution-where-work-performed",
+    "take-home-points",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-level-of-evidence",
+    "body",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "institution-where-work-performed",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "author-credentials"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "en": "Main body with references and figure legends; original figures, editable tables and appendix are separate uploads.",
+        "zh": "主稿含正文、参考文献及图题；原始图件、表格和附录另交。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿信日期",
+        "en": "Cover letter date"
+      },
+      "description": {
+        "zh": "投稿信日期。",
+        "en": "Date of the cover letter."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Manuscript text word count, maximum 3000.",
+        "zh": "正文不超过3000词。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Review type",
+        "zh": "综述类型"
+      },
+      "default": "narrative",
+      "options": [
+        "narrative",
+        "systematic"
+      ],
+      "optionLabels": {
+        "narrative": {
+          "en": "Narrative review",
+          "zh": "叙述性综述"
+        },
+        "systematic": {
+          "en": "Systematic review",
+          "zh": "系统综述"
+        }
+      },
+      "description": {
+        "en": "Narrative: 3–5 take-home points. Systematic: structured abstract with level of evidence. Manuscript ≤3000 words.",
+        "zh": "叙述性综述3–5条核心要点；系统综述结构摘要含证据级别。正文不超过3000词。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author academic degrees",
+        "zh": "作者学位"
+      },
+      "description": {
+        "en": "Semicolon-separated academic degrees in the same order as the author list.",
+        "zh": "按作者顺序用分号分隔学位。"
+      }
+    }
+  }
+}

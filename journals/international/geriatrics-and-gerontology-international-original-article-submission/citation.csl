@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="expanded">
+ <info><title>Geriatrics &amp; Gerontology International (numbered Chicago Note)</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/geriatrics-and-gerontology-international-original-article-submission/citation.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/geriatrics-and-gerontology-international-original-article-submission/citation.csl" rel="self"/><link href="https://onlinelibrary.wiley.com/page/journal/14470594/homepage/forauthors.html" rel="documentation"/><category citation-format="numeric"/><updated>2026-12-31T00:00:00+00:00</updated><rights license="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0 License</rights></info>
+ <macro name="author"><names variable="author"><name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="always"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+ <macro name="editor"><names variable="editor"><name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="always"/><label form="short" prefix=", "/></names></macro>
+ <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+ <macro name="publication"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+ <macro name="url"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><text variable="URL"/></else-if></choose></macro>
+ <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=", "><group delimiter=" "><text variable="citation-number"/><group prefix="(" suffix=")" delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+ <bibliography et-al-min="7" et-al-use-first="3" second-field-align="flush" entry-spacing="1">
+  <layout suffix="."><text variable="citation-number" suffix="."/><group delimiter=", "><text macro="author"/><choose>
+   <if type="article-journal article-magazine article-newspaper" match="any"><group delimiter=", "><text variable="title" quotes="true"/><group delimiter=": "><group delimiter=" "><text variable="container-title" font-style="italic"/><group delimiter=", "><text variable="volume"/><text variable="issue" prefix="no. "/></group><text macro="year" prefix="(" suffix=")"/></group><text variable="page"/></group></group></if>
+   <else-if type="chapter paper-conference" match="any"><group delimiter=", "><text variable="title" quotes="true"/><group delimiter=", "><text variable="container-title" prefix="in " font-style="italic"/><text macro="editor" prefix="edited by "/><text variable="event"/><text variable="event-place"/></group><group prefix="(" suffix=")" delimiter=", "><text macro="publication"/><text macro="year"/></group><text variable="page"/></group></else-if>
+   <else-if type="book"><group delimiter=", "><text variable="title" font-style="italic"/><text variable="edition"/><group delimiter=", " prefix="(" suffix=")"><text macro="publication"/><text macro="year"/></group></group></else-if>
+   <else><group delimiter=", "><text variable="title" quotes="true"/><text variable="container-title" font-style="italic"/><text macro="publication"/><text macro="year"/></group></else>
+  </choose><text macro="url"/></group></layout>
+ </bibliography>
+</style>

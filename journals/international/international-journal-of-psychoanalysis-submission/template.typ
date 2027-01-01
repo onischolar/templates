@@ -224,7 +224,7 @@
     section("Additional figure captions","figure-legends")
     if not named or not available("data-availability"){section("Data availability","data-availability-blind")}
     if named{private()}else if available("conflicts-blind"){section("Disclosure statement","conflicts-blind")}else if g("conflict_status",d:"unspecified")=="none"{heading(numbering:none)[Disclosure statement];[The authors report no competing interests.];parbreak()}
-    if has(g("patient_disclaimer")){heading(numbering:none)[Anonymization disclaimer];g("patient_disclaimer");parbreak()}
+    if has(g("patient_disclaimer")) or g("article_type",d:"article") in ("article","research") and available("body") or g("anonymization_confirmed",d:false){heading(numbering:none)[Anonymization disclaimer];if has(g("patient_disclaimer")){g("patient_disclaimer");parbreak()}else if g("anonymization_confirmed",d:false){[Potentially personally identifying information presented in this article that relates directly or indirectly to an individual, or individuals, has been changed to disguise and safeguard the confidentiality, privacy and data protection rights of those concerned, in accordance with the journal’s anonymization policy.];parbreak()}}
     ai-statement()
     if named{acknowledgements()}
     refs()

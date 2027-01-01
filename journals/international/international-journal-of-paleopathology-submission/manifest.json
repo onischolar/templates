@@ -1,0 +1,208 @@
+{
+  "id": "international-journal-of-paleopathology-submission",
+  "name": {
+    "en": "International Journal of Paleopathology",
+    "zh": "《国际古病理学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, case studies, technical notes, brief communications, reviews and perspectives for International Journal of Paleopathology.",
+    "zh": "适用于《国际古病理学杂志》原创研究、病例研究、技术短文、简讯、综述和观点。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "elsevier-harvard",
+  "reference": {
+    "label": "International Journal of Paleopathology — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/international-journal-of-paleopathology/publish/guide-for-authors"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Manuscript keeps figures/tables inline, separate title page, artwork, optional graphic, highlights, supplement, cover or declaration.",
+        "zh": "主稿图表内嵌；另可导题页、图表、图文摘要、亮点、补材、投稿信或利益声明。"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "graphical",
+        "highlights",
+        "cover",
+        "declaration"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "亮点"
+        },
+        "declaration": {
+          "en": "Declaration of interest",
+          "zh": "利益声明"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无潜在利益冲突"
+      },
+      "description": {
+        "zh": "仅全体作者均无利益冲突时选择。",
+        "en": "Confirm only if all authors declare no competing interests."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "未获资助"
+      },
+      "description": {
+        "zh": "仅确实未获资助时选择。",
+        "en": "Confirm only if the research received no funding."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Case Study",
+        "Technical Note",
+        "Brief Communication",
+        "Review Article",
+        "Perspective Article"
+      ],
+      "setup": true,
+      "description": {
+        "en": "Research/review/perspective ≤6,000 words; case ≤3,000; technical note/brief ≤1,500. Abstract ≤250 words.",
+        "zh": "研究/综述/观点≤6000词；病例≤3000；技术短文/简讯≤1500。摘要≤250词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-materials",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-significance",
+    "abstract-limitations",
+    "abstract-future-research",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "abbreviations",
+    "group-authorship",
+    "authors-note",
+    "descendant-consultation",
+    "descendant-consultation-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "graphical-abstract",
+    "highlights",
+    "cover-letter",
+    "detailed-disclosure"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "group-authorship",
+      "authors-note",
+      "descendant-consultation",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "detailed-disclosure"
+    ]
+  },
+  "class": "article",
+  "requires": "0.19.0"
+}

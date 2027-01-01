@@ -2,6 +2,9 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:))={
+  if meta.is_blind{
+    for k in ("ethics","competing-interests","data-availability","funding"){slots.insert(k,slots.at(k+"-blind",default:none))}
+  }
   let supp=meta.at("supplementary_manuscript",default:false)
   let named=not meta.is_blind and not supp
   let authors=if named {meta.authors} else {()}
@@ -141,13 +144,13 @@
   for (lbl,k,ok) in (
     ([Conflict of Interest Statement],"competing-interests",not supp),
     ([Author Contributions],"credit",named),
-    ([Funding],"funding",named),
+    ([Funding],"funding",not supp),
     ([Acknowledgments],"acknowledgements",named),
     ([Ethics Statement],"ethics",not supp),
     ([Supplemental Data],"supplementary-information",not supp),
     ([Data Availability Statement],"data-availability",not supp),
     ([Generative AI Statement],if meta.is_blind {"ai-declaration-blind"} else {"ai-declaration"},not supp),
-  ) {if ok and k in slots {heading(numbering:none,lbl); slots.at(k)}}
+  ) {if ok and slots.at(k,default:none) not in (none,[],[ ]) {heading(numbering:none,lbl); slots.at(k)}}
   if slots.bibliography!=none and slots.bibliography!=[] {
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:12pt,leading:4.2pt,entry-spacing:5pt)

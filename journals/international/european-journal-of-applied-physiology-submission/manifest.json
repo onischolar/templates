@@ -1,0 +1,280 @@
+{
+  "id": "european-journal-of-applied-physiology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《欧洲应用生理学杂志》投稿稿",
+    "en": "European Journal of Applied Physiology Submission"
+  },
+  "description": {
+    "zh": "适用于《欧洲应用生理学杂志》原创研究、评注、观点、来信及获批邀稿综述。",
+    "en": "Original research, comments, perspectives, letters and invited reviews for European Journal of Applied Physiology."
+  },
+  "reference": {
+    "title": "European Journal of Applied Physiology Submission Guidelines",
+    "url": "https://link.springer.com/journal/421/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-applied-physiology-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿连续行号、图表原位；来信独立题页含短标题和评论文章引文；图摘4英寸方。",
+        "en": "Continuous line numbering; inline art. Letter title page includes short title and commented article citation. 4-inch square graph."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "reporting-checklist",
+        "response-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "reporting-checklist": {
+          "zh": "报告核对表及附件",
+          "en": "Reporting checklists and attachments"
+        },
+        "response-letter": {
+          "zh": "返修回复信",
+          "en": "Response to reviewers"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "评论≤1500词/2图表/10文献；观点3000/4/40；来信1000/5；获批综述4000/3。",
+        "en": "Comment ≤1500 words/2 items/10 refs; perspective 3000/4/40; letter 1000/5 refs; invited review 4000/3 items."
+      },
+      "options": [
+        "original",
+        "perspective",
+        "comment",
+        "letter",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original Article"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "comment": {
+          "zh": "评注",
+          "en": "Comment"
+        },
+        "letter": {
+          "zh": "致编辑来信",
+          "en": "Letter to the Editor"
+        },
+        "review": {
+          "zh": "受邀/获批综述",
+          "en": "Invited Review"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及机构邮箱。",
+        "en": "Corresponding author postal address and institutional email."
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "临床试验必须填注册平台名称、编号及日期。题名页和摘要末行显示。",
+        "en": "Clinical trial registry name, number and date; shown on title page and last abstract line."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "审阅时可显示连续行号。",
+        "en": "Optional continuous line numbers for review."
+      },
+      "default": true,
+      "setup": true
+    },
+    "special_issue": {
+      "type": "string",
+      "label": {
+        "zh": "专刊题名",
+        "en": "Special issue title"
+      },
+      "description": {
+        "zh": "参加专刊时填写专刊完整名称。",
+        "en": "Full special issue title, when applicable."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "来信短题名",
+        "en": "Letter short title"
+      },
+      "description": {
+        "zh": "来信独立题名页所需短标题。",
+        "en": "Short title on the separate letter title page."
+      }
+    },
+    "no_abbreviations_confirmed": {
+      "type": "boolean",
+      "label": {
+        "zh": "无缩写",
+        "en": "No abbreviations"
+      },
+      "description": {
+        "zh": "作者确定本稿没有缩写时勾选，缩写表印None。",
+        "en": "Select only when manuscript contains no abbreviations; prints None in the abbreviation list."
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "abbreviations",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "reporting-checklist",
+    "contact-details",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind",
+    "response-letter",
+    "commented-article",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "corresponding_phone"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent-participate",
+      "animal-studies",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "sponsor-role",
+      "author-contributions",
+      "ai-methods",
+      "acknowledgements",
+      "contact-details",
+      "cover-letter",
+      "code-availability",
+      "response-letter"
+    ]
+  }
+}

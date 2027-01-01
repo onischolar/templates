@@ -1,0 +1,246 @@
+{
+  "id": "european-journal-of-taxonomy-submission",
+  "name": {
+    "en": "European Journal of Taxonomy",
+    "zh": "《欧洲分类学杂志》"
+  },
+  "description": {
+    "en": "Research, monograph and opinion manuscripts for European Journal of Taxonomy, with complete submission PDF and separate text/caption preview.",
+    "zh": "适用于《欧洲分类学杂志》研究、专著及观点稿，完整初投稿PDF和文字题注核对稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-taxonomy-submission/citation.csl",
+  "reference": {
+    "label": "European Journal of Taxonomy Author Guidelines",
+    "url": "https://europeanjournaloftaxonomy.eu/index.php/ejt/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "text",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格另件"
+        },
+        "supplement": {
+          "en": "Supplementary online material",
+          "zh": "在线补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "text": {
+          "en": "Text and caption preview",
+          "zh": "文字及题注核对稿"
+        }
+      },
+      "description": {
+        "en": "Main PDF includes all figures and tables; text preview includes captions only. Submit separate native Word and TIFF/JPEG as directed.",
+        "zh": "主稿PDF含全部图表；文字核对稿含题注。提交时另交所要求的Word及原图。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbering",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Review manuscripts require line numbers; continuous numbering used by default.",
+        "zh": "审稿稿件要求行号，默认连续编号。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "monograph",
+        "opinion"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究稿"
+        },
+        "monograph": {
+          "en": "Monograph (over 50 printed pages)",
+          "zh": "专著（超过50印页）"
+        },
+        "opinion": {
+          "en": "Opinion article",
+          "zh": "观点稿"
+        }
+      },
+      "description": {
+        "en": "Monograph maximum 300 pages and 100 figures. Research IMRaD; opinion structure flexible.",
+        "zh": "专著最多300页、100图；研究稿IMRaD；观点结构灵活。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short running title under 75 characters including spaces.",
+        "zh": "短标题含空格少于75字符。"
+      }
+    },
+    "author_display_names": {
+      "type": "string",
+      "label": {
+        "en": "Author display names",
+        "zh": "作者显示姓名"
+      },
+      "description": {
+        "en": "One First name FULL SURNAME per line in author order; use this for compound surnames, e.g. Ana María DE LA CRUZ.",
+        "zh": "按作者顺序每行填第一名及大写完整姓；如Ana María DE LA CRUZ。"
+      }
+    },
+    "institution_rors": {
+      "type": "string",
+      "label": {
+        "en": "Institution RoR IDs",
+        "zh": "机构RoR号"
+      },
+      "description": {
+        "en": "One RoR URL per unique affiliation in first-appearance order; keep an empty line if no RoR exists.",
+        "zh": "按机构首次出现顺序，每行一个RoR网址；无RoR该行留空。"
+      }
+    },
+    "author_lsids": {
+      "type": "string",
+      "label": {
+        "en": "Author ZooBank LSIDs",
+        "zh": "作者ZooBank LSID"
+      },
+      "description": {
+        "en": "For zoology/entomology, one author LSID per line in author order; use the real identifier.",
+        "zh": "动物及昆虫学按作者顺序每行填实际LSID。"
+      }
+    },
+    "submission_confirmed": {
+      "type": "boolean",
+      "label": {
+        "en": "Submission disclaimer confirmed",
+        "zh": "确认投稿声明"
+      },
+      "default": false,
+      "description": {
+        "en": "Confirm manuscript is not submitted elsewhere, will not be submitted elsewhere within six months, and all co-authors are aware.",
+        "zh": "确认本文未另投、六个月内不另投且全体合作者知悉。"
+      }
+    },
+    "monograph_toc": {
+      "type": "boolean",
+      "label": {
+        "en": "Monograph table of contents",
+        "zh": "专著目录"
+      },
+      "default": false,
+      "description": {
+        "en": "Generate a contents page for a monograph when required.",
+        "zh": "如需，为专著生成目录页。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "institutional-abbreviations",
+    "specimen-accessions",
+    "taxon-descriptions",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "ethics",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "data-availability",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter",
+    "author-note",
+    "contact-details",
+    "notes",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "author-contributions-blind",
+    "source-note",
+    "source-note-blind",
+    "index",
+    "suggested-reviewers",
+    "opposed-reviewers",
+    "response-to-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "cover-letter",
+      "author-note",
+      "contact-details",
+      "ai-declaration",
+      "data-availability",
+      "source-note",
+      "suggested-reviewers",
+      "opposed-reviewers",
+      "response-to-reviewers"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

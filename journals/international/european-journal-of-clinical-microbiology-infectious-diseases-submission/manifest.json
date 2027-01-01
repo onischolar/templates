@@ -1,0 +1,253 @@
+{
+  "id": "european-journal-of-clinical-microbiology-infectious-diseases-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《欧洲临床微生物学与感染病杂志》投稿稿",
+    "en": "European Journal of Clinical Microbiology & Infectious Diseases Submission"
+  },
+  "description": {
+    "zh": "适用于《欧洲临床微生物学与感染病杂志》原创研究、综述、简报及获编辑预批准来信。",
+    "en": "Original articles, reviews, brief reports and editor-approved letters for European Journal of Clinical Microbiology & Infectious Diseases."
+  },
+  "reference": {
+    "title": "European Journal of Clinical Microbiology & Infectious Diseases Submission Guidelines",
+    "url": "https://link.springer.com/journal/10096/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-clinical-microbiology-infectious-diseases-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "连续行号；主稿自动文末排图表；投稿建议至少4位无关联审稿人，列地址、传真、电邮及专长。",
+        "en": "Continuous lines; figures/tables after references. Suggest ≥4 independent reviewers with address, fax, email and expertise."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "data-availability",
+        "reporting-checklist"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "图例",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "data-availability": {
+          "zh": "数据可用性声明",
+          "en": "Data availability statement"
+        },
+        "reporting-checklist": {
+          "zh": "报告核对表",
+          "en": "Reporting checklist"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Corresponding author name, address, e-mail, telephone and fax.",
+        "zh": "通讯作者姓名、地址、邮箱、电话和传真。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原创约3500–4500词，综述约5000，简报≤1500且摘要<100；来信须编辑预批准且仅本刊文章。",
+        "en": "Original ~3500–4500 words; review ~5000; brief ≤1500, abstract <100; letters require editor approval on this journal’s articles."
+      },
+      "options": [
+        "original",
+        "review",
+        "brief",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief report"
+        },
+        "letter": {
+          "zh": "获预批准来信",
+          "en": "Pre-approved letter"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "公开试验注册号。",
+        "en": "Public clinical trial registry identifier."
+      },
+      "default": ""
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "题名页通讯作者电话。",
+        "en": "Telephone of corresponding author."
+      }
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "题名页通讯作者传真。",
+        "en": "Fax of corresponding author."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿正文须连续行号。",
+        "en": "Continuous line numbering required for submissions."
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "reporting-checklist",
+    "contact-details",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind",
+    "abbreviations",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "corresponding_phone",
+      "corresponding_fax"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent-participate",
+      "animal-studies",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "sponsor-role",
+      "author-contributions",
+      "ai-methods",
+      "acknowledgements",
+      "reporting-checklist",
+      "contact-details",
+      "cover-letter",
+      "code-availability",
+      "reviewer-suggestions"
+    ]
+  }
+}

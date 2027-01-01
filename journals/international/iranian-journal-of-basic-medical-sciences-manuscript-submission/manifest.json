@@ -1,0 +1,191 @@
+{
+  "id": "iranian-journal-of-basic-medical-sciences-manuscript-submission",
+  "name": {
+    "en": "Iranian Journal of Basic Medical Sciences — Research",
+    "zh": "《Iranian Journal of Basic Medical Sciences》原创研究投稿"
+  },
+  "description": {
+    "en": "Original research submission to the Iranian Journal of Basic Medical Sciences, with structured abstract and separate graphical abstract.",
+    "zh": "适用于《Iranian Journal of Basic Medical Sciences》原创研究投稿，结构式摘要及独立图文摘要。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/iranian-journal-of-basic-medical-sciences-manuscript-submission/citation.csl",
+  "reference": {
+    "label": "IJBMS Guide for Authors",
+    "url": "https://ijbms.mums.ac.ir/journal/authors.note"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "figures",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplemental information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "en": "Figure files proof",
+          "zh": "图件核对稿"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      },
+      "description": {
+        "en": "Main includes tables; original figures and mandatory graphical abstract are separate. Abstract ≤250 words; 5–8 MeSH keywords.",
+        "zh": "主稿含表格；原图及必交图文摘要另交。摘要≤250词，5–8个MeSH词。"
+      },
+      "setup": true
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only when there are no competing interests; a written statement takes precedence.",
+        "zh": "确认无利益冲突时选择，填写声明优先。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "Running title, fewer than 50 characters including spaces.",
+        "zh": "页眉短题，含空格少于50字符。"
+      }
+    },
+    "contact_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "contact_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "通讯作者传真号码。"
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Corresponding author full postal address.",
+        "zh": "通讯作者完整邮寄地址。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "tables",
+    "figures",
+    "author-note",
+    "contact-details",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "supplementary-note",
+    "supplementary-information",
+    "supporting-information",
+    "supplementary",
+    "cover-letter",
+    "abbreviations",
+    "graphical-abstract",
+    "author-degrees",
+    "author-contributions-blind"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateFields": [
+      "contact_phone",
+      "contact_fax",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "ai-declaration",
+      "ethics-approval",
+      "consent",
+      "data-availability",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "acknowledgements",
+      "cover-letter",
+      "trial-registration",
+      "author-degrees"
+    ]
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "id": "esic-market-submission",
+  "name": {
+    "en": "ESIC Market manuscript",
+    "zh": "《ESIC 市场》投稿稿"
+  },
+  "description": {
+    "en": "British-English research submissions for ESIC Market, with five-part abstracts, JEL codes and separate author statements.",
+    "zh": "适用于《ESIC 市场》英式英语研究稿件，含五段结构摘要、JEL 分类及独立作者声明。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ESIC Market — Author Guidelines and manuscript template",
+    "url": "https://revistasinvestigacion.esic.edu/esicmarket/index.php/esicm/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover",
+        "credit",
+        "ai-form",
+        "metadata-es"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        },
+        "credit": {
+          "en": "CRediT author statement",
+          "zh": "作者贡献声明"
+        },
+        "ai-form": {
+          "en": "AI declaration contents",
+          "zh": "AI 声明内容"
+        },
+        "metadata-es": {
+          "en": "Spanish submission metadata",
+          "zh": "西班牙语元数据"
+        }
+      },
+      "description": {
+        "en": "Choose export; enable anonymity for review. Attach signed CRediT and official AI declaration separately.",
+        "zh": "选择导出文件；审稿时开启匿名。签署的作者贡献声明和官方AI声明另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Total contribution word count, including all components; maximum 8,000.",
+        "zh": "包括全部内容的总词数，最多8000词。"
+      },
+      "default": ""
+    },
+    "manuscript_format": {
+      "type": "string",
+      "setup": true,
+      "default": "word",
+      "options": [
+        "word",
+        "checklist"
+      ],
+      "optionLabels": {
+        "word": {
+          "en": "Official Word template, 11 pt / 1.15",
+          "zh": "官方Word 11磅、1.15倍"
+        },
+        "checklist": {
+          "en": "Submission checklist, 12 pt / single",
+          "zh": "投稿清单12磅、单倍"
+        }
+      },
+      "label": {
+        "en": "Manuscript format",
+        "zh": "稿件格式"
+      },
+      "description": {
+        "en": "Official Word manuscript uses 11 pt / 1.15; the submission checklist separately specifies 12 pt / single spacing.",
+        "zh": "官方Word使用11磅、1.15倍；投稿清单另要求12磅单倍。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "The official Word template has continuous line numbering.",
+        "zh": "官方Word模板带连续行号。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "JEL codes",
+        "zh": "JEL 分类号"
+      },
+      "description": {
+        "en": "Required; up to three codes separated by semicolons, e.g. M31; G14.",
+        "zh": "必填，最多3个分类号，分号分隔，如 M31; G14。"
+      }
+    },
+    "title_es": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西班牙语题名"
+      },
+      "description": {
+        "en": "Spanish title for submission-system metadata only.",
+        "zh": "只用于投稿系统的西班牙语元数据。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西班牙语关键词"
+      },
+      "description": {
+        "en": "Up to five Spanish keywords separated by semicolons, for submission metadata.",
+        "zh": "最多5个西班牙语关键词，分号分隔，用于投稿元数据。"
+      }
+    },
+    "ai_use": {
+      "type": "string",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "optionLabels": {
+        "A": {
+          "en": "A — No AI use",
+          "zh": "A 无AI使用"
+        },
+        "B": {
+          "en": "B — Limited AI use",
+          "zh": "B 有限AI使用"
+        },
+        "C": {
+          "en": "C — Substantive AI use",
+          "zh": "C 实质AI使用"
+        }
+      },
+      "label": {
+        "en": "AI usage level",
+        "zh": "AI 使用级别"
+      },
+      "description": {
+        "en": "Select the level that applies, as in the journal’s required signed AI declaration. No selection is assumed.",
+        "zh": "按期刊要求签署的AI声明选择实际级别；不默认选择。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methodology",
+    "abstract-results",
+    "abstract-limitations",
+    "abstract-practical-implications",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "preregistration",
+    "preregistration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "social-media",
+    "present-address",
+    "abstract-es",
+    "ai-tool-details",
+    "ai-author-confirmation"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "preregistration",
+      "author-contributions",
+      "social-media",
+      "present-address",
+      "ai-tool-details",
+      "ai-author-confirmation"
+    ],
+    "privateFields": [
+      "ai_use"
+    ]
+  },
+  "requires": "0.19.0"
+}

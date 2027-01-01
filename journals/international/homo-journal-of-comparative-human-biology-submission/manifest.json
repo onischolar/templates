@@ -1,0 +1,96 @@
+{
+  "id": "homo-journal-of-comparative-human-biology-submission",
+  "name": {
+    "en": "HOMO – Journal of Comparative Human Biology",
+    "zh": "《HOMO：比较人类生物学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research and review submissions to HOMO, with separate figures, end-of-manuscript tables and a named title page.",
+    "zh": "适用于《HOMO：比较人类生物学杂志》原创研究及综述投稿稿，图另交、表置文末。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/homo-journal-of-comparative-human-biology-submission/citation.csl",
+  "reference": {
+    "url": "https://www.schweizerbart.de/journals/homo/instructions",
+    "label": "HOMO instructions to authors and linked official PDF"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片另件"
+        }
+      },
+      "description": {
+        "en": "Main: tables and figure captions at end; figures separate. Human/animal studies require ethics approval (and human consent) in Methods.",
+        "zh": "主稿文末表和图题，图片另交；人体/动物研究在方法节写伦理审批，人体研究另列同意。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Keep on for submission; turn off only when checking accessibility of long tables.",
+        "zh": "投稿开启；关闭仅用于长表无障碍核对。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author address",
+        "zh": "通信作者地址"
+      },
+      "description": {
+        "en": "Full mailing address for the corresponding author.",
+        "zh": "通信作者完整通信地址。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "bibliography",
+    "figure-legends",
+    "table-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.19.0"
+}

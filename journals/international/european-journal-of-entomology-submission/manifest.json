@@ -1,0 +1,160 @@
+{
+  "id": "european-journal-of-entomology-submission",
+  "name": {
+    "en": "European Journal of Entomology",
+    "zh": "《欧洲昆虫学杂志》"
+  },
+  "description": {
+    "en": "Research, mini-review and review manuscripts for European Journal of Entomology, with separate artwork and graphical abstract.",
+    "zh": "适用于《欧洲昆虫学杂志》研究、短综述及综述稿，图件与图文摘要独立导出。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-entomology-submission/citation.csl",
+  "reference": {
+    "label": "European Journal of Entomology Preparation of Manuscripts",
+    "url": "https://www.eje.cz/artkey/inf-990000-2600_Manuscript.php"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "title",
+        "graphical"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格另件"
+        },
+        "supplement": {
+          "en": "Supplementary online material",
+          "zh": "在线补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      },
+      "description": {
+        "en": "Main preview with endnotes, tables and figure legends. Supply editable text via OJS and separate original figures and graphical abstract.",
+        "zh": "主稿核对PDF尾注、文末表格及图题；在OJS另交可编辑正文、独立原图与图文摘要。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbering",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Review manuscripts require line numbers; continuous numbering used by default.",
+        "zh": "审稿稿件要求行号，默认连续编号。"
+      }
+    },
+    "author_display_names": {
+      "type": "string",
+      "label": {
+        "en": "Displayed author names",
+        "zh": "作者显示姓名"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional full names with capitalized surnames, one author per line, e.g. Jan NOVÁK.",
+        "zh": "选填，每行一位作者全名并将姓氏大写，如Jan NOVÁK。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "ethics",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "author-contributions",
+    "bibliography",
+    "endnotes",
+    "figure-legends",
+    "table-legends",
+    "graphical-abstract",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter",
+    "author-note",
+    "contact-details",
+    "notes",
+    "source-note",
+    "source-note-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "author-contributions-blind",
+    "suggested-reviewers",
+    "opposed-reviewers",
+    "response-to-reviewers",
+    "index"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "cover-letter",
+      "suggested-reviewers",
+      "author-note",
+      "contact-details",
+      "ai-declaration",
+      "source-note",
+      "opposed-reviewers",
+      "response-to-reviewers",
+      "funding"
+    ],
+    "privateFields": [
+      "author_display_names"
+    ]
+  },
+  "requires": "0.19.0"
+}

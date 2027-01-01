@@ -1,0 +1,357 @@
+{
+  "id": "indian-journal-of-anaesthesia-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Indian Journal of Anaesthesia Submission",
+    "zh": "《印度麻醉学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Submission manuscripts for Indian Journal of Anaesthesia: original articles, reviews, clinical communications, case reports and letters.",
+    "zh": "适用于《印度麻醉学杂志》的原创研究、综述、临床短报、病例和来信等投稿稿。"
+  },
+  "reference": {
+    "label": "Indian Journal of Anaesthesia Instructions for Authors",
+    "url": "https://www.ovid.com/jnls/ijaweb/pages/instructions-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/indian-journal-of-anaesthesia-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-credentials",
+    "author-note",
+    "abstract",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "funding-blind",
+    "conflict-of-interest-blind",
+    "author-approval",
+    "guarantor",
+    "prior-publication",
+    "abstract-background",
+    "abstract-objectives",
+    "meeting-presentation",
+    "intro-discussion-word-count",
+    "supplementary-references",
+    "review-expertise",
+    "reviewer-suggestions",
+    "permissions",
+    "consent-to-publish",
+    "consent-to-publish-blind",
+    "author-contributions-blind",
+    "summary"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "text_word_count",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-credentials",
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "author-approval",
+      "guarantor",
+      "prior-publication",
+      "trial-registration",
+      "meeting-presentation",
+      "intro-discussion-word-count",
+      "review-expertise",
+      "reviewer-suggestions",
+      "permissions",
+      "consent-to-publish"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "首件（投稿信及题页）",
+          "en": "First file (cover and title page)"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "en": "Main file 1.5 line spacing, figure legends double-spaced; original graphics separate. Title and full review exports.",
+        "zh": "主稿1.5倍行距，图题双倍；原图另交，可导出题页或完整核对稿。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "zh": "短题名不超过50个字符。",
+        "en": "Running title of no more than 50 characters."
+      }
+    },
+    "text_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Main text count excluding abstract and references; original article maximum 2500.",
+        "zh": "正文词数，不含摘要和参考文献；原创最多2500词。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表格数量"
+      },
+      "description": {
+        "en": "Enter the number of tables.",
+        "zh": "填写表格数量。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图片数量"
+      },
+      "description": {
+        "en": "Enter the number of figures.",
+        "zh": "填写图片数量。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "setup": false
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "en": "Original structured ≤250, systematic structured ≤300, narrative/case ≤150; brief/letter no abstract.",
+        "zh": "原创结构摘要≤250、系统综述≤300、叙述综述/病例≤150，短报及来信无摘要。"
+      }
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件页数",
+        "en": "Manuscript page count"
+      },
+      "description": {
+        "zh": "填写文稿总页数。",
+        "en": "Enter total manuscript pages."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "systematic",
+        "review",
+        "special",
+        "short",
+        "case",
+        "letter",
+        "comment",
+        "response"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原创研究"
+        },
+        "systematic": {
+          "en": "Systematic Review / Meta-analysis",
+          "zh": "系统综述/荟萃分析"
+        },
+        "review": {
+          "en": "Narrative Review",
+          "zh": "叙述综述"
+        },
+        "special": {
+          "en": "Special Article",
+          "zh": "专题稿"
+        },
+        "short": {
+          "en": "Clinical / Brief Communication",
+          "zh": "临床短报"
+        },
+        "case": {
+          "en": "Case Report / Series",
+          "zh": "病例报告/系列"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        },
+        "comment": {
+          "en": "Comment on Published Article",
+          "zh": "评论已刊文章"
+        },
+        "response": {
+          "en": "Response to Comment",
+          "zh": "回复评论"
+        }
+      },
+      "description": {
+        "en": "Original ≤2500; review ≤2800; systematic ≤4000; clinical/case ≤1200; letter ≤650; comments/responses ≤250 words.",
+        "zh": "原创≤2500、叙述综述≤2800、系统综述≤4000、短报/病例≤1200、来信≤650、评/复≤250词。"
+      },
+      "setup": true
+    }
+  }
+}

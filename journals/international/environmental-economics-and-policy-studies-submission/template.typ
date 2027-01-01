@@ -161,15 +161,16 @@
   let declarations()={
     if named and accepted{sect("Acknowledgments","acknowledgements");sect("Funding","funding")}
     let key=if named{"conflicts"}else{"conflicts-blind"}
+    if available("body") or available(key) or available(if named{"ethics"}else{"ethics-blind"}) or (named and g("conflict_status")=="none") or (accepted and g("experiments",d:false)){heading(numbering:none)[Compliance with Ethical Standards]}
     if available("body") or available(key) or (named and g("conflict_status")=="none"){
-      heading(numbering:none)[Conflict of interest]
+      heading(level:2,numbering:none)[Conflict of interest]
       if available(key){s(key)}
       else if named and g("conflict_status")=="none"{[The authors declare that they have no conflict of interest.]}
       parbreak()
     }
     let ethics-key=if named{"ethics"}else{"ethics-blind"}
     if available(ethics-key) or (accepted and g("experiments",d:false)){
-      heading(numbering:none)[Ethical standards]
+      heading(level:2,numbering:none)[Ethical standards]
       s(ethics-key)
       parbreak()
     }

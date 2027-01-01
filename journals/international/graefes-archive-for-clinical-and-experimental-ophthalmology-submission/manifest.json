@@ -1,0 +1,274 @@
+{
+  "id": "graefes-archive-for-clinical-and-experimental-ophthalmology-submission",
+  "name": {
+    "zh": "《Graefe 临床与实验眼科学档案》投稿稿",
+    "en": "Graefe's Archive for Clinical and Experimental Ophthalmology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Graefe’s Archive for Clinical and Experimental Ophthalmology 原著、综述、简综述、通信及短报。",
+    "en": "For Graefe's Archive for Clinical and Experimental Ophthalmology research, reviews, mini reviews, Matters Arising, brief reports and editorials."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/graefes-archive-for-clinical-and-experimental-ophthalmology-submission/citation.csl",
+  "reference": {
+    "label": "Graefe's Archive Submission Guidelines",
+    "url": "https://link.springer.com/journal/417/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main manuscript includes figures; tables submitted separately. Title page includes required key messages.",
+        "zh": "主稿嵌图，表格独立；题名页包含必填关键消息。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "mini-review",
+        "matters-arising",
+        "brief",
+        "editorial"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research paper",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "mini-review": {
+          "en": "Mini review",
+          "zh": "简综述"
+        },
+        "matters-arising": {
+          "en": "Matters Arising",
+          "zh": "学术通信"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "短报"
+        },
+        "editorial": {
+          "en": "Editorial (usually invited)",
+          "zh": "社论（通常约稿）"
+        }
+      },
+      "description": {
+        "en": "Research/mini review ≤4000 words; review ≤10000; letters/brief 500–600; editorial ≤1000. Research abstract ≤250; reviews ≤350.",
+        "zh": "原著及简综述≤4000词；综述≤10000；通信短报500–600；社论≤1000。"
+      }
+    },
+    "no_clinical_data": {
+      "type": "boolean",
+      "label": {
+        "en": "No clinical studies or patient data",
+        "zh": "无临床研究或患者数据"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if the manuscript does not contain clinical studies or patient data.",
+        "zh": "稿件不含临床研究或患者数据时选择。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if authors declare no conflict of interest.",
+        "zh": "作者声明无利益冲突时选择。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通信传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "通信传真。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通信电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone.",
+        "zh": "通信电话。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Corresponding author postal address.",
+        "zh": "通信地址。"
+      }
+    },
+    "research_section": {
+      "type": "string",
+      "label": {
+        "en": "Research section",
+        "zh": "研究方向"
+      },
+      "description": {
+        "en": "Select the research subject section, e.g. Retina, Glaucoma, Cornea.",
+        "zh": "填写研究方向，例如视网膜、青光眼、角膜。"
+      }
+    }
+  },
+  "slotOrder": [
+    "key-messages",
+    "key-messages-known",
+    "key-messages-new",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-study-design",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "animal-care",
+    "patient-disclosure",
+    "patient-disclosure-blind",
+    "data-availability",
+    "materials-availability",
+    "code-availability",
+    "conflicts",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "author-note",
+    "contact-details",
+    "source-note",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "supplement-legends",
+    "cover-letter",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "preprint",
+    "prior-presentation",
+    "ai-declaration",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "animal-care-blind",
+    "data-availability-blind",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "author-contributions-blind",
+    "ai-declaration-blind",
+    "source-note-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "contact-details",
+      "preprint",
+      "prior-presentation",
+      "cover-letter",
+      "trial-registration",
+      "patient-disclosure",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "animal-care",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "conflicts",
+      "funding",
+      "author-contributions",
+      "ai-declaration",
+      "source-note"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  }
+}

@@ -4,7 +4,7 @@
   let has(x)=x not in (none,"",[],[ ],())
   let m(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
-  let mode=m("document_part",d:"complete")
+  let mode=m("document_part",d:"main")
   let kind=m("article_type",d:"research")
   let named=not meta.is_blind
   let people=if named{meta.authors}else{()}

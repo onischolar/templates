@@ -183,15 +183,17 @@
     let body=oni-run-in-headings(s("body"),levels:(3,4,5))
     show footnote:f=>context{pdf.artifact([#metadata(f.location())<export-hidden-note>]);[(#f.body)]}
     let nodes=if has(body){body.at("children",default:(body,))}else{()}
-    let is-method(e)=e.func()==heading and e.at("depth",default:0)==1 and e.body in ([Methods],[Materials and Methods],[Methodology])
+    let is-method(e)=e.func()==heading and e.at("depth",default:0)==1 and e.body in ([Method],[Methods],[Materials and Methods],[Methodology])
     set heading(numbering:none)
-    let done=false
-    for e in nodes{
-      if is-method(e) and not done{sec("theory",[Theory])}
+    let mi=nodes.position(is-method)
+    let stop=if mi==none{none}else{range(mi+1,nodes.len()).find(i=>nodes.at(i).func()==heading and nodes.at(i).at("depth",default:1)<=1)}
+    let end=if stop==none{nodes.len()}else{stop}
+    for (j,e) in nodes.enumerate(){
+      if j==mi{sec("theory",[Theory])}
       e
-      if is-method(e) and not done{extras();done=true}
+      if mi!=none and j==end - 1{extras()}
     }
-    if not done{sec("theory",[Theory]);extras()}
+    if mi==none{sec("theory",[Theory]);extras()}
   }
   if part=="title-page"{title-page();return}
   if part=="cover-letter"{title-line();block([Article type: #g("article_type",d:"original")]);if not meta.is_blind{sec("cover-letter",[Cover letter])};return}

@@ -85,7 +85,10 @@
         "zh": "文章类型",
         "en": "Article type"
       },
-      "description": "Manuscript category, e.g. Research article.",
+      "description": {
+        "zh": "文章类型，如 Paper。ERH/ERIS 原创论文通常≤10000词，ERE 原创论文不限。",
+        "en": "Manuscript category, e.g. Paper. ERH/ERIS research papers generally ≤10,000 words; ERE papers have no word limit."
+      },
       "default": ""
     },
     "running_head": {
@@ -150,11 +153,46 @@
       },
       "description": "Revision date.",
       "default": ""
+    },
+    "journal_profile": {
+      "type": "string",
+      "default": "standard",
+      "label": {
+        "en": "Journal profile",
+        "zh": "期刊格式"
+      },
+      "options": [
+        "standard",
+        "jbr"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "Standard IOP journal",
+          "zh": "IOP 通用"
+        },
+        "jbr": {
+          "en": "Journal of Breath Research",
+          "zh": "Journal of Breath Research"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "JBR: Papers normally ≤12000 words, abstract ≤300; includes safety procedures and cover-letter conflict disclosure.",
+        "zh": "JBR原创稿通常≤12000词、摘要≤300词；包括采样安全程序及投稿信利益声明。"
+      }
     }
   },
   "slotOrder": [
     "abstract",
+    "trial-registration",
+    "trial-registration-blind",
     "body",
+    "safety-procedures",
+    "safety-procedures-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-research",
+    "ai-research-blind",
     "acknowledgements",
     "funding",
     "author-contributions",
@@ -188,7 +226,11 @@
       "competing-interests",
       "cover-letter",
       "justification-statement",
-      "ai-declaration"
+      "ai-declaration",
+      "trial-registration",
+      "ethics",
+      "ai-research",
+      "safety-procedures"
     ]
   }
 }

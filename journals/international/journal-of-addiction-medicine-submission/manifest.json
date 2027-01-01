@@ -1,0 +1,346 @@
+{
+  "id": "journal-of-addiction-medicine-submission",
+  "name": {
+    "en": "Journal of Addiction Medicine",
+    "zh": "《成瘾医学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews, brief reports, cases and commentary for Journal of Addiction Medicine.",
+    "zh": "适用于《成瘾医学杂志》的研究、综述、简报、病例与评论投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Journal of Addiction Medicine Instructions for Authors",
+    "url": "https://edmgr.ovid.com/jam/accounts/ifauth.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figure-proof",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "figure-proof": {
+          "en": "Collected figures",
+          "zh": "集中图件"
+        },
+        "tables": {
+          "en": "Collected tables",
+          "zh": "集中表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "captions": {
+          "en": "Figure caption list",
+          "zh": "图题列表"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Continuous page and line numbers from title; figure legends after references; tables and original graphics supplied separately.",
+        "zh": "主稿从题页连续页号行号，文献后图题；表及图原件分交。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "systematic",
+        "brief",
+        "review",
+        "cpg",
+        "case",
+        "comment",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Research (3500 words/40 refs/5 items)",
+          "zh": "原创研究（3500词/40文献/5图表）"
+        },
+        "systematic": {
+          "en": "Systematic/Scoping Review (3500/100/5)",
+          "zh": "系统/范围综述（3500/100/5）"
+        },
+        "brief": {
+          "en": "Brief Report (1200/15/2)",
+          "zh": "简报（1200/15/2）"
+        },
+        "review": {
+          "en": "Narrative Review (3500/100/3)",
+          "zh": "叙述综述（3500/100/3）"
+        },
+        "cpg": {
+          "en": "Clinical Practice Guideline (3500/100/3)",
+          "zh": "临床指南（3500/100/3）"
+        },
+        "case": {
+          "en": "Case Report (1500/20/1 table+1 fig)",
+          "zh": "病例报告（1500/20/1表1图）"
+        },
+        "comment": {
+          "en": "Commentary (1500/15; no art)",
+          "zh": "评论（1500/15；无图表）"
+        },
+        "letter": {
+          "en": "Letter (500/10/1 item)",
+          "zh": "来信（500/10/1图表）"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤250 words. Research/systematic/brief structured; 3–5 keywords. Case report 1–3 cases; ≥4 cases use research.",
+        "zh": "摘要≤250词；研究、系统综述、简报结构摘要；3–5关键词；病例1–3例，≥4例按研究。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full postal address with postal code and country.",
+        "zh": "通讯作者完整地址、邮编和国家。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone, including country code.",
+        "zh": "通讯作者电话含国际区号。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registry, URL and number",
+        "zh": "试验登记平台、网址及编号"
+      },
+      "description": {
+        "en": "Trial registry name, URL, and registration number; placed at the end of the abstract.",
+        "zh": "试验登记平台名称、网址及注册号，排在摘要末尾。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Main body of text, excluding abstract, references, tables, figures and figure legends.",
+        "zh": "正文词数，不含摘要、文献、图表及图题。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors declare no potential conflicts.",
+        "zh": "仅在该声明确实成立时选中。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": {
+        "en": "Number of words in the abstract.",
+        "zh": "摘要总词数。"
+      }
+    },
+    "reference_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Number of references",
+        "zh": "文献数"
+      },
+      "description": {
+        "en": "Total number of references in the manuscript.",
+        "zh": "稿件文献总数。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Highest academic degrees",
+        "zh": "最高学位"
+      },
+      "description": {
+        "en": "Separate degrees in author order with semicolons, e.g. MD; PhD.",
+        "zh": "按作者顺序用分号隔开，如MD; PhD。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Fax",
+        "zh": "通讯传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "通讯作者传真号。"
+      }
+    },
+    "preprint_server": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Preprint server",
+        "zh": "预印本平台"
+      },
+      "description": {
+        "en": "Server where an article has previously been posted, if applicable.",
+        "zh": "如有，填写发表预印本的平台。"
+      }
+    },
+    "preprint_doi": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Preprint DOI",
+        "zh": "预印本DOI"
+      },
+      "description": {
+        "en": "Persistent DOI of the preprint, if applicable.",
+        "zh": "如有，填写预印本DOI。"
+      }
+    },
+    "preprint_url": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Preprint URL",
+        "zh": "预印本网址"
+      },
+      "description": {
+        "en": "URL of the posted preprint, if applicable.",
+        "zh": "如有，填写预印本网址。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbering",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required for the submission manuscript, beginning on the title page; can disable only for a reading copy.",
+        "zh": "投稿主稿须从题页连续编号；仅阅读副本可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "clinical-relevance",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "author-contributions",
+    "contact-details",
+    "author-note",
+    "source-note",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "ai-declaration-blind",
+    "source-note-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "source-note",
+      "cover-letter"
+    ]
+  }
+}

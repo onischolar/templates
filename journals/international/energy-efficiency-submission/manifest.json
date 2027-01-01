@@ -1,0 +1,178 @@
+{
+  "id": "energy-efficiency-submission",
+  "name": {
+    "en": "Energy Efficiency",
+    "zh": "能源效率期刊投稿稿"
+  },
+  "description": {
+    "en": "Research, short communications, letters, reviews and perspectives for Energy Efficiency, with separate author remarks.",
+    "zh": "适用于 Energy Efficiency 的研究论文、短通讯、读者来信、综述和观点稿，可单独导出作者备注。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Energy Efficiency — Submission guidelines",
+    "url": "https://link.springer.com/journal/12053/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "abstract",
+        "supplement",
+        "statements",
+        "remarks"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "abstract": {
+          "en": "Separate abstract",
+          "zh": "独立摘要"
+        },
+        "statements": {
+          "en": "Declarations",
+          "zh": "声明"
+        },
+        "remarks": {
+          "en": "Author remarks for submission",
+          "zh": "投稿作者备注"
+        }
+      },
+      "description": {
+        "en": "Double-blind; 10pt text, 150–250-word abstract, 4–6 keywords. Title page requires corresponding telephone and conflict of interest.",
+        "zh": "双盲；10磅字、摘要150–250词、关键词4–6个；题页须通信电话和利益冲突声明。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "short",
+        "letter",
+        "review",
+        "perspective"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原始研究"
+        },
+        "short": {
+          "en": "Short communication",
+          "zh": "短通讯"
+        },
+        "letter": {
+          "en": "Letter to the editor",
+          "zh": "读者来信"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点稿"
+        }
+      },
+      "description": {
+        "en": "Research ~12k words; short ≤4k plus urgency remarks; letters ≤2,250; reviews ≤22,500; perspectives ~3k and 1–3 figures/tables.",
+        "zh": "研究约12k词；短通讯≤4k及重要性备注；来信≤2250；综述≤22500；观点约3k及1–3图表。"
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding author telephone",
+        "zh": "通信作者电话"
+      },
+      "description": {
+        "en": "Telephone number with international country code, e.g. +44 20 1234 5678.",
+        "zh": "含国际区号的通信作者电话，例如+44 20 1234 5678。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "funding-blind",
+    "conflicts-blind",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "submission-remarks"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "submission-remarks"
+    ],
+    "privateFields": [
+      "corresponding_phone"
+    ]
+  },
+  "requires": "0.19.0"
+}

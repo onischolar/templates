@@ -94,10 +94,11 @@
     section(safe("consent"),[Informed consent])
     section(safe("consent-publication"),[Consent for publication])
     section(safe("data-availability"),[Data availability])
-    section(safe("ai-declaration"),[Declaration of AI use])
+    if has(s(safe("ai-declaration"))){section(safe("ai-declaration"),[Declaration of Generative AI Use])}else if has(s("body")) or g("no_generative_ai",d:false){heading(numbering:none)[Declaration of Generative AI Use];if g("no_generative_ai",d:false){[The authors declare that no Generative AI was used in the preparation of this manuscript.];parbreak()}}
     let a=if named{s("acknowledgements")}else{none}
     let f=if named{s("funding")}else{s("funding-blind")}
-    if has(a) or has(f){heading(numbering:none)[Acknowledgments];if has(a){a;parbreak()};if has(f){f;parbreak()}}
+    if has(a){heading(numbering:none)[Acknowledgments];a;parbreak()}
+    if has(f){heading(numbering:none)[Funding];f;parbreak()}
     if has(s(safe("conflicts"))){section(safe("conflicts"),[Conflict of Interest])}else if g("no_competing_interests",d:false){[Conflict of Interest: none declared];parbreak()}
   }
   let abstract()={

@@ -1,0 +1,210 @@
+{
+  "id": "geburtshilfe-und-frauenheilkunde-submission",
+  "name": {
+    "zh": "《产科学与妇科学》原著及综述投稿稿",
+    "en": "Geburtshilfe und Frauenheilkunde Original and Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Geburtshilfe und Frauenheilkunde（GebFra Science）德语或英语原著、综述及系统综述投稿。",
+    "en": "For German or English original research, reviews and systematic reviews submitted to GebFra Science."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/geburtshilfe-und-frauenheilkunde-submission/citation.csl",
+  "reference": {
+    "label": "GebFra Science Instructions for Authors (Original Articles and Reviews)",
+    "url": "https://connect.thieme.com/en/journals/geburtshilfe-und-frauenheilkunde/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图题"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "zh": "主稿在文献后排图题和表格；原图另交，完整稿保留图件和补充材料。",
+        "en": "Figure legends and tables follow references; artwork is submitted separately. Complete copy retains artwork and supplementary material."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "systematic-review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Literature review"
+        },
+        "systematic-review": {
+          "zh": "系统综述",
+          "en": "Systematic review / meta-analysis"
+        }
+      },
+      "description": {
+        "zh": "摘要不超过250词，关键词3–5个；原著结构式，综述连贯一段。图表合计最多6个。",
+        "en": "Abstract ≤250 words; 3–5 keywords. Original articles use a structured abstract; reviews a single paragraph. Up to six figures and tables."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Corresponding author postal address.",
+        "zh": "通信地址。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通信电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone.",
+        "zh": "通信电话。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通信传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "通信传真。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees and designations",
+        "zh": "学位及职称"
+      },
+      "default": "",
+      "description": {
+        "en": "Highest degrees and designations in author order.",
+        "zh": "学位及职称。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "animal-care",
+    "animal-care-blind",
+    "conflicts",
+    "conflicts-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "contact-details",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "animal-care",
+      "conflicts",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ai-declaration",
+      "data-availability",
+      "contact-details",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "author_degrees"
+    ]
+  }
+}

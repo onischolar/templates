@@ -1,0 +1,183 @@
+{
+  "id": "journal-of-acupuncture-and-tuina-science-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《针灸推拿医学》（英文）投稿稿",
+    "en": "Journal of Acupuncture and Tuina Science Submission"
+  },
+  "description": {
+    "zh": "适用于《针灸推拿医学》（英文）研究和综述等论文投稿。",
+    "en": "Submission manuscripts for Journal of Acupuncture and Tuina Science."
+  },
+  "reference": {
+    "title": "Journal of Acupuncture and Tuina Science Instructions for Authors",
+    "url": "https://link.springer.com/journal/11726/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-acupuncture-and-tuina-science-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿中保留图表；题名页及利益冲突声明可分别导出。",
+        "en": "Main contains the figures and tables; title page and conflict notification can be exported separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "cover-letter",
+        "disclosure"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "disclosure": {
+          "zh": "利益冲突",
+          "en": "Conflicts of interest"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "摘要不超过400词，关键词5–8个，参考文献通常超过20条。",
+        "en": "Abstract up to 400 words, 5–8 keywords, and more than 20 references."
+      },
+      "options": [
+        "original",
+        "review",
+        "systematic",
+        "meta",
+        "trial",
+        "experience"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic Review"
+        },
+        "meta": {
+          "zh": "荟萃分析",
+          "en": "Meta-analysis"
+        },
+        "trial": {
+          "zh": "随机对照试验",
+          "en": "Randomized Controlled Trial"
+        },
+        "experience": {
+          "zh": "名医经验",
+          "en": "Famous Doctor’s Experience"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通讯作者姓名、邮寄地址、电话、传真、电子邮箱。",
+        "en": "Corresponding author name, postal address, telephone, fax and email."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "cover-letter",
+    "author-biography",
+    "grant-details"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent-participate",
+      "consent-publication",
+      "competing-interests",
+      "author-contributions",
+      "funding",
+      "data-availability",
+      "animal-studies",
+      "acknowledgements",
+      "contact-details",
+      "cover-letter",
+      "author-biography",
+      "grant-details"
+    ]
+  }
+}
