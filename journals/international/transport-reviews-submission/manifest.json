@@ -1,0 +1,168 @@
+{
+  "id": "transport-reviews-submission",
+  "name": {
+    "en": "Transport Reviews manuscript",
+    "zh": "《交通评论》投稿稿"
+  },
+  "description": {
+    "en": "Ordinary transport literature, systematic and scoping review manuscripts for initial submission.",
+    "zh": "适用于《交通评论》交通文献综述、系统综述及范围综述的普通初次投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Transport Reviews — Journal information",
+    "url": "https://www.tandfonline.com/journals/TTRV"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        }
+      },
+      "description": {
+        "en": "Export title page, main or complete manuscript, separate artwork, captions or supplement. Main manuscript has inline artwork.",
+        "zh": "导出题名页、主稿、完整稿、独立图表图题及补材。主稿图表文中排。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Enter the manuscript word count, excluding references. The 2021 editorial advises 8,000 words, 6 figures/tables and 100 references.",
+        "zh": "填写正文词数，不含文献。2021 年编辑建议 8000 词、6 张图表、100 条参考文献。"
+      },
+      "default": ""
+    },
+    "review_layout": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript layout",
+        "zh": "稿件排版"
+      },
+      "setup": true,
+      "default": "letter-1.5",
+      "options": [
+        "letter-1.5",
+        "a4-wide"
+      ],
+      "optionLabels": {
+        "letter-1.5": {
+          "en": "Letter, 1.5 line spacing",
+          "zh": "Letter，1.5 倍行距"
+        },
+        "a4-wide": {
+          "en": "A4, wider line spacing",
+          "zh": "A4，宽行距"
+        }
+      },
+      "description": {
+        "en": "Both layouts are used by accepted manuscripts; choose the layout appropriate to your submission.",
+        "zh": "两种排版均见已接受稿，请按投稿需要选择。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "preregistration",
+    "preregistration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "social-media",
+    "present-address"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "preregistration",
+      "author-contributions",
+      "social-media",
+      "present-address"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

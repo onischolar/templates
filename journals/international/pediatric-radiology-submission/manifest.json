@@ -1,0 +1,201 @@
+{
+  "id": "pediatric-radiology-submission",
+  "name": {
+    "en": "Pediatric Radiology",
+    "zh": "《儿科放射学》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews, methods, case reports and correspondence for Pediatric Radiology.",
+    "zh": "适用于《儿科放射学》的研究、综述、方法、病例及通信稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pediatric-radiology-submission/citation.csl",
+  "reference": {
+    "label": "Pediatric Radiology submission guidelines",
+    "url": "https://link.springer.com/journal/247/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "graphical"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "graphical": {
+          "en": "Graphical abstract file",
+          "zh": "图文摘要"
+        }
+      },
+      "description": {
+        "en": "Separate author page and SI; graphical abstract uses the journal PowerPoint template and is submitted as a figure.",
+        "zh": "题页、补充材料分交；图文摘要按期刊PPT制作，以图件上传。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "pictorial",
+        "methodology",
+        "case",
+        "comment",
+        "arising"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research (4500 words)",
+          "zh": "研究（4500词）"
+        },
+        "review": {
+          "en": "Review (5000 words)",
+          "zh": "综述（5000词）"
+        },
+        "pictorial": {
+          "en": "Pictorial Essay (2250 words)",
+          "zh": "图解综述（2250词）"
+        },
+        "methodology": {
+          "en": "Methodology (1500 words, 8 refs)",
+          "zh": "方法（1500词，8篇文献）"
+        },
+        "case": {
+          "en": "Case report (1500 words, 8 refs)",
+          "zh": "病例（1500词，8篇文献）"
+        },
+        "comment": {
+          "en": "Comment (1500 words)",
+          "zh": "评论（1500词）"
+        },
+        "arising": {
+          "en": "Matters Arising (500 words, 5 refs)",
+          "zh": "学术回应（500词，5篇文献）"
+        }
+      },
+      "description": {
+        "en": "Research: five structured headings, 150–250 words. Methodology/case abstract <125 words; comment/arising no abstract.",
+        "zh": "研究摘要150–250词、五结构；方法/病例摘要少于125词；评论和回应无摘要。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Trial number and registration date; add “retrospectively registered” if applicable. Last line of abstract.",
+        "zh": "登记号和日期，回顾性登记注明；排于摘要末行。"
+      }
+    },
+    "ctdi": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "CT dose index (CTDI)",
+        "zh": "CT剂量指数（CTDI）"
+      },
+      "description": {
+        "en": "When CT is used, provide the single CTDI value or range for multiple exams; included in Materials and methods.",
+        "zh": "使用CT时填写单次CTDI值或多次检查范围，排入材料与方法。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "author-contributions",
+    "ai-declaration",
+    "contact-details",
+    "author-note",
+    "source-note",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "graphical-abstract",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "author-contributions-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication",
+      "materials-availability",
+      "code-availability"
+    ]
+  }
+}

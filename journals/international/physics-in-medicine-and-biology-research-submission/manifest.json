@@ -1,0 +1,188 @@
+{
+  "id": "physics-in-medicine-and-biology-research-submission",
+  "name": {
+    "en": "Physics in Medicine & Biology Research Paper",
+    "zh": "《医学与生物学物理》研究论文投稿"
+  },
+  "description": {
+    "en": "Research papers for Physics in Medicine & Biology with the required four-part structured abstract and article-title IOP Harvard references.",
+    "zh": "适用于《医学与生物学物理》研究论文，四部分结构摘要与含篇名的IOP Harvard引文。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "institute-of-physics-harvard",
+  "reference": {
+    "label": "Physics in Medicine & Biology Journal Requirements",
+    "url": "https://publishingsupport.iopscience.iop.org/journals/physics-in-medicine-biology/about-physics-medicine-biology/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "figures",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplemental information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "en": "Figure files proof",
+          "zh": "图件核对稿"
+        }
+      },
+      "description": {
+        "en": "Research ≤10,000 words excluding abstract, figure captions and references; ≤12 figures; 300-word four-part abstract.",
+        "zh": "研究正文≤10000词（不含摘要、图题、文献）、图≤12、四段摘要≤300词。"
+      },
+      "setup": true
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only when there are no competing interests; a written statement takes precedence.",
+        "zh": "确认无利益冲突时选择，填写声明优先。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the research received no external funding.",
+        "zh": "仅在研究无外部基金支持时选择。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "Optional manuscript information.",
+        "zh": "可选稿件信息。"
+      }
+    },
+    "contact_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Optional manuscript information.",
+        "zh": "可选稿件信息。"
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-approach",
+    "abstract-main-results",
+    "abstract-significance",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "tables",
+    "figures",
+    "author-note",
+    "contact-details",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "supplementary-note",
+    "supplementary-information",
+    "supporting-information",
+    "supplementary",
+    "cover-letter",
+    "consent-participate",
+    "consent-participate-blind",
+    "figure-legends",
+    "ai-writing",
+    "ai-writing-blind",
+    "funding-blind",
+    "author-contributions-blind"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateFields": [
+      "contact_phone"
+    ],
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "ai-declaration",
+      "ethics-approval",
+      "consent",
+      "data-availability",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "acknowledgements",
+      "cover-letter",
+      "trial-registration",
+      "consent-participate",
+      "ai-writing"
+    ]
+  }
+}

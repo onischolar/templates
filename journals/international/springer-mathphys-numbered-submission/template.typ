@@ -12,12 +12,18 @@
   } else { slots }
   show:oni-academic-defaults
   let named=not meta.is_blind
+  let im=meta.at("target_journal",default:"cmp")=="inventiones"
+  let archive=meta.at("target_journal",default:"cmp")=="archive"
+  let mode=meta.at("document_part",default:"main")
+  let venue=if archive{"Archive for Rational Mechanics and Analysis"}else if im{"Inventiones Mathematicae"}else{"Communications in Mathematical Physics"}
   let authors=if named{meta.authors}else{()}
   let s(key)=slots.at(key,default:none)
   let has(v)=v not in (none,"",[],[ ])
   let unit(a)=a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(has).dedup()
   let units=authors.map(unit).flatten().dedup()
-  let contacts=authors.filter(a=>a.at("corresponding",default:false))
+  let marked=authors.filter(a=>a.at("corresponding",default:false))
+  let fallback=authors.find(a=>has(a.at("email",default:"")))
+  let contacts=if marked.len()==0 and fallback!=none{(fallback,)}else{marked}
   set document(title:meta.title,author:authors.map(a=>a.name))
   let name-line()={
     if authors.len()>0{
@@ -27,10 +33,13 @@
       }).join(", "))
       for (i,u) in units.enumerate(){[#super(numbering("a",i+1)) #u];parbreak()}
       for a in contacts{if a.at("email",default:"")!=""{[#a.name: #link("mailto:"+a.email,a.email)];parbreak()}}
+      for a in authors{if has(a.at("orcid",default:"")){[#a.name, ORCID: #a.orcid];parbreak()}}
     }
   }
   let part(k,t)=if has(s(k)){heading(numbering:none,t);s(k)}
   set figure(gap:5pt)
+  show figure.where(kind:image):set figure(supplement:[Fig.])
+  set figure.caption(separator:[ ])
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
   show figure.caption:set align(left)
@@ -38,6 +47,31 @@
   show figure:set block(above:8pt,below:8pt)
   set table(align:left+top,inset:4pt)
   set math.equation(numbering:n=>numbering("(1.1)",calc.max(1,counter(heading).get().first(default:0)),n))
+  let body-table(body)=context{
+    let start=here()
+    counter("sciento-table-note").update(0)
+    {
+      show footnote:f=>{
+        counter("sciento-table-note").step()
+        context{let mark=numbering("a",counter("sciento-table-note").get().first());[#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<sciento-table-note>]}
+      }
+      body
+    }
+    context{
+      let ns=query(selector(<sciento-table-note>).after(start).before(here()))
+      for m in ns{block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])}
+      if ns.len()>0{counter(footnote).update(n=>n - ns.len())}
+    }
+  }
+  show footnote.entry:e=>context{if not query(<sciento-table-note>).any(m=>m.value.loc==e.note.location()){e}}
+  show: oni-figures.with(layout:p=>{
+    let captions={p.words;if p.number!=none{block(width:100%,sticky:p.above,[#strong(p.number) #p.title]);if p.translated!=none{block(p.translated)}}else{p.captions}}
+    if p.above{captions;v(5pt,weak:true)}
+    if p.kind==table{body-table(p.body)}else{p.body}
+    if not p.above{v(5pt,weak:true);captions}
+    if p.note!=none{block(p.note)}
+    p.footnotes
+  })
   let fig-size=9pt
   show figure.caption:set text(size:fig-size)
   show table:set text(size:fig-size)
@@ -53,28 +87,57 @@
   show heading:set block(above:14pt,below:7pt,sticky:true)
   show heading.where(level:2):set text(weight:"bold")
   show heading.where(level:3):set text(weight:"regular",style:"italic")
-  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)):set text(weight:"regular")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)):set heading(numbering:none)
+  show heading.where(level:4):h=>strong([#h.body. ])
+  show heading.where(level:5):h=>strong(emph([#h.body. ]))
   show heading.where(level:1):it=>{
     if it.numbering!=none {counter(math.equation).update(0)}
     it
   }
+  let title-info()={
   if has(meta.title){block(width:100%,below:16pt,sticky:true,align(center,text(size:16pt,weight:"bold",meta.title)))}
   {
     set par(first-line-indent:0pt,justify:false)
     name-line()
   }
+    if named{if has(s("source-note")){footnote(numbering:n=>"")[#s("source-note")]};if im or archive{part("acknowledgements",[Acknowledgements])};if archive{part("author-contributions",[Author contributions])}}else{if has(s("source-note-blind")){footnote(numbering:n=>"")[#s("source-note-blind")]}}
+  }
+  let refs()=if has(s("bibliography")) or has(s("bib_manual")){heading(numbering:none)[References];if has(s("bibliography")){render-bib(s("bibliography"),size:10pt,leading:4pt,entry-spacing:5pt,hanging-indent:16pt)}else{s("bib_manual")}}
+  if mode=="title"{title-info();return}
+  if mode=="supplement"{title-info();block(venue);heading(numbering:none)[Supplementary information];set figure(numbering:"S1");set math.equation(numbering:"(S1)");s("supplement");part("supplementary-caption",[Supplementary material captions]);refs();return}
+  title-info()
   part("abstract",[Abstract])
   if has(meta.at("msc",default:"")){block(below:8pt,[*Mathematics Subject Classification:* #meta.msc])}
   if meta.keywords_list.len()>0{block(below:8pt,[*Keywords:* #meta.keywords_list.join("; ")])}
-  slots.body
-  if named{part("funding",[Funding]);part("acknowledgements",[Acknowledgements])}
-  part("data-availability",[Data availability])
-  part("competing-interests",[Competing interests])
+  let render-body()=oni-run-in-headings({
+    let b=s("body")
+    let items=if has(b){b.at("children",default:(b,))}else{()}
+    let mi=items.position(x=>x.func()==heading and x.at("depth",default:1)==1 and x.body in ([Methods],[Method],[METHODS],[Materials and Methods],[Materials and methods]))
+    let stop=if mi==none{none}else{range(mi+1,items.len()).find(i=>items.at(i).func()==heading and items.at(i).at("depth",default:1)==1)}
+    let ai()={let k=if named{"ai-declaration"}else{"ai-declaration-blind"};if has(s(k)){heading(level:2,numbering:none)[AI use declaration];s(k);parbreak()}}
+    for (i,x) in items.enumerate(){if stop!=none and i==stop{ai()};x}
+    if stop==none{ai()}
+  },levels:(4,5))
+  render-body()
+  s("figures");s("tables")
+  if named and not im and not archive{part("acknowledgements",[Acknowledgements])}
+  part("notes",[Additional notes])
+  if has(s("body")) or has(s("abstract")){
+    heading(numbering:none)[Statements and Declarations]
+    let decls=(("Funding","funding"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"),("Author contributions","author-contributions"),("Competing interests","competing-interests"))
+    for (title,k) in decls{
+      let key=if named or k in ("competing-interests","data-availability"){k}else{k+"-blind"}
+      if (not (archive and named and k=="author-contributions")) and (has(s(key)) or k=="competing-interests" or (not im and k=="data-availability")){heading(level:2,numbering:none,title);s(key);parbreak()}
+    }
+  }
   if has(s("appendix")){
     counter(heading).update(0)
     set heading(numbering:"A.1",supplement:[Appendix])
     set math.equation(numbering:n=>numbering("(A.1)",calc.max(1,counter(heading).get().first(default:0)),n))
-    s("appendix")
+    oni-run-in-headings(s("appendix"),levels:(4,5))
   }
-  if has(s("bibliography")){heading(numbering:none)[References];render-bib(s("bibliography"),size:10pt,leading:4pt,entry-spacing:5pt,hanging-indent:16pt)}
+  refs()
+  part("figure-legends",[Figure legends]);part("table-legends",[Table legends])
+  part("supplementary-caption",[Supplementary material captions])
+  if has(s("supplement")){if mode=="complete"{part("supplement",[Supplementary information])}else{block([Supplementary information is supplied separately.])}}
 }

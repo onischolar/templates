@@ -1,0 +1,189 @@
+{
+  "id": "oceanography-feature-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Oceanography 特色研究论文投稿",
+    "en": "Oceanography research submission"
+  },
+  "description": {
+    "zh": "初投稿图表内嵌、连续行号、1.5倍行距；终稿图件独立。",
+    "en": "Initial Feature Article with inline displays and line numbers; final artwork submitted separately."
+  },
+  "reference": {
+    "label": "Oceanography Author Guidelines",
+    "url": "https://tos.org/oceanography/guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/oceanography-feature-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "type": "string",
+      "default": "main",
+      "description": {
+        "zh": "摘要≤200词；总篇幅包括作者信息、摘要、正文、致谢、图表题注和文献。",
+        "en": "Abstract ≤200 words; total word count includes author details, text, captions, acknowledgments and references."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "response"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      }
+    },
+    "submission_stage": {
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Submission stage"
+      },
+      "type": "string",
+      "default": "initial",
+      "description": {
+        "zh": "初投或修订／终稿；自动安排图件。",
+        "en": "Initial or revision/final manuscript; figures are placed automatically."
+      },
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "initial": {
+          "zh": "初次投稿",
+          "en": "Initial submission"
+        },
+        "revision": {
+          "zh": "修订／终稿",
+          "en": "Revision / final"
+        }
+      }
+    },
+    "line_numbers": {
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "type": "boolean",
+      "default": true,
+      "description": {
+        "zh": "主稿默认印连续行号，预览需要时可关闭。",
+        "en": "Print continuous line numbers by default; turn off for a reading copy."
+      },
+      "setup": false
+    },
+    "correspondence": {
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "type": "string",
+      "default": "",
+      "description": {
+        "zh": "通讯作者的邮寄地址。",
+        "en": "Postal address of the corresponding author."
+      },
+      "setup": false
+    },
+    "include_orcid": {
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "type": "boolean",
+      "default": false,
+      "description": {
+        "zh": "是否显示已填写的 ORCID。",
+        "en": "Show the supplied ORCID identifiers."
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-research",
+    "ai-research-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "ai-research",
+      "ai-declaration",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

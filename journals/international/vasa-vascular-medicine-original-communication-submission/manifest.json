@@ -1,0 +1,265 @@
+{
+  "id": "vasa-vascular-medicine-original-communication-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Vasa original communication",
+    "zh": "《Vasa 欧洲血管医学杂志》原创研究投稿稿"
+  },
+  "description": {
+    "en": "Vasa – European Journal of Vascular Medicine original communications, with separate editable tables and graphics.",
+    "zh": "适用于《Vasa 欧洲血管医学杂志》原创研究投稿，支持表格及图件分件。"
+  },
+  "reference": {
+    "label": "Vasa Instructions for Authors",
+    "url": "https://www.hogrefe.com/index.php?eID=dumpFile&f=7503&t=f&token=47984def83d99c681855b136b71057d5679ef239"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/vasa-vascular-medicine-original-communication-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "present-addresses",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-description",
+    "cover-letter",
+    "reviewer-suggestions",
+    "ai-cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "running_title",
+      "word_count",
+      "abstract_word_count",
+      "social_summary"
+    ],
+    "privateSlots": [
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "author-contributions",
+      "present-addresses",
+      "cover-letter",
+      "ai-writing",
+      "trial-registration",
+      "reviewer-suggestions",
+      "ai-cover-letter"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "en": "Original text ≤4,000 words; four-part abstract ≤250, ≤30 references, ≤6 tables/figures. Submit editable tables and original figures.",
+        "zh": "正文≤4000词，四段摘要≤250词，文献≤30，图表共≤6；表格可编辑原件与原图另交。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Disclose NIH, Wellcome Trust, HHMI and any other funding for this work.",
+        "zh": "披露本研究所获NIH、Wellcome Trust、HHMI及其他资助。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      },
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Up to 40 characters.",
+        "zh": "最多40个字符。"
+      },
+      "default": "",
+      "setup": false
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Up to 4,000 words, excluding references and tables.",
+        "zh": "正文最多4000词，不含文献和表格。"
+      },
+      "default": "",
+      "setup": false
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": {
+        "en": "Up to 250 words.",
+        "zh": "摘要不超过250词。"
+      },
+      "default": "",
+      "setup": false
+    },
+    "social_summary": {
+      "type": "string",
+      "label": {
+        "en": "Social media summary",
+        "zh": "社交媒体摘要"
+      },
+      "description": {
+        "en": "Optional summary, approximately 280 characters.",
+        "zh": "选填，约280字。"
+      },
+      "default": "",
+      "setup": false
+    },
+    "methods_label": {
+      "type": "string",
+      "label": {
+        "en": "Abstract methods heading",
+        "zh": "摘要方法标题"
+      },
+      "default": "Patients and methods",
+      "options": [
+        "Patients and methods",
+        "Materials and methods"
+      ],
+      "optionLabels": {
+        "Patients and methods": {
+          "en": "Patients and methods",
+          "zh": "患者与方法"
+        },
+        "Materials and methods": {
+          "en": "Materials and methods",
+          "zh": "材料与方法"
+        }
+      },
+      "setup": false
+    }
+  }
+}

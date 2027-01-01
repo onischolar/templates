@@ -73,12 +73,31 @@
     heading(numbering:none)[References]
     if present("bibliography"){render-bib(slots.bibliography,size:10pt,leading:lead,entry-spacing:lead,hanging-indent:.5in)}else{s("bib_manual")}
   }
+  let ai-label(x)={
+    if x.func()==text{x.text}else if x.has("children"){x.children.map(ai-label).join("")}else if x.has("body"){ai-label(x.body)}else{""}
+  }
+  let body-with-ai()={
+    let body=s("body")
+    let key=if named{"ai-declaration"}else{"ai-declaration-blind"}
+    if not has(s(key)){body;return}
+    let items=if has(body){body.at("children",default:(body,))}else{()}
+    let hi=items.position(x=>x.func()==heading and ai-label(x.body).match(regex("(?i)\\b(methods?|methodology)\\b"))!=none)
+    if hi==none{body;heading(numbering:none)[AI use declaration];s(key);parbreak()}
+    else{
+      let depth=items.at(hi).at("depth",default:1)
+      let stop=range(hi+1,items.len()).find(k=>items.at(k).func()==heading and items.at(k).at("depth",default:1)<=depth)
+      if stop==none{stop=items.len()}
+      items.slice(0,stop).join()
+      heading(level:depth+1)[AI use declaration];s(key);parbreak()
+      items.slice(stop).join()
+    }
+  }
   let declarations()={
     let pairs=(("Funding","funding"),("Competing interests","conflicts"),("Author contributions","author-contributions"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"),("AI use declaration","ai-declaration"))
     if true{
       heading(numbering:none)[Declarations]
       for (label,k) in pairs{
-        if not (mode!="title" and k=="ai-declaration"){
+        if not (k=="ai-declaration"){
           let key=if named{k}else{k+"-blind"}
           if k in ("funding","conflicts") or (k=="data-availability" and meta.at("article_type",default:"research")=="research"){heading(numbering:none,label);s(key);parbreak()}
           else{section(label,key)}
@@ -102,17 +121,7 @@
   section("Abstract","abstract")
   if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(" · ")])}
   classifications()
-  oni-run-in-headings({
-    let b=s("body")
-    let items=if has(b){b.at("children",default:(b,))}else{()}
-    let mi=items.position(x=>x.func()==heading and x.at("depth",default:1)==1 and x.body in ([Methods],[Method],[METHODS],[Materials and Methods],[Materials and methods]))
-    let stop=if mi==none{none}else{range(mi+1,items.len()).find(i=>items.at(i).func()==heading and items.at(i).at("depth",default:1)==1)}
-    for (i,x) in items.enumerate(){
-      if stop!=none and i==stop{section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"})}
-      x
-    }
-    if stop==none{section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"})}
-  },levels:(4,5))
+  oni-run-in-headings(body-with-ai(),levels:(4,5))
   s("figures");s("tables")
   if present("appendix"){{set heading(supplement:[Appendix],numbering:"A.1");counter(heading).update(0);show heading.where(level:1):h=>block(width:100%,above:lead+8pt,below:lead,sticky:true,strong([Appendix #counter(heading).display(h.numbering). #h.body]));oni-run-in-headings(s("appendix"),levels:(4,5))}}
   if present("body") or present("abstract") or ("funding","conflicts","data-availability","materials-availability","code-availability","author-contributions","ethics","consent").any(k=>present(if named{k}else{k+"-blind"})){declarations()}

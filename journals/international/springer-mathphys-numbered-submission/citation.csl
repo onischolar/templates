@@ -133,9 +133,14 @@
           </group>
         </else-if>
         <else-if type="webpage">
-          <group delimiter=", ">
+          <group delimiter=". ">
             <text macro="title" />
-            <text variable="URL" />
+            <choose><if variable="container-title"><text variable="container-title"/></if><else><text variable="publisher"/></else></choose>
+            <group delimiter=" ">
+              <text variable="URL"/>
+              <date variable="issued" prefix="(" suffix=")"><date-part name="year"/></date>
+            </group>
+            <date variable="accessed" prefix="Accessed " delimiter=" "><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date>
           </group>
         </else-if>
         <else-if type="speech">

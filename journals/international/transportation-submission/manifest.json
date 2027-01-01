@@ -1,0 +1,169 @@
+{
+  "id": "transportation-submission",
+  "name": {
+    "en": "Transportation Manuscript",
+    "zh": "《交通运输》投稿稿"
+  },
+  "description": {
+    "en": "Transportation submission manuscripts, including Data Papers documenting data collection, sampling, response and benchmark evidence.",
+    "zh": "适用于《交通运输》研究论文、综述和数据论文，支持调查设计及样本信息。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/transportation-submission/citation.csl",
+  "reference": {
+    "label": "Transportation submission guidelines",
+    "url": "https://link.springer.com/journal/11116/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Inline artwork in the main manuscript; separate supplementary information and original title page are available.",
+        "zh": "主稿随文图表；补材和题名页可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "data-paper"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "data-paper": {
+          "en": "Data Paper",
+          "zh": "数据论文"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words, 4–6 keywords. For Data Papers include the data design, pretests, response and representativeness, plus survey forms.",
+        "zh": "摘要150–250词、关键词4–6。数据论文说明设计、预试、回应、代表性及调查工具。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-animal-compliance-blind",
+    "trial-registration",
+    "data-design",
+    "data-pretests",
+    "data-response",
+    "data-representativeness",
+    "data-benchmark",
+    "biography",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "biography",
+      "reviewer-suggestions"
+    ]
+  }
+}

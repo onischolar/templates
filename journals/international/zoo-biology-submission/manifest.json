@@ -1,0 +1,204 @@
+{
+  "id": "zoo-biology-submission",
+  "name": {
+    "en": "Zoo Biology",
+    "zh": "《动物园生物学》投稿稿"
+  },
+  "description": {
+    "en": "Zoo Biology research, reviews, brief communications and husbandry or technical reports, with initial and revised submission files.",
+    "zh": "适用于《动物园生物学》原创研究、综述、简短通讯及饲养和技术报告，支持初稿与修回分件。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Zoo Biology — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10982361/homepage/forauthors.html"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Initial complete or revised main file, title page, separate tables, figures, legends, highlights, graphical abstract, cover, or supplement.",
+        "zh": "初稿、修回主稿、题页、独立表图、图例、亮点、图摘、投稿信或补材。"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision",
+        "title",
+        "tables",
+        "figures",
+        "legends",
+        "supplement",
+        "complete",
+        "highlights",
+        "graphical",
+        "cover"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial manuscript",
+          "zh": "初投稿"
+        },
+        "revision": {
+          "en": "Revised manuscript",
+          "zh": "修回主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表件"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图件"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图例"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补材"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "highlights": {
+          "en": "Research highlights",
+          "zh": "研究亮点"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名 | 现址；多位作者用分号分开。",
+        "en": "Author full name | present address; separate authors with semicolons."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Research Review",
+        "Research Review with Case Studies",
+        "Brief Report",
+        "Husbandry Report and Technical Papers"
+      ],
+      "setup": true,
+      "description": {
+        "en": "Research/reviews ≤5,000 words; brief reports ≤1,500; husbandry and technical papers 1,500–2,000; reviews up to 3 case boxes of 300 words.",
+        "zh": "研究综述≤5000词；简报≤1500词；技术报告1500–2000词；综述可含3个300词病例框。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short title for the running head, fewer than 40 characters.",
+        "zh": "页眉短标题，少于40字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "highlights",
+    "graphical-abstract",
+    "cover-letter",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "permission",
+    "permission-blind",
+    "case-studies"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "present_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "consent",
+      "consent-publication",
+      "trial-registration",
+      "permission"
+    ]
+  },
+  "class": "article",
+  "requires": "0.19.0"
+}

@@ -217,10 +217,11 @@
   else{
     title-page();abstract()
     if mode=="revision" or (kind=="letter" and mode!="complete"){capture(main-text(),tables:true,images:true)}
+    else if mode=="initial"{capture(main-text(),tables:true,images:false)}
     else{main-text()}
     if kind=="letter" and mode!="complete"{context{if query(<submission-art>).len()>0{notice([Figures and tables are not accepted for letters and are retained in the complete manuscript.])}}}
     declarations();refs()
-    if mode=="revision" and kind!="letter"{
+    if mode in ("initial","revision") and kind!="letter"{
       context{let rows=query(<submission-art>).map(m=>m.value);replay(rows,table);if rows.any(r=>r.kind==image){pagebreak(weak:true);replay(rows,image,captions-only:true)}}
     }
     section("Additional figure legends","figure-legends")

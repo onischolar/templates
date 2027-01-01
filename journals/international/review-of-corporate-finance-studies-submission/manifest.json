@@ -1,0 +1,106 @@
+{
+  "id": "review-of-corporate-finance-studies-submission",
+  "name": {
+    "en": "The Review of Corporate Finance Studies",
+    "zh": "《公司金融研究评论》投稿稿"
+  },
+  "description": {
+    "en": "Manuscripts, accepted papers and response letters for The Review of Corporate Finance Studies.",
+    "zh": "适用于《公司金融研究评论》投稿稿、接收稿及审稿回复。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/review-of-corporate-finance-studies-submission/citation.csl",
+  "reference": {
+    "label": "Society for Financial Studies — RCFS Submission Checklist",
+    "url": "https://sfs.org/review-of-corporate-finance-studies/submit-a-paper-format/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "accepted",
+        "reply",
+        "complete",
+        "internet"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        },
+        "reply": {
+          "en": "Referee response",
+          "zh": "审稿回复"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "internet": {
+          "en": "Separate Internet Appendix",
+          "zh": "独立网络附录"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤100 words; double-spaced, max 28 lines/page. Initial Internet Appendix follows references; accepted appendix is separate.",
+        "zh": "摘要不超过100词；正文双倍行距，每页最多28行；初投稿网络附录随主稿，接收稿另交。"
+      }
+    },
+    "referee_number": {
+      "type": "string",
+      "label": {
+        "en": "Referee number",
+        "zh": "审稿人编号"
+      },
+      "default": "",
+      "description": {
+        "en": "Referee number on the response, e.g. R1.",
+        "zh": "填写回复的审稿人编号，例如R1。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "code-availability",
+    "code-availability-blind",
+    "bibliography",
+    "internet-appendix",
+    "referee-reply"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "code-availability"
+    ]
+  },
+  "requires": "0.19.0"
+}

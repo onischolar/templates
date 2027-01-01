@@ -1,0 +1,193 @@
+{
+  "id": "proteomics-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "PROTEOMICS 原创研究投稿",
+    "en": "PROTEOMICS research article"
+  },
+  "description": {
+    "zh": "适用于 PROTEOMICS 原创研究稿，按独立题页、摘要、研究意义及文末图注表格排版。",
+    "en": "PROTEOMICS research articles with title page, abstract, significance statement, and end-of-manuscript figures legends and tables."
+  },
+  "reference": {
+    "label": "PROTEOMICS Instructions to Authors",
+    "url": "https://analyticalsciencejournals.onlinelibrary.wiley.com/hub/journal/16159861/homepage/2120_authorguidelines.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/proteomics-research-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abbreviations",
+    "affiliation-addresses",
+    "author-note",
+    "abstract",
+    "significance-statement",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "associated-data",
+    "associated-data-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-description",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "affiliation-addresses",
+      "author-note",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "associated-data",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "complete",
+        "main",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "zh": "摘要与研究意义各≤200词；主稿含图注和文末表格，图件、补材与投稿信另交。",
+        "en": "Abstract and significance max 200 words each. Main includes legends and end tables; supply figures, supplement and cover separately."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者的传真号码。",
+        "en": "Corresponding author’s fax number."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "全文词数",
+        "en": "Total word count"
+      },
+      "description": {
+        "zh": "通常≤8000词（包含文献、图表图注），图表合计≤5。",
+        "en": "Typically ≤8,000 words including references and legends, with up to five figures and tables."
+      }
+    }
+  }
+}

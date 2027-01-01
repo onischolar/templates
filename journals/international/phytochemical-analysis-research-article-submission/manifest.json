@@ -1,0 +1,188 @@
+{
+  "id": "phytochemical-analysis-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Phytochemical Analysis 研究论文投稿",
+    "en": "Phytochemical Analysis research article submission"
+  },
+  "description": {
+    "zh": "Phytochemical Analysis 原创研究稿，五段摘要、12点连续行号、独立图件。",
+    "en": "Phytochemical Analysis original research manuscript with five-part abstract, 12 pt continuous line numbering and separate artwork."
+  },
+  "reference": {
+    "label": "Phytochemical Analysis Author Guidelines",
+    "url": "https://analyticalsciencejournals.onlinelibrary.wiley.com/hub/journal/10991565/homepage/forauthors.html"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "摘要≤250词、关键词≤10、TOC≤80词；正文引言、实验、结果与讨论，不另设结论节。",
+        "en": "Structured abstract ≤250, ≤10 keywords, TOC ≤80. Introduction, Experimental, Results and Discussion; no Conclusions section."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "toc-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "图件核对稿",
+          "en": "Figure proof"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "toc-abstract": {
+          "zh": "目录短摘要",
+          "en": "TOC short abstract"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者姓名、完整邮址、电话、传真和电子邮件。",
+        "en": "Corresponding author name, full postal address, telephone, fax and email."
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": true,
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿须开行号。仅无障碍检查可暂时关闭。",
+        "en": "Keep on for submission; switch off only for an accessibility proof."
+      },
+      "default": true,
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题不超过70字符。",
+        "en": "Running title up to 70 characters."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "consent",
+    "consent-blind",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary-legends",
+    "supplementary",
+    "cover-letter",
+    "contact-details",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "toc-short-abstract",
+    "specimen-voucher"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ethics-statement",
+      "ai-research",
+      "cover-letter",
+      "contact-details",
+      "consent",
+      "ai-declaration"
+    ]
+  }
+}

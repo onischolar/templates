@@ -1,0 +1,282 @@
+{
+  "id": "the-aaps-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "The AAPS Journal Submission",
+    "zh": "《美国药学科学家协会杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research, mini-reviews, brief and rapid reports, tutorials and protocols for The AAPS Journal.",
+    "zh": "适用于 The AAPS Journal 原创、迷你综述、短报、快速通讯、教程及方法协议。"
+  },
+  "reference": {
+    "label": "The AAPS Journal Instructions for Authors (May 2026)",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/5.29.26%20Author_Instructions_AAPSJ_12248.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/the-aaps-journal-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿与题页、投稿信、图件及图摘分别导出，文末自动排表和图注；完整稿保留全部。",
+        "en": "Main has end tables and legends; title page, cover letter, figures and graphical abstract are separate. Complete proof retains all."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "reporting-checklist",
+        "response-letter",
+        "captions",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "reporting-checklist": {
+          "zh": "报告核对表及附件",
+          "en": "Reporting checklists and attachments"
+        },
+        "response-letter": {
+          "zh": "返修回复信",
+          "en": "Response to reviewers"
+        },
+        "captions": {
+          "zh": "图注",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "独立图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原创/教程5000词，迷你综述/协议2500，短报/快讯1200；摘要≤250词，全部需图摘。",
+        "en": "Original/tutorial 5000 words, mini-review/protocol 2500, brief/rapid 1200. Abstract ≤250; graphical abstract required."
+      },
+      "options": [
+        "original",
+        "mini-review",
+        "brief",
+        "rapid",
+        "tutorial",
+        "protocol"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创",
+          "en": "Original Research Paper"
+        },
+        "mini-review": {
+          "zh": "迷你综述（专家）",
+          "en": "Mini-review (demonstrated expertise)"
+        },
+        "brief": {
+          "zh": "简短技术报告",
+          "en": "Brief Technical Note"
+        },
+        "rapid": {
+          "zh": "快速通讯",
+          "en": "Rapid Communication"
+        },
+        "tutorial": {
+          "zh": "教程",
+          "en": "Tutorial"
+        },
+        "protocol": {
+          "zh": "方法协议",
+          "en": "Protocol in Pharmaceutical Sciences"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及机构邮箱。",
+        "en": "Corresponding author postal address and institutional email."
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "如适用，填写真实临床试验注册号及日期。",
+        "en": "Clinical trial registration number and date, when applicable."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿要求逐行编号；核对稿可按需关闭。",
+        "en": "Continuous line numbering required in the submission manuscript; may be disabled in a proof."
+      },
+      "default": true,
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "题名页建议短标题，少于50字符（含空格）。",
+        "en": "Suggested running title, fewer than 50 characters including spaces."
+      }
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "传真",
+        "en": "Corresponding author fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Corresponding author fax number."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "abbreviations",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "reporting-checklist",
+    "contact-details",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind",
+    "response-letter",
+    "reviewer-suggestions",
+    "graphical-abstract",
+    "conclusion"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "corresponding_phone",
+      "corresponding_fax"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent-participate",
+      "animal-studies",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "sponsor-role",
+      "author-contributions",
+      "ai-methods",
+      "acknowledgements",
+      "contact-details",
+      "cover-letter",
+      "code-availability",
+      "response-letter",
+      "reviewer-suggestions"
+    ]
+  }
+}

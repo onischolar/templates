@@ -1,0 +1,174 @@
+{
+  "id": "scientific-studies-of-reading-submission",
+  "name": {
+    "en": "Scientific Studies of Reading manuscript",
+    "zh": "《阅读科学研究》投稿稿"
+  },
+  "description": {
+    "en": "English research articles, research reports and registered reports, with four-part abstract, tables at the end and separately supplied figures.",
+    "zh": "适用于《阅读科学研究》英文研究论文、研究报告及注册报告，含四段式摘要、文末表格和独立图片。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Scientific Studies of Reading — Contributor Information",
+    "url": "https://www.triplesr.org/contributor-information"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        }
+      },
+      "description": {
+        "en": "For submission, use main text with figures separate; no keywords. Full manuscript retains keywords and all artwork. Abstract max 200 words.",
+        "zh": "投稿主稿不含关键词，图片另交；完整稿保留关键词和图。摘要最多200词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Research: exclude abstract, references, tables and footnotes; Reports and Registered Reports: exclude abstract and references.",
+        "zh": "研究论文不计摘要、文献、表格、脚注；研究与注册报告不计摘要和文献。"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Research Report",
+        "Registered Report"
+      ],
+      "description": {
+        "en": "Research Article ≤8000 words; Research Report ≤3000; Registered Report ≤6000; exclusions vary by type.",
+        "zh": "研究论文≤8000词，研究报告≤3000词，注册报告≤6000词；不计入内容按稿型。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Short title for the page header.",
+        "zh": "页眉短题名。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-method",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "preregistration",
+    "preregistration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "social-media",
+    "present-address"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "preregistration",
+      "author-contributions",
+      "social-media",
+      "present-address"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

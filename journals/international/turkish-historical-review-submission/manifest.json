@@ -1,0 +1,155 @@
+{
+  "id": "turkish-historical-review-submission",
+  "name": {
+    "en": "Turkish Historical Review Submission",
+    "zh": "《土耳其历史评论》投稿稿"
+  },
+  "description": {
+    "en": "Turkish Historical Review articles with journal-specific full and shortened footnotes, separate title page, and English or French text.",
+    "zh": "适用于土耳其历史评论英法文投稿，长注及再引短注、独立题页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/turkish-historical-review-submission/references.csl",
+  "reference": {
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/THR.pdf",
+    "label": "Turkish Historical Review Instructions for Authors"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "en": "Main manuscript: footnote citations and entered references. Generated bibliography for checking only; title and figures separately.",
+        "zh": "主稿脚注引文及手录文献；自动书目仅供核对；题页及图件另导。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "code",
+        "figures",
+        "legends",
+        "references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "code": {
+          "en": "Separate code",
+          "zh": "独立代码"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "legends": {
+          "en": "Figure captions",
+          "zh": "图题清单"
+        },
+        "references": {
+          "en": "Reference checking copy",
+          "zh": "文献核对稿"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": {
+        "zh": "页眉短题名，不超过50个字符。",
+        "en": "Short running title, up to 50 characters."
+      }
+    },
+    "academic_position": {
+      "type": "string",
+      "label": {
+        "en": "Academic position",
+        "zh": "学术职务"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "author-note",
+    "prior-dissemination",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "supplement",
+    "code",
+    "figure-legends",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "prior-dissemination",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "biography"
+    ]
+  }
+}

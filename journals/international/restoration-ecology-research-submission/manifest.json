@@ -1,0 +1,182 @@
+{
+  "id": "restoration-ecology-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Restoration Ecology 原创研究投稿",
+    "en": "Restoration Ecology research submission"
+  },
+  "description": {
+    "zh": "原创研究投稿，五段摘要及实践意义，双倍行距、连续行号，图表集中于文末。",
+    "en": "Research manuscripts with five-part abstract and implications; double spacing, line numbers and end displays."
+  },
+  "reference": {
+    "label": "Restoration Ecology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/1526100x/homepage/ForAuthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/restoration-ecology-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "type": "string",
+      "default": "main",
+      "description": {
+        "zh": "研究稿<8000词；摘要<350词，实践或概念意义100–150词；5–8关键词，最多8图表。",
+        "en": "Research <8,000 words, abstract <350, implications 100–150 words, 5–8 keywords, up to 8 displays."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "response"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      }
+    },
+    "line_numbers": {
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "type": "boolean",
+      "default": true,
+      "description": {
+        "zh": "主稿默认印连续行号，预览需要时可关闭。",
+        "en": "Print continuous line numbers by default; turn off for a reading copy."
+      },
+      "setup": false
+    },
+    "correspondence": {
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "type": "string",
+      "default": "",
+      "description": {
+        "zh": "通讯作者的邮寄地址。",
+        "en": "Postal address of the corresponding author."
+      },
+      "setup": false
+    },
+    "include_orcid": {
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "type": "boolean",
+      "default": false,
+      "description": {
+        "zh": "是否显示已填写的 ORCID。",
+        "en": "Show the supplied ORCID identifiers."
+      },
+      "setup": false
+    },
+    "short_title": {
+      "label": {
+        "zh": "短标题",
+        "en": "Running head"
+      },
+      "type": "string",
+      "default": "",
+      "description": {
+        "zh": "不超过6词。",
+        "en": "Up to 6 words."
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-research",
+    "ai-research-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "abstract-introduction",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "implications-for-practice",
+    "boxes"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "ai-research",
+      "ai-declaration",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

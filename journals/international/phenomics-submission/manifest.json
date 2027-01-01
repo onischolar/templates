@@ -1,0 +1,182 @@
+{
+  "id": "phenomics-submission",
+  "name": {
+    "en": "Phenomics Manuscript",
+    "zh": "《表型组学》投稿稿"
+  },
+  "description": {
+    "en": "Phenomics articles, reviews, protocols, brief communications, commentaries, correspondence and invited perspectives.",
+    "zh": "适用于《表型组学》原著、综述、实验方案、简报、评论、通信及邀约观点。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/phenomics-submission/citation.csl",
+  "reference": {
+    "label": "Phenomics submission guidelines",
+    "url": "https://link.springer.com/journal/43657/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Short articles keep one artwork item; additional figures/tables are automatically included in separate supplementary material.",
+        "zh": "短稿只保首张图或表，其余自动进入独立补材；完整稿保留全部。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "protocol",
+        "brief",
+        "commentary",
+        "correspondence",
+        "perspective"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Article (normally <10,000 words)",
+          "zh": "原著（通常少于10000词）"
+        },
+        "review": {
+          "en": "Review (<10,000 words expected)",
+          "zh": "综述（通常少于10000词）"
+        },
+        "protocol": {
+          "en": "Protocol (normally <10,000 words)",
+          "zh": "实验方案（通常少于10000词）"
+        },
+        "brief": {
+          "en": "Brief Communication (<1,000 words)",
+          "zh": "简报（少于1000词）"
+        },
+        "commentary": {
+          "en": "Commentary (<700 words)",
+          "zh": "评论（少于700词）"
+        },
+        "correspondence": {
+          "en": "Correspondence (<700 words)",
+          "zh": "通信（少于700词）"
+        },
+        "perspective": {
+          "en": "Perspective (invited, <4,000 words)",
+          "zh": "观点（邀约，少于4000词）"
+        }
+      },
+      "description": {
+        "en": "Brief, Commentary, Correspondence: ≤5 references and authors, one figure/table, no abstract or keywords required.",
+        "zh": "简报、评论、通信：文献及作者各≤5，图表共1，摘要关键词非必需。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "abbreviations",
+    "procedure",
+    "troubleshooting",
+    "anticipated-results"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  }
+}

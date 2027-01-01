@@ -1,0 +1,275 @@
+{
+  "id": "nucleic-acid-therapeutics-submission",
+  "name": {
+    "en": "Nucleic Acid Therapeutics",
+    "zh": "《核酸治疗学》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews, brief communications, methods, protocols and correspondence for Nucleic Acid Therapeutics.",
+    "zh": "适用于《核酸治疗学》的原创、综述、短通讯、方法、实验规程及来信投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nucleic-acid-therapeutics-submission/citation.csl",
+  "reference": {
+    "label": "Nucleic Acid Therapeutics Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/nat"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "review-only"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "review-only": {
+          "en": "Review-only supplementary material",
+          "zh": "仅供审稿补材"
+        }
+      },
+      "description": {
+        "en": "Named main includes authors and body. Title page, cover, supplement and review-only source material available separately.",
+        "zh": "具名主稿含作者与正文；题页、投稿信、补材和仅供审稿资料可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "development",
+        "editorial",
+        "methods",
+        "letter",
+        "protocol"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original paper (4000 words/5 items)",
+          "zh": "原著（4000词/5图表）"
+        },
+        "review": {
+          "en": "Review (10000 words/10 items)",
+          "zh": "综述（10000词/10图表）"
+        },
+        "brief": {
+          "en": "Brief communication (1000 words/3 items)",
+          "zh": "短通讯（1000词/3图表）"
+        },
+        "development": {
+          "en": "Issues in development",
+          "zh": "发展问题"
+        },
+        "editorial": {
+          "en": "Editorial (1000 words/10 refs/2 items)",
+          "zh": "社论（1000词/10文献/2图表）"
+        },
+        "methods": {
+          "en": "Methods",
+          "zh": "方法"
+        },
+        "letter": {
+          "en": "Letter (500 words/4 refs/1 item)",
+          "zh": "来信（500词/4文献/1图表）"
+        },
+        "protocol": {
+          "en": "Protocol (4000 words/10 figures/6 tables)",
+          "zh": "规程（4000词/10图/6表）"
+        }
+      },
+      "description": {
+        "en": "Unstructured abstract ≤200; brief ≤150; protocol structured ≤350; editorial none. ≥4 keywords. Clinical registry name, URL and number.",
+        "zh": "非结构摘要≤200词，短通讯≤150，规程结构摘要≤350，社论无摘要；关键词至少4个，临试验注册名、网址、编号。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registry name, URL and registration number; registration date and retrospective status if relevant.",
+        "zh": "注册机构名称、网址、编号；必要时注明日期及回顾性注册。"
+      }
+    },
+    "ethics_not_applicable": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Ethical considerations not applicable",
+        "zh": "伦理审查不适用"
+      },
+      "description": {
+        "en": "Select only when the statement does not apply to this manuscript; otherwise fill the corresponding declaration.",
+        "zh": "仅在确实不适用时选择，否则填写对应声明。"
+      }
+    },
+    "consent_not_applicable": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Consent to participate not applicable",
+        "zh": "参与同意不适用"
+      },
+      "description": {
+        "en": "Select only when the statement does not apply to this manuscript; otherwise fill the corresponding declaration.",
+        "zh": "仅在确实不适用时选择，否则填写对应声明。"
+      }
+    },
+    "publication_not_applicable": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Consent for publication not applicable",
+        "zh": "发表同意不适用"
+      },
+      "description": {
+        "en": "Select only when the statement does not apply to this manuscript; otherwise fill the corresponding declaration.",
+        "zh": "仅在确实不适用时选择，否则填写对应声明。"
+      }
+    },
+    "conflict_not_applicable": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Competing interests not applicable",
+        "zh": "利益冲突不适用"
+      },
+      "description": {
+        "en": "Select only if the authors declare no potential conflicts of interest.",
+        "zh": "仅在作者确认确无潜在利益冲突时选择。"
+      }
+    },
+    "funding_not_applicable": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Funding not applicable",
+        "zh": "经费不适用"
+      },
+      "description": {
+        "en": "Select only if no financial support was received for this research.",
+        "zh": "仅在本研究确未获经费时选择。"
+      }
+    },
+    "data_not_applicable": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Data availability not applicable",
+        "zh": "数据可用性不适用"
+      },
+      "description": {
+        "en": "Select only when the statement does not apply to this manuscript; otherwise fill the corresponding declaration.",
+        "zh": "仅在确实不适用时选择，否则填写对应声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "writing-assistance",
+    "writing-assistance-blind",
+    "review-only-supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "writing-assistance"
+    ]
+  }
+}

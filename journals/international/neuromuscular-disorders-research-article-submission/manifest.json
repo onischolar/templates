@@ -1,0 +1,238 @@
+{
+  "id": "neuromuscular-disorders-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Neuromuscular Disorders research article",
+    "zh": "《神经肌肉疾病》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Neuromuscular Disorders research articles with structured abstract, embedded or end tables and separate Highlights.",
+    "zh": "适用于《神经肌肉疾病》原创研究投稿，支持结构摘要、正文或文末表格与独立亮点。"
+  },
+  "reference": {
+    "label": "Neuromuscular Disorders Guide for Authors",
+    "url": "https://www.nmd-journal.com/content/authorinfo"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/neuromuscular-disorders-research-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "present-addresses",
+    "abstract",
+    "abstract-background",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-description",
+    "highlights",
+    "graphical-abstract",
+    "group-authorship",
+    "collaborator-list",
+    "conflict-of-interest-blind",
+    "funding-blind",
+    "funding-role",
+    "funding-role-blind",
+    "affiliation-addresses"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "ai-disclosure",
+      "author-contributions",
+      "present-addresses",
+      "group-authorship",
+      "collaborator-list",
+      "funding-role",
+      "affiliation-addresses",
+      "ai-writing",
+      "trial-registration"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "独立图文摘要图",
+          "en": "Graphical Abstract Image"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        }
+      },
+      "description": {
+        "en": "Text ≤5,000, structured abstract ≤300 (≤200 meets general limit too), ≤8 displays, ≤50 references, 1–6 keywords.",
+        "zh": "正文≤5000，结构摘要≤300（≤200符合通用限额），图表≤8、文献≤50、关键词1–6。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "table_placement": {
+      "type": "string",
+      "label": {
+        "en": "Table placement",
+        "zh": "表格位置"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "end"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Embedded in main text",
+          "zh": "嵌入正文"
+        },
+        "end": {
+          "en": "After references",
+          "zh": "文献后"
+        }
+      },
+      "setup": false
+    }
+  }
+}

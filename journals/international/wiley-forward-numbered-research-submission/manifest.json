@@ -1,0 +1,178 @@
+{
+  "id": "wiley-forward-numbered-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Wiley Forward 数字引文原创研究",
+    "en": "Wiley Forward Numbered Original Research"
+  },
+  "description": {
+    "zh": "适用于 Journal of Tropical Medicine 和 Veterinary Medicine International 原创研究，含正文内图表与行号。",
+    "en": "Original research for Journal of Tropical Medicine and Veterinary Medicine International, with inline displays and line numbers."
+  },
+  "reference": {
+    "label": "Journal of Tropical Medicine Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/2720/homepage/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/wiley-forward-numbered-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "present-addresses",
+    "abstract",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "supplementary-description",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "reporting-checklist",
+    "reporting-checklist-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "ai-disclosure",
+      "author-contributions",
+      "present-addresses"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "投稿主稿内含图表，补材单独导出；完整稿保留所有内容。",
+        "en": "Main contains figures and tables. Separate supplementary material or a complete manuscript."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "description": {
+        "zh": "期刊建议连续行号。关闭可生成无行号核对稿。",
+        "en": "Continuous line numbering is recommended. Disable for a clean review copy."
+      }
+    }
+  }
+}

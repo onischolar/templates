@@ -1,0 +1,105 @@
+{
+  "id": "sydney-law-review-submission",
+  "name": {
+    "zh": "《悉尼法律评论》投稿稿",
+    "en": "Sydney Law Review"
+  },
+  "description": {
+    "zh": "适用于 Sydney Law Review 原创法律研究论文，AGLC脚注、作者生平脚注，正文1.5倍行距。",
+    "en": "Original research articles for Sydney Law Review, with AGLC footnotes, a biographical footnote and 1.5-spaced text."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-AU",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sydney-law-review-submission/citation.csl",
+  "reference": {
+    "label": "Sydney Law Review Author Guidelines",
+    "url": "https://openjournals.library.sydney.edu.au/SLR/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete named manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "主稿按期刊脚注引用，保留作者手录文献；完整核对稿包含补材。",
+        "en": "The main uses footnote citations and retains author-supplied references; the complete copy includes supplementary material."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "author-biography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "supplement",
+    "cover-letter",
+    "figures",
+    "tables"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-biography"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-GB" page-range-format="minimal-two">
+  <info>
+    <title>Town Planning Review author-date</title>
+    <id>https://www.zotero.org/styles/town-planning-review-author-date</id>
+    <link href="https://www.zotero.org/styles/town-planning-review-author-date" rel="self"/>
+    <link href="https://www.liverpooluniversitypress.co.uk/pb-assets/documents/Journals/tpr_styleguide-1669127874.pdf" rel="documentation"/>
+    <category citation-format="author-date"/>
+    <category field="social_science"/>
+    <updated>2026-12-31T00:00:00+00:00</updated>
+  </info>
+  <macro name="names">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=", " initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="never"/>
+      <substitute><names variable="editor"><name name-as-sort-order="all" initialize-with=". " and="text"/><label form="short" strip-periods="true" prefix=" (" suffix=")"/></names><text variable="title" font-style="italic"/></substitute>
+    </names>
+  </macro>
+  <macro name="short">
+    <names variable="author"><name form="short" and="text" delimiter=", " delimiter-precedes-last="never"/>
+      <substitute><names variable="editor"/><text variable="title" form="short" prefix="‘" suffix="’"/></substitute>
+    </names>
+  </macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="editors">
+    <names variable="editor"><name initialize-with=". " and="text" delimiter=", "/><label form="short" strip-periods="true" prefix=" (" suffix=")"/></names>
+  </macro>
+  <macro name="pub"><group delimiter=", "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+  <macro name="access"><group delimiter=" "><text variable="URL"/><choose><if variable="accessed"><group prefix="(" suffix=")" delimiter=" "><text value="accessed"/><date variable="accessed"><date-part name="day" suffix=" "/><date-part name="month" suffix=" "/><date-part name="year"/></date></group></if></choose></group></macro>
+  <macro name="work">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <group delimiter=", "><text variable="title" prefix="‘" suffix="’"/><text variable="container-title" font-style="italic"/><text variable="volume"/><text variable="page"/></group>
+      </if>
+      <else-if type="chapter paper-conference" match="any">
+        <group delimiter=", "><text variable="title" prefix="‘" suffix="’"/><group delimiter=" "><text value="in"/><text macro="editors"/></group><text variable="container-title" font-style="italic"/><text variable="event"/><text macro="pub"/><text variable="page"/></group>
+      </else-if>
+      <else-if type="book">
+        <group delimiter=", "><text variable="title" font-style="italic"/><text variable="edition"/><text macro="pub"/></group>
+      </else-if>
+      <else-if type="thesis manuscript speech" match="any">
+        <group delimiter=", "><group delimiter=" "><text variable="title" prefix="‘" suffix="’"/><text variable="genre" prefix="(" suffix=")"/></group><text variable="event"/><text macro="pub"/></group>
+      </else-if>
+      <else-if type="report">
+        <group delimiter=", "><group delimiter=" "><text variable="title" font-style="italic"/><group prefix="(" suffix=")" delimiter=" "><text variable="genre"/><text variable="number"/></group></group><text macro="pub"/></group>
+      </else-if>
+      <else><group delimiter=", "><text variable="title" font-style="italic"/><text macro="pub"/></group></else>
+    </choose>
+  </macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year">
+    <sort><key macro="short"/><key macro="year"/></sort>
+    <layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><text macro="short"/><text macro="year"/><text variable="locator"/></group></layout>
+  </citation>
+  <bibliography hanging-indent="true">
+    <sort><key macro="names"/><key macro="year"/><key variable="title"/></sort>
+    <layout suffix="."><group delimiter=", "><group delimiter=" "><text macro="names"/><text macro="year" prefix="(" suffix=")"/></group><text macro="work"/><choose><if variable="URL"><text macro="access"/></if><else-if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></else-if></choose></group></layout>
+  </bibliography>
+</style>

@@ -197,6 +197,7 @@
   else if mode=="tables-file" {separate-art(table)}
   else if mode=="supplement" {title-top();supplements();refs()}
   else if mode=="graphical-abstract" {show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}
+  else if mode=="highlights" {field([Highlights],s("highlights"))}
   else if mode=="cover-letter" {title-top();field([Cover letter],s("cover-letter"))}
   else {
     title-page()
@@ -231,6 +232,10 @@
     if has(s("graphical-abstract")) {
       if complete {field([Graphical abstract],s("graphical-abstract"))}
       else {block(above:8pt)[Graphical abstract is included automatically in Export mode → Graphical abstract.]}
+    }
+    if has(s("highlights")) {
+      if complete {field([Highlights],s("highlights"))}
+      else {block(above:8pt)[Highlights are supplied separately.]}
     }
     if named and has(s("cover-letter")) {
       if complete {field([Cover letter],s("cover-letter"))}

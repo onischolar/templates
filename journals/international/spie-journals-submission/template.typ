@@ -43,13 +43,18 @@
       front(10pt,2pt,units.enumerate().map(((i,u))=>[#super(mark(i))#u]).join(linebreak()))
     }
   }
-  let abstract-parts=(("abstract-purpose",[Purpose]),("abstract-approach",[Approach]),("abstract-results",[Results]),("abstract-conclusions",[Conclusions]))
-  if abstract-parts.any(((k,label))=>has(s(k))){
+  let jbo=get("journal_format")=="journal-of-biomedical-optics"
+  let abstract-parts=if jbo{
+    (("abstract-significance",[Significance]),("abstract-aim",[Aim]))
+  }else{(("abstract-significance",[Significance]),("abstract-aim",[Aim]),("abstract-purpose",[Purpose]))}
+  abstract-parts+=(("abstract-approach",[Approach]),("abstract-results",[Results]),("abstract-conclusions",[Conclusions]))
+  let abstract-value(k)=if jbo and k=="abstract-aim"{if has(s(k)){s(k)};if has(s("abstract-purpose")){if has(s(k)){parbreak()};s("abstract-purpose")}}else{s(k)}
+  if abstract-parts.any(((k,label))=>has(abstract-value(k))){
     v(24pt)
     front(10pt,2pt,{
       strong[Abstract.]
       if has(s("abstract")){s("abstract")}
-      for (k,label) in abstract-parts{if has(s(k)){parbreak();[#strong[#label:] #s(k)]}}
+      for (k,label) in abstract-parts{if has(abstract-value(k)){parbreak();[#strong[#label:] #abstract-value(k)]}}
     },justify:true)
   }else if "abstract" in slots{v(24pt);front(10pt,2pt,[*Abstract.* #slots.abstract],justify:true)}
   if has(s("plain-language-summary")){v(8pt);front(10pt,2pt,[*Plain-language summary.* #s("plain-language-summary")],justify:true)}
@@ -88,7 +93,7 @@
   show footnote.entry:set text(size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   set math.equation(numbering:"(1)",number-align:right)
-  if ap and has(s("ai-methods")){
+  if (ap or jbo) and has(s("ai-methods")){
     let nodes=s("body").at("children",default:(s("body"),))
     let start=nodes.position(h=>h.func()==heading and h.at("level",default:h.at("depth",default:1))==1 and h.body in ([Methods],[Materials and Methods],[Methodology],[METHODS]))
     let cut=if start==none{nodes.len()}else{range(start+1,nodes.len()).find(i=>nodes.at(i).func()==heading and nodes.at(i).at("level",default:nodes.at(i).at("depth",default:1))==1)}

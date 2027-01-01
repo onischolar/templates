@@ -1,0 +1,240 @@
+{
+  "id": "veterinary-anaesthesia-and-analgesia-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "《兽医麻醉与镇痛》投稿稿",
+    "en": "Veterinary Anaesthesia and Analgesia Submission"
+  },
+  "description": {
+    "zh": "适用于《兽医麻醉与镇痛》综述、证据短综述及短篇研究报告的投稿稿。",
+    "en": "Review articles, What is the Evidence? short reviews, and short communications for Veterinary Anaesthesia and Analgesia."
+  },
+  "reference": {
+    "title": "Veterinary Anaesthesia and Analgesia Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/veterinary-anaesthesia-and-analgesia/publish/guide-for-authors"
+  },
+  "citationStyle": "elsevier-harvard",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含独立摘要页、附录、文末表和图例；图件、题名页及补材另导。",
+        "en": "Main has a separate abstract sheet, appendices, end tables and figure legends; export figures, title page and supplement separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "appendix",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure legends",
+          "zh": "图例"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "appendix": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Corresponding author name, address, e-mail, telephone and fax.",
+        "zh": "通讯作者姓名、地址、邮箱、电话和传真。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Disclose all authors’ financial relationships, patents, offices or other interests; choose none only if confirmed.",
+        "zh": "填写所有作者财务关系、专利、职务等利益；确认无则选无。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "review",
+      "options": [
+        "review",
+        "short-review",
+        "short"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "short-review": {
+          "zh": "证据短综述",
+          "en": "What is the Evidence?"
+        },
+        "short": {
+          "zh": "短篇研究报告",
+          "en": "Short Communication"
+        }
+      },
+      "description": {
+        "zh": "综述通常少于5000词；证据短综述1500–3500词；短报告≤2000词；摘要≤300词。",
+        "en": "Review usually <5000 words; short review 1500–3500; short communication ≤2000; abstract ≤300 words."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "The journal requires continuous line numbering; leave on for submission.",
+        "zh": "投稿须使用连续行号。"
+      },
+      "setup": true,
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abbreviations",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "cover-letter",
+    "reporting-checklist",
+    "video-legends",
+    "abstract-study-design",
+    "abstract-animals",
+    "owner-consent",
+    "owner-consent-blind",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "disclaimer",
+    "disclaimer-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "consent-participate",
+      "data-availability",
+      "animal-studies",
+      "owner-consent",
+      "sponsor-role",
+      "consent-publication",
+      "disclaimer"
+    ]
+  }
+}

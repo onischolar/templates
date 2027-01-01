@@ -1,0 +1,313 @@
+{
+  "id": "orthopaedic-surgery-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Orthopaedic Surgery Submission",
+    "zh": "《骨科手术学》投稿稿"
+  },
+  "description": {
+    "en": "Clinical and research articles, reviews, operative techniques, videos, guidelines, education, brief and case reports, letters, commentaries and meeting reports for Orthopaedic Surgery.",
+    "zh": "适用于 Orthopaedic Surgery 的临床及研究论文、综述、技术、视频、指南、教育、短报、病例、来信、评论及会议报告。"
+  },
+  "reference": {
+    "label": "Orthopaedic Surgery Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17577861/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/orthopaedic-surgery-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main includes legend list, Supporting Information list and separate end tables. Figure files and graphical abstract separately.",
+        "zh": "主稿含文末图说明、补材清单、逐页表格；图件及图形摘要另交。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Postal address, telephone and fax for correspondence.",
+        "zh": "通讯作者邮政地址、电话和传真。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Disclose all authors’ financial relationships, patents, offices or other interests; choose none only if confirmed.",
+        "zh": "填写所有作者财务关系、专利、职务等利益；确认无则选无。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "clinical",
+        "original",
+        "review",
+        "technique",
+        "video",
+        "guideline",
+        "education",
+        "brief",
+        "case",
+        "letter",
+        "commentary",
+        "meeting"
+      ],
+      "optionLabels": {
+        "clinical": {
+          "en": "Clinical article",
+          "zh": "临床研究"
+        },
+        "original": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "technique": {
+          "en": "Operative technique",
+          "zh": "手术技术"
+        },
+        "video": {
+          "en": "Video article",
+          "zh": "视频论文"
+        },
+        "guideline": {
+          "en": "Guidelines or consensus",
+          "zh": "指南或共识"
+        },
+        "education": {
+          "en": "Education",
+          "zh": "教育"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "短报"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例报告"
+        },
+        "letter": {
+          "en": "Letter to the editor",
+          "zh": "来信"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "meeting": {
+          "en": "Meeting report",
+          "zh": "会议报告"
+        }
+      },
+      "description": {
+        "en": "Clinical/research/review abstract about 400 words; technique/guideline/education/brief/case about 250.",
+        "zh": "临床/研究/综述摘要约400词；技术/指南/教育/短报/病例约250词。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项基金"
+      },
+      "description": {
+        "en": "Select only if the authors confirm that no specific grant was received.",
+        "zh": "作者确认未获专项基金时勾选。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Registry and number",
+        "zh": "注册平台及编号"
+      },
+      "description": {
+        "en": "Name and number of the study/trial registry, or N/A when not applicable.",
+        "zh": "填写研究/试验注册平台及编号；不适用写N/A。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Under 50 characters, including two keywords.",
+        "zh": "少于50个字符，包含两个关键词。"
+      }
+    },
+    "authorship_confirmed": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Authorship confirmed",
+        "zh": "已确认署名"
+      },
+      "description": {
+        "en": "All named authors meet ICMJE authorship and agree with this manuscript.",
+        "zh": "确认所有署名作者符合ICMJE标准并同意稿件。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "video-legends",
+    "graphical-abstract",
+    "graphical-abstract-summary",
+    "contact-details",
+    "cover-letter",
+    "reporting-checklist",
+    "abstract-case",
+    "authorship-declaration",
+    "authorship-declaration-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "animal-studies",
+      "authorship-declaration"
+    ]
+  }
+}

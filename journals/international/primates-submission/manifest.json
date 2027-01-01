@@ -1,0 +1,224 @@
+{
+  "id": "primates-submission",
+  "name": {
+    "en": "Primates",
+    "zh": "《灵长类动物》"
+  },
+  "description": {
+    "en": "Original articles, reviews, news and perspectives or comments for Primates, with 12-point double-spaced manuscript and independent figure files.",
+    "zh": "适用于《灵长类动物》研究、综述、新闻与观点及评论稿，12磅双倍行距、独立图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/primates-submission/citation.csl",
+  "reference": {
+    "label": "Primates submission guidelines",
+    "url": "https://link.springer.com/journal/10329/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格另件"
+        },
+        "supplement": {
+          "en": "Supplementary online material",
+          "zh": "在线补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        }
+      },
+      "description": {
+        "en": "Main keeps text and tables; figure captions follow references, images can be exported separately. Complete includes all.",
+        "zh": "主稿保留正文及表格，文末图题、图件另导；完整稿保留全部。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "news",
+        "comments"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article (normally ≤10 printed pages)",
+          "zh": "研究稿（通常≤10印页）"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "news": {
+          "en": "News and Perspectives (≤6 printed pages)",
+          "zh": "新闻与观点（≤6印页）"
+        },
+        "comments": {
+          "en": "Comments (≤6 printed pages)",
+          "zh": "评论（≤6印页）"
+        }
+      },
+      "description": {
+        "en": "Page limits include figures, tables and references; comments on journal papers within six months.",
+        "zh": "页限含图表及文献；评论须在本刊原文发表后6个月内。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbering",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Journal requires uninterrupted manuscript line numbers, not restarted each page.",
+        "zh": "期刊要求全文连续行号，不逐页重置。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "注册号与日期"
+      },
+      "description": {
+        "en": "If applicable, number/date; label retrospective registration when relevant.",
+        "zh": "适用时填写试验登记号和日期；注明回顾性注册。"
+      }
+    },
+    "sequence_accession": {
+      "type": "string",
+      "label": {
+        "en": "Sequence accession numbers",
+        "zh": "核苷酸序列登录号"
+      },
+      "description": {
+        "en": "If applicable, DDBJ, EMBL or GenBank accession number(s) placed on title page.",
+        "zh": "适用时填DDBJ、EMBL或GenBank登录号，印于题页。"
+      }
+    },
+    "animal_experiments": {
+      "type": "boolean",
+      "label": {
+        "en": "Animal experiments",
+        "zh": "动物实验"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only for animal experimentation; supply applicable ethical standards in the animal welfare statement.",
+        "zh": "确有动物实验时选择；填写实际遵守的动物伦理规范。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "animal-welfare",
+    "animal-welfare-blind",
+    "ethics",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "data-availability",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter",
+    "suggested-reviewers",
+    "author-note",
+    "contact-details",
+    "notes",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "author-contributions-blind",
+    "source-note",
+    "source-note-blind",
+    "previous-reviews",
+    "response-to-reviewers",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "cover-letter",
+      "author-note",
+      "contact-details",
+      "ai-declaration",
+      "data-availability",
+      "source-note",
+      "previous-reviews",
+      "response-to-reviewers",
+      "animal-welfare",
+      "suggested-reviewers",
+      "consent",
+      "consent-publication",
+      "materials-availability",
+      "code-availability"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

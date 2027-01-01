@@ -1,0 +1,173 @@
+{
+  "id": "rock-mechanics-and-rock-engineering-submission",
+  "name": {
+    "en": "Rock Mechanics and Rock Engineering Manuscript",
+    "zh": "《岩石力学与岩石工程》投稿稿"
+  },
+  "description": {
+    "en": "Original papers, technical notes and discussions for Rock Mechanics and Rock Engineering.",
+    "zh": "适用于《岩石力学与岩石工程》的原著、技术报告和讨论稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rock-mechanics-and-rock-engineering-submission/citation.csl",
+  "reference": {
+    "label": "Rock Mechanics and Rock Engineering – Submission guidelines",
+    "url": "https://link.springer.com/journal/603/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Inline artwork in the main manuscript; separate supplementary information and original title page are available.",
+        "zh": "主稿随文图表；补材和题名页可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "technical",
+        "discussion"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original paper",
+          "zh": "原著"
+        },
+        "technical": {
+          "en": "Technical note (≤3000 words; ≤6 figures)",
+          "zh": "技术报告（≤3000词、6图）"
+        },
+        "discussion": {
+          "en": "Discussion (≤1000 words within 3 months)",
+          "zh": "讨论（≤1000词；发表后3个月内）"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words; 4–6 keywords; 3–5 highlight bullets ≤150 characters each; significance and CRediT contributions.",
+        "zh": "摘要150–250词；关键词4–6；3–5条亮点各≤150字符；研究意义、CRediT贡献。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Keep enabled for submission; turn off for a review copy if needed.",
+        "zh": "投稿保持行号；核对稿可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "highlights",
+    "significance",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "equipment-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  }
+}

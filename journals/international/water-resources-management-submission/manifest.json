@@ -1,0 +1,176 @@
+{
+  "id": "water-resources-management-submission",
+  "name": {
+    "en": "Water Resources Management Manuscript",
+    "zh": "《水资源管理》投稿稿"
+  },
+  "description": {
+    "en": "Research, technical notes, editor-consulted reviews, letters and short communications for Water Resources Management.",
+    "zh": "适用于《水资源管理》研究稿、技术报告、编辑预咨询综述、来信及短通讯。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/water-resources-management-submission/citation.csl",
+  "reference": {
+    "label": "Water Resources Management – Submission guidelines and Editor-in-Chief guidelines",
+    "url": "https://link.springer.com/journal/11269/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "highlights"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "highlights": {
+          "en": "Separate highlights",
+          "zh": "独立亮点"
+        }
+      },
+      "description": {
+        "en": "Research highlights are uploaded separately. Main manuscript contains body; complete includes highlights and other selected material.",
+        "zh": "研究亮点另交；主稿含正文，完整稿含亮点及其他材料。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "technical",
+        "review",
+        "letter",
+        "short"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research paper (≤8000 word equivalents)",
+          "zh": "研究稿（≤8000折算词）"
+        },
+        "technical": {
+          "en": "Technical note (<5000 word equivalents)",
+          "zh": "技术报告（<5000折算词）"
+        },
+        "review": {
+          "en": "Review (consult editor first, about 35 printed pages)",
+          "zh": "综述（先咨询编辑；约35刊页）"
+        },
+        "letter": {
+          "en": "Letter (≤4 printed pages)",
+          "zh": "来信（≤4刊页）"
+        },
+        "short": {
+          "en": "Short communication (≤4 printed pages)",
+          "zh": "短通讯（≤4刊页）"
+        }
+      },
+      "description": {
+        "en": "12pt double-spaced single column. Research: tables/figures count as 300 words each; separate highlights (3–5, ≤100 chars).",
+        "zh": "12pt双倍行距单栏；研究稿每项图表折算300词；独立亮点3–5条各≤100字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "highlights",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "reviewer-suggestions"
+    ]
+  }
+}

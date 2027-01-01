@@ -1,0 +1,256 @@
+{
+  "id": "slas-technology-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "SLAS Technology Original Research Submission",
+    "zh": "《SLAS 技术》原创研究投稿"
+  },
+  "description": {
+    "en": "Original research for SLAS Technology: combined first submission, editable revision and optional separate displays.",
+    "zh": "适用于 SLAS Technology 原创研究，支持首次合并稿、可编辑修订稿及可选独立图表。"
+  },
+  "reference": {
+    "label": "SLAS Technology Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/slas-technology/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/slas-technology-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "author-contributions-blind",
+    "presentation",
+    "abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "permissions",
+    "permissions-blind",
+    "funding-blind",
+    "conflict-of-interest-blind",
+    "abbreviations",
+    "revision-response",
+    "ai-writing",
+    "ai-writing-blind",
+    "author-degrees",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "presentation",
+      "permissions",
+      "revision-response",
+      "ai-writing",
+      "author-degrees"
+    ]
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Conflict of interest or declaration of no conflict.",
+        "zh": "利益冲突或无利益冲突声明。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short title, up to 45 characters.",
+        "zh": "短标题，最多45个字符。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "revision-response",
+        "revision-separate",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "en": "Initial combined manuscript",
+          "zh": "初投合并稿"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "revision-response": {
+          "en": "Response to reviewers",
+          "zh": "回复审稿人"
+        },
+        "revision-separate": {
+          "en": "Revision with separate artwork",
+          "zh": "修订稿（图表另交）"
+        },
+        "highlights": {
+          "en": "Separate highlights",
+          "zh": "独立亮点"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      },
+      "description": {
+        "en": "Original research ideally under 7,000 words, ≤6 keywords, ≤7 displays and <50 references; first submission includes supplement.",
+        "zh": "原著建议少于7000词、最多6关键词、图表合计≤7、文献少于50条；首次投稿包含补材。"
+      },
+      "setup": true
+    },
+    "no_human_animals": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "不涉及人或动物的研究",
+        "en": "No human or animal study"
+      },
+      "description": {
+        "zh": "确认研究不涉及人或动物时启用。",
+        "en": "Select only when the study does not involve humans or animals."
+      }
+    }
+  }
+}

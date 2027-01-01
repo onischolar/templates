@@ -9,6 +9,7 @@
   let out=m("output",default:"manuscript")
   let complete=out=="complete"
   let ee=m("journal_profile",default:"general")=="energy-environment"
+  let spo=m("journal_profile",default:"general")=="sports-coaching"
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let units(a)=a.affiliation_list.map(u=>u.name).filter(has).dedup()
@@ -47,7 +48,9 @@
       }
       parbreak()
       for (i,u) in orgs.enumerate(){[#super(str(i+1)) #u];parbreak()}
-      for a in authors.filter(a=>a.at("corresponding",default:false)){
+      let ca=authors.filter(a=>a.at("corresponding",default:false))
+      if spo and ca.len()==0{let e=authors.filter(a=>has(a.at("email",default:"")));ca=e.slice(0,calc.min(1,e.len()))}
+      for a in ca{
         pair([Corresponding author],a.name)
         pair([Email],a.at("email",default:""))
       }
@@ -61,11 +64,16 @@
   }
     let abstract()={
     if has(s("abstract")){heading(numbering:none)[Abstract];s("abstract");parbreak()}
-    pair([Trial registration],s("trial-registration"))
+    if not spo or named{pair([Trial registration],s("trial-registration"))}
     if meta.keywords_list.len()>0{pair([Keywords],meta.keywords_list.join("; "))}
   }
   let body-content()={
-    if ee{set heading(numbering:"1.1");s("body")}else{s("body")}
+    if ee{set heading(numbering:"1.1");s("body")}else if spo{
+      let b=s("body")
+      let nodes=if has(b){b.at("children",default:(b,))}else{()}
+      let at=nodes.position(x=>x.func()==heading and x.depth==1 and lower(number-text(x.body)) in ("methods","materials and methods","methodology"))
+      if at!=none and has(priv("ethics")){nodes.slice(0,at+1).join();pair([Ethical approval],priv("ethics"));nodes.slice(at+1).join()}else{b}
+    }else{s("body")}
     s("tables");s("figures");field([Additional figure legends],s("figure-legends"))
   }
   let statements()={

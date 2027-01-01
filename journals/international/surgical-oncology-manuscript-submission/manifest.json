@@ -1,0 +1,237 @@
+{
+  "id": "surgical-oncology-manuscript-submission",
+  "name": {
+    "zh": "《外科肿瘤学》投稿稿",
+    "en": "Surgical Oncology Manuscript"
+  },
+  "description": {
+    "zh": "适用于《外科肿瘤学》原著、系统综述和叙述性综述投稿。",
+    "en": "Original research, systematic reviews and comprehensive reviews for Surgical Oncology."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/surgical-oncology-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Surgical Oncology — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/surgical-oncology/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Required: Highlights; graphical abstract encouraged. Export main, title, complete, figures, tables, legends, supplement or cover.",
+        "zh": "投稿须提交亮点，鼓励另交图形摘要。可导出主稿、题页、完整稿、图表、补材和投稿信。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables",
+        "highlights",
+        "graphical"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "亮点"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "en": "Original 2,000–8,000 words; systematic 4,000–6,000; review ≤6,000. Abstract ≤250 words satisfies both guide limits.",
+        "zh": "原著2000–8000词；系统综述4000–6000词；综述≤6000。摘要≤250词同时满足两处限制。"
+      },
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Systematic Review",
+        "Review Article"
+      ],
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在全体作者确认无冲突时选中。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项资助",
+        "en": "No funding"
+      },
+      "description": {
+        "zh": "无经费时勾选。",
+        "en": "Select if no financial support was received."
+      },
+      "default": false,
+      "setup": false
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号。",
+        "en": "Corresponding author fax number."
+      }
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-study-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-case-presentation",
+    "abstract-discussion",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "animal-care",
+    "animal-care-blind",
+    "preprint",
+    "abbreviations",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "animal-care",
+      "preprint"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  }
+}

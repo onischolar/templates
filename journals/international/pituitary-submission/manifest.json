@@ -1,0 +1,221 @@
+{
+  "id": "pituitary-submission",
+  "name": {
+    "en": "Pituitary",
+    "zh": "《垂体》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, brief reports, analyses, reviews, guidelines and correspondence for Pituitary.",
+    "zh": "适用于《垂体》的研究、简报、荟萃分析、综述、指南及来信投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pituitary-submission/citation.csl",
+  "reference": {
+    "label": "Pituitary Submission Guidelines",
+    "url": "https://link.springer.com/journal/11102/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figure-proof",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "figure-proof": {
+          "en": "Collected figures",
+          "zh": "集中图件"
+        },
+        "tables": {
+          "en": "Collected tables",
+          "zh": "集中表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "captions": {
+          "en": "Figure caption list",
+          "zh": "图题列表"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main: references, figure legends, tables, figures, in that order. Title page and supplementary material can be exported separately.",
+        "zh": "文献后依次排图题、表、图；题页及补材可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "letter",
+        "review",
+        "mini",
+        "analysis",
+        "guidelines",
+        "brief",
+        "innovation",
+        "methodology"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article (4000 words; 60 refs; 5 items)",
+          "zh": "研究（4000词；60文献；5图表）"
+        },
+        "letter": {
+          "en": "Letter (700 words; 3 refs; 3 authors)",
+          "zh": "来信（700词；3文献；3作者）"
+        },
+        "review": {
+          "en": "Review (3500 words; 200 refs recommended)",
+          "zh": "综述（建议3500词；200文献）"
+        },
+        "mini": {
+          "en": "Mini-review (2000 words; 100 refs)",
+          "zh": "小综述（2000词；100文献）"
+        },
+        "analysis": {
+          "en": "Analysis (3000 words; 100 refs)",
+          "zh": "荟萃分析（3000词；100文献）"
+        },
+        "guidelines": {
+          "en": "Guidelines (3000 words; 250 refs)",
+          "zh": "指南（3000词；250文献）"
+        },
+        "brief": {
+          "en": "Brief report (1200 text words; 30 refs)",
+          "zh": "简报（正文1200词；30文献）"
+        },
+        "innovation": {
+          "en": "Innovation (2000 words; 100 refs)",
+          "zh": "创新（2000词；100文献）"
+        },
+        "methodology": {
+          "en": "Methodology (1500 words; 30 refs)",
+          "zh": "方法（1500词；30文献）"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words, 4–6 keywords. Letters within 6 months, no abstract. Consult editor before unsolicited reviews or guidelines.",
+        "zh": "摘要150–250词，关键词4–6；来信讨论半年内文章且无摘要；非邀约综述、指南、创新建议先联系编辑。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors declare no potential conflicts.",
+        "zh": "仅在该声明确实成立时选中。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "试验注册编号及日期"
+      },
+      "description": {
+        "en": "Clinical trial number and date, including retrospective status if relevant.",
+        "zh": "注册号、日期，回顾性注册时注明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "author-contributions",
+    "contact-details",
+    "author-note",
+    "source-note",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "supplement-appendix",
+    "supplement-methods",
+    "supplement-tables",
+    "supplement-figures"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "source-note",
+      "cover-letter"
+    ]
+  }
+}

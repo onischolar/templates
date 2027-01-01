@@ -1,0 +1,290 @@
+{
+  "id": "springer-zoology-research-submission",
+  "name": {
+    "en": "Springer Zoology Research Journals",
+    "zh": "施普林格动物学期刊投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Experimental and Applied Acarology, Journal of Comparative Physiology B, Journal of Ornithology and European Journal of Wildlife Research.",
+    "zh": "适用于《实验与应用蜱螨学》《比较生理学杂志B》《鸟类学杂志》《欧洲野生动物研究》投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/springer-zoology-research-submission/citation.csl",
+  "reference": {
+    "label": "Experimental and Applied Acarology submission guidelines",
+    "url": "https://link.springer.com/journal/10493/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main manuscript includes body; title or supplement can be exported separately.",
+        "zh": "主稿保留正文；题页、补材可分别导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "jo-short",
+        "methodology",
+        "perspective",
+        "comment",
+        "correspondence",
+        "acta-short",
+        "jic-short"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research / original",
+          "zh": "研究稿"
+        },
+        "review": {
+          "en": "Review (JCPB/EJWR discuss topic first)",
+          "zh": "综述（JCPB/EJWR先与编辑部讨论）"
+        },
+        "brief": {
+          "en": "JCPB Brief ≤3000 words; EJWR ≤13000 chars",
+          "zh": "JCPB简报≤3000词含文献；EJWR≤13000字符"
+        },
+        "jo-short": {
+          "en": "JO Short Communication ≤1500 words",
+          "zh": "JO短篇≤1500词、15文献、2图表"
+        },
+        "methodology": {
+          "en": "JO Methods / EJWR Methodology ≤13000 chars",
+          "zh": "JO方法论文 / EJWR方法≤13000字符"
+        },
+        "perspective": {
+          "en": "JCPB Perspective ≤3000 words; EJWR ≤2000",
+          "zh": "JCPB观点≤3000词（提案）；EJWR≤2000词"
+        },
+        "comment": {
+          "en": "JCPB/JO Comment ≤1000; EJWR 1000–1500",
+          "zh": "JCPB/JO评论≤1000词；EJWR评论1000–1500词"
+        },
+        "correspondence": {
+          "en": "EJWR Correspondence 1500–2000 words",
+          "zh": "EJWR通信1500–2000词、≤10文献、≤2图表"
+        },
+        "acta-short": {
+          "en": "acta Short Communication (≤2000 words incl. all)",
+          "zh": "acta短篇（≤2000词含图表及文献）"
+        },
+        "jic-short": {
+          "en": "JIC Short communication (≤2500 words)",
+          "zh": "JIC短篇（≤2500词）"
+        }
+      },
+      "description": {
+        "en": "Use target journal types; JIC research ≤8000, short ≤2500, review ≤12000 words (excluding tables, figures, SI). JO research normally ≤4000.",
+        "zh": "按目标刊选择稿型；JIC研究≤8000、短篇≤2500、综述≤12000词（不含图表补材）；JO研究通常≤4000词。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "eaa",
+      "setup": true,
+      "options": [
+        "eaa",
+        "jcpb",
+        "jo",
+        "ejwr",
+        "acta",
+        "jic"
+      ],
+      "optionLabels": {
+        "eaa": {
+          "en": "Experimental and Applied Acarology",
+          "zh": "实验与应用蜱螨学"
+        },
+        "jcpb": {
+          "en": "Journal of Comparative Physiology B",
+          "zh": "比较生理学杂志B"
+        },
+        "jo": {
+          "en": "Journal of Ornithology",
+          "zh": "鸟类学杂志"
+        },
+        "ejwr": {
+          "en": "European Journal of Wildlife Research",
+          "zh": "欧洲野生动物研究"
+        },
+        "acta": {
+          "en": "acta ethologica",
+          "zh": "《行为学纪事》"
+        },
+        "jic": {
+          "en": "Journal of Insect Conservation",
+          "zh": "《昆虫保护杂志》"
+        }
+      },
+      "description": {
+        "en": "EAA declarations after references; JCPB double; JO/JIC lines; acta STRANGE statements; JIC structured abstract + implications.",
+        "zh": "EAA文献后声明；JCPB双倍；JO/JIC行号；acta STRANGE；JIC结构摘要及保护启示。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "JO/JIC line numbering",
+        "zh": "JO/JIC行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Journal of Ornithology and Journal of Insect Conservation require consecutive line numbering.",
+        "zh": "《鸟类学杂志》和《昆虫保护杂志》要求连续行号。"
+      }
+    },
+    "sampling_note": {
+      "type": "string",
+      "label": {
+        "en": "STRANGE sample assessment",
+        "zh": "STRANGE样本评估"
+      },
+      "description": {
+        "en": "For acta: evaluate sample origin, experience, exclusions and selection bias in Methods; can be written directly in body.",
+        "zh": "acta在方法评估样本来源、经验、排除和选择偏倚；也可直接写正文。"
+      }
+    },
+    "sampling_generalization": {
+      "type": "string",
+      "label": {
+        "en": "Sampling limitations",
+        "zh": "样本泛化局限"
+      },
+      "description": {
+        "en": "For acta: explain in Discussion how sample bias may limit generalizability; can be written directly in body.",
+        "zh": "acta在讨论说明样本偏倚怎样限制结论泛化；也可直接写正文。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "conservation-implications",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "experiment-law",
+    "experiment-law-blind",
+    "consent-publication",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "experiment-law",
+      "consent-publication"
+    ]
+  }
+}

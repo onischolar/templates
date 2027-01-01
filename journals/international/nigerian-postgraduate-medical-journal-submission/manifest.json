@@ -1,0 +1,352 @@
+{
+  "id": "nigerian-postgraduate-medical-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Nigerian Postgraduate Medical Journal Submission",
+    "zh": "《尼日利亚研究生医学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Submission manuscripts for Nigerian Postgraduate Medical Journal, including original research, reviews, case reports and short communications.",
+    "zh": "适用于《尼日利亚研究生医学杂志》的原创研究、综述、病例报告及短报等投稿稿。"
+  },
+  "reference": {
+    "label": "Nigerian Postgraduate Medical Journal Instructions for Authors",
+    "url": "https://www.ovid.com/jnls/npmj/pages/instructions-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nigerian-postgraduate-medical-journal-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-credentials",
+    "author-note",
+    "abstract",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "funding-blind",
+    "conflict-of-interest-blind",
+    "author-approval",
+    "guarantor",
+    "prior-publication",
+    "abstract-background",
+    "abstract-objectives",
+    "meeting-presentation",
+    "intro-discussion-word-count",
+    "supplementary-references",
+    "review-expertise",
+    "reviewer-suggestions",
+    "permissions",
+    "consent-to-publish",
+    "consent-to-publish-blind",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "short_title",
+      "text_word_count",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-credentials",
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "author-approval",
+      "guarantor",
+      "prior-publication",
+      "trial-registration",
+      "meeting-presentation",
+      "intro-discussion-word-count",
+      "review-expertise",
+      "reviewer-suggestions",
+      "permissions",
+      "consent-to-publish"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "首件（投稿信及题页）",
+          "en": "First file (cover and title page)"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "en": "Main manuscript with end tables/legends; submit original graphics separately. Title file and complete review available.",
+        "zh": "主稿末排表和图题，原图另交；可另导首件或完整核对稿。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "zh": "短题名不超过50个字符。",
+        "en": "Running title of no more than 50 characters."
+      }
+    },
+    "text_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Main text excluding abstract, references and tables; original and narrative review maximum 3000 words.",
+        "zh": "正文词数，不含摘要、参考文献和表格；原创及叙述综述最多3000词。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表格数量"
+      },
+      "description": {
+        "en": "Enter the number of tables.",
+        "zh": "填写表格数量。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图片数量"
+      },
+      "description": {
+        "en": "Enter the number of figures.",
+        "zh": "填写图片数量。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "setup": false
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "en": "Original research maximum 250 words; other manuscripts ordinarily 150 words (review may use 250).",
+        "zh": "原创摘要最多250词；其他通常150词（综述可250词）。"
+      }
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件页数",
+        "en": "Manuscript page count"
+      },
+      "description": {
+        "zh": "填写文稿总页数。",
+        "en": "Enter total manuscript pages."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "systematic",
+        "case",
+        "series",
+        "short",
+        "perspective",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Research",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "systematic": {
+          "en": "Systematic Review / Meta-analysis",
+          "zh": "系统综述/荟萃分析"
+        },
+        "case": {
+          "en": "Case Report",
+          "zh": "病例报告"
+        },
+        "series": {
+          "en": "Case Series",
+          "zh": "病例系列"
+        },
+        "short": {
+          "en": "Short Communication",
+          "zh": "短报"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        }
+      },
+      "description": {
+        "en": "Original/review ≤3000; systematic ≤4000; case/short ≤1000; series/perspective ≤1500; letter ≤500 words.",
+        "zh": "原创/综述≤3000，系统综述≤4000，病例/短报≤1000，系列/观点≤1500，来信≤500词。"
+      },
+      "setup": true
+    }
+  }
+}

@@ -5,8 +5,8 @@
     "en": "Resuscitation Original Research Submission"
   },
   "description": {
-    "zh": "适用于欧洲复苏委员会期刊《复苏》原创研究投稿论文。",
-    "en": "Resuscitation original research manuscripts, including separate artwork and supporting files."
+    "zh": "适用于《Resuscitation》和《Resuscitation Plus》原创研究投稿，含独立图件及补充材料。",
+    "en": "Original research manuscripts for Resuscitation and Resuscitation Plus, with separate artwork and supporting files."
   },
   "class": "article",
   "category": "journal",
@@ -120,6 +120,33 @@
       },
       "description": "Name of the collaborator group. Enter its member list in the Collaborators section.",
       "default": ""
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "en": "Journal format",
+        "zh": "期刊格式"
+      },
+      "description": {
+        "en": "Resuscitation Plus Original Paper: 3000 words excluding abstract and references; ≤6 displays; ≤80 references.",
+        "zh": "Resuscitation Plus 原创稿正文3000词（不含摘要、文献），图表≤6，参考文献≤80。"
+      },
+      "default": "resuscitation",
+      "setup": true,
+      "options": [
+        "resuscitation",
+        "resuscitation-plus"
+      ],
+      "optionLabels": {
+        "resuscitation": {
+          "en": "Resuscitation",
+          "zh": "Resuscitation"
+        },
+        "resuscitation-plus": {
+          "en": "Resuscitation Plus",
+          "zh": "Resuscitation Plus"
+        }
+      }
     }
   },
   "slotOrder": [
@@ -138,14 +165,22 @@
     "limitations",
     "conclusions",
     "ethics",
+    "ethics-blind",
     "consent",
+    "consent-blind",
     "acknowledgements",
     "funding",
+    "funding-blind",
     "competing-interests",
+    "competing-interests-blind",
     "conflict-of-interest",
+    "conflict-of-interest-blind",
     "credit",
+    "credit-blind",
     "author-contributions",
+    "author-contributions-blind",
     "data-availability",
+    "data-availability-blind",
     "ai-disclosure",
     "ai-disclosure-blind",
     "bibliography",

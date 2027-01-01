@@ -53,6 +53,7 @@
       for (i,u) in orgs.enumerate(){[#super(numbering("a",i+1)) #u];parbreak()}
       pair([Group author],g("group_name"))
       let corresponding=authors.filter(a=>a.at("corresponding",default:false))
+      if corresponding.len()==0{let e=authors.filter(a=>has(a.at("email",default:"")));corresponding=e.slice(0,calc.min(1,e.len()))}
       pair([Corresponding author],corresponding.map(a=>a.name).join(", "))
       let mail=if has(g("correspondence_email")){g("correspondence_email")}else{corresponding.at(0,default:(:)).at("email",default:"")}
       pair([Email],mail)

@@ -1,0 +1,223 @@
+{
+  "id": "onderstepoort-journal-of-veterinary-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "《翁德斯特普特兽医研究杂志》投稿稿",
+    "en": "Onderstepoort Journal of Veterinary Research Submission"
+  },
+  "description": {
+    "zh": "适用于翁德斯特普特兽医研究杂志原创研究、综述和研究通讯投稿。",
+    "en": "Original research, reviews and research communications for Onderstepoort Journal of Veterinary Research."
+  },
+  "reference": {
+    "title": "Onderstepoort Journal of Veterinary Research Submission Guidelines",
+    "url": "https://ojvr.org/index.php/ojvr/pages/view/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/onderstepoort-journal-of-veterinary-research-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含原位图表；按匿名开关导出匿名稿或具名全文。",
+        "en": "Main includes inline artwork. Use anonymity switch for blinded or fully disclosed manuscript."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "cover-letter",
+        "figures",
+        "tables",
+        "captions",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信资料",
+          "en": "Cover letter details"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Corresponding author name, address, e-mail, telephone and fax.",
+        "zh": "通讯作者姓名、地址、邮箱、电话和传真。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Disclose all authors’ financial relationships, patents, offices or other interests; choose none only if confirmed.",
+        "zh": "填写所有作者财务关系、专利、职务等利益；确认无则选无。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原创与综述正文限7000词；研究通讯800–1500词。",
+        "en": "Original research/review 7,000 words; research communication 800–1,500 words."
+      },
+      "options": [
+        "original",
+        "review",
+        "communication"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "communication": {
+          "zh": "研究通讯",
+          "en": "Research communication"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿须知要求连续行号。",
+        "en": "Continuous numbering required for submission."
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-contribution",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "acknowledgements",
+    "prior-dissemination",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "disclaimer",
+    "disclaimer-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "reporting-checklist"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "competing-interests",
+      "author-contributions",
+      "funding",
+      "data-availability",
+      "disclaimer",
+      "ai-declaration",
+      "consent-participate",
+      "acknowledgements",
+      "prior-dissemination",
+      "cover-letter",
+      "reporting-checklist",
+      "contact-details"
+    ]
+  }
+}

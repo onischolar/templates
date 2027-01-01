@@ -1,0 +1,287 @@
+{
+  "id": "skeletal-radiology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Skeletal Radiology Submission",
+    "zh": "《骨骼放射学》投稿稿"
+  },
+  "description": {
+    "en": "Scientific and review articles, white papers, case reports, perspectives, technical reports, letters and Test Yourself articles for Skeletal Radiology.",
+    "zh": "适用于 Skeletal Radiology 的科学研究、综述、白皮书、病例、观点、技术报告、来信和自测问答。"
+  },
+  "reference": {
+    "label": "Skeletal Radiology Instructions for Authors (August 2025)",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/256%20SKRA%20-%20Instructions%20for%20Authors_Aug_2025.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/skeletal-radiology-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main includes captions, end tables and embedded figures; individual figures are also submitted separately.",
+        "zh": "主稿含文末表图与图说明；也需另交独立图片。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Corresponding author’s full address and telephone.",
+        "zh": "通讯作者完整地址和电话。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Select None if no competing interests; otherwise enter the statement.",
+        "zh": "无竞争利益则选无；否则填写声明。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "white",
+        "case",
+        "perspective",
+        "technical",
+        "test",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Scientific article",
+          "zh": "科学研究"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "white": {
+          "en": "White paper",
+          "zh": "白皮书"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例报告"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        },
+        "technical": {
+          "en": "Technical report",
+          "zh": "技术报告"
+        },
+        "test": {
+          "en": "Test Yourself",
+          "zh": "自测问答"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "来信"
+        }
+      },
+      "description": {
+        "en": "Research 4000; review/white 4500; case/perspective/test 2000; technical 3000; letter 500 words. Abstract 250 where applicable.",
+        "zh": "研究4000词；综述/白皮书4500；病例/观点/自测2000；技术3000；来信500；如需摘要250。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项基金"
+      },
+      "description": {
+        "en": "Select only if the authors confirm that no specific grant was received.",
+        "zh": "作者确认未获专项基金时勾选。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "Registry number and date; indicate retrospectively registered when applicable.",
+        "zh": "填写注册编号和日期；适用时说明为回顾性注册。"
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "default": "structured",
+      "label": {
+        "en": "Abstract format",
+        "zh": "摘要格式"
+      },
+      "options": [
+        "structured",
+        "unstructured"
+      ],
+      "optionLabels": {
+        "structured": {
+          "en": "Structured",
+          "zh": "结构式"
+        },
+        "unstructured": {
+          "en": "Unstructured",
+          "zh": "非结构式"
+        }
+      },
+      "description": {
+        "en": "Scientific/technical: Objective, Materials and Methods, Results, Conclusion. White paper may use either format.",
+        "zh": "研究/技术稿用目的、材料和方法、结果、结论；白皮书可任选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "cover-letter",
+    "reporting-checklist",
+    "abbreviations",
+    "test-question",
+    "test-answer"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "code-availability"
+    ]
+  }
+}

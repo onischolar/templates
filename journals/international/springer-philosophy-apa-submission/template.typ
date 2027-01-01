@@ -17,7 +17,7 @@
   let logic=venue=="Journal of Logic, Language and Information"
   let language-journal=morphology or ling or logic
   let registration=meta.at("trial_registration",default:"")
-  let ai-methods=eait or language-journal or venue in ("Phenomenology and the Cognitive Sciences","European Journal for Philosophy of Science","Foundations of Science")
+  let ai-methods=eait or language-journal or venue in ("Phenomenology and the Cognitive Sciences","European Journal for Philosophy of Science","Foundations of Science","Journal of Agricultural and Environmental Ethics","Synthese","Philosophical Studies")
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+right)
   set text(font:latin-serif,size:10pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
@@ -81,12 +81,31 @@
     heading(numbering:none)[References]
     if present("bibliography"){render-bib(slots.bibliography,size:10pt,leading:3.8pt,entry-spacing:6pt)}else{s("bib_manual")}
   }
+  let ai-label(x)={
+    if x.func()==text{x.text}else if x.has("children"){x.children.map(ai-label).join("")}else if x.has("body"){ai-label(x.body)}else{""}
+  }
+  let body-with-ai()={
+    let body=s("body")
+    let key=if named{"ai-declaration"}else{"ai-declaration-blind"}
+    if not has(s(key)){body;return}
+    let items=if has(body){body.at("children",default:(body,))}else{()}
+    let hi=items.position(x=>x.func()==heading and ai-label(x.body).match(regex("(?i)\\b(methods?|methodology)\\b"))!=none)
+    if hi==none{body;heading(numbering:none)[AI use declaration];s(key);parbreak()}
+    else{
+      let depth=items.at(hi).at("depth",default:1)
+      let stop=range(hi+1,items.len()).find(k=>items.at(k).func()==heading and items.at(k).at("depth",default:1)<=depth)
+      if stop==none{stop=items.len()}
+      items.slice(0,stop).join()
+      heading(level:depth+1)[AI use declaration];s(key);parbreak()
+      items.slice(stop).join()
+    }
+  }
   let declarations()={
     let pairs=(("Competing interests","conflicts"),("Author contributions","author-contributions"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("AI use declaration","ai-declaration"))
     if named or jage or eait or fos or morphology or logic or pairs.any(p=>present(p.at(1)+"-blind")){
       heading(numbering:none)[Statements and Declarations]
       for (label,k) in pairs{
-        if not (ai-methods and mode!="title" and k=="ai-declaration"){
+        if not (ai-methods and k=="ai-declaration"){
           let key=if named{k}else{k+"-blind"}
           if k=="conflicts" and named or k=="data-availability" and (jage or eait or fos or morphology or logic){heading(numbering:none,label);s(key);parbreak()}
           else{section(label,key)}
@@ -102,17 +121,7 @@
   if named{section("Acknowledgements","acknowledgements");section("Funding","funding");section("Author note","author-note")}
   abstract()
   if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(" · ")])}
-  if ai-methods{
-    let b=s("body")
-    let items=if has(b){b.at("children",default:(b,))}else{()}
-    let mi=items.position(x=>x.func()==heading and x.at("depth",default:1)==1 and x.body in ([Methods],[Method],[METHODS],[Materials and Methods],[Materials and methods]))
-    let stop=if mi==none{none}else{range(mi+1,items.len()).find(i=>items.at(i).func()==heading and items.at(i).at("depth",default:1)==1)}
-    for (i,x) in items.enumerate(){
-      if stop!=none and i==stop{section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"})}
-      x
-    }
-    if stop==none{section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"})}
-  }else{s("body")}
+  if ai-methods{body-with-ai()}else{s("body")}
   s("figures");s("tables")
   if present("appendix"){{set heading(supplement:[Appendix],numbering:"A.1");counter(heading).update(0);s("appendix")}}
   if not named{section("Funding","funding-blind")}

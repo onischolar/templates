@@ -1,0 +1,306 @@
+{
+  "id": "psychiatric-quarterly-submission",
+  "name": {
+    "en": "Psychiatric Quarterly",
+    "zh": "《精神病学季刊》投稿稿"
+  },
+  "description": {
+    "en": "Manuscripts for Psychiatric Quarterly.",
+    "zh": "适用于《精神病学季刊》投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/psychiatric-quarterly-submission/citation.csl",
+  "reference": {
+    "label": "Psychiatric Quarterly Submission Guidelines",
+    "url": "https://link.springer.com/journal/11126/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "PQ/MO abstract 150–250, 4–6 keywords; CEM 3–5 keywords. Separate title page, supplement and cover.",
+        "zh": "PQ/MO摘要150–250词、4–6关键词；CEM关键词3–5。题页、补材和投稿信另导。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if authors declare no conflict of interest.",
+        "zh": "作者声明无利益冲突时选择。"
+      }
+    },
+    "original_research": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Original research (PQ)",
+        "zh": "原始研究（PQ）"
+      },
+      "description": {
+        "en": "PQ requires data availability for original research; switch off for other article types. MO/CEM follow article type.",
+        "zh": "PQ原著须数据声明，其他稿型关闭；MO/CEM按稿型判断。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "pq",
+      "setup": true,
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "options": [
+        "pq",
+        "mo",
+        "cem",
+        "infection"
+      ],
+      "optionLabels": {
+        "pq": {
+          "en": "Psychiatric Quarterly",
+          "zh": "精神病学季刊"
+        },
+        "mo": {
+          "en": "Medical Oncology",
+          "zh": "医学肿瘤学"
+        },
+        "cem": {
+          "en": "Clinical and Experimental Medicine",
+          "zh": "临床与实验医学"
+        },
+        "infection": {
+          "en": "Infection",
+          "zh": "感染"
+        }
+      },
+      "description": {
+        "en": "PQ title declarations; MO/CEM after references; Infection declarations before refs. Each journal has specific article types.",
+        "zh": "PQ题页声明；MO/CEM文献后；Infection文献前。稿型分别列明。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type (MO/CEM/Infection)",
+        "zh": "稿型（MO/CEM/Infection）"
+      },
+      "options": [
+        "research",
+        "mo-research",
+        "mo-short",
+        "mo-review",
+        "mo-perspective",
+        "mo-letter",
+        "cem-research",
+        "cem-review",
+        "cem-correspondence",
+        "inf-research",
+        "inf-review",
+        "inf-mini-review",
+        "inf-brief",
+        "inf-case",
+        "inf-image",
+        "inf-letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "原创研究"
+        },
+        "mo-research": {
+          "en": "MO Original (5000 words/45 refs/6 items)",
+          "zh": "MO原创（5000词/45文献/6图表）"
+        },
+        "mo-short": {
+          "en": "MO Short scientific communication (2500/20/2)",
+          "zh": "MO简报（2500词/20文献/2图表）"
+        },
+        "mo-review": {
+          "en": "MO Review (10000/100/10)",
+          "zh": "MO综述（10000词/100文献/10图）"
+        },
+        "mo-perspective": {
+          "en": "MO Perspective (10000/200/10)",
+          "zh": "MO观点（10000词/200文献/10图）"
+        },
+        "mo-letter": {
+          "en": "MO Letter (750 words/3 refs/1 figure/3 authors)",
+          "zh": "MO来信（750词/3文献/1图/3作者）"
+        },
+        "cem-research": {
+          "en": "CEM Research (3000 words/30 refs/5 items)",
+          "zh": "CEM原创（3000词/30文献/5图表）"
+        },
+        "cem-review": {
+          "en": "CEM Review (5000 words/80 refs/4–6 items/5 authors)",
+          "zh": "CEM综述（5000词/80文献/4–6图表/5作者）"
+        },
+        "cem-correspondence": {
+          "en": "CEM Correspondence (500 words/5 refs/1 item/5 authors)",
+          "zh": "CEM通信（500词/5文献/1图表/5作者）"
+        },
+        "inf-research": {
+          "en": "Infection Research (35k chars/40 refs recommended)",
+          "zh": "Infection研究（3.5万字符/建议40文献）"
+        },
+        "inf-review": {
+          "en": "Infection Review (35k chars)",
+          "zh": "Infection综述（3.5万字符）"
+        },
+        "inf-mini-review": {
+          "en": "Infection Mini Review (≥18k chars)",
+          "zh": "Infection短综述（≥1.8万字符）"
+        },
+        "inf-brief": {
+          "en": "Infection Brief Report (18k chars/10 refs recommended)",
+          "zh": "Infection简报（1.8万字符/建议10文献）"
+        },
+        "inf-case": {
+          "en": "Infection Case Report (14k chars/20 refs recommended)",
+          "zh": "Infection病例（1.4万字符/建议20文献）"
+        },
+        "inf-image": {
+          "en": "Infection Image (250 words/1–4 images/4 authors/5 refs)",
+          "zh": "Infection图像（250词/1–4图/4作者/5文献）"
+        },
+        "inf-letter": {
+          "en": "Infection Letter (<14k chars/5 refs, no abstract)",
+          "zh": "Infection来信（<1.4万字符/5文献、无摘要）"
+        }
+      },
+      "description": {
+        "en": "MO letter no abstract; publication history past 3y. MO review history titles. CEM research structured, review unstructured, 3–5 keys.",
+        "zh": "MO来信无摘要、仅主机构，综述和来信需投稿信列研究；CEM原著结构、综述非结构、3–5关键词。"
+      }
+    },
+    "inf_no_clinical_data": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Infection: no clinical studies/patient data",
+        "zh": "Infection：无临床研究或患者数据"
+      },
+      "description": {
+        "en": "Select only if manuscript contains no clinical studies or patient data.",
+        "zh": "稿件不含临床研究或患者数据时选中。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "publication-history",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "publication-history"
+    ]
+  }
+}

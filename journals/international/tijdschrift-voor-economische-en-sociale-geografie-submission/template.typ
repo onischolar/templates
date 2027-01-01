@@ -16,7 +16,7 @@
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"regular")
   show heading.where(level:1):h=>block(width:100%,above:10pt,below:6pt,sticky:true,[#if h.numbering!=none{context counter(heading).display(h.numbering);[ ]}#upper(h.body)])
-  show heading.where(level:2):h=>[#if h.numbering!=none{context counter(heading).display(h.numbering);[ ]}#lower(h.body) - ]
+  show heading.where(level:2):h=>[#if h.numbering!=none{context counter(heading).display(h.numbering);[ ]}#h.body - ]
   show heading.where(level:3):h=>block(width:100%,above:6pt,below:3pt,h.body)
   show heading.where(level:4):h=>block(width:100%,above:6pt,below:3pt,h.body)
   show heading.where(level:5):h=>block(width:100%,above:6pt,below:3pt,h.body)

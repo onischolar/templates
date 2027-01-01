@@ -1,0 +1,302 @@
+{
+  "id": "pediatric-nephrology-manuscript-submission",
+  "name": {
+    "zh": "《儿科肾脏病学》投稿稿",
+    "en": "Pediatric Nephrology Manuscript"
+  },
+  "description": {
+    "zh": "适用于儿科肾脏病学临床原著、临床见解、综述/教育综述、系统综述、管理难题及通信。",
+    "en": "Pediatric Nephrology clinical research, clinical insights, reviews, educational/systematic reviews, management dilemmas and letters."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pediatric-nephrology-manuscript-submission/citation.csl",
+  "reference": {
+    "label": "Pediatric Nephrology Instructions for Authors",
+    "url": "https://link.springer.com/journal/467/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "visual"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "visual": {
+          "en": "Graphical abstract preview",
+          "zh": "图文摘要预览"
+        }
+      },
+      "description": {
+        "en": "Separate title, supporting material and graphical preview; original graphic abstract must use the journal PowerPoint template.",
+        "zh": "题页、补材与图文摘要预览独立；原著图文摘要须用期刊PPTX原件。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "clinical-insight",
+        "review",
+        "educational-review",
+        "systematic-review",
+        "management",
+        "editorial",
+        "letter",
+        "research-letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article",
+          "zh": "原著"
+        },
+        "clinical-insight": {
+          "en": "Clinical insight",
+          "zh": "临床见解"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "educational-review": {
+          "en": "Educational review",
+          "zh": "教育综述"
+        },
+        "systematic-review": {
+          "en": "Systematic review / meta-analysis",
+          "zh": "系统综述"
+        },
+        "management": {
+          "en": "Management dilemma",
+          "zh": "管理难题"
+        },
+        "editorial": {
+          "en": "Invited editorial commentary",
+          "zh": "约稿评论"
+        },
+        "letter": {
+          "en": "Letter to the Editors",
+          "zh": "编辑通信"
+        },
+        "research-letter": {
+          "en": "Research letter",
+          "zh": "研究通信"
+        }
+      },
+      "description": {
+        "en": "Original: structured abstract≤250, graphical abstract in journal PPTX separately; clinical insight≤150; reviews≤250; systematic PRISMA.",
+        "zh": "原著结构摘要≤250，官方PPTX图文摘要另交；临床见解≤150，综述≤250，系统综述PRISMA。"
+      }
+    },
+    "no_clinical_data": {
+      "type": "boolean",
+      "label": {
+        "en": "No clinical studies or patient data",
+        "zh": "无临床研究或患者数据"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if the manuscript does not contain clinical studies or patient data.",
+        "zh": "稿件不含临床研究或患者数据时选择。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if authors declare no conflict of interest.",
+        "zh": "作者声明无利益冲突时选择。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通信传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "通信传真。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通信电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone.",
+        "zh": "通信电话。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Corresponding author postal address.",
+        "zh": "通信地址。"
+      }
+    },
+    "multicenter": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Multicenter study",
+        "zh": "多中心研究"
+      },
+      "description": {
+        "en": "Show individual author affiliations as title-page notes.",
+        "zh": "将作者单位列为题名页脚注。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-study-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-discussion",
+    "abstract-case-presentation",
+    "abbreviations",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-care",
+    "animal-care-blind",
+    "preprint",
+    "prior-presentation",
+    "cover-letter",
+    "supplement-legends",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "abstract-data-sources",
+    "abstract-eligibility",
+    "abstract-participants-interventions",
+    "abstract-appraisal-synthesis",
+    "abstract-limitations",
+    "systematic-review-registration",
+    "systematic-review-registration-blind",
+    "summary-what-is-new",
+    "key-summary-points",
+    "multiple-choice-questions",
+    "multiple-choice-answers",
+    "management-key-points",
+    "graphical-abstract",
+    "equator-checklist",
+    "relevant-prior-publications"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "consent-publication",
+      "animal-care",
+      "preprint",
+      "prior-presentation",
+      "cover-letter",
+      "trial-registration",
+      "systematic-review-registration",
+      "relevant-prior-publications"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_phone",
+      "correspondence_address"
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "id": "psychonomic-bulletin-and-review-submission",
+  "name": {
+    "en": "Psychonomic Bulletin & Review Submission",
+    "zh": "《心理科学通报与评论》投稿稿"
+  },
+  "description": {
+    "en": "Initial Brief Reports, theoretical and review articles, registered reports and commentaries for Psychonomic Bulletin & Review.",
+    "zh": "适用于《心理科学通报与评论》简报、理论综述、注册报告及评论初投。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Psychonomic Bulletin & Review Submission Guidelines",
+    "url": "https://link.springer.com/journal/13423/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "declarations",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "declarations": {
+          "en": "Declaration reference copy",
+          "zh": "独立声明核对稿"
+        }
+      },
+      "description": {
+        "en": "Initial submissions with inline figures, tables and page footnotes. Abstract up to 250 words.",
+        "zh": "初投正文内嵌图表和页底脚注；摘要至多250词。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "APA running head, up to 50 characters.",
+        "zh": "APA页眉短题，最多50字符。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "brief",
+      "options": [
+        "brief",
+        "theory",
+        "stage1",
+        "stage2",
+        "commentary"
+      ],
+      "optionLabels": {
+        "brief": {
+          "en": "Brief Report",
+          "zh": "简报"
+        },
+        "theory": {
+          "en": "Theoretical / Review",
+          "zh": "理论或综述"
+        },
+        "stage1": {
+          "en": "Registered Report Stage 1",
+          "zh": "注册报告第1阶段"
+        },
+        "stage2": {
+          "en": "Registered Report Stage 2",
+          "zh": "注册报告第2阶段"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        }
+      },
+      "description": {
+        "en": "Brief/Stage 2: 3000 words in Introduction, Results and Discussion. Commentary: 1000 excluding references.",
+        "zh": "简报/第2阶段：引言、结果、讨论合计3000词；评论1000词（不含文献）。"
+      }
+    },
+    "not_applicable_declarations": {
+      "type": "boolean",
+      "label": {
+        "en": "Empty declarations not applicable",
+        "zh": "空声明均不适用"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if every unfilled declaration genuinely does not apply. Named copy only.",
+        "zh": "仅在所有未填写声明确实不适用时勾选；仅具名稿。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "code-availability",
+    "code-availability-blind",
+    "open-practices",
+    "open-practices-blind",
+    "trial-registration",
+    "trial-registration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication",
+      "code-availability",
+      "open-practices",
+      "trial-registration"
+    ]
+  }
+}

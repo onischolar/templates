@@ -1,0 +1,262 @@
+{
+  "id": "plant-cell-reports-submission",
+  "name": {
+    "en": "Plant Cell Reports Manuscript",
+    "zh": "《植物细胞报告》投稿稿"
+  },
+  "description": {
+    "en": "Plant Cell Reports, TAG, Plant Growth Regulation, Mycorrhiza, Cellulose and Natural Hazards submission formats.",
+    "zh": "适用于植物细胞报告、理论与应用遗传学、植物生长调节、菌根、纤维素及自然灾害投稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/plant-cell-reports-submission/citation.csl",
+  "reference": {
+    "label": "Plant Cell Reports submission guidelines",
+    "url": "https://link.springer.com/journal/299/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Inline artwork in the main manuscript; separate supplementary information and original title page are available.",
+        "zh": "主稿随文图表；补材和题名页可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "research-note",
+        "opinion",
+        "brief",
+        "perspective",
+        "comment",
+        "short-note",
+        "newscorner"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "research-note": {
+          "en": "Research Note (≤1500 words, ≤10 references, 1 figure or table)",
+          "zh": "研究简报（≤1500词、10文献、1图或表）"
+        },
+        "opinion": {
+          "en": "Opinion",
+          "zh": "观点"
+        },
+        "brief": {
+          "en": "PGR Brief Report (≤5 printed pp, 3 displays, 50 refs)",
+          "zh": "PGR简报（≤5刊页、3图表、50文献）"
+        },
+        "perspective": {
+          "en": "PGR Perspective (≤5 printed pp, 3 displays, 30 refs)",
+          "zh": "PGR观点（≤5刊页、3图表、30文献）"
+        },
+        "comment": {
+          "en": "Comment (PGR or Mycorrhiza)",
+          "zh": "评论（PGR或菌根）"
+        },
+        "short-note": {
+          "en": "Mycorrhiza Short Note (≤6 manuscript pp, 2 displays)",
+          "zh": "菌根简讯（≤6稿页、2图表）"
+        },
+        "newscorner": {
+          "en": "Mycorrhiza Newscorner (≤2 printed pp)",
+          "zh": "菌根新闻栏目（≤2刊页）"
+        }
+      },
+      "description": {
+        "en": "PCR and TAG: corresponding author ORCID, key message ≤30 words (TAG research only). TAG review by invitation or prior consultation.",
+        "zh": "PCR及TAG通讯作者须ORCID、要点≤30词；TAG综述须邀约或预先咨询。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "pcr",
+      "setup": true,
+      "options": [
+        "pcr",
+        "tag",
+        "pgr",
+        "mycorrhiza",
+        "cellulose",
+        "hazards"
+      ],
+      "optionLabels": {
+        "pcr": {
+          "en": "Plant Cell Reports",
+          "zh": "植物细胞报告"
+        },
+        "tag": {
+          "en": "Theoretical and Applied Genetics",
+          "zh": "理论与应用遗传学"
+        },
+        "pgr": {
+          "en": "Plant Growth Regulation",
+          "zh": "植物生长调节"
+        },
+        "mycorrhiza": {
+          "en": "Mycorrhiza",
+          "zh": "菌根"
+        },
+        "cellulose": {
+          "en": "Cellulose",
+          "zh": "纤维素"
+        },
+        "hazards": {
+          "en": "Natural Hazards",
+          "zh": "自然灾害"
+        }
+      },
+      "description": {
+        "en": "Select the journal to set the body font, line numbers, article declarations and title-page requirements.",
+        "zh": "按期刊自动选择字号、行号、声明与题名页的规则。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required for Plant Growth Regulation, Mycorrhiza, Cellulose and Natural Hazards; turn off only for reading copies.",
+        "zh": "PGR、菌根、纤维素和自然灾害要求连续行号；仅阅读稿可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "key-message",
+    "nucleotide-accession",
+    "qpcr-details",
+    "trial-registration",
+    "voucher-details",
+    "tag-review-novelty",
+    "tag-review-expertise",
+    "tag-policy-explanation",
+    "tag-data-restrictions",
+    "mycorrhiza-significance"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "tag-review-novelty",
+      "tag-review-expertise",
+      "tag-policy-explanation",
+      "tag-data-restrictions",
+      "mycorrhiza-significance"
+    ]
+  }
+}

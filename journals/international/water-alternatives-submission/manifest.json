@@ -1,0 +1,145 @@
+{
+  "id": "water-alternatives-submission",
+  "name": {
+    "en": "Water Alternatives",
+    "zh": "《水资源替代方案》投稿稿"
+  },
+  "description": {
+    "en": "Articles, viewpoints, opinions and reviews for Water Alternatives, with the official removable cover page.",
+    "zh": "适用于《水资源替代方案》论文、观点和综述，含可分离的题名页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "water-alternatives",
+  "reference": {
+    "label": "Water Alternatives — Guidelines for authors",
+    "url": "https://www.water-alternatives.org/index.php/alldoc/for-authors/1-guidelines/file"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "cover",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main submission",
+          "zh": "投稿稿"
+        },
+        "cover": {
+          "en": "Cover page",
+          "zh": "独立题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Named manuscript includes removable cover; anonymous removes it. Articles typically 6,000–11,000 words; abstract ≤200.",
+        "zh": "具名稿含可分离题页，匿名移除；论文通常6000–11000词，摘要不超过200词。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "article",
+      "setup": true,
+      "options": [
+        "article",
+        "viewpoint",
+        "opinion",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Article",
+          "zh": "论文"
+        },
+        "viewpoint": {
+          "en": "Viewpoint",
+          "zh": "观点"
+        },
+        "opinion": {
+          "en": "Opinion",
+          "zh": "评议"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Opinions and reviews do not require abstracts; at least five keywords for research articles.",
+        "zh": "评议和综述不要求摘要；研究论文至少5个关键词。"
+      }
+    },
+    "author_positions": {
+      "type": "string",
+      "label": {
+        "en": "Author positions",
+        "zh": "作者职务"
+      },
+      "default": "",
+      "description": {
+        "en": "Professional positions in author order, e.g. A. Smith—Lecturer; B. Jones—Researcher.",
+        "zh": "按作者顺序填写职务，例如张三—讲师；李四—研究员。"
+      }
+    }
+  },
+  "slotOrder": [
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ai-declaration",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-declaration",
+      "ethics",
+      "data-availability",
+      "ai-methods"
+    ],
+    "privateFields": [
+      "author_positions"
+    ]
+  },
+  "requires": "0.19.0"
+}

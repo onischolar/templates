@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="expanded">
+  <info>
+    <title>Pathology and Oncology Research (IMR Press)</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pathology-and-oncology-research-submission/references.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pathology-and-oncology-research-submission/references.csl" rel="self"/>
+    <link href="https://www.imrpress.com/journal/POR/page/instructions" rel="documentation"/>
+    <category citation-format="numeric"/>
+    <category field="medicine"/>
+    <issn>1219-4956</issn>
+    <eissn>1532-2807</eissn>
+    <updated>2027-01-01T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</rights>
+  </info>
+  <macro name="authors">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", " delimiter-precedes-et-al="always"/>
+      <substitute><names variable="editor"/><text variable="title"/></substitute>
+    </names>
+  </macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="publisher"><group delimiter=": "><text variable="publisher"/><text variable="publisher-place"/></group></macro>
+  <macro name="pages">
+    <choose><if variable="page"><text variable="page"/></if><else><text variable="number"/></else></choose>
+  </macro>
+  <macro name="details">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <group delimiter=". ">
+          <text variable="container-title"/>
+          <group delimiter="; ">
+            <text macro="year"/>
+            <group delimiter=": "><text variable="volume"/><text macro="pages"/></group>
+          </group>
+        </group>
+      </if>
+      <else-if type="chapter paper-conference" match="any">
+        <group delimiter=". ">
+          <group delimiter=" ">
+            <text term="in" text-case="capitalize-first"/>
+            <names variable="editor"><name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", "/><label form="short" prefix=" (" suffix=")"/></names>
+            <text variable="container-title"/>
+            <text macro="pages" prefix="(pp. " suffix=")"/>
+          </group>
+          <group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group>
+          <text macro="publisher"/>
+          <text macro="year"/>
+        </group>
+      </else-if>
+      <else-if type="book report thesis" match="any">
+        <group delimiter=". "><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group><text macro="publisher"/><text macro="year"/></group>
+      </else-if>
+      <else-if type="patent">
+        <group delimiter=". "><text variable="publisher-place"/><text variable="number"/><date variable="issued" form="text"/></group>
+      </else-if>
+      <else><group delimiter=". "><text variable="container-title"/><text macro="year"/><text variable="publisher"/></group></else>
+    </choose>
+  </macro>
+  <macro name="online">
+    <choose>
+      <if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if>
+      <else-if variable="URL">
+        <group delimiter=" "><text variable="URL" prefix="Available at: "/><date variable="accessed" form="text" prefix="(Accessed: " suffix=")"/></group>
+      </else-if>
+    </choose>
+  </macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group>
+    </layout>
+  </citation>
+  <bibliography et-al-min="7" et-al-use-first="6" second-field-align="flush">
+    <layout>
+      <text variable="citation-number" prefix="[" suffix="] "/>
+      <group delimiter=" ">
+        <group delimiter=". " suffix="."><text macro="authors"/><text variable="title"/><text macro="details"/></group>
+        <text macro="online"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

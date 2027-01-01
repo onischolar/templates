@@ -1,0 +1,318 @@
+{
+  "id": "wiener-klinische-wochenschrift-en-submission",
+  "name": {
+    "zh": "《维也纳临床周刊》英文投稿稿",
+    "en": "Wiener klinische Wochenschrift English Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Wiener klinische Wochenschrift 英文原著、综述、短报、病例、临床图片及来信投稿，按须知附德文题摘。",
+    "en": "For English manuscripts to Wiener klinische Wochenschrift, with German title, abstract and keywords as required by the English instructions."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/wiener-klinische-wochenschrift-en-submission/citation.csl",
+  "reference": {
+    "label": "Wiener klinische Wochenschrift Instructions for Authors (English)",
+    "url": "https://link.springer.com/journal/508/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "tables",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "disclosure"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图题"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "disclosure": {
+          "en": "Individual disclosures",
+          "zh": "个人利益冲突声明"
+        }
+      },
+      "description": {
+        "en": "Main: tables after references, figure legends separately paged; figures and individual declarations separately exported.",
+        "zh": "主稿文末逐表另页及图题；独立图件与个人声明可单独导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "short",
+        "review",
+        "editorial",
+        "case",
+        "image",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original paper",
+          "zh": "原著"
+        },
+        "short": {
+          "en": "Short report",
+          "zh": "短报"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "editorial": {
+          "en": "Editorial / comment (usually commissioned)",
+          "zh": "社论／评论（通常约稿）"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例"
+        },
+        "image": {
+          "en": "Images in clinical medicine",
+          "zh": "临床图片"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "来信"
+        }
+      },
+      "description": {
+        "en": "Original ≤3000w/30refs/8 displays; short/case ≤1000w/10refs/2; review ≤6000w; images 200–400w; letter ≤500w/10refs/1.",
+        "zh": "原著≤3000词；短报病例≤1000；综述≤6000；临床图片200–400；来信≤500。"
+      }
+    },
+    "no_clinical_data": {
+      "type": "boolean",
+      "label": {
+        "en": "No clinical studies or patient data",
+        "zh": "无临床研究或患者数据"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if the manuscript does not contain clinical studies or patient data.",
+        "zh": "稿件不含临床研究或患者数据时选择。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if authors declare no conflict of interest.",
+        "zh": "作者声明无利益冲突时选择。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通信传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "通信传真。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通信电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone.",
+        "zh": "通信电话。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Corresponding author postal address.",
+        "zh": "通信地址。"
+      }
+    },
+    "title_de": {
+      "type": "string",
+      "label": {
+        "en": "German title",
+        "zh": "德文题名"
+      },
+      "description": {
+        "en": "German translation of the full English title, without abbreviations.",
+        "zh": "填写英文题名对应的德文全称，不用缩写。"
+      }
+    },
+    "keywords_de": {
+      "type": "string",
+      "label": {
+        "en": "German keywords",
+        "zh": "德文关键词"
+      },
+      "description": {
+        "en": "Five German keywords, separated by semicolons.",
+        "zh": "五个德文关键词，用分号分隔。"
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "setup": true,
+      "default": false,
+      "label": {
+        "en": "Double line spacing",
+        "zh": "双倍行距"
+      },
+      "description": {
+        "en": "Default manuscript 1.5 spacing; select for 2.0. References always double-spaced.",
+        "zh": "默认1.5倍；选中为2倍。文献始终双倍。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-de",
+    "abstract-de-background",
+    "abstract-de-methods",
+    "abstract-de-results",
+    "abstract-de-conclusions",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-discussion",
+    "abbreviations",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-care",
+    "animal-care-blind",
+    "preprint",
+    "prior-presentation",
+    "cover-letter",
+    "supplement-legends",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "individual-conflicts"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "consent-publication",
+      "animal-care",
+      "preprint",
+      "prior-presentation",
+      "cover-letter",
+      "trial-registration",
+      "individual-conflicts"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_phone",
+      "correspondence_address"
+    ]
+  }
+}

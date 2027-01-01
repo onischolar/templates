@@ -1,0 +1,305 @@
+{
+  "id": "tzu-chi-medical-journal-en-submission",
+  "name": {
+    "zh": "《慈濟醫學雜誌》英文投稿稿",
+    "en": "Tzu Chi Medical Journal Manuscript"
+  },
+  "description": {
+    "zh": "適用於 Tzu Chi Medical Journal 英文原著、綜述及致編者信件投稿。",
+    "en": "For original research, reviews and letters submitted to Tzu Chi Medical Journal."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/tzu-chi-medical-journal-en-submission/citation.csl",
+  "reference": {
+    "label": "Tzu Chi Medical Journal Instructions to the Authors",
+    "url": "https://journals.lww.com/TCMJ/documents/instructions.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "tables",
+        "figures",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图题"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Submit named title page and anonymous main file; tables and legends at end, images separately. Complete copy retains all content.",
+        "zh": "具名题页和匿名主稿；文末表与图题，图件另交；完整稿保全内容。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "correspondence"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "綜述"
+        },
+        "correspondence": {
+          "en": "Letter to the Editor",
+          "zh": "致編者信件"
+        }
+      },
+      "description": {
+        "zh": "原著及綜述正文上限3000詞、摘要250詞；致編者信件≤500詞及5條參考文獻。",
+        "en": "Original and review text ≤3000 words, abstract ≤250; letters ≤500 words and 5 references."
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if authors declare no conflict of interest.",
+        "zh": "作者声明无利益冲突时选择。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通信传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "通信传真。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通信电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone.",
+        "zh": "通信电话。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Corresponding author postal address.",
+        "zh": "通信地址。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Text word count, excluding abstract, tables, figures and references.",
+        "zh": "正文词数，不含摘要、图表及文献。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees and designations",
+        "zh": "学位及职称"
+      },
+      "default": "",
+      "description": {
+        "en": "Highest degrees and designations in author order.",
+        "zh": "学位及职称。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Abstract word count.",
+        "zh": "摘要词数。"
+      }
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "en": "Total pages",
+        "zh": "总页数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total pages in manuscript.",
+        "zh": "总页数。"
+      }
+    },
+    "photo_count": {
+      "type": "string",
+      "label": {
+        "en": "Total photographs",
+        "zh": "照片数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total number of photographs.",
+        "zh": "照片数。"
+      }
+    },
+    "guarantor": {
+      "type": "string",
+      "label": {
+        "en": "Guarantor",
+        "zh": "责任作者"
+      },
+      "default": "",
+      "description": {
+        "en": "Author responsible for work integrity.",
+        "zh": "责任作者。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abbreviations",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-care",
+    "animal-care-blind",
+    "preprint",
+    "prior-presentation",
+    "cover-letter",
+    "supplement-legends",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "consent-blind",
+    "supplementary-caption",
+    "statistical-methods",
+    "author-approval"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "author-contributions",
+      "consent",
+      "consent-publication",
+      "animal-care",
+      "preprint",
+      "prior-presentation",
+      "cover-letter",
+      "trial-registration",
+      "author-approval"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_phone",
+      "correspondence_address",
+      "author_degrees",
+      "guarantor"
+    ]
+  }
+}

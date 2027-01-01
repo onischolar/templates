@@ -1,0 +1,242 @@
+{
+  "id": "pharmaceutical-research-submission",
+  "name": {
+    "en": "Pharmaceutical Research",
+    "zh": "《药学研究》投稿稿"
+  },
+  "description": {
+    "en": "Research papers, expert reviews, perspectives, commentaries and letters for Pharmaceutical Research.",
+    "zh": "适用于《药学研究》的研究、专家综述、观点、评论及来信投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pharmaceutical-research-submission/citation.csl",
+  "reference": {
+    "label": "Pharmaceutical Research Submission Guidelines",
+    "url": "https://link.springer.com/journal/11095/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figure-proof",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "figure-proof": {
+          "en": "Collected figures",
+          "zh": "集中图件"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "captions": {
+          "en": "Figure caption list",
+          "zh": "图题列表"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Double-spaced; Roman tables inline, figures after the Legend to Figures and optional separate artwork proof.",
+        "zh": "双倍行距；罗马表号随文、图件在图题列表后，可单独出图件。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "perspective",
+        "comment",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research paper (no page limit; ~40 refs)",
+          "zh": "研究（不限页；约40文献）"
+        },
+        "review": {
+          "en": "Expert Review (no page limit)",
+          "zh": "专家综述（不限页）"
+        },
+        "perspective": {
+          "en": "Perspective (≤2500 words/<20 refs/2 items)",
+          "zh": "观点（≤2500词/<20文献/2图表）"
+        },
+        "comment": {
+          "en": "Commentary (≤1500 words/<10 refs/1 item)",
+          "zh": "评论（≤1500词/<10文献/1图表）"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "致编辑来信"
+        }
+      },
+      "description": {
+        "en": "Research structured abstract ≤200 words; reviews/perspectives unstructured; comments/letters abstract optional. ≤5 keywords.",
+        "zh": "研究结构摘要≤200词，综述/观点非结构；评论/来信摘要非必需，关键词≤5。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full postal address with postal code and country.",
+        "zh": "通讯作者完整地址、邮编和国家。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone, including country code.",
+        "zh": "通讯作者电话含国际区号。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors declare no potential conflicts.",
+        "zh": "仅在该声明确实成立时选中。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Reprint contact fax",
+        "zh": "重印本传真"
+      },
+      "description": {
+        "en": "Fax number of reprint contact.",
+        "zh": "重印联系人的传真号码。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running head",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Less than 50 characters including spaces.",
+        "zh": "含空格少于50字符。"
+      }
+    },
+    "resubmission_note": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Prior rejection and resubmission",
+        "zh": "既往退稿及重投理由"
+      },
+      "description": {
+        "en": "If previously rejected here or elsewhere, describe the decision and rationale for resubmission in the cover letter.",
+        "zh": "如曾退稿，填写退稿情况及重投理由，排在投稿信。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "author-contributions",
+    "contact-details",
+    "author-note",
+    "source-note",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abbreviations",
+    "symbols"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "source-note",
+      "cover-letter"
+    ]
+  }
+}

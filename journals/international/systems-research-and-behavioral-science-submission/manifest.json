@@ -1,0 +1,209 @@
+{
+  "id": "systems-research-and-behavioral-science-submission",
+  "name": {
+    "en": "Systems Research and Behavioral Science manuscript",
+    "zh": "《系统研究与行为科学》投稿稿"
+  },
+  "description": {
+    "en": "Research and research-note submissions to Systems Research and Behavioral Science, with structured or unstructured abstracts and separate revised-manuscript tables and figures.",
+    "zh": "适用于《系统研究与行为科学》研究及研究简报，支持结构或非结构摘要和修改稿分件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Systems Research and Behavioral Science Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10991743a/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revision",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Initial manuscript",
+          "zh": "初投稿"
+        },
+        "revision": {
+          "en": "Revised manuscript",
+          "zh": "修改主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "For peer review, enable anonymity for the manuscript; title page and any revision figures/tables are separate files.",
+        "zh": "审稿主稿打开匿名，题名页及修改稿图表另作文件。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "note",
+        "profile",
+        "correspondence"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "note": {
+          "en": "Research note",
+          "zh": "研究简报"
+        },
+        "profile": {
+          "en": "Systems profile",
+          "zh": "系统学者介绍"
+        },
+        "correspondence": {
+          "en": "Correspondence",
+          "zh": "来信"
+        }
+      },
+      "description": {
+        "en": "Research ≤12000 words; note about 2000 without abstract; correspondence <1000 words.",
+        "zh": "研究≤12000词；简报约2000词无需摘要；来信少于1000词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Words in manuscript including references and tables.",
+        "zh": "词数，含参考文献和表格。"
+      },
+      "default": ""
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "en": "Abstract format",
+        "zh": "摘要格式"
+      },
+      "default": "unstructured",
+      "setup": true,
+      "options": [
+        "unstructured",
+        "structured"
+      ],
+      "optionLabels": {
+        "unstructured": {
+          "en": "Unstructured",
+          "zh": "非结构式"
+        },
+        "structured": {
+          "en": "Structured",
+          "zh": "结构式"
+        }
+      },
+      "description": {
+        "en": "Research abstracts up to 150 words in either form; up to seven keywords.",
+        "zh": "研究论文无论结构与否，摘要最多150词，关键词最多7个。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "practitioner-points",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "permissions",
+    "permissions-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "consent-participate",
+      "consent-publication",
+      "trial-registration",
+      "permissions"
+    ]
+  },
+  "requires": "0.19.0"
+}

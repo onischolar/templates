@@ -245,7 +245,7 @@
   render-appendix()
   if not meta.is_blind{sec("group-members",[Group members])}
   separate-art(table,tail:true)
-  if part=="revision"{context if query(<export-art>).any(x=>x.value.kind==image) or has(s("figure-legends")){pagebreak(weak:true);heading(numbering:none,[Figure legends]);separate-art(image,legends:true);s("figure-legends")}}
+  if part=="main"{context if query(<export-art>).any(x=>x.value.kind==image) or has(s("figure-legends")){pagebreak(weak:true);heading(numbering:none,[Figure legends]);separate-art(image,legends:true);s("figure-legends")}}
   else{sec("figure-legends",[Additional figure legends])}
   if part=="preview"{
     sec("supplementary",[Supplementary material])

@@ -1,0 +1,210 @@
+{
+  "id": "the-ultrasound-journal-submission",
+  "name": {
+    "en": "The Ultrasound Journal Research Submission",
+    "zh": "《超声杂志》原创研究投稿稿"
+  },
+  "description": {
+    "en": "Research article submissions for The Ultrasound Journal.",
+    "zh": "适用于《超声杂志》原创研究投稿稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/the-ultrasound-journal-submission/citation.csl",
+  "reference": {
+    "label": "The Ultrasound Journal Research Article Submission Guidelines",
+    "url": "https://link.springer.com/journal/13089/submission-guidelines/original-articles"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select if the authors confirm no funds, grants or other support were received.",
+        "zh": "作者确认未获经费、基金或其他资助时勾选。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Competing interests",
+        "zh": "竞争利益"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Unspecified",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        },
+        "declared": {
+          "en": "Declared",
+          "zh": "有声明"
+        }
+      },
+      "description": {
+        "en": "Select none if confirmed or enter the competing interests statement, and provide it in the submission interface.",
+        "zh": "确认无则选无，否则填写竞争利益声明，并在投稿界面提供。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Research abstract ≤350 words; 3–10 keywords. Select manuscript, complete copy, title page, supplement or cover letter.",
+        "zh": "摘要不超过350词、3–10关键词。选择主稿、完整稿、题名页、补材或投稿信。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Number manuscript lines for editorial review.",
+      "default": true,
+      "setup": true
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "zh": "不适用声明栏目",
+        "en": "Not applicable declarations"
+      },
+      "description": {
+        "zh": "填写不适用的声明标题，用分号隔开，如 Acknowledgements; Funding。",
+        "en": "List inapplicable headings separated by semicolons, e.g. Acknowledgements; Funding. Fill applicable statements in their sections."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "acknowledgements",
+    "abstract",
+    "introduction",
+    "methods",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "body",
+    "results",
+    "discussion",
+    "conclusions",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent-to-participate",
+    "consent-to-participate-blind",
+    "consent-to-publish",
+    "consent-to-publish-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "abbreviations",
+    "authors-information",
+    "authors-information-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "supplementary-legends"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "not_applicable_declarations"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-approval",
+      "consent-to-participate",
+      "consent-to-publish",
+      "data-availability",
+      "code-availability",
+      "materials-availability",
+      "ai-declaration",
+      "cover-letter",
+      "trial-registration",
+      "authors-information"
+    ]
+  },
+  "requires": "0.19.0"
+}

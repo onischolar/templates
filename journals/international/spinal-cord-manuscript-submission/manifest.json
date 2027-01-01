@@ -1,0 +1,207 @@
+{
+  "id": "spinal-cord-manuscript-submission",
+  "name": {
+    "zh": "《脊髓》投稿稿",
+    "en": "Spinal Cord Manuscript"
+  },
+  "description": {
+    "zh": "适用于脊髓期刊原著、系统综述、叙述综述、研究方案、学术通信及观点稿。",
+    "en": "Spinal Cord original, systematic and narrative review, protocol, correspondence and perspective submissions."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/spinal-cord-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Spinal Cord Guide to Authors",
+    "url": "https://www.nature.com/sc/authors-and-referees/gta"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main with figure legends; export tables, figures, cover, supplement or complete copy separately.",
+        "zh": "主稿含图例；表、图、投稿信、补材可单独导出或完整稿。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "en": "Original3500, reviews4500, protocol2500, correspondence800, perspective1500 words. Structured abstract250, perspective150.",
+        "zh": "原著3500、综述4500、方案2500、通信800、观点1500词；结构摘要250、观点150。"
+      },
+      "default": "Original Research",
+      "options": [
+        "Original Research",
+        "Systematic Review",
+        "Narrative Review",
+        "Protocol",
+        "Correspondence",
+        "Perspective"
+      ],
+      "setup": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在确认没有时勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select if no financial support was received.",
+        "zh": "仅在确认没有时勾选。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Continuous line numbering required for submission.",
+        "zh": "投稿要求连续行号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-study-design",
+    "abbreviations",
+    "trial-registration-blind",
+    "author-contributions-blind",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "abstract-setting",
+    "abstract-sponsorship",
+    "abstract-ethics-dissemination",
+    "graphical-abstract",
+    "previous-review",
+    "equal-contribution"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "trial-registration",
+      "previous-review",
+      "equal-contribution"
+    ],
+    "privateFields": []
+  }
+}

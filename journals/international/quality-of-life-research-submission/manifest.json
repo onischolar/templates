@@ -1,0 +1,182 @@
+{
+  "id": "quality-of-life-research-submission",
+  "name": {
+    "en": "Quality of Life Research",
+    "zh": "生活质量研究 投稿稿"
+  },
+  "description": {
+    "en": "Quality of Life Research manuscripts, four-part scientific abstracts, plain English summary and numbered APA-style references.",
+    "zh": "适用于《生活质量研究》的原创研究、质性研究、综述及读者来信；四段结构摘要、通俗摘要和APA著录顺序编号。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/quality-of-life-research-submission/citation.csl",
+  "reference": {
+    "label": "Quality of Life Research — Submission guidelines",
+    "url": "https://link.springer.com/journal/11136/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "plain-summary"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "plain-summary": {
+          "en": "Plain English summary",
+          "zh": "通俗摘要（独立文件）"
+        }
+      },
+      "description": {
+        "en": "Single-anonymous manuscript, separate title page, SI or Plain English summary. The main also includes the plain English summary.",
+        "zh": "单盲主稿、题名页、补材及独立通俗摘要；通俗摘要也在主稿中。"
+      }
+    },
+    "original_research": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Original research",
+        "zh": "原创研究"
+      },
+      "description": {
+        "en": "Original research (including qualitative research) requires Data availability; turn off for non-research manuscripts.",
+        "zh": "原创研究（含质性研究）须数据声明；非研究稿可关闭。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "qualitative",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article",
+          "zh": "原创研究"
+        },
+        "qualitative": {
+          "en": "Qualitative research",
+          "zh": "质性研究"
+        },
+        "review": {
+          "en": "Review or commentary",
+          "zh": "综述或评论"
+        }
+      },
+      "description": {
+        "en": "Original articles ≤4,000 words (qualitative research ≤5,000); review/commentary ≤5,000 words.",
+        "zh": "原创研究≤4000词（质性研究≤5000）；综述及评论≤5000词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Word count excluding the abstract, figures, tables, and references; appears on the title page.",
+        "zh": "不含摘要、图表和参考文献的全文词数，印于题名页。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "plain-english-summary",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "funding-blind",
+    "conflicts-blind",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "animal-welfare",
+    "animal-welfare-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "source-note",
+    "source-note-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "animal-welfare",
+      "materials-availability",
+      "code-availability",
+      "source-note"
+    ]
+  },
+  "requires": "0.19.0"
+}

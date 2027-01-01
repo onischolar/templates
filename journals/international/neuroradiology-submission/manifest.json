@@ -1,0 +1,264 @@
+{
+  "id": "neuroradiology-submission",
+  "name": {
+    "zh": "《神经放射学》投稿稿",
+    "en": "Neuroradiology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Neuroradiology 原著、短报、技术报告、通信及获准的综述和继续教育等投稿。",
+    "en": "For Neuroradiology original research, short reports, methodology, correspondence, invited reviews and approved continuing education."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/neuroradiology-submission/citation.csl",
+  "reference": {
+    "label": "Neuroradiology Submission Guidelines",
+    "url": "https://link.springer.com/journal/234/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title and online submission details",
+          "zh": "题名及系统填报信息"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main manuscript follows the anonymous switch; title and disclosures can be exported for the SNAPP online submission interface.",
+        "zh": "主稿跟随匿名开关；题名及声明可单独导出供SNAPP填写。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "education",
+        "editorial",
+        "guidelines",
+        "short",
+        "methodology",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review (invited)",
+          "zh": "综述（约稿）"
+        },
+        "education": {
+          "en": "Continuing Education (topic approval)",
+          "zh": "继续教育（题目需批准）"
+        },
+        "editorial": {
+          "en": "Editorial / hot-topic comment",
+          "zh": "社论／热点评论"
+        },
+        "guidelines": {
+          "en": "Society-authorized guidelines",
+          "zh": "学会授权指南"
+        },
+        "short": {
+          "en": "Short report",
+          "zh": "短报"
+        },
+        "methodology": {
+          "en": "Technical note / methodology",
+          "zh": "技术报告／方法"
+        },
+        "letter": {
+          "en": "Letter / correspondence",
+          "zh": "通信"
+        }
+      },
+      "description": {
+        "en": "Original abstract 150–250. Review/education require Key Points. Short ≤1000w/10 refs/2 figures; letter ≤750w/5 refs/no tables.",
+        "zh": "原著摘要150–250；综述及继续教育须Key Points；短报≤1000词；通信≤750词且不得有表。"
+      }
+    },
+    "no_clinical_data": {
+      "type": "boolean",
+      "label": {
+        "en": "No clinical studies or patient data",
+        "zh": "无临床研究或患者数据"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if the manuscript does not contain clinical studies or patient data.",
+        "zh": "稿件不含临床研究或患者数据时选择。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if authors declare no conflict of interest.",
+        "zh": "作者声明无利益冲突时选择。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通信传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "通信传真。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通信电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone.",
+        "zh": "通信电话。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Corresponding author postal address.",
+        "zh": "通信地址。"
+      }
+    }
+  },
+  "slotOrder": [
+    "key-points",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-study-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-discussion",
+    "abstract-case-presentation",
+    "abbreviations",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-care",
+    "animal-care-blind",
+    "preprint",
+    "prior-presentation",
+    "cover-letter",
+    "supplement-legends",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "consent-publication",
+      "animal-care",
+      "preprint",
+      "prior-presentation",
+      "cover-letter",
+      "trial-registration"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_phone",
+      "correspondence_address"
+    ]
+  }
+}

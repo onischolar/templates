@@ -1,0 +1,154 @@
+{
+  "id": "public-management-review-submission",
+  "name": {
+    "en": "Public Management Review manuscript",
+    "zh": "《公共管理评论》投稿稿"
+  },
+  "description": {
+    "en": "Ordinary research submissions for Public Management Review with English and optional translated abstract, anonymous review and end-positioned artwork.",
+    "zh": "适用于《公共管理评论》普通研究初投，含英语及可选译文摘要、匿名审稿与文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/public-management-review-submission/citation.csl",
+  "reference": {
+    "label": "Public Management Review — Journal information",
+    "url": "https://www.tandfonline.com/rpxm"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        }
+      },
+      "description": {
+        "en": "Enable anonymity for review. Manuscript includes body and artwork at end; title page, artwork, captions and supplement can be exported.",
+        "zh": "审稿时开启匿名。主稿含正文及文末图表；题名页、图表、图题及补材可分别导出。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Manuscript total word count. English and optional translated abstracts each have a 150-word limit.",
+        "zh": "稿件总词数。英文摘要及可选译文摘要各不超过150词。"
+      },
+      "default": ""
+    },
+    "translated_abstract_label": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Translated abstract heading",
+        "zh": "译文摘要标题"
+      },
+      "description": {
+        "en": "Heading in the second abstract’s language, e.g. Abstrakti, Abstracto, Résumé.",
+        "zh": "译文摘要的本国语言标题，如 Abstrakti、Resumen 或 Résumé。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "translated-abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "preregistration",
+    "preregistration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "social-media",
+    "present-address"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "preregistration",
+      "author-contributions",
+      "social-media",
+      "present-address"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,228 @@
+{
+  "id": "personality-and-mental-health-submission",
+  "name": {
+    "en": "Personality and Mental Health manuscript",
+    "zh": "《人格与心理健康》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews and case reports for Personality and Mental Health, with a separate title page and revised-manuscript artwork files.",
+    "zh": "适用于《人格与心理健康》研究、综述、病例稿，含独立题名页和修改稿图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Personality and Mental Health Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/1932863x/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "revision",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Initial manuscript",
+          "zh": "初投稿"
+        },
+        "revision": {
+          "en": "Revised manuscript",
+          "zh": "修改主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "For peer review, enable anonymity for the manuscript; title page and any revision figures/tables are separate files.",
+        "zh": "审稿主稿打开匿名，题名页及修改稿图表另作文件。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "case",
+        "book-review",
+        "editorial",
+        "introduction"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "case": {
+          "en": "Case study",
+          "zh": "病例研究"
+        },
+        "book-review": {
+          "en": "Book review",
+          "zh": "书评"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "introduction": {
+          "en": "Introduction",
+          "zh": "导言"
+        }
+      },
+      "description": {
+        "en": "Normally ≤5000 words; complex case studies ≤2000. Abstract ≤250 except book reviews, up to ten keywords.",
+        "zh": "通常≤5000词；复杂病例≤2000。摘要≤250词（书评除外），关键词最多10个。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Words in manuscript including references and tables.",
+        "zh": "词数，含参考文献和表格。"
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题"
+      },
+      "default": "",
+      "description": "Running title of up to 40 characters."
+    },
+    "proof_address": {
+      "type": "string",
+      "label": {
+        "en": "Proof contact address",
+        "zh": "校样邮寄地址"
+      },
+      "default": "",
+      "description": "Full postal address for the author checking proofs."
+    },
+    "proof_phone": {
+      "type": "string",
+      "label": {
+        "en": "Proof contact phone",
+        "zh": "校样电话"
+      },
+      "default": "",
+      "description": "Telephone number for the author checking proofs."
+    },
+    "proof_fax": {
+      "type": "string",
+      "label": {
+        "en": "Proof contact fax",
+        "zh": "校样传真"
+      },
+      "default": "",
+      "description": "Fax number for the author checking proofs, if available."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "permissions",
+    "permissions-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "consent-participate",
+      "consent-publication",
+      "trial-registration",
+      "permissions"
+    ],
+    "privateFields": [
+      "proof_address",
+      "proof_phone",
+      "proof_fax"
+    ]
+  },
+  "requires": "0.19.0"
+}

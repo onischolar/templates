@@ -1,0 +1,238 @@
+{
+  "id": "surgery-today-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Surgery Today Submission",
+    "zh": "《今日外科》投稿稿"
+  },
+  "description": {
+    "en": "Original articles, reviews, short communications, How to Do It and letters for Surgery Today.",
+    "zh": "适用于《今日外科》原著、综述、短报、技术与读者来信投稿。"
+  },
+  "reference": {
+    "title": "Surgery Today Instructions to Authors",
+    "url": "https://www.surgerytoday.jp/to-authors/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/surgery-today-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main includes abstract, text, references and figure legends; title page, tables and figures are separate.",
+        "zh": "主稿含摘要、正文、文献与图例；题名页、表格和图片分别输出。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure legends",
+          "zh": "图例"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Corresponding author name, address, e-mail, telephone and fax.",
+        "zh": "通讯作者姓名、地址、邮箱、电话和传真。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "review",
+        "original",
+        "short",
+        "how-to",
+        "letter"
+      ],
+      "optionLabels": {
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "original": {
+          "en": "Original Article",
+          "zh": "原著"
+        },
+        "short": {
+          "en": "Short Communication",
+          "zh": "短报"
+        },
+        "how-to": {
+          "en": "How to Do It",
+          "zh": "技术"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "读者来信"
+        }
+      },
+      "description": {
+        "en": "Review/original abstract ≤200 words; short/how-to ≤150 and text ≤2000; letters ≤500 incl. references, no figures/tables.",
+        "zh": "综述/原著摘要≤200词；短报/技术摘要≤150、正文≤2000；来信含文献≤500词，无图表。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Registry and number",
+        "zh": "注册平台及编号"
+      },
+      "description": {
+        "en": "Name and number of the study/trial registry, or N/A when not applicable.",
+        "zh": "填写研究/试验注册平台及编号；不适用写N/A。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "主稿按须知连续行号。",
+        "en": "Continuous line numbers required in the manuscript."
+      },
+      "default": true
+    },
+    "mini_abstract": {
+      "type": "string",
+      "label": {
+        "zh": "微摘要",
+        "en": "Mini-abstract"
+      },
+      "description": {
+        "zh": "限230字符含空格，在线提交。",
+        "en": "At most 230 characters including spaces; submitted in the online system."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "cover-letter",
+    "reporting-checklist",
+    "graphical-abstract",
+    "methods-ethics-statement",
+    "methods-ethics-statement-blind",
+    "permission-statement",
+    "permission-statement-blind",
+    "ai-writing",
+    "ai-writing-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "animal-studies",
+      "methods-ethics-statement",
+      "permission-statement",
+      "ai-writing"
+    ]
+  }
+}

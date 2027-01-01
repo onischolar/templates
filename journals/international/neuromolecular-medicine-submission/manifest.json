@@ -1,0 +1,194 @@
+{
+  "id": "neuromolecular-medicine-submission",
+  "name": {
+    "en": "NeuroMolecular Medicine",
+    "zh": "《神经分子医学》投稿稿"
+  },
+  "description": {
+    "en": "Original articles, rapid communications and reviews for NeuroMolecular Medicine, with a separate review presubmission inquiry.",
+    "zh": "适用于《神经分子医学》的原创研究、快速通讯及综述投稿稿，可独立导出综述预询。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/neuromolecular-medicine-submission/citation.csl",
+  "reference": {
+    "label": "NeuroMolecular Medicine Submission Guidelines",
+    "url": "https://link.springer.com/journal/12017/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "inquiry"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "inquiry": {
+          "en": "Review presubmission inquiry",
+          "zh": "综述预询"
+        }
+      },
+      "description": {
+        "en": "All authors use institutional e-mail. Named main includes body; title, cover, review inquiry and supplement separately available.",
+        "zh": "所有作者填写机构邮箱；具名主稿含正文；题页、投稿信、综述预询和补材可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "rapid",
+        "review",
+        "mini",
+        "nano"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original (6000 words; 40 refs; 6 items)",
+          "zh": "研究（6000词；40文献；6图表）"
+        },
+        "rapid": {
+          "en": "Rapid communication (1500 words; 15 refs; 2 items)",
+          "zh": "快速通讯（1500词；15文献；2图表）"
+        },
+        "review": {
+          "en": "Full review (5000 words; 150 refs)",
+          "zh": "综述（5000词；150文献）"
+        },
+        "mini": {
+          "en": "Mini-review (2000 words; 40 refs)",
+          "zh": "小综述（2000词；40文献）"
+        },
+        "nano": {
+          "en": "Nano-review (1000 words; 15 refs)",
+          "zh": "微综述（1000词；15文献）"
+        }
+      },
+      "description": {
+        "en": "Original: introduction ≤500, discussion ≤1500 words; abstracts ≤250, mini ≤150, nano ≤100. Rapid submissions limited to topics in the guide.",
+        "zh": "原创引言≤500、讨论≤1500词；摘要≤250，小综述≤150、微综述≤100；通讯仅限须知主题。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "review-relevance",
+    "review-originality",
+    "review-expertise",
+    "review-publications",
+    "review-novelty",
+    "consent-publication"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "review-relevance",
+      "review-originality",
+      "review-expertise",
+      "review-publications",
+      "review-novelty",
+      "consent-publication"
+    ]
+  }
+}

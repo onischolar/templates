@@ -1,0 +1,179 @@
+{
+  "id": "supportive-care-in-cancer-submission",
+  "name": {
+    "en": "Supportive Care in Cancer",
+    "zh": "《癌症支持治疗》投稿稿"
+  },
+  "description": {
+    "en": "Research, authorized reviews, correspondence and comments for Supportive Care in Cancer.",
+    "zh": "适用于《癌症支持治疗》研究论文、获准综述、通信和评论稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/supportive-care-in-cancer-submission/citation.csl",
+  "reference": {
+    "label": "Supportive Care in Cancer submission guidelines",
+    "url": "https://link.springer.com/journal/520/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter and reviewers",
+          "zh": "投稿信和审稿人"
+        }
+      },
+      "description": {
+        "en": "Cover letter includes at least three conflict-free reviewers: name, affiliation and academic email.",
+        "zh": "投稿信应列至少3名无利益冲突审稿人的姓名、单位及学术邮箱。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "correspondence",
+        "comment"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review (after editorial approval)",
+          "zh": "综述（编辑同意后）"
+        },
+        "correspondence": {
+          "en": "Correspondence",
+          "zh": "通信"
+        },
+        "comment": {
+          "en": "Comment",
+          "zh": "评论"
+        }
+      },
+      "description": {
+        "en": "Research 3500 words/45 refs/6 items; approved review 4000/65/6; correspondence 1000/10; comment 1000/20/1.",
+        "zh": "研究3500词/45篇/6图表；获准综述4000/65/6；通信1000/10；评论1000/20/1。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "clinical-relevance",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "consent-publication",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "suggested-reviewers",
+    "excluded-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "suggested-reviewers",
+      "excluded-reviewers"
+    ]
+  }
+}

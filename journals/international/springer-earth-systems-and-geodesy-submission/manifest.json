@@ -1,0 +1,283 @@
+{
+  "id": "springer-earth-systems-and-geodesy-submission",
+  "name": {
+    "en": "Earth Systems and Geodesy Manuscripts",
+    "zh": "地球系统与大地测量投稿稿"
+  },
+  "description": {
+    "en": "Submission manuscripts for the supported Springer Earth Science journals. Select the exact target journal for headings, highlights and declarations.",
+    "zh": "适用于多种地球科学期刊投稿，按目标期刊排标题、亮点与声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/springer-earth-systems-and-geodesy-submission/citation.csl",
+  "reference": {
+    "label": "Earth Systems and Environment submission guidelines",
+    "url": "https://link.springer.com/journal/41748/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Required cover letter confirms all co-authors approve the final manuscript. Three highlights, each ≤120 characters.",
+        "zh": "必交投稿信须全体作者同意最终稿；三条亮点各≤120字符。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "technical",
+        "case",
+        "discussion",
+        "topical",
+        "book-review",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "technical": {
+          "en": "Technical note (Geodesy/BEEG)",
+          "zh": "技术短讯（大地测量/工程地质）"
+        },
+        "case": {
+          "en": "Case study (BEEG)",
+          "zh": "案例研究（工程地质）"
+        },
+        "discussion": {
+          "en": "Discussion contribution (BEEG)",
+          "zh": "讨论投稿（工程地质）"
+        },
+        "topical": {
+          "en": "Topical communication (Anthropocene ≤3500 words)",
+          "zh": "主题通讯（人类世≤3500词）"
+        },
+        "book-review": {
+          "en": "Book review (Anthropocene ≤1500 words)",
+          "zh": "书评（人类世≤1500词）"
+        },
+        "letter": {
+          "en": "Letter (Anthropocene ≤1500 words)",
+          "zh": "来信（人类世≤1500词）"
+        }
+      },
+      "description": {
+        "en": "Geodesy contact editor for review; BEEG technical ≤150 abstract/3000 words; Anthro abstract up to450 if needed, excludes comment/reply.",
+        "zh": "地测综述先联系编辑；工程地质短讯摘要≤150/正文≤3000；人类世摘要可至450词，不含评论回复。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "earth",
+      "setup": true,
+      "options": [
+        "earth",
+        "geodesy",
+        "beeg",
+        "ggger",
+        "bee",
+        "anthro",
+        "red",
+        "wood"
+      ],
+      "optionLabels": {
+        "earth": {
+          "en": "Earth Systems and Environment",
+          "zh": "地球系统与环境"
+        },
+        "geodesy": {
+          "en": "Journal of Geodesy",
+          "zh": "大地测量学报"
+        },
+        "beeg": {
+          "en": "Bulletin of Engineering Geology and the Environment",
+          "zh": "工程地质与环境通报"
+        },
+        "ggger": {
+          "en": "Geomechanics and Geophysics for Geo-Energy and Geo-Resources",
+          "zh": "地球能源与资源地质力学和地球物理"
+        },
+        "bee": {
+          "en": "Bulletin of Earthquake Engineering",
+          "zh": "地震工程通报"
+        },
+        "anthro": {
+          "en": "Anthropocene Coasts (research/review ~8500 words)",
+          "zh": "人类世海岸（研究/综述约8500词）"
+        },
+        "red": {
+          "en": "Research in Engineering Design",
+          "zh": "工程设计研究"
+        },
+        "wood": {
+          "en": "Wood Science and Technology",
+          "zh": "木材科学与技术"
+        }
+      },
+      "description": {
+        "en": "Wood Science: Introduction with objective, Materials and methods, Results and discussion, Conclusion.",
+        "zh": "木材科学：引言末研究目标、材料与方法、结果与讨论、结论。"
+      }
+    },
+    "article_highlight_1": {
+      "type": "string",
+      "label": {
+        "en": "Highlight 1",
+        "zh": "亮点 1"
+      },
+      "description": {
+        "en": "Geo-energy: key finding or implication, non-technical, ≤120 characters.",
+        "zh": "地球能源与资源：非技术性关键发现或意义，最多120字符。"
+      }
+    },
+    "article_highlight_2": {
+      "type": "string",
+      "label": {
+        "en": "Highlight 2",
+        "zh": "亮点 2"
+      },
+      "description": {
+        "en": "Geo-energy: key finding or implication, non-technical, ≤120 characters.",
+        "zh": "地球能源与资源：非技术性关键发现或意义，最多120字符。"
+      }
+    },
+    "article_highlight_3": {
+      "type": "string",
+      "label": {
+        "en": "Highlight 3",
+        "zh": "亮点 3"
+      },
+      "description": {
+        "en": "Geo-energy: key finding or implication, non-technical, ≤120 characters.",
+        "zh": "地球能源与资源：非技术性关键发现或意义，最多120字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-animal-compliance",
+    "human-animal-compliance-blind",
+    "trial-registration",
+    "reviewer-suggestions",
+    "reviewer-exclusions",
+    "reuse-material"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "reviewer-suggestions",
+      "reviewer-exclusions",
+      "reuse-material",
+      "human-animal-compliance"
+    ]
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "id": "obstetrical-and-gynecological-survey-review-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Obstetrical & Gynecological Survey Review Submission",
+    "zh": "《妇产科学述评》综述投稿稿"
+  },
+  "description": {
+    "en": "Clinical review manuscripts for Obstetrical & Gynecological Survey, with separate CME learning objectives and questions.",
+    "zh": "适用于《Obstetrical & Gynecological Survey》临床综述，含独立继续医学教育学习目标及题目。"
+  },
+  "reference": {
+    "label": "Obstetrical & Gynecological Survey Instructions for Authors",
+    "url": "https://journals.lww.com/obgynsurvey/Documents/OGS%20Instructions%20for%20Authors.July%2021%202025.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/obstetrical-and-gynecological-survey-review-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含题页、摘要、正文、文献和图注；图表、CME、投稿信及补材另导。",
+        "en": "Main includes title, abstract, text, references and legends. Export tables, figures, supplemental files, CME and cover separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "captions",
+        "learning-objectives",
+        "cme-questions"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "captions": {
+          "zh": "图注",
+          "en": "Figure legends"
+        },
+        "learning-objectives": {
+          "en": "CME learning objectives",
+          "zh": "继续医学教育学习目标"
+        },
+        "cme-questions": {
+          "en": "CME questions and answer key",
+          "zh": "继续医学教育题目及答案"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及机构邮箱。",
+        "en": "Corresponding author postal address and institutional email."
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "须知强烈建议但不强制行号，可开启连续行号。",
+        "en": "Line numbering is optional but strongly encouraged."
+      },
+      "default": false,
+      "setup": true
+    },
+    "author_credentials": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees and positions",
+        "zh": "作者学位及职称"
+      },
+      "description": {
+        "en": "For each author, highest academic degree and academic/clinical job title in author order.",
+        "zh": "按作者顺序列最高学位及学术或临床职位。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-importance",
+    "abstract-objective",
+    "abstract-evidence-acquisition",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "supplementary-list",
+    "learning-objectives",
+    "cme-questions",
+    "cme-answer-key",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "corresponding_phone",
+      "author_credentials"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "ai-declaration",
+      "funding",
+      "competing-interests",
+      "contact-details",
+      "cover-letter"
+    ]
+  }
+}

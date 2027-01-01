@@ -1,0 +1,262 @@
+{
+  "id": "virchows-archiv-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《维尔啸病理学档案》投稿稿",
+    "en": "Virchows Archiv Submission"
+  },
+  "description": {
+    "zh": "适用于《维尔啸病理学档案》原创研究、简报、观点、评论及来信；受邀综述经编辑批准。",
+    "en": "Original, brief, perspective, commentary, letters and editor-approved reviews for Virchows Archiv."
+  },
+  "reference": {
+    "title": "Virchows Archiv Submission Guidelines",
+    "url": "https://link.springer.com/journal/428/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/virchows-archiv-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿内嵌图表；评论、来信通常无图表及摘要；完整稿保留。大图可另导。",
+        "en": "Inline art in main; commentaries/letters normally omit abstract/artwork; complete proof retains all. Large figures separate."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "response-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "response-letter": {
+          "zh": "返修回复信",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著约3500词，简报1500，观点3000，综述4500，评论1000，来信500；后两型无摘要。",
+        "en": "Original ~3500 words; brief 1500; perspective 3000; review 4500; commentary 1000; letter 500; latter no abstract."
+      },
+      "options": [
+        "original",
+        "brief",
+        "perspective",
+        "review",
+        "commentary",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创论文",
+          "en": "Original article"
+        },
+        "brief": {
+          "zh": "简报/病例",
+          "en": "Brief report"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "review": {
+          "zh": "受邀/获批综述",
+          "en": "Invited/approved review"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "letter": {
+          "zh": "致编辑来信",
+          "en": "Letter to editors"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及机构邮箱。",
+        "en": "Corresponding author postal address and institutional email."
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "临床试验必须填注册平台名称、编号及日期。题名页和摘要末行显示。",
+        "en": "Clinical trial registry name, number and date; shown on title page and last abstract line."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "审阅时可显示连续行号。",
+        "en": "Optional continuous line numbers for review."
+      },
+      "default": false,
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": {
+        "zh": "填不含摘要、图注及参考文献的正文词数。",
+        "en": "Enter manuscript word count excluding abstract, legends and references."
+      }
+    },
+    "exceptional_art": {
+      "type": "boolean",
+      "label": {
+        "zh": "编辑准许的例外图表",
+        "en": "Editor-permitted exceptional artwork"
+      },
+      "description": {
+        "zh": "评论、来信通常无图表；编辑准许时才勾，完整稿始终保留原图表。",
+        "en": "Commentaries/letters normally omit artwork. Select only if permitted; complete proof always retains it."
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "abbreviations",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "reporting-checklist",
+    "contact-details",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind",
+    "response-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "corresponding_phone"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent-participate",
+      "animal-studies",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "sponsor-role",
+      "author-contributions",
+      "ai-methods",
+      "acknowledgements",
+      "contact-details",
+      "cover-letter",
+      "code-availability",
+      "response-letter"
+    ]
+  }
+}

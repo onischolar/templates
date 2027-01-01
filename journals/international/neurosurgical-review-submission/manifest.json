@@ -1,0 +1,178 @@
+{
+  "id": "neurosurgical-review-submission",
+  "name": {
+    "en": "Neurosurgical Review",
+    "zh": "《神经外科评论》投稿稿"
+  },
+  "description": {
+    "en": "Research, systematic reviews, guidelines and protocols for Neurosurgical Review.",
+    "zh": "适用于《神经外科评论》研究、系统综述、指南及方案论文。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/neurosurgical-review-submission/citation.csl",
+  "reference": {
+    "label": "Neurosurgical Review submission guidelines",
+    "url": "https://link.springer.com/journal/10143/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter and reviewers",
+          "zh": "投稿信和审稿人"
+        }
+      },
+      "description": {
+        "en": "Revised manuscripts accompany a cover letter responding to reviewer comments. Corresponding author requires ORCID.",
+        "zh": "修回稿投稿信须逐条回应审稿意见；通讯作者需提供ORCID。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "systematic",
+        "guideline",
+        "protocol"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "研究论文"
+        },
+        "systematic": {
+          "en": "Systematic Review",
+          "zh": "系统综述"
+        },
+        "guideline": {
+          "en": "Guideline",
+          "zh": "指南"
+        },
+        "protocol": {
+          "en": "Protocol",
+          "zh": "方案"
+        }
+      },
+      "description": {
+        "en": "Systematic review ≤4000 words, abstract 200–300. Correspondence, case reports, technical notes and narrative reviews not accepted.",
+        "zh": "系统综述≤4000词，摘要200–300词；不收通信、病例、技术说明或叙述综述。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "consent-publication",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "human-animal-rights",
+    "human-animal-rights-blind",
+    "reporting-guideline"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "human-animal-rights"
+    ]
+  }
+}

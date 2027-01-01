@@ -1,0 +1,21 @@
+{
+  "id": "quantitative-economics-submission",
+  "name": {"zh": "定量经济学期刊投稿稿", "en": "Quantitative Economics"},
+  "description": {"zh": "适用于《定量经济学》的研究论文投稿。", "en": "Research manuscripts for Quantitative Economics."},
+  "class": "article", "category": "journal", "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/quantitative-economics-submission/citation.csl",
+  "reference": {"label": "Quantitative Economics — LaTeX author support and sample", "url": "https://vtex-soft.github.io/texsupport.econometricsociety-qe/"},
+  "params": {
+    "document_part": {
+      "type":"string","default":"manuscript","setup":true,
+      "label":{"en":"Export file","zh":"导出文件"},
+      "options":["manuscript","complete","supplement"],
+      "optionLabels":{"manuscript":{"en":"Main manuscript","zh":"主稿"},"complete":{"en":"Complete manuscript","zh":"完整稿"},"supplement":{"en":"Supplementary material","zh":"补充材料"}},
+      "description":{"en":"Main manuscript with embedded displays, complete manuscript, or separate supplement. Abstract ≤150 words; 3–8 keywords.","zh":"选主稿、完整稿或独立补材；摘要不超过150词，关键词3–8个。"}
+    },
+    "jel_codes": {"type":"string","default":"","label":{"en":"JEL classification","zh":"JEL分类号"},"description":{"en":"Up to three appropriate JEL codes, e.g. C23, G21.","zh":"最多三个JEL分类号，如C23、G21。"}}
+  },
+  "slotOrder": ["abstract","body","tables","figures","figure-legends","appendix","bibliography","author-notes","acknowledgements","funding","conflicts","conflicts-blind","replication","replication-blind","data-availability","data-availability-blind","ai-declaration","ai-declaration-blind","supplement","supplementary-caption"],
+  "review":{"privateSlots":["author-notes","acknowledgements","funding","conflicts","replication","data-availability","ai-declaration"]},
+  "requires":"0.19.0"
+}

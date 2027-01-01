@@ -21,8 +21,11 @@
     "body",
     "acknowledgements",
     "declaration",
+    "anonymous_declaration",
     "funding",
+    "anonymous_funding",
     "data_availability",
+    "anonymous_data_availability",
     "bibliography",
     "appendix",
     "end_matter_floats",
@@ -31,14 +34,21 @@
   "review": {
     "privateFields": [
       "contact_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "funding",
+      "data_availability",
+      "contributors"
     ]
   },
   "params": {
     "document": {
       "type": "string",
       "label": {
-        "zh": "导出范围（盲审始终隐藏身份页）",
-        "en": "Output range (anonymous mode never prints an identity page)"
+        "zh": "导出范围",
+        "en": "Output range"
       },
       "default": "all",
       "options": [
@@ -60,13 +70,17 @@
           "en": "Title page only"
         }
       },
-      "setup": true
+      "setup": true,
+      "description": {
+        "zh": "选择导出内容；匿名开关仅隐藏身份信息。",
+        "en": "Choose what to export. Anonymous review only hides identifying information."
+      }
     },
     "contact_address": {
       "type": "string",
       "label": {
-        "zh": "通信地址（匿名隐藏）",
-        "en": "Correspondence address (hidden in anonymous review)"
+        "zh": "通信地址",
+        "en": "Correspondence address"
       }
     },
     "subject_codes": {

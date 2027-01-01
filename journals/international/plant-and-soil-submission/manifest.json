@@ -1,0 +1,209 @@
+{
+  "id": "plant-and-soil-submission",
+  "name": {
+    "en": "Plant and Soil Manuscript",
+    "zh": "《植物与土壤》投稿稿"
+  },
+  "description": {
+    "en": "Plant and Soil research, methods, reviews, commentaries and opinion manuscripts; all figures and tables embedded.",
+    "zh": "适用于《植物与土壤》原著、方法、综述、评论及观点稿；图表均随文。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/plant-and-soil-submission/citation.csl",
+  "reference": {
+    "label": "Plant and Soil submission guidelines",
+    "url": "https://link.springer.com/journal/11104/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "All figures and tables embedded. Separate cover letter (internal review, suggested reviewers) and supplementary files are available.",
+        "zh": "全部图表随文；投稿信含内部审阅及审稿人建议，补材可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "methods",
+        "review",
+        "mini",
+        "marschner",
+        "opinion"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Article",
+          "zh": "原著"
+        },
+        "methods": {
+          "en": "Methods Paper",
+          "zh": "方法稿"
+        },
+        "review": {
+          "en": "Review Article (consult editor first)",
+          "zh": "综述（先联系编辑）"
+        },
+        "mini": {
+          "en": "Mini-Review (<2500 words, ≤50 refs, ≤4 displays)",
+          "zh": "迷你综述（<2500词、≤50文献、≤4图表）"
+        },
+        "marschner": {
+          "en": "Marschner Review / Commentary (editor-approved)",
+          "zh": "Marschner综述或评论（编辑同意）"
+        },
+        "opinion": {
+          "en": "Opinion (≤3500 words, ≤80 refs, ≤5 visuals)",
+          "zh": "观点（≤3500词、≤80文献、≤5图表）"
+        }
+      },
+      "description": {
+        "en": "Structured abstract 150–250 words, 4–6 keywords. Cover letter and internal peer review required. Consult editors before reviews/opinions.",
+        "zh": "结构摘要150–250词、关键词4–6；须投稿信及内审；综述、观点投稿前联系编辑。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Keep enabled for submission; turn off for a review copy if needed.",
+        "zh": "投稿保持行号；核对稿可关闭。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "Registry number and date, with retrospective status where applicable.",
+        "zh": "注册编号、日期及适用时回顾性注册说明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "abbreviations",
+    "plant-specimen",
+    "plant-permissions",
+    "plant-permissions-blind",
+    "internal-review",
+    "suggested-reviewers",
+    "textbox-1",
+    "textbox-2",
+    "textbox-3"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "internal-review",
+      "suggested-reviewers",
+      "plant-permissions"
+    ]
+  }
+}

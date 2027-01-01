@@ -1,0 +1,171 @@
+{
+  "id": "register-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "REGISTER Journal Submission",
+    "zh": "《REGISTER语言与教育学报》投稿稿"
+  },
+  "description": {
+    "en": "Research submissions to REGISTER Journal with specified Cambria/Calibri/Arial typography, APA 7 references and inline artwork.",
+    "zh": "适用于《REGISTER语言与教育学报》研究论文投稿，指定字体、APA7引文及正文图表。"
+  },
+  "reference": {
+    "label": "REGISTER JOURNAL Author Guidelines",
+    "url": "https://ejournal.uinsalatiga.ac.id/index.php/register/about/submissions"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main retains inline artwork; figures, tables and captions can also be exported separately.",
+        "zh": "主稿保留正文图表；图件、表格、图说明也可独立导出。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者地址及联系方式，可含社交媒体账号。",
+        "en": "Correspondence address and contact information, including social handles if available."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Introduction through conclusion: 4000–5250 words. Abstract 200–250 words, 3–5 keywords, 30–60 references.",
+        "zh": "引言至结论4000–5250词，摘要200–250词，关键词3–5，参考文献30–60条。"
+      }
+    },
+    "body_spacing": {
+      "type": "string",
+      "label": {
+        "en": "Body line spacing",
+        "zh": "正文行距"
+      },
+      "default": "single",
+      "options": [
+        "single",
+        "one-and-half"
+      ],
+      "optionLabels": {
+        "single": {
+          "en": "Single",
+          "zh": "单倍"
+        },
+        "one-and-half": {
+          "en": "1.5 lines",
+          "zh": "1.5倍"
+        }
+      },
+      "description": {
+        "en": "Single follows the journal checklist; 1.5 lines is available for the ambiguous manuscript-template instruction.",
+        "zh": "清单明确单倍；模板文字另有模糊说明，可选1.5倍。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "author-note",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "data-availability",
+    "data-availability-blind",
+    "methods-ai",
+    "methods-ai-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "contact-details",
+      "cover-letter",
+      "author-note",
+      "data-availability",
+      "methods-ai"
+    ]
+  }
+}

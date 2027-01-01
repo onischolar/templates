@@ -1,0 +1,214 @@
+{
+  "id": "structural-and-multidisciplinary-optimization-submission",
+  "name": {
+    "en": "Structural and Multidisciplinary Optimization Manuscript",
+    "zh": "《结构与多学科优化》投稿稿"
+  },
+  "description": {
+    "en": "Structural and Multidisciplinary Optimization submission manuscript in the recommended Springer iicol layout.",
+    "zh": "适用于《结构与多学科优化》投稿，采用须知推荐的Springer双栏版式。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/structural-and-multidisciplinary-optimization-submission/citation.csl",
+  "reference": {
+    "label": "Structural and Multidisciplinary Optimization submission guidelines",
+    "url": "https://link.springer.com/journal/158/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Springer Nature iicol two-column main; title page, cover letter and supplementary material separately available.",
+        "zh": "Springer Nature iicol双栏主稿；题页、投稿信及补材可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "industrial",
+        "brief",
+        "educational",
+        "book",
+        "benchmark",
+        "discussion",
+        "news"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Paper (preferably ≤12 journal pages)",
+          "zh": "研究论文（建议≤12刊页）"
+        },
+        "review": {
+          "en": "Review (preferably ≤18 journal pages)",
+          "zh": "综述（建议≤18刊页）"
+        },
+        "industrial": {
+          "en": "Industrial Applications",
+          "zh": "工业应用"
+        },
+        "brief": {
+          "en": "Brief Note (≤4 journal pages)",
+          "zh": "简讯（≤4刊页）"
+        },
+        "educational": {
+          "en": "Educational Article",
+          "zh": "教育论文"
+        },
+        "book": {
+          "en": "Book Review",
+          "zh": "书评"
+        },
+        "benchmark": {
+          "en": "Benchmark Case Study",
+          "zh": "基准案例"
+        },
+        "discussion": {
+          "en": "Discussion (≤2 journal pages)",
+          "zh": "讨论（≤2刊页）"
+        },
+        "news": {
+          "en": "ISSMO News",
+          "zh": "学会新闻"
+        }
+      },
+      "description": {
+        "en": "A Replication of results section is required immediately before the references for every manuscript type.",
+        "zh": "所有稿型均须在参考文献前设置研究结果复现声明。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    },
+    "no_results": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No results are presented",
+        "zh": "本稿无研究结果"
+      },
+      "description": {
+        "en": "Only select if the paper truly presents no results; prints the journal’s required statement.",
+        "zh": "仅当本文确实无研究结果时勾选，印须知指定句。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "replication-of-results",
+    "replication-of-results-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "replication-of-results"
+    ]
+  }
+}

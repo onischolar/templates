@@ -199,9 +199,9 @@
   let declarations()={
     if not meta.is_blind{sec("acknowledgements",[Acknowledgements]);sec("author-contributions",[Authors' contributions])}
     heading(numbering:none)[Declaration of conflicting interests]
-    if has(s("competing-interests")){s("competing-interests")}else if g("conflict_status")=="none"{[The authors declared no potential conflicts of interest.]}else{[Not applicable.]}
+    if has(s("competing-interests")){s("competing-interests")}else if g("conflict_status")=="none"{[The authors declared no potential conflicts of interest.]}
     heading(numbering:none)[Funding statement]
-    if has(s("funding")){s("funding")}else if g("funding_status")=="none"{[No funding was received.]}else{[Not applicable.]}
+    if has(s("funding")){s("funding")}else if g("funding_status")=="none"{[This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.]}
     sec("data-availability",[Data availability]);sec("ai-declaration",[Declaration of AI use])
   }
   if part=="title-page"{title-page();return}

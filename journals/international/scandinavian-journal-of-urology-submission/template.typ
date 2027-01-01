@@ -37,7 +37,7 @@
       if has(x.at("email",default:"")) or x.at("corresponding",default:false){
         block(width:100%,[#if x in c{[Corresponding author: ]}#x.name#if has(x.at("email",default:"")){[, #x.email]}])
       }
-      if g("include_orcid",d:false) and has(x.at("orcid",default:"")){block(width:100%,text(size:11pt,[#x.name: #x.orcid]))}
+      if g("include_orcid",d:true) and has(x.at("orcid",default:"")){block(width:100%,text(size:11pt,[#x.name: #x.orcid]))}
     }
   }
   let author-front()={

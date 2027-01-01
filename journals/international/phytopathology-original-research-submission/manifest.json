@@ -1,0 +1,163 @@
+{
+  "id": "phytopathology-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Phytopathology 原创研究投稿",
+    "en": "Phytopathology original research submission"
+  },
+  "description": {
+    "zh": "美国植物病理学会 Phytopathology 原创研究初投，双倍行距、连续行号、文末图表和独立补充材料。",
+    "en": "Phytopathology research submission, double spacing and continuous lines, end tables/figures and supporting files."
+  },
+  "reference": {
+    "label": "APS Information for Authors: Research Manuscripts",
+    "url": "https://apsjournals.apsnet.org/page/authorinformation"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/phytopathology-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "摘要≤250词单段；初投整稿PDF，修回可编辑文档及图件另交。",
+        "en": "Unstructured abstract ≤250 words. Initial complete PDF; revisions require editable text files and original artwork."
+      },
+      "options": [
+        "complete",
+        "main",
+        "revision-main",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "revision-main": {
+          "zh": "修回正文（图件另交）",
+          "en": "Revised text (separate figures)"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": true,
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿须开行号。仅无障碍检查可暂时关闭。",
+        "en": "Keep on for submission; switch off only for an accessibility proof."
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "accession-numbers",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "internet-resources",
+    "tables",
+    "figures",
+    "appendix",
+    "figure-legends",
+    "supplementary-legends",
+    "supplementary",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ethics-statement",
+      "ai-research",
+      "cover-letter",
+      "contact-details"
+    ]
+  }
+}

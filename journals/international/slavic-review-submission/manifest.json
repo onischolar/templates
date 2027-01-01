@@ -1,0 +1,180 @@
+{
+  "id": "slavic-review-submission",
+  "name": {
+    "en": "Slavic Review manuscript",
+    "zh": "Slavic Review 投稿稿"
+  },
+  "description": {
+    "en": "For Slavic Review research articles, with Chicago footnotes, removable cover page and separate artwork.",
+    "zh": "适用于 Slavic Review 研究论文，Chicago脚注、独立题名页和图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/slavic-review-submission/citation.csl",
+  "reference": {
+    "label": "Slavic Review author instructions",
+    "url": "https://www.cambridge.org/core/journals/slavic-review/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "final",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "captions",
+        "references",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figure sheets",
+          "zh": "独立图页"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Image captions and descriptions",
+          "zh": "图题与替代文字"
+        },
+        "references": {
+          "en": "Reference check (not for submission)",
+          "zh": "书目核对（非投稿）"
+        },
+        "tables": {
+          "en": "Table sheets",
+          "zh": "独立表页"
+        },
+        "final": {
+          "en": "Accepted manuscript",
+          "zh": "录用终稿"
+        }
+      },
+      "description": {
+        "en": "Initial: tables inline; images and captions separate. Cover: 150-word abstract; biography about 75 words.",
+        "zh": "初投稿表格随文、图及图题另交；题名页摘要约150词、简介约75词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total approximately 11,000 words including footnotes.",
+        "zh": "总字数约11000词（含脚注）。"
+      }
+    },
+    "text_word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Approximately 8,000 words excluding notes.",
+        "zh": "正文约8000词，不含脚注。"
+      }
+    },
+    "note_word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Footnote word count",
+        "zh": "脚注词数"
+      },
+      "description": {
+        "en": "Approximately 3,000 words in footnotes.",
+        "zh": "脚注约3000词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "abbreviations",
+    "figure-legends",
+    "table-legends",
+    "contact-details",
+    "present-address",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "cover-letter",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-declaration",
+    "notes",
+    "table-alt-text",
+    "suggested-reviewers",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "present-address",
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "data-availability",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "ai-methods",
+      "consent-publication",
+      "ai-declaration",
+      "suggested-reviewers"
+    ]
+  }
+}

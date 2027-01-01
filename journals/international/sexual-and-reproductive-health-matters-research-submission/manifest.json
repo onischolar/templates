@@ -1,0 +1,212 @@
+{
+  "id": "sexual-and-reproductive-health-matters-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Sexual and Reproductive Health Matters research article",
+    "zh": "《性与生殖健康事务》研究论文投稿稿"
+  },
+  "description": {
+    "en": "For original research submissions to Sexual and Reproductive Health Matters, with plain-language summary, author reflexivity, and separate artwork and tables.",
+    "zh": "适用于《性与生殖健康事务》原创研究投稿，含通俗摘要、作者反思声明与独立图表。"
+  },
+  "reference": {
+    "label": "Sexual and Reproductive Health Matters Information for Authors",
+    "url": "https://srhm.infinity.janeway.systems/submissions/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sexual-and-reproductive-health-matters-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "affiliation-addresses",
+    "preprint-citation",
+    "abstract",
+    "plain-language-summary",
+    "body",
+    "reflexivity",
+    "reflexivity-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "funding",
+    "funding-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "author-note",
+      "affiliation-addresses",
+      "preprint-citation",
+      "reflexivity",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "acknowledgements",
+      "author-contributions",
+      "conflict-of-interest",
+      "funding",
+      "ai-writing",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "en": "Cover letter content",
+          "zh": "投稿信内容"
+        }
+      },
+      "description": {
+        "en": "Research 3,000–8,000 words; abstract ~250, plain-language summary ≤250; ≤50 references, ≤6 displays. Tables and artwork separate.",
+        "zh": "研究3000–8000词；摘要约250、通俗摘要≤250词；文献≤50、图表≤6；图表独立。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "no_ai_used": {
+      "type": "boolean",
+      "label": {
+        "en": "No AI used",
+        "zh": "未用AI"
+      },
+      "description": {
+        "en": "Confirm that AI was not used at any stage of the project or preparing, writing or translating the manuscript.",
+        "zh": "确认在研究、准备、撰写及翻译稿件的各阶段均未使用AI。"
+      },
+      "default": false,
+      "setup": false
+    }
+  }
+}

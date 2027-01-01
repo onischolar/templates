@@ -1,0 +1,158 @@
+{
+  "id": "review-of-international-organizations-submission",
+  "name": {
+    "en": "The Review of International Organizations research manuscript",
+    "zh": "国际组织评论 投稿稿"
+  },
+  "description": {
+    "en": "For research articles in The Review of International Organizations, with author–year citations and colon page locators.",
+    "zh": "适用于《国际组织评论》研究论文，著者年制、冒号定位页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/review-of-international-organizations-submission/citation.csl",
+  "reference": {
+    "label": "The Review of International Organizations submission guidelines",
+    "url": "https://link.springer.com/journal/11558/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words; 4–6 keywords. Include JEL codes, competing interests and a data availability statement.",
+        "zh": "摘要150–250词，关键词4–6个。填写JEL分类号、利益冲突及数据可用性声明。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL分类号"
+      },
+      "description": {
+        "en": "Journal of Economic Literature classification codes, e.g. D72; H11.",
+        "zh": "经济学文献杂志分类号，例如D72；H11。"
+      }
+    },
+    "author_order": {
+      "type": "string",
+      "label": {
+        "en": "Author order statement",
+        "zh": "作者次序声明"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "alphabetical",
+        "contribution",
+        "unrelated"
+      ],
+      "optionLabels": {
+        "alphabetical": {
+          "en": "Alphabetical",
+          "zh": "按字母排序"
+        },
+        "contribution": {
+          "en": "Reflects contribution",
+          "zh": "按贡献大小"
+        },
+        "unrelated": {
+          "en": "Does not reflect contribution",
+          "zh": "不反映贡献大小"
+        },
+        "unspecified": {
+          "en": "Not specified",
+          "zh": "未填写"
+        }
+      },
+      "description": {
+        "en": "For multiple authors, select the actual basis of author order.",
+        "zh": "多作者稿：选择实际作者排序依据。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "research-design-contributions",
+    "statistical-analysis-contributions",
+    "writing-contributions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "research-design-contributions",
+      "statistical-analysis-contributions",
+      "writing-contributions"
+    ]
+  }
+}

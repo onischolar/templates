@@ -1,0 +1,208 @@
+{
+  "id": "zoological-studies-submission",
+  "name": {
+    "en": "Zoological Studies",
+    "zh": "《动物研究学刊》"
+  },
+  "description": {
+    "en": "Research manuscripts for Zoological Studies, including the review PDF and separate cover letter, figures and tables.",
+    "zh": "适用于台湾中研院《动物研究学刊》研究论文、完整审稿PDF及独立投稿信与图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/zoological-studies-submission/citation.csl",
+  "reference": {
+    "label": "Zoological Studies Preparation of Manuscripts",
+    "url": "https://zoolstud.sinica.edu.tw/page.php?id=7"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格另件"
+        },
+        "supplement": {
+          "en": "Supplementary online material",
+          "zh": "在线补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        }
+      },
+      "description": {
+        "en": "Initial PDF includes all figures and tables. Submit native Word manuscript and original artwork in the separate archive.",
+        "zh": "初投PDF含全部图表，另交原始Word和图表存档。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbering",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Review manuscripts require line numbers; continuous numbering used by default.",
+        "zh": "审稿稿件要求行号，默认连续编号。"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "en": "Submission date",
+        "zh": "投稿日期"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter actual date, e.g. 12 January 2027.",
+        "zh": "填写实际投稿日期，如12 January 2027。"
+      }
+    },
+    "publication_lsid": {
+      "type": "string",
+      "label": {
+        "en": "Publication LSID",
+        "zh": "出版物LSID"
+      },
+      "default": "",
+      "description": {
+        "en": "Enter the ZooBank publication LSID requested after acceptance, if available.",
+        "zh": "录用后按要求填写出版物ZooBank LSID。"
+      }
+    },
+    "sole_submission_confirmed": {
+      "type": "boolean",
+      "label": {
+        "en": "Exclusive submission confirmed",
+        "zh": "确认未一稿多投"
+      },
+      "default": false,
+      "description": {
+        "en": "Confirm only if this manuscript is not under consideration elsewhere.",
+        "zh": "仅在稿件未同时投其他期刊时确认。"
+      }
+    },
+    "no_personal_data": {
+      "type": "boolean",
+      "label": {
+        "en": "No personal data",
+        "zh": "无个人数据"
+      },
+      "default": false,
+      "description": {
+        "en": "Confirm only if the study contains no personal data, for the required publication-consent statement.",
+        "zh": "仅在研究不含个人数据时确认，用于出版同意声明。"
+      }
+    },
+    "no_human_lab_animal": {
+      "type": "boolean",
+      "label": {
+        "en": "No human/lab-animal subjects",
+        "zh": "无人体或实验动物对象"
+      },
+      "default": false,
+      "description": {
+        "en": "Confirm only if the study does not involve humans or laboratory animals, for the ethics statement.",
+        "zh": "仅在研究不涉及人体或实验动物时确认，用于伦理声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "abbreviations",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "conflicts",
+    "data-availability",
+    "consent-publication",
+    "ethics",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter",
+    "associate-editors",
+    "suggested-reviewers",
+    "equal-contribution",
+    "author-note",
+    "contact-details",
+    "notes",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "consent-publication-blind",
+    "author-contributions-blind",
+    "source-note",
+    "source-note-blind",
+    "index",
+    "opposed-reviewers",
+    "response-to-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "consent-publication",
+      "ethics",
+      "cover-letter",
+      "associate-editors",
+      "suggested-reviewers",
+      "equal-contribution",
+      "author-note",
+      "contact-details",
+      "ai-declaration",
+      "source-note",
+      "opposed-reviewers",
+      "response-to-reviewers"
+    ],
+    "privateFields": [
+      "submission_date",
+      "publication_lsid"
+    ]
+  },
+  "requires": "0.19.0"
+}

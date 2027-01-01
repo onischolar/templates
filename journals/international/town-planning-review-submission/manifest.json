@@ -1,0 +1,160 @@
+{
+  "id": "town-planning-review-submission",
+  "name": {
+    "en": "Town Planning Review manuscript",
+    "zh": "《城市规划评论》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, commentaries, viewpoints and policy-and-practice submissions to Town Planning Review, with separate tables and artwork.",
+    "zh": "适用于《城市规划评论》研究论文、评论、观点和政策实践稿，含独立图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/town-planning-review-submission/citation.csl",
+  "reference": {
+    "label": "Town Planning Review — Style guide and general conventions",
+    "url": "https://www.liverpooluniversitypress.co.uk/pb-assets/documents/Journals/tpr_styleguide-1669127874.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Enable anonymity for review. Export tables and figures separately; appendices are retained in the complete draft only.",
+        "zh": "盲审开启匿名。另导出图和表；附录仅保留在完整稿。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "commentary",
+        "viewpoint",
+        "policy",
+        "book-review",
+        "conference-report"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "viewpoint": {
+          "en": "Viewpoint",
+          "zh": "观点"
+        },
+        "policy": {
+          "en": "International policy and practice",
+          "zh": "国际政策和实践"
+        },
+        "book-review": {
+          "en": "Book review",
+          "zh": "书评"
+        },
+        "conference-report": {
+          "en": "Conference report",
+          "zh": "会议报告"
+        }
+      },
+      "description": {
+        "en": "Max words: research 9000; commentary 3000; viewpoint 6000; policy 5000; book 800–1200; conference 2000. Abstract 100–150 when required.",
+        "zh": "研究9000、评论3000、观点6000、政策5000、书评800–1200、会议2000词；摘要100–150词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "suggested-reviewers",
+    "response-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "suggested-reviewers",
+      "response-letter"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

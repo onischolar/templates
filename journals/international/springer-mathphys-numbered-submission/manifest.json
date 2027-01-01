@@ -5,16 +5,16 @@
     "en": "Springer Mathematical Physics Manuscript"
   },
   "description": {
-    "zh": "适用于 Inventiones Mathematicae（Invent. Math.）与 Communications in Mathematical Physics（CMP、Commun. Math. Phys.）数学与数学物理研究论文。",
-    "en": "For research manuscripts in Inventiones Mathematicae (Invent. Math.) and Communications in Mathematical Physics (CMP, Commun. Math. Phys.)."
+    "zh": "适用于Inventiones Mathematicae、Communications in Mathematical Physics及理性力学与分析档案投稿。",
+    "en": "Research manuscripts for Inventiones Mathematicae, Communications in Mathematical Physics and Archive for Rational Mechanics and Analysis."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/springer-mathphys-numbered-submission/citation.csl",
   "reference": {
-    "label": "LaTeX Author Support",
-    "url": "https://www.springernature.com/gp/authors/campaigns/latex-author-support"
+    "label": "Communications in Mathematical Physics submission guidelines",
+    "url": "https://link.springer.com/journal/220/submission-guidelines"
   },
   "params": {
     "msc": {
@@ -34,6 +34,71 @@
         "zh": "审稿行距"
       },
       "description": "Enable wider spacing for reviewer annotations."
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "cmp",
+      "setup": true,
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "options": [
+        "cmp",
+        "inventiones",
+        "archive"
+      ],
+      "optionLabels": {
+        "cmp": {
+          "en": "Communications in Mathematical Physics",
+          "zh": "Communications in Mathematical Physics"
+        },
+        "inventiones": {
+          "en": "Inventiones Mathematicae",
+          "zh": "Inventiones Mathematicae"
+        },
+        "archive": {
+          "en": "Archive for Rational Mechanics and Analysis",
+          "zh": "理性力学与分析档案"
+        }
+      },
+      "description": {
+        "en": "CMP: acknowledgments before references; Inventiones and Archive: title-page acknowledgments.",
+        "zh": "CMP致谢在文献前；Inventiones与Archive致谢在题名页。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充材料"
+        }
+      }
     }
   },
   "slotOrder": [
@@ -46,14 +111,43 @@
     "competing-interests",
     "competing-interests-blind",
     "appendix",
-    "bibliography"
+    "bibliography",
+    "source-note",
+    "source-note-blind",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "supplement",
+    "figures",
+    "tables",
+    "notes",
+    "figure-legends",
+    "table-legends"
   ],
   "review": {
     "privateSlots": [
       "funding",
       "acknowledgements",
       "competing-interests",
-      "data-availability"
+      "data-availability",
+      "source-note",
+      "author-contributions",
+      "ai-declaration",
+      "ethics",
+      "consent",
+      "materials-availability",
+      "code-availability"
     ]
   },
   "requires": "0.18.4"

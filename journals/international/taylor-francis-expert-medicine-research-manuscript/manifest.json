@@ -1,0 +1,272 @@
+{
+  "id": "taylor-francis-expert-medicine-research-manuscript",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Expert Medicine Research Article",
+    "zh": "Expert Medicine 系列原创研究稿"
+  },
+  "description": {
+    "en": "Verified Research Article manuscript format for Expert Medicine journals with structured abstract and separate figure/table files.",
+    "zh": "适用于经逐刊核对的 Expert Medicine 系列原创研究，结构摘要及图表分件。"
+  },
+  "reference": {
+    "label": "Expert Medicine Author Guidelines (September 2026)",
+    "url": "https://files.taylorandfrancis.com/expert-medicine-author-guidelines.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/taylor-francis-expert-medicine-research-manuscript/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "credit",
+    "ethics",
+    "ethics-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "reviewer-suggestions",
+    "consent-publication",
+    "consent-publication-blind",
+    "author-approval",
+    "reviewer-exclusions",
+    "funding-support",
+    "funding-support-blind",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "prior-presentation",
+    "disclosure-form",
+    "plain-language-summary",
+    "cover-originality",
+    "abbreviations",
+    "author-contributions-blind",
+    "abstract-data-registration",
+    "abstract-data-registration-blind",
+    "reference-annotations",
+    "highlights",
+    "writing-assistance",
+    "writing-assistance-blind",
+    "group-members"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "trial-registration",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "permission-to-reproduce",
+      "ai-disclosure",
+      "cover-letter",
+      "reviewer-suggestions",
+      "author-approval",
+      "consent-publication",
+      "reviewer-exclusions",
+      "funding-support",
+      "prior-presentation",
+      "disclosure-form",
+      "cover-originality",
+      "abstract-data-registration",
+      "writing-assistance",
+      "group-members"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "author_qualifications",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "cover",
+        "disclosure"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "figures": {
+          "en": "Figures file",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables file",
+          "zh": "表件"
+        },
+        "appendix": {
+          "en": "Appendices",
+          "zh": "附录"
+        },
+        "supplement": {
+          "en": "Supplementary data",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "disclosure": {
+          "en": "Disclosure file",
+          "zh": "披露文件"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main manuscript, complete copy or separate parts. Abstract ≤200 words; 5–8 keywords.",
+        "zh": "主稿、完整稿或分件。摘要≤200词、关键词5–8。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if every author has no conflict of interest.",
+        "zh": "所有作者均无利益冲突时勾选。"
+      }
+    },
+    "author_qualifications": {
+      "type": "string",
+      "label": {
+        "en": "Author qualifications",
+        "zh": "作者资历"
+      },
+      "description": {
+        "en": "List each author’s name, qualifications and job title.",
+        "zh": "填写各位作者的姓名、学历资历与职务。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "联系电话"
+      },
+      "description": {
+        "en": "Corresponding author’s telephone number.",
+        "zh": "通讯作者联系电话。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author’s fax, if applicable.",
+        "zh": "通讯作者传真（如适用）。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "future-oncology",
+      "options": [
+        "future-oncology",
+        "epigenomics",
+        "neuro-management",
+        "nanomedicine",
+        "therapeutic-delivery"
+      ],
+      "optionLabels": {
+        "future-oncology": {
+          "en": "Future Oncology",
+          "zh": "Future Oncology"
+        },
+        "epigenomics": {
+          "en": "Epigenomics",
+          "zh": "Epigenomics"
+        },
+        "neuro-management": {
+          "en": "Neurodegenerative Disease Management",
+          "zh": "Neurodegenerative Disease Management"
+        },
+        "nanomedicine": {
+          "en": "Nanomedicine",
+          "zh": "Nanomedicine"
+        },
+        "therapeutic-delivery": {
+          "en": "Therapeutic Delivery",
+          "zh": "Therapeutic Delivery"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Research: 2,000–8,000 words (summary 5,000–8,000); ≤5 figures/tables each. Epigenomics bioinformatics: separate checklist.",
+        "zh": "研究2000–8000词（总表5000–8000）；图表各≤5。Epigenomics生信稿另交核对表。"
+      }
+    }
+  }
+}

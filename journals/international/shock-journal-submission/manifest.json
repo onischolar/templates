@@ -1,0 +1,209 @@
+{
+  "id": "shock-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "SHOCK Submission",
+    "zh": "《休克》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, reviews, commentaries, brief reports and letters for SHOCK, with the journal’s initial single-file layout.",
+    "zh": "适用于《休克》研究论文、综述、评论、短报和来信的初投稿。"
+  },
+  "reference": {
+    "label": "SHOCK Instructions for Authors",
+    "url": "https://edmgr.ovid.com/shk/accounts/ifauth.htm"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "导出部分"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "title",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript",
+          "zh": "初投稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补材"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Initial manuscript includes text, figures and tables; supplementary content is separate. Brief Reports do not use supplements.",
+        "zh": "初投含正文、图表；补材另交。短报不收补材。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "commentary",
+        "brief",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research Article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "brief": {
+          "en": "Brief Report",
+          "zh": "短报"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Research abstract about 250 words; Brief Report under 2000 words, optional 30-word summary, one display; letter ≤500 words.",
+        "zh": "研究摘要约250词；短报正文少于2000词，可30词概要，仅一图或表；来信≤500词。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "No more than 45 characters.",
+        "zh": "不超过45个字符。"
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full postal address.",
+        "zh": "填写详细邮寄地址。"
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "",
+        "zh": ""
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "",
+        "zh": ""
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "summary",
+    "abbreviations",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-legends",
+    "supplementary-references",
+    "cover-letter",
+    "author-addresses"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "data-availability",
+      "ai-disclosure",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter",
+      "author-addresses"
+    ]
+  }
+}

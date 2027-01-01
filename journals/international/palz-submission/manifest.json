@@ -1,0 +1,187 @@
+{
+  "id": "palz-submission",
+  "name": {
+    "en": "PalZ (Paläontologische Zeitschrift)",
+    "zh": "《PalZ古生物学杂志》"
+  },
+  "description": {
+    "en": "Research, review and short communications for PalZ, with systematic palaeontology formatting and separate supplementary information.",
+    "zh": "适用于《PalZ古生物学杂志》研究、综述及短篇通讯，系统古生物学专栏和独立补材。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/palz-submission/citation.csl",
+  "reference": {
+    "label": "PalZ Submission Guidelines",
+    "url": "https://link.springer.com/journal/12542/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格另件"
+        },
+        "supplement": {
+          "en": "Supplementary online material",
+          "zh": "在线补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        }
+      },
+      "description": {
+        "en": "Main manuscript includes figures in text; choose separate figures for upload-size limits, and Supplement for Online Resources.",
+        "zh": "主稿内嵌图件；文件过大时可选分离图件，在线资源可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "short"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research paper (~20 printed pages)",
+          "zh": "研究论文（约20印页）"
+        },
+        "review": {
+          "en": "Review (~40 printed pages)",
+          "zh": "综述（约40印页）"
+        },
+        "short": {
+          "en": "Short communication (~6 printed pages)",
+          "zh": "短篇通讯（约6印页）"
+        }
+      },
+      "description": {
+        "en": "Illustrated word guides: research ~10,500; review ~21,000; short ~3,000. Abstract 150–250 words, 4–6 keywords.",
+        "zh": "含图稿件建议词数：研究10500、综述21000、短篇3000。摘要150–250词，关键词4–6个。"
+      }
+    },
+    "separate_figures": {
+      "type": "boolean",
+      "label": {
+        "en": "Separate large figures",
+        "zh": "大型图件另交"
+      },
+      "default": false,
+      "description": {
+        "en": "Only when file size prevents upload. Main retains figure legends; export figures separately.",
+        "zh": "仅稿件过大无法上传时选用，主稿保留图题，图件独立导出。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "systematic-paleontology",
+    "taxonomic-synonymy",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "materials-availability",
+    "code-availability",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter",
+    "suggested-reviewers",
+    "opposed-reviewers",
+    "response-to-reviewers",
+    "author-note",
+    "contact-details",
+    "notes",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "author-contributions-blind",
+    "funding-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "source-note",
+    "source-note-blind",
+    "index",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "suggested-reviewers",
+      "opposed-reviewers",
+      "response-to-reviewers",
+      "author-note",
+      "contact-details",
+      "ai-declaration",
+      "source-note"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

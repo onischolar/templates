@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="note" default-locale="en-GB" page-range-format="minimal-two">
   <info><title>Quærendo full and short footnotes</title><id>https://onischolar.local/styles/quaerendo</id><updated>2026-12-31T00:00:00Z</updated></info>
   <locale xml:lang="en"><style-options punctuation-in-quote="false"/><terms><term name="open-quote">‘</term><term name="close-quote">’</term><term name="open-inner-quote">“</term><term name="close-inner-quote">”</term></terms></locale>
-  <macro name="author"><names variable="author"><name and="text" delimiter=", " delimiter-precedes-last="never" initialize="false"/><substitute><names variable="editor"/></substitute></names></macro>
+  <macro name="author"><names variable="author"><name and="text" delimiter=", " delimiter-precedes-last="never" initialize="false"/><substitute><names variable="editor"><name and="text" delimiter=", " delimiter-precedes-last="never" initialize="false"/><label form="short" prefix=" (" suffix=")"/></names></substitute></names></macro>
   <macro name="short"><names variable="author"><name form="short" and="text" delimiter-precedes-last="never"/><substitute><names variable="editor"/></substitute></names></macro>
   <macro name="date"><date variable="issued"><date-part name="year"/></date></macro>
   <macro name="place"><group prefix="(" suffix=")" delimiter=", "><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group><text macro="date"/></group></macro>

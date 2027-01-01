@@ -138,8 +138,6 @@
       if i==none{body;description()}else{items.slice(0,i+1).join();description();items.slice(i+1).join()}
     }else if has(body){body}else{description()}
     section(safe("consent"),[Informert samtykke]);section(safe("consent-publication"),[Samtykke til publisering])
-    section(safe("data-availability"),[Tilgjengelighet av data])
-    section(safe("ai-declaration"),[Declaration of generative AI use])
     s("tables");s("figures")
   }
   let collect(content,images:true,tables:false,move:false,source-only:false,tail:false)={

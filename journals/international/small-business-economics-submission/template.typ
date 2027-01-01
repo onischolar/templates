@@ -8,11 +8,12 @@
   let available(k)=has(s(k))
   let mode=g("document_part",d:"manuscript")
   let eer=g("target_journal",d:"sbe")=="eer"
-  let jeg=g("target_journal",d:"sbe") in ("jeg","eer","jtt")
+  let jmc=g("target_journal",d:"sbe")=="jmc"
+  let jeg=g("target_journal",d:"sbe") in ("jeg","eer","jtt","jmc")
   let named=not meta.is_blind
   let authors=if named{meta.at("authors",default:())}else{()}
   let title=g("title")
-  set document(title:title,author:if mode=="manuscript" or mode=="complete" or mode=="title"{authors.map(a=>a.name)}else{()})
+  set document(title:title,author:if mode=="manuscript" or mode=="complete" or mode=="title" or (jmc and mode=="supplement"){authors.map(a=>a.name)}else{()})
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+right)
   set text(font:latin-serif,size:10pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:4pt,spacing:7pt,justify:false)
@@ -132,16 +133,25 @@
       }
     }
   }
+  let body-with-ai()={
+    let b=s("body");let key=if named{"ai-methods"}else{"ai-methods-blind"};if not available(key){return b}
+    let bits=if has(b){b.at("children",default:(b,))}else{()}
+    let i=bits.position(x=>x.func()==heading and x.at("depth",default:1)==1 and x.body in ([Methods],[Method],[Methodology],[Materials and Methods],[METHODS]))
+    let stop=if i==none{none}else{range(i+1,bits.len()).find(q=>bits.at(q).func()==heading and bits.at(q).at("depth",default:1)==1)}
+    if stop==none{bits.join();heading(level:if i==none{1}else{2},numbering:none)[Use of generative AI];s(key);parbreak()}
+    else{bits.slice(0,stop).join();heading(level:2,numbering:none)[Use of generative AI];s(key);parbreak();bits.slice(stop).join()}
+  }
   let supplement()={
     title-block(t:[Supplementary information])
     title-block()
+    if jmc{block([Journal of Management Control]);if named{author-details()}}
     set figure(numbering:"S1")
     set math.equation(numbering:"(S1)")
     for c in (figure.where(kind:image),figure.where(kind:table),math.equation){counter(c).update(0)}
     s("supplement")
     sect("Supplementary file captions","supplementary-caption")
   }
-  if mode=="title"{title-block();if named{author-details();if eer{private()}else{sect("Acknowledgments","acknowledgements");sect("Funding","funding")}}}
+  if mode=="title"{title-block();if named{author-details();if eer or jmc{private()}else{sect("Acknowledgments","acknowledgements");sect("Funding","funding")}}}
   else if mode=="statements"{title-block();if named{author-details();private()}}
   else if mode=="cover"{title-block(t:[Cover letter]);title-block();if named{author-details();sect("Cover letter","cover-letter")}}
   else if mode=="supplement"{supplement();refs()}
@@ -153,7 +163,7 @@
       if available("body") or available("abstract"){pagebreak(weak:true);title-block()}
     }
     abstract()
-    oni-run-in-headings(s("body"),levels:(4,5))
+    oni-run-in-headings(body-with-ai(),levels:(4,5))
     sect("Tables","tables")
     sect("Figures","figures")
     appendix()

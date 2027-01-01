@@ -1,0 +1,136 @@
+{
+  "id": "network-science-submission",
+  "name": {
+    "en": "Network Science manuscript",
+    "zh": "《网络科学》投稿稿"
+  },
+  "description": {
+    "en": "Research articles and research notes for Network Science, with separate title page and figures and tables at the end.",
+    "zh": "适用于《网络科学》研究论文和研究札记，包含独立题名页及文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/network-science-submission/citation.csl",
+  "reference": {
+    "label": "Network Science — Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/network-science/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "For blind review, enable anonymity on the manuscript. Export the named title page separately with disclosures.",
+        "zh": "盲审主稿开启匿名；另导出含声明的具名题名页。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "note"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "note": {
+          "en": "Research note",
+          "zh": "研究札记"
+        }
+      },
+      "description": {
+        "en": "Articles usually 20–40 pages including notes and references; abstract up to 200 words and 10 keywords.",
+        "zh": "研究论文通常20–40页（含注释与文献）；摘要最多200词，关键词至多10个。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

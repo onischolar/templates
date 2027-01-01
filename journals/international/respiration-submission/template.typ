@@ -79,14 +79,15 @@
   set table(stroke:(x:none,y:.45pt),inset:(x:4pt,y:4pt))
   let source-art(content, main:false, eaddenda:false) = {
 
-    show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context {
+    let capture=if main{selector(figure.where(kind:table))}else{selector(figure.where(kind:image)).or(figure.where(kind:table))}
+    show capture: f=>context {
       let p=oni-parts(f)
       let data=if p==none{(body:f.body,title:if f.caption==none{none}else{f.caption.body},note:none,translated:none,footnotes:[])}else{p}
       let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
       pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:data.body,title:data.title,note:data.note,translated:data.translated,footnotes:data.footnotes,eaddenda:eaddenda))<export-art>])
-      if main and not eaddenda{block(width:100%,[#f.supplement #if n!=none{n} is supplied separately.])}
+      if main and not eaddenda{block(width:100%,[#f.supplement #if n!=none{n} appears after the references.])}
     }
-    show table:t=>pdf.artifact([#metadata((kind:table,n:none,supplement:[Table],body:t,title:none,note:none,translated:none,footnotes:[],eaddenda:eaddenda))<export-art> #if main and not eaddenda{block([Table is supplied separately.])}])
+    show table:t=>pdf.artifact([#metadata((kind:table,n:none,supplement:[Table],body:t,title:none,note:none,translated:none,footnotes:[],eaddenda:eaddenda))<export-art> #if main and not eaddenda{block([Table appears after the references.])}])
     if main{content}else{
       set heading(bookmarked:false,outlined:false)
       show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(raw).or(quote).or(line).or(rect):none
@@ -114,6 +115,9 @@
       }
     }
   }
+  let alt-plain(c)=if c==none{""}else if c.has("text"){c.text}else if c.func() in ([ ].func(),linebreak,parbreak){" "}else if c.has("children"){c.children.map(alt-plain).join("")}else if c.has("body"){alt-plain(c.body)}else{""}
+  let image-alt(c)=if c==none{()}else if c.func()==image{(c.at("alt",default:none),)}else{c.at("children",default:()).map(image-alt).flatten()+image-alt(c.at("body",default:none))}
+  let alt-line(body,title)={let alts=image-alt(body).filter(a=>a not in (none,"") and a!=alt-plain(title)).dedup();block(width:100%,above:3pt,[*Alt text:* #if alts.len()>0{alts.join("; ")}else{[Provide alternative text describing the figure.]}])}
   show: oni-figures.with(layout:p=>{
     if p.kind==table{
       p.words
@@ -121,10 +125,8 @@
       table-body(p.body)
       if not p.above{v(6pt,weak:true);p.captions}
       if p.note!=none{block(width:100%,above:4pt,p.note)}
-    }else{oni-figure-layout(p)}
+    }else{oni-figure-layout(p);if p.kind==image and p.title!=none{alt-line(p.body,p.title)}}
   })
-  let alt-plain(c)=if c==none{""}else if c.has("text"){c.text}else if c.func() in ([ ].func(),linebreak,parbreak){" "}else if c.has("children"){c.children.map(alt-plain).join("")}else if c.has("body"){alt-plain(c.body)}else{""}
-  let image-alt(c)=if c==none{()}else if c.func()==image{(c.at("alt",default:none),)}else{c.at("children",default:()).map(image-alt).flatten()+image-alt(c.at("body",default:none))}
   let separate-art(kind, legends:false, tail:false)=context {
     let items=query(<export-art>).map(m=>m.value).filter(x=>x.kind==kind and not x.eaddenda)
     for (i,x) in items.enumerate(){
@@ -231,10 +233,10 @@
   set par.line(numbering:none)
   if not meta.is_blind{sec("group-members",[Group members])}
   sec("supplementary-caption",[Supplementary material captions])
-  if part=="preview"{separate-art(table,tail:true)}
-  if part=="preview"{separate-art(image,tail:true);sec("figure-legends",[Additional figure legends]);sec("supplementary",[Supplementary material]);sec("reporting-checklist",[Reporting checklist]);sec("graphical-abstract",[Graphical abstract]);if not meta.is_blind{sec("cover-letter",[Cover letter])}}
+  separate-art(table,tail:true)
+  if part=="preview"{sec("figure-legends",[Additional figure legends]);sec("supplementary",[Supplementary material]);sec("reporting-checklist",[Reporting checklist]);sec("graphical-abstract",[Graphical abstract]);if not meta.is_blind{sec("cover-letter",[Cover letter])}}
   else{
-    context if (query(<export-art>).any(x=>x.value.kind==image) or has(s("figure-legends"))){pagebreak(weak:true);heading(numbering:none,[Figure legends]);separate-art(image,legends:true);s("figure-legends")}
+    sec("figure-legends",[Additional figure legends])
     if has(s("supplementary")) or has(s("reporting-checklist")){block([Supplementary material and reporting checklist are supplied separately.])}
     if has(s("graphical-abstract")){block([Graphical abstract is supplied separately.])}
     if not meta.is_blind and (has(s("cover-letter"))){block([Cover letter is supplied separately.])}

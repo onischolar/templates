@@ -1,0 +1,300 @@
+{
+  "id": "neurologia-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-ES",
+  "name": {
+    "zh": "Neurología 原创研究论文（西语/英语）",
+    "en": "Neurología Original Article (Spanish/English)"
+  },
+  "description": {
+    "zh": "适用于 Neurología 西语或英语原创研究，含双语题名、独立题页声明、匿名主稿和结构摘要。",
+    "en": "Original Article for Neurología in Spanish or English, with bilingual title support, separate declarations, double-anonymous manuscript and structured abstract."
+  },
+  "reference": {
+    "label": "Neurología Guía de publicación para autores",
+    "url": "https://static.elsevier.es/norm_orga/295normas.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/neurologia-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "present-addresses",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "ai-title-declaration",
+    "ai-title-declaration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-translation",
+    "trial-registration",
+    "abbreviations",
+    "body",
+    "ai-research-disclosure",
+    "ai-research-disclosure-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-note",
+      "present-addresses",
+      "ethics",
+      "consent",
+      "funding",
+      "conflict-of-interest",
+      "ai-title-declaration",
+      "author-contributions",
+      "acknowledgements",
+      "ai-research-disclosure",
+      "ai-disclosure",
+      "data-availability"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "supplement",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "独立题页及匿名主稿，正文内图表保留；亮点、图文摘要与补材另交。",
+        "en": "Separate title page and manuscript, with complete displays. Highlights, graphical abstract and supplements are independent."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Corresponding author fax"
+      },
+      "default": "",
+      "setup": false
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "default": "es",
+      "options": [
+        "es",
+        "en"
+      ],
+      "optionLabels": {
+        "es": {
+          "zh": "西班牙语",
+          "en": "Español"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "setup": true
+    },
+    "alternate_title": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言题名",
+        "en": "Other-language title"
+      },
+      "description": {
+        "zh": "西语稿填写英文题名；英语稿可填写西语题名。",
+        "en": "English title for a Spanish manuscript; optional Spanish title for an English manuscript."
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理状态",
+        "en": "Ethics status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未说明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无或不适用",
+          "en": "Confirmed none or not applicable"
+        }
+      }
+    },
+    "consent_status": {
+      "type": "string",
+      "label": {
+        "zh": "知情同意状态",
+        "en": "Consent status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未说明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无或不适用",
+          "en": "Confirmed none or not applicable"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未说明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无或不适用",
+          "en": "Confirmed none or not applicable"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Conflict of interest status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未说明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无或不适用",
+          "en": "Confirmed none or not applicable"
+        }
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "人工智能使用状态",
+        "en": "AI use status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未说明",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无或不适用",
+          "en": "Confirmed none or not applicable"
+        }
+      }
+    }
+  }
+}

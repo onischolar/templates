@@ -1,0 +1,230 @@
+{
+  "id": "reproduction-research-paper-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Reproduction 研究论文投稿",
+    "en": "Reproduction research paper submission"
+  },
+  "description": {
+    "zh": "Reproduction 普通研究初投与修回，独立题页、连续行号、In brief、五类声明、替代文字和独立图表补材。",
+    "en": "Reproduction research submissions and revisions with title page, continuous lines, In brief, five disclosures, figure alt text and separate artwork."
+  },
+  "reference": {
+    "label": "Reproduction Author Guidelines",
+    "url": "https://academic.oup.com/reproduction/pages/author-guidelines"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "正文≤5000词，摘要≤250词，4–6关键词；10图表、60文献；初投图表同稿，修回另交。",
+        "en": "Research paper ≤5,000 words, abstract ≤250, 4–6 keywords; 10 displays and 60 refs. Initial inline, revision separate displays."
+      },
+      "options": [
+        "complete",
+        "main",
+        "revision-main",
+        "supplement",
+        "captions",
+        "supplement-captions",
+        "title-page",
+        "figures",
+        "cover-letter",
+        "tables"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "revision-main": {
+          "zh": "修回主稿（图表另交）",
+          "en": "Revised main (figures and tables separate)"
+        },
+        "supplement-captions": {
+          "zh": "独立补材说明",
+          "en": "Supplementary-file captions"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": true,
+      "setup": true
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "description": {
+        "zh": "仅在这个声明适用于本研究时启用。",
+        "en": "Enable only when this statement accurately describes the study."
+      },
+      "default": false,
+      "setup": true
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无资助",
+        "en": "No funding"
+      },
+      "description": {
+        "zh": "仅在这个声明适用于本研究时启用。",
+        "en": "Enable only when this statement accurately describes the study."
+      },
+      "default": false,
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿须连续行号；仅无障碍核对可暂关。",
+        "en": "Required for submissions. Switch off only for an accessible proof."
+      },
+      "default": true,
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "最多46字符（含空格）",
+        "en": "Maximum 46 characters including spaces."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "全文词数",
+        "en": "Article word count"
+      },
+      "description": {
+        "zh": "除参考文献、图例外全文的词数。",
+        "en": "Full article word count excluding references and figure legends."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "in-brief",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "ai-research",
+    "ai-research-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "ai-writing",
+    "ai-writing-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-legends",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "no_funding",
+      "no_conflict"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ethics-statement",
+      "consent",
+      "ai-research",
+      "cover-letter",
+      "contact-details",
+      "ai-writing"
+    ]
+  }
+}

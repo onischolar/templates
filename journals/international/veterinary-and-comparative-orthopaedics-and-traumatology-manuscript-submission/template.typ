@@ -211,7 +211,7 @@
     appendix()
     section("reporting-checklist",[Reporting checklist])
     context if mode!="complete" and (query(<vcot-art>).any(m=>m.value.kind==image) or has(s("figure-legends"))){pagebreak(weak:true);art(image)}
-    context if mode!="complete" and query(<vcot-art>).any(m=>m.value.kind==table){heading(numbering:none)[Table legends];art(table)}
+    context if mode!="complete" and query(<vcot-art>).any(m=>m.value.kind==table){pagebreak(weak:true);art(table,display:true)}
     if mode=="complete"{
       context if query(<vcot-art>).any(m=>m.value.kind==table){pagebreak(weak:true);art(table,display:true)}
       context if query(<vcot-art>).any(m=>m.value.kind==image){pagebreak(weak:true);art(image,display:true)}

@@ -60,7 +60,7 @@
       let c=authors.filter(a=>a.at("corresponding",default:false))
       if c.len()==0{let e=authors.filter(a=>has(a.at("email",default:"")));c=e.slice(0,calc.min(1,e.len()))}
       for a in c{field([Corresponding author:],a.name);field([Email:],a.at("email",default:""));field([ORCID:],a.at("orcid",default:""))}
-      field([Postal address:],m("correspondence_address"));field([Telephone:],m("correspondence_phone"));field([Fax:],m("correspondence_fax"));field([Prior presentation:],s("prior-presentation"))
+      field([Postal address:],m("correspondence_address"));field([Telephone:],m("correspondence_phone"));field([Fax:],m("correspondence_fax"));if kind=="original" and has(s("prior-presentation")){[Prior presentation#footnote(s("prior-presentation"))];parbreak()}else{field([Prior presentation:],s("prior-presentation"))}
       field([Academic qualifications:],m("author_qualifications"))
 
       for a in authors{if a not in c{field([Email (#a.name):],a.at("email",default:""));field([ORCID (#a.name):],a.at("orcid",default:""))}}
@@ -95,19 +95,19 @@
     let done=()
     let ethics-done=false
     let in-methods=false
-    let ethics()={field([Ethical approval:],safe("ethics"));field([Patient consent:],safe("consent"));field([Consent for publication:],safe("consent-publication"))}
+    let ethics()={field([Ethical approval:],safe("ethics"));field([Patient consent:],safe("consent"));field([Consent for publication:],safe("consent-publication"));if kind=="original"{field([Trial registration:],safe("trial-registration"))}}
     let emit(i,head:false)=if has(s(parts.at(i).first())){if head{heading(parts.at(i).last())};s(parts.at(i).first());parbreak()}
     for x in nodes{
       let i=idx(x)
       if x.func()==heading and x.depth==1 and in-methods{if not ethics-done{ethics();ethics-done=true};in-methods=false}
       if i!=none{
-        for j in range(i){if j not in explicit and j not in done{if j==1 and not ethics-done and (has(safe("ethics")) or has(safe("consent"))){heading[Methods];emit(j);ethics();ethics-done=true}else{emit(j,head:true)};done.push(j)}}
+        for j in range(i){if j not in explicit and j not in done{if j==1 and not ethics-done and (has(safe("ethics")) or has(safe("consent")) or (kind=="original" and has(safe("trial-registration")))){heading[Methods];emit(j);ethics();ethics-done=true}else{emit(j,head:true)};done.push(j)}}
         if i==4 and not point-done{point();point-done=true}
         x;if i not in done{emit(i);done.push(i)};if i==1{in-methods=true}
       }else{x}
     }
     if in-methods and not ethics-done{ethics();ethics-done=true}
-    for i in range(parts.len()){if i==4 and not point-done{point();point-done=true};if i not in done{if i==1 and not ethics-done and (has(safe("ethics")) or has(safe("consent"))){heading[Methods];emit(i);ethics();ethics-done=true}else{emit(i,head:true)}}}
+    for i in range(parts.len()){if i==4 and not point-done{point();point-done=true};if i not in done{if i==1 and not ethics-done and (has(safe("ethics")) or has(safe("consent")) or (kind=="original" and has(safe("trial-registration")))){heading[Methods];emit(i);ethics();ethics-done=true}else{emit(i,head:true)}}}
     if not ethics-done{ethics()}
     if kind!="original" and "conclusion" not in body-heads and "conclusions" not in body-heads and not has(s("conclusions")) and has(doc){heading[Conclusion]}
     if kind!="original" or has(s("expert-opinion")){
@@ -206,6 +206,14 @@
     if named{
       part("cover-letter",[Cover letter])
       field([Conflict of interest:],safe("competing-interests"));field([Author approval:],s("author-approval"));field([AI disclosure:],s("ai-disclosure"));field([Reviewer suggestions:],s("reviewer-suggestions"));field([Excluded reviewers:],s("reviewer-exclusions"))
+      field([Originality and exclusive submission:],s("cover-originality"))
+      if kind=="original"{
+        field([Ethical approval:],safe("ethics"));field([Funding:],safe("funding"));field([Sources of support:],safe("funding-support"));field([Prior presentations:],s("prior-presentation"))
+        let c=authors.filter(a=>a.at("corresponding",default:false))
+        if c.len()==0{let e=authors.filter(a=>has(a.at("email",default:"")));c=e.slice(0,calc.min(1,e.len()))}
+        for a in c{field([Corresponding author:],a.name);field([Email:],a.at("email",default:""))}
+        field([Postal address:],m("correspondence_address"));field([Telephone:],m("correspondence_phone"));field([Fax:],m("correspondence_fax"))
+      }
     }
   }
   if mode=="figures"{capture({clean-body();s("tables");s("figures")},only:true);appendices(only:true);replay(image,graphics:true)}
@@ -236,11 +244,11 @@
       context if query(<expert-review-art>).any(m=>m.value.kind==image){pagebreak(weak:true);replay(image,graphics:true,art-only:true)}
       if named and has(s("disclosure-form")){pagebreak(weak:true);part("disclosure-form",[Disclosure form])}
       if has(s("supplementary")){pagebreak(weak:true);supp()}
-      if named and (has(s("cover-letter")) or has(s("reviewer-suggestions")) or has(s("reviewer-exclusions")) or has(s("author-approval"))){pagebreak(weak:true);cover()}
+      if named and (has(s("cover-letter")) or has(s("cover-originality")) or has(s("reviewer-suggestions")) or has(s("reviewer-exclusions")) or has(s("author-approval"))){pagebreak(weak:true);cover()}
     }else{
       if named and has(s("disclosure-form")){[The disclosure form is supplied separately.];parbreak()}
       if has(s("supplementary")){[Supplementary data is supplied separately.];parbreak()}
-      if named and (has(s("cover-letter")) or has(s("reviewer-suggestions")) or has(s("reviewer-exclusions")) or has(s("author-approval"))){[The cover letter is supplied separately.];parbreak()}
+      if named and (has(s("cover-letter")) or has(s("cover-originality")) or has(s("reviewer-suggestions")) or has(s("reviewer-exclusions")) or has(s("author-approval"))){[The cover letter is supplied separately.];parbreak()}
     }
   }
 }

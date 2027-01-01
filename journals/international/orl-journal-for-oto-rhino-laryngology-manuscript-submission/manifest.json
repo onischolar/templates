@@ -5,8 +5,8 @@
     "zh": "《耳鼻喉及头颈外科杂志》投稿稿"
   },
   "description": {
-    "en": "For Research Articles, Reviews, Systematic Reviews, Brief Reports, Case Reports and Methods Articles in ORL.",
-    "zh": "适用于《耳鼻喉及头颈外科杂志》原著、综述、系统综述、简报、病例与方法论文。"
+    "en": "ORL submissions and verified common Research Article format for Breast Care, Stereotactic and Functional Neurosurgery, and Cardiorenal Medicine. Also Neuroimmunomodulation research.",
+    "zh": "适用于ORL投稿，以及Breast Care、Stereotactic and Functional Neurosurgery与Cardiorenal Medicine的共版原创研究。 亦适用于 Neuroimmunomodulation 原创研究。"
   },
   "category": "journal",
   "lang": "en-US",
@@ -171,10 +171,91 @@
         "en": "Short title for the running head.",
         "zh": "用于页眉的短标题。"
       }
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "en": "Journal format",
+        "zh": "期刊格式"
+      },
+      "default": "orl",
+      "setup": true,
+      "options": [
+        "orl",
+        "brc-sfn-research",
+        "crm-research",
+        "nim-research"
+      ],
+      "optionLabels": {
+        "orl": {
+          "en": "ORL",
+          "zh": "ORL"
+        },
+        "brc-sfn-research": {
+          "en": "Breast Care / Stereotactic and Functional Neurosurgery — Research Article",
+          "zh": "Breast Care / Stereotactic and Functional Neurosurgery 原创研究"
+        },
+        "crm-research": {
+          "en": "Cardiorenal Medicine — Research Article",
+          "zh": "Cardiorenal Medicine 原创研究"
+        },
+        "nim-research": {
+          "en": "Neuroimmunomodulation — Research Article",
+          "zh": "Neuroimmunomodulation 原创研究"
+        }
+      },
+      "description": {
+        "en": "Choose the named journal’s verified Research Article profile. Select Research Article.",
+        "zh": "选择相应期刊的已核原创格式，并将文章类型设为 Research Article。"
+      }
+    },
+    "equal_contributor_names": {
+      "type": "string",
+      "label": {
+        "en": "Equal-contribution authors",
+        "zh": "同等贡献作者"
+      },
+      "description": {
+        "en": "List full names exactly as in the author list, separated by semicolons. Add details in the equal-contribution statement.",
+        "zh": "按作者姓名原样填写同等贡献者姓名，以分号分隔；在同等贡献声明栏填写具体说明。"
+      }
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript line numbers",
+        "zh": "主稿行号"
+      },
+      "default": "auto",
+      "options": [
+        "auto",
+        "on",
+        "off"
+      ],
+      "optionLabels": {
+        "auto": {
+          "en": "Follow selected journal",
+          "zh": "按期刊"
+        },
+        "on": {
+          "en": "On",
+          "zh": "开启"
+        },
+        "off": {
+          "en": "Off",
+          "zh": "关闭"
+        }
+      },
+      "description": {
+        "en": "Cardiorenal Medicine numbers the abstract through the Statements section continuously; disable only for checking copies.",
+        "zh": "Cardiorenal Medicine 摘要至声明连续行号；核对稿可关闭。"
+      },
+      "setup": false
     }
   },
   "slotOrder": [
     "contact-details",
+    "equal-contribution",
     "abstract",
     "abstract-objectives",
     "abstract-methods",
@@ -185,6 +266,8 @@
     "abstract-conclusions",
     "trial-registration",
     "trial-registration-blind",
+    "abstract-data-registration",
+    "abstract-data-registration-blind",
     "lay-summary",
     "graphical-abstract",
     "abstract-case-presentation",
@@ -211,14 +294,16 @@
     "bibliography",
     "appendix",
     "supplement",
-    "cover-letter"
+    "cover-letter",
+    "author-contributions-blind"
   ],
   "review": {
     "privateFields": [
       "correspondence_address",
       "correspondence_phone",
       "correspondence_fax",
-      "present_address"
+      "present_address",
+      "equal_contributor_names"
     ],
     "privateSlots": [
       "contact-details",
@@ -232,7 +317,9 @@
       "data-availability",
       "ai-declaration",
       "cover-letter",
-      "trial-registration"
+      "trial-registration",
+      "equal-contribution",
+      "abstract-data-registration"
     ]
   },
   "class": "article",

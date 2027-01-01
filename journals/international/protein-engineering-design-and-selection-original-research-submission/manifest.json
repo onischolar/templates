@@ -1,0 +1,175 @@
+{
+  "id": "protein-engineering-design-and-selection-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Protein Engineering, Design and Selection 原创研究投稿",
+    "en": "Protein Engineering, Design and Selection original research"
+  },
+  "description": {
+    "zh": "PEDS 原创研究投稿，独立题页、摘要页、文末表、正文图说明与替代文字、独立补材和图摘。",
+    "en": "PEDS research submission with title/abstract pages, end tables, figure legends and alt text, separate supporting material and graphical abstract."
+  },
+  "reference": {
+    "label": "Protein Engineering, Design and Selection Author guidelines",
+    "url": "https://academic.oup.com/peds/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/protein-engineering-design-and-selection-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "题名≤15词、摘要≤150词、至多5个关键词；原著建议4000词、50文献、6图表；图原件另交。",
+        "en": "Title ≤15 words, abstract ≤150, ≤5 keywords. Research: suggested 4,000 words, 50 refs, 6 displays. Upload original figures."
+      },
+      "options": [
+        "complete",
+        "main",
+        "supplement",
+        "captions",
+        "supplement-captions",
+        "title-page",
+        "figures",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement-captions": {
+          "zh": "独立补材说明",
+          "en": "Supplementary-file captions"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": true,
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "最多50字符",
+        "en": "Maximum 50 characters."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "accession-numbers",
+    "accession-numbers-blind",
+    "ai-research",
+    "ai-research-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "ai-writing",
+    "ai-writing-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-legends",
+    "cover-letter",
+    "contact-details",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ethics-statement",
+      "consent",
+      "ai-research",
+      "cover-letter",
+      "contact-details",
+      "accession-numbers",
+      "ai-writing"
+    ]
+  }
+}

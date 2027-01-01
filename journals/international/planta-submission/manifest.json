@@ -1,0 +1,199 @@
+{
+  "id": "planta-submission",
+  "name": {
+    "en": "Planta Manuscript",
+    "zh": "《植物学》投稿稿"
+  },
+  "description": {
+    "en": "Planta original articles, short communications and reviews with Main Conclusion and author contributions.",
+    "zh": "适用于《植物学》研究、短讯与综述稿，含主要结论和作者贡献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/planta-submission/citation.csl",
+  "reference": {
+    "label": "Planta submission guidelines",
+    "url": "https://link.springer.com/journal/425/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      },
+      "description": {
+        "en": "Required cover letter confirms all co-authors approve the final manuscript. Three highlights, each ≤120 characters.",
+        "zh": "必交投稿信须全体作者同意最终稿；三条亮点各≤120字符。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "short",
+        "perspective"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "short": {
+          "en": "Short Communication (≤3000 words)",
+          "zh": "短讯（≤3000词）"
+        },
+        "perspective": {
+          "en": "Invited/agreed Perspective (≤3500 words)",
+          "zh": "获邀/许可观点（≤3500词）"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤250 words, 4–6 keywords not in title; title ≤180 characters. Perspective requires invitation or editor agreement.",
+        "zh": "摘要≤250词、关键词4–6且不重复题名；题名≤180字符。观点稿须获邀或编辑同意。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author fax",
+        "zh": "通讯作者传真"
+      },
+      "description": {
+        "en": "Corresponding author’s fax number; include country code.",
+        "zh": "通讯作者传真号码（含区号）。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-animal-compliance",
+    "human-animal-compliance-blind",
+    "trial-registration",
+    "reviewer-suggestions",
+    "reviewer-exclusions",
+    "reuse-material",
+    "graphical-abstract",
+    "main-conclusion",
+    "graphical-abstract-caption",
+    "reproducibility-statistics",
+    "sequence-accession",
+    "antibody-product-code",
+    "related-research-publications",
+    "review-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "reviewer-suggestions",
+      "reviewer-exclusions",
+      "reuse-material",
+      "human-animal-compliance",
+      "related-research-publications",
+      "review-response"
+    ]
+  }
+}

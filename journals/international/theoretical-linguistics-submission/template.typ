@@ -28,7 +28,7 @@
   show heading.where(level:5):set text(weight:"regular")
   set figure(gap:6pt)
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:table):set figure(numbering:if g("stage",d:"initial")=="initial"{"I"}else{"1"})
+  show figure.where(kind:table):set figure(numbering:"1")
   show figure.where(kind:image):set figure(supplement:[Figure])
   show image.where(alt:none):set image(alt:"Description not supplied.")
   show figure.where(kind:image):set figure.caption(position:bottom,separator:[. ])

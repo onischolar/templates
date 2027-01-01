@@ -164,12 +164,15 @@
   let part=g("document_part",d:"main")
   
   let title-line()=if has(meta.title){block(width:100%,below:10pt,text(weight:"bold",size:16pt,meta.title))}
-  let title-page()={
+  let title-page(paginate:true)={
       if meta.is_blind{title-line()}else{author-front()}
     if not meta.is_blind and has(g("phone")){block([Telephone: #g("phone")])}
     if has(g("word_count")){block([Main text word count: #g("word_count")])}
     if not meta.is_blind{sec("group-authorship",[Group authorship])}
-    pagebreak(weak:true)
+    sec("funding",[Funding Information])
+    if not meta.is_blind and not has(s("funding")) and g("no_funding",d:false){block([Funding Information: None.])}
+    sec("commercial-disclosures",[Commercial Relationships Disclosure])
+    if paginate{pagebreak(weak:true)}
   }
   let extras()={
     if has(s("ethics-statement")){parbreak();block([*Ethical approval:* #s("ethics-statement")])}
@@ -184,7 +187,7 @@
     for e in nodes{e;if is-method(e) and not done{extras();done=true}}
     if not done{extras()}
   }
-  if part=="title-page"{if meta.is_blind{title-line()}else{author-front()};if has(g("word_count")){block([Main text word count: #g("word_count")])};return}
+  if part=="title-page"{title-page(paginate:false);return}
   if part=="cover-letter"{title-line();if not meta.is_blind{sec("cover-letter",[Cover letter]);sec("trial-registration-cover",[Clinical trial registration])};return}
   if part in ("figures","tables","captions","supplement"){
     set footnote.entry(separator:none)
@@ -213,9 +216,6 @@
   else{manuscript-body();s("tables");s("figures")}
   sec("author-contributions",[Author contributions])
   sec("data-availability",[Data availability])
-  sec("commercial-disclosures",[Disclosure])
-  sec("funding",[Funding])
-  if not meta.is_blind and not has(s("funding")) and g("no_funding",d:false){block([Funding: None.])}
   sec("sponsor-role",[Role of the funding source])
   sec("competing-interests",[Competing interests])
   if not meta.is_blind and not has(s("competing-interests")) and g("conflict_status")=="none"{block([The authors declare no competing interests.])}

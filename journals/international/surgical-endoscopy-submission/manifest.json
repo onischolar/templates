@@ -1,0 +1,239 @@
+{
+  "id": "surgical-endoscopy-submission",
+  "name": {
+    "en": "Surgical Endoscopy",
+    "zh": "《外科内镜》投稿稿"
+  },
+  "description": {
+    "en": "Research, technology papers, systematic reviews, meta-analyses and guidelines for Surgical Endoscopy.",
+    "zh": "适用于《外科内镜》研究论文、技术论文、系统综述、荟萃分析和指南稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/surgical-endoscopy-submission/citation.csl",
+  "reference": {
+    "label": "Surgical Endoscopy Instructions for Authors (July 2025)",
+    "url": "https://link.springer.com/journal/464/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "complete": {
+          "en": "Complete manuscript and artwork",
+          "zh": "完整稿及插图"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Separate artwork",
+          "zh": "独立插图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图题"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Submission text includes separate figure legends and placement indicators. Tables and artwork are separate files; complete includes all.",
+        "zh": "投稿正文含图题和原位标记；表格及插图另交，完整稿包含全部。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "rct",
+      "setup": true,
+      "options": [
+        "rct",
+        "observational",
+        "cross-sectional",
+        "technology",
+        "systematic",
+        "meta-analysis",
+        "guideline",
+        "dynamic"
+      ],
+      "optionLabels": {
+        "rct": {
+          "en": "Randomized controlled trial",
+          "zh": "随机对照试验"
+        },
+        "observational": {
+          "en": "Observational study",
+          "zh": "观察性研究"
+        },
+        "cross-sectional": {
+          "en": "Cross-sectional study",
+          "zh": "横断面研究"
+        },
+        "technology": {
+          "en": "Technology / Innovation",
+          "zh": "技术与创新"
+        },
+        "systematic": {
+          "en": "Systematic review",
+          "zh": "系统综述"
+        },
+        "meta-analysis": {
+          "en": "Meta-analysis",
+          "zh": "荟萃分析"
+        },
+        "guideline": {
+          "en": "Clinical practice guideline",
+          "zh": "临床实践指南"
+        },
+        "dynamic": {
+          "en": "Dynamic manuscript",
+          "zh": "动态稿件"
+        }
+      },
+      "description": {
+        "en": "No individual case reports or letters; case series require at least 10 patients; technology reports require outcome data.",
+        "zh": "不收单病例或通信；病例系列至少10例；技术论文需报告结果数据。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding postal address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full postal correspondence address.",
+        "zh": "完整通讯地址。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone with international code.",
+        "zh": "含国际区号的电话。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "Trial, observational or systematic review registration number, included in Methods.",
+        "zh": "试验、观察性研究或系统综述注册号，印在方法部分。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Up to 40 characters.",
+        "zh": "40字符以内的短题名。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Highest degrees",
+        "zh": "作者学位"
+      },
+      "description": {
+        "en": "Each author’s highest academic degree alongside name.",
+        "zh": "各作者姓名及最高学位。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "ethics-blind",
+    "consent-blind",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "supplementary-caption",
+    "consent-publication",
+    "consent-publication-blind",
+    "conflicts-blind",
+    "reporting-guideline",
+    "study-limitations"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication"
+    ]
+  }
+}

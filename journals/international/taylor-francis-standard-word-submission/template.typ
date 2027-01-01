@@ -18,8 +18,8 @@
   let corresponding(a)=a.at("corresponding",default:false)
   let contacts=aa.filter(corresponding)
   let mode=f("document")
-  let title-only=named and mode=="title-page"
-  let show-front=named and mode!="main" and (aa.len()>0 or title-only)
+  let title-only=mode=="title-page"
+  let show-front=(named and mode!="main" and aa.len()>0) or title-only
   let append=slots.at("appendix",default:none)
   let items=slots.at("end_matter_floats",default:none)
   let contact=f("contact_address")
@@ -85,8 +85,7 @@
   set footnote.entry(indent:24.1pt)
   show footnote.entry:set text(size:11pt,top-edge:11pt,bottom-edge:0pt)
   show footnote.entry:set par(leading:8pt,spacing:8pt,first-line-indent:0pt)
-  if show-front {
-    main-title()
+  let identity()={
     if aa.len()>0 {
       flow(aa.map(a=>[
         #a.name#if marks(a)!="" or corresponding(a) {super([#marks(a)#if corresponding(a) {[\*]}])}
@@ -101,11 +100,16 @@
       }
       if contacts.len()==0 and present(contact) {flow(contact,above:12pt)}
     }
-    if present(titles) {flow(titles,s:11pt,p:19pt,above:21pt)}
+    if named and present(titles) {flow(titles,s:11pt,p:19pt,above:21pt)}
+  }
+  if show-front {
+    main-title()
+    if named{identity()}
     if not title-only {pagebreak()}
   }
   if not title-only {
     main-title()
+    if named and mode=="main"{identity()}
     let abs=slots.at("abstract",default:none)
     if present(abs){flow(abs,s:11pt,p:19pt,above:27pt,below:17pt,l:36pt,r:28.35pt)}
     if keywords.len()>0 {flow([Keywords: #keywords.join("; ")],s:11pt,p:19pt,above:18pt,below:18pt,l:36pt,r:28.35pt)}
@@ -113,13 +117,13 @@
     runs(slots.body)
     let ack=slots.at("acknowledgements",default:none)
     if named and present(ack) {flow([#strong[Acknowledgements]#linebreak()#ack],s:11pt,p:19pt,above:6pt)}
-    let declaration=slots.at("declaration",default:none)
-    if named and present(declaration) {flow(declaration,s:11pt,p:19pt,above:6pt)}
-    let funding=slots.at("funding",default:none)
-    if named and present(funding) {flow(funding,s:11pt,p:19pt,above:6pt)}
-    let data=slots.at("data_availability",default:none)
+    let declaration=slots.at(if named{"declaration"}else{"anonymous_declaration"},default:none)
+    if present(declaration) {flow(declaration,s:11pt,p:19pt,above:6pt)}
+    let funding=slots.at(if named{"funding"}else{"anonymous_funding"},default:none)
+    if present(funding) {flow(funding,s:11pt,p:19pt,above:6pt)}
+    let data=slots.at(if named{"data_availability"}else{"anonymous_data_availability"},default:none)
     if present(data) {flow(data,s:11pt,p:19pt,above:6pt)}
-    if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
+    if present(slots.at("bib_manual",default:none)) or slots.bib_entries.len()>0 {
        flow(strong[References],above:12pt,below:3pt)
        set par(leading:8.7pt,spacing:8.7pt)
        set block(spacing:6pt)

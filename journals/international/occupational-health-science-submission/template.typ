@@ -17,7 +17,7 @@
   set document(title:title,author:if mode=="manuscript" or mode=="complete" or mode=="title"{authors.map(a=>a.name)}else{()})
   set page(paper:"a4",margin:1in,numbering:"1",number-align:top+right)
   set text(font:latin-serif,size:10pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:0.3in,leading:4pt,spacing:7pt,justify:false)
+  set par(first-line-indent:0.3in,leading:13pt,spacing:13pt,justify:false)
   set heading(numbering:none)
   show heading:set text(size:10pt,weight:"bold")
   show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set block(width:100%,above:12pt,below:6pt,sticky:true)
@@ -35,12 +35,12 @@
     c.body
   }))
   set table(align:left+top,inset:(x:4pt,y:4pt))
-  show table.cell:set par(leading:4pt,spacing:7pt,first-line-indent:0pt)
+  show table.cell:set par(leading:13pt,spacing:13pt,first-line-indent:0pt)
   set math.equation(numbering:"(1)")
   show raw.where(block:true):oni-raw-block
   set footnote.entry(separator:none)
   show footnote.entry:set text(size:10pt)
-  show footnote.entry:set par(leading:4pt,spacing:7pt,first-line-indent:0pt)
+  show footnote.entry:set par(leading:13pt,spacing:13pt,first-line-indent:0pt)
   show footnote.entry:e=>context{if not query(<ohs-table-note>).any(m=>m.value.loc==e.note.location()){e}}
   let table-body(body)=context{
     let owner=here()
@@ -105,7 +105,7 @@
   }
   let refs()=if available("bibliography") or available("bib_manual"){
     heading(numbering:none)[References]
-    if available("bibliography"){render-bib(s("bibliography"),size:10pt,leading:4pt,entry-spacing:7pt,hanging-indent:1em)}
+    if available("bibliography"){render-bib(s("bibliography"),size:10pt,leading:13pt,entry-spacing:13pt,hanging-indent:1em)}
     else{s("bib_manual")}
   }
   let appendix()={

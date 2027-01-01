@@ -1,0 +1,184 @@
+{
+  "id": "proteomics-clinical-applications-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Proteomics – Clinical Applications 原创研究投稿",
+    "en": "Proteomics – Clinical Applications research submission"
+  },
+  "description": {
+    "zh": "原创研究稿，独立题名页、临床意义和结构化摘要，双倍行距，文末表格及图说明。",
+    "en": "Original research with title page, clinical significance, structured abstract, double spacing, end tables and figure legends."
+  },
+  "reference": {
+    "label": "PROTEOMICS – Clinical Applications Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/18628354/homepage/2456_forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/proteomics-clinical-applications-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "通常≤8000词及5个图表；临床意义和结构摘要各≤200词；图原件另交。",
+        "en": "Usually ≤8,000 words and five displays; clinical significance and structured abstract each ≤200 words; separate native artwork."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "图件核对稿",
+          "en": "Figure proof"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者姓名、完整邮址、电话、传真和电子邮件。",
+        "en": "Corresponding author name, full postal address, telephone, fax and email."
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": true,
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "实际稿件总字数，含参考文献和图表说明。",
+        "en": "Actual manuscript word count, including references and display legends."
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "description": {
+        "zh": "确认无利益冲突时启用。否则在利益冲突栏目填写声明。",
+        "en": "Enable only to confirm no conflict of interest; otherwise supply the disclosure."
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abbreviations",
+    "clinical-significance",
+    "associated-data",
+    "abstract",
+    "abstract-purpose",
+    "abstract-experimental-design",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "consent",
+    "consent-blind",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary-legends",
+    "supplementary",
+    "cover-letter",
+    "contact-details",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "associated-data-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ethics-statement",
+      "ai-research",
+      "cover-letter",
+      "contact-details",
+      "consent",
+      "ai-declaration",
+      "associated-data"
+    ]
+  }
+}

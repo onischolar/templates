@@ -14,7 +14,7 @@
   set text(font:("Times New Roman",)+latin-serif,size:14pt,lang:meta.lang_code,hyphenate:false,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:1.25cm,all:true),leading:10.15pt,spacing:10.15pt,justify:true)
   set heading(numbering:none)
-  show heading:set text(size:12pt,weight:"bold")
+  show heading:set text(size:14pt,weight:"bold")
   show heading:set block(width:100%,above:25.6pt,below:15.6pt,sticky:true,inset:0pt)
   show heading.where(level:1).or(heading.where(level:2),heading.where(level:3),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)): set par(first-line-indent:0pt,leading:15.6pt,justify:false)
   show heading.where(level:1):set align(left)

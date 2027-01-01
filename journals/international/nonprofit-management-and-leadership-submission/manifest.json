@@ -1,0 +1,164 @@
+{
+  "id": "nonprofit-management-and-leadership-submission",
+  "name": {
+    "en": "Nonprofit Management & Leadership manuscript",
+    "zh": "《非营利组织管理与领导力》投稿稿"
+  },
+  "description": {
+    "en": "Research articles and research notes for Nonprofit Management & Leadership, with double-spaced text, endnotes, and artwork at the end.",
+    "zh": "适用于《非营利组织管理与领导力》研究论文、研究简报，含双倍行距、尾注和文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nonprofit-management-and-leadership-submission/citation.csl",
+  "reference": {
+    "label": "Nonprofit Management & Leadership — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15427854/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover",
+        "appendix"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        },
+        "appendix": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        }
+      },
+      "description": {
+        "en": "Enable anonymity for review. The manuscript includes tables and figures at the end; cover letter and artwork can be exported separately.",
+        "zh": "审稿请开启匿名。主稿末尾排图表；投稿信和图表亦可单独导出。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Research article up to 10,000 words or research note up to 5,500; exclude abstract (250 max), references, tables and figures.",
+        "zh": "研究论文≤10000词，简报≤5500词，不含摘要（≤250词）、文献、表图。"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "setup": true,
+      "default": "research",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "research-note"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "research-note": {
+          "en": "Research note",
+          "zh": "研究简报"
+        }
+      },
+      "description": {
+        "en": "Research article up to 10,000 words or research note up to 5,500; exclude abstract (250 max), references, tables and figures.",
+        "zh": "研究论文≤10000词，简报≤5500词，不含摘要（≤250词）、文献、表图。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "endnotes"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

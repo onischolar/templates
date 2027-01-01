@@ -1,0 +1,122 @@
+{
+  "id": "physical-activity-review-submission",
+  "name": {
+    "zh": "《身体活动评论》投稿稿",
+    "en": "Physical Activity Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Physical Activity Review 体育运动、健康、体育教育研究论文、综述及短报。",
+    "en": "For Physical Activity Review research articles, reviews, research methodology, short communications and letters."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/physical-activity-review-submission/citation.csl",
+  "reference": {
+    "label": "Physical Activity Review Author Guidelines and Manuscript Template",
+    "url": "https://www.physactiv.eu/index.php/par/for-authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "tables",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Research ≤15 pages; review ≤20; short report ≤5 pages. Anonymous main file and author metadata submitted separately.",
+        "zh": "原著15页、综述20页、短报5页以内；匿名主稿及作者信息分别提交。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-discussion",
+    "body",
+    "statistical-methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "author-contributions",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

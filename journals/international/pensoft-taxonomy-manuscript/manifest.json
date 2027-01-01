@@ -106,12 +106,14 @@
         "en": "Submission layout"
       },
       "description": {
-        "zh": "常规分类学期刊用单倍；Fossil Record 用1.5倍行距、原位图件标记及题名处短题。",
-        "en": "Standard is single-spaced. Fossil Record uses 1.5 spacing, figure-position marks and a running title near the manuscript title."
+        "en": "Standard single; Fossil Record/ZSE 1.5 (ZSE may double); Alpine single, 3 cm margins and end tables.",
+        "zh": "常规单倍；Fossil Record/ZSE用1.5倍（ZSE可双倍）；Alpine单倍3cm边距、文末表。"
       },
       "options": [
         "standard",
-        "fossil-record"
+        "fossil-record",
+        "zse",
+        "alpine"
       ],
       "optionLabels": {
         "standard": {
@@ -121,6 +123,14 @@
         "fossil-record": {
           "zh": "Fossil Record",
           "en": "Fossil Record"
+        },
+        "zse": {
+          "en": "Zoosystematics and Evolution",
+          "zh": "《动物系统学与进化》"
+        },
+        "alpine": {
+          "en": "Alpine Entomology",
+          "zh": "《高山昆虫学》"
         }
       },
       "default": "standard",
@@ -136,10 +146,35 @@
         "zh": "填写投稿须知要求的简短标题。Fossil Record 在题名下括注短题。",
         "en": "Enter the short title required by the journal. Fossil Record places it below the manuscript title."
       }
+    },
+    "zse_double_spacing": {
+      "type": "boolean",
+      "label": {
+        "en": "ZSE double spacing",
+        "zh": "ZSE双倍行距"
+      },
+      "default": false,
+      "description": {
+        "en": "Zoosystematics and Evolution permits 1.5 or double spacing; reference entries remain single-spaced.",
+        "zh": "ZSE允许1.5倍或双倍；参考文献条目单倍。"
+      }
+    },
+    "zse_line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "ZSE review line numbers",
+        "zh": "ZSE审稿行号"
+      },
+      "default": false,
+      "description": {
+        "en": "Optional manuscript line numbering for Zoosystematics and Evolution.",
+        "zh": "ZSE审稿可选行号。"
+      }
     }
   },
   "slotOrder": [
     "abstract",
+    "abstract-en",
     "abstract-introduction",
     "abstract-methods",
     "abstract-results",

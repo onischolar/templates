@@ -157,7 +157,8 @@
     }
   }
   let methods-notes()={
-    if named {field([Ethics approval],s("ethics"),level:2);field([Informed consent],s("consent"),level:2)}
+    field([Ethics approval],s(if named{"ethics"}else{"ethics-blind"}),level:2)
+    field([Informed consent],s(if named{"consent"}else{"consent-blind"}),level:2)
   }
   let text-body()={
     let body=s("body")
@@ -183,7 +184,7 @@
       el
       if i in indices {content-of(indices.position(v=>v==i))}
     }
-    if indices.at(1)==none and not has(s("methods")) and ((named and ("ethics","consent").any(k=>has(s(k))))) {heading[Methods];methods-notes()}
+    if indices.at(1)==none and not has(s("methods")) and (("ethics","consent").any(k=>has(s(if named{k}else{k+"-blind"})))) {heading[Methods];methods-notes()}
     for i in range(2,defs.len()) {
       if indices.at(i)==none and has(s(defs.at(i).at(1))) {heading(defs.at(i).first());content-of(i)}
     }
@@ -210,12 +211,12 @@
       if named and has(s("collaborators")) {heading(numbering:none)[Appendix A. Collaborators];s("collaborators")}
       appendices()
     }
-    if named {field([Funding],s("funding"))}
-    if named {field([Declaration of competing interest],s("competing-interests"))}
-    if named {field([Conflict of interest],s("conflict-of-interest"))}
-    if named {field([CRediT authorship contribution statement],s("credit"))}
-    if named {field([Author contributions],s("author-contributions"))}
-    if named {field([Data availability],s("data-availability"))}
+    field([Funding],s(if named{"funding"}else{"funding-blind"}))
+    field([Declaration of competing interest],s(if named{"competing-interests"}else{"competing-interests-blind"}))
+    field([Conflict of interest],s(if named{"conflict-of-interest"}else{"conflict-of-interest-blind"}))
+    field([CRediT authorship contribution statement],s(if named{"credit"}else{"credit-blind"}))
+    field([Author contributions],s(if named{"author-contributions"}else{"author-contributions-blind"}))
+    field([Data availability],s(if named{"data-availability"}else{"data-availability-blind"}))
     field([Declaration of generative AI use],s("ai-disclosure"))
     if not complete and has(s("figures")) {
       show figure.where(kind:image):art-data

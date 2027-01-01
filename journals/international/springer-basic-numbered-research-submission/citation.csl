@@ -178,6 +178,11 @@
           </group>
         </else>
       </choose>
+      <choose>
+        <if type="article-journal" match="none">
+          <text variable="DOI" prefix=". https://doi.org/"/>
+        </if>
+      </choose>
     </layout>
   </bibliography>
 </style>

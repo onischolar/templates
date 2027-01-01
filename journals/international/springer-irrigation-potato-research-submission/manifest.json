@@ -1,0 +1,305 @@
+{
+  "id": "springer-irrigation-potato-research-submission",
+  "name": {
+    "en": "Springer Irrigation, Potato, Agroforestry and Mineralogy Manuscripts",
+    "zh": "Springer灌溉、马铃薯、农林复合与矿物学投稿稿"
+  },
+  "description": {
+    "en": "Irrigation Science, Potato Research, Agroforestry Systems, and Contributions to Mineralogy and Petrology. Select target.",
+    "zh": "适用于灌溉科学、马铃薯研究、农林复合系统及矿物学与岩石学贡献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/springer-irrigation-potato-research-submission/citation.csl",
+  "reference": {
+    "label": "Irrigation Science submission guidelines",
+    "url": "https://link.springer.com/journal/271/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿意见回复"
+        }
+      },
+      "description": {
+        "en": "Required cover letter confirms all co-authors approve the final manuscript. Three highlights, each ≤120 characters.",
+        "zh": "必交投稿信须全体作者同意最终稿；三条亮点各≤120字符。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "mini-review",
+        "perspective",
+        "brief"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "mini-review": {
+          "en": "Mini-review (Potato, ≤50 references)",
+          "zh": "小综述（马铃薯≤50篇文献）"
+        },
+        "perspective": {
+          "en": "Perspective (Potato, ≤30 references)",
+          "zh": "观点（马铃薯≤30篇文献）"
+        },
+        "brief": {
+          "en": "Brief Report (Agroforestry)",
+          "zh": "简报（农林复合系统）"
+        }
+      },
+      "description": {
+        "en": "Agroforestry original/review ≤10k words; brief ≤2000 words/2 displays. Potato original/review ≤15k; mini/perspective ≤6k.",
+        "zh": "农林原研/综述≤10000词、简报≤2000词及2图表；马铃薯原研/综述≤15000词、小综述/观点≤6000词。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "irrigation",
+      "setup": true,
+      "options": [
+        "irrigation",
+        "potato",
+        "agro",
+        "minpet"
+      ],
+      "optionLabels": {
+        "irrigation": {
+          "en": "Irrigation Science",
+          "zh": "灌溉科学"
+        },
+        "potato": {
+          "en": "Potato Research",
+          "zh": "马铃薯研究"
+        },
+        "agro": {
+          "en": "Agroforestry Systems",
+          "zh": "农林复合系统"
+        },
+        "minpet": {
+          "en": "Contributions to Mineralogy and Petrology",
+          "zh": "矿物学与岩石学贡献"
+        }
+      },
+      "description": {
+        "en": "All require continuous line numbers; Mineralogy encourages research data sharing, rather than a mandatory statement.",
+        "zh": "四刊均要求连续行号；矿物学与岩石学贡献鼓励数据共享。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required for both journals; disable only for an accessible working copy.",
+        "zh": "两刊投稿必须行号；仅无障碍工作副本可关闭。"
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "en": "Irrigation submission stage",
+        "zh": "灌溉科学投稿阶段"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revised"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial",
+          "zh": "初投"
+        },
+        "revised": {
+          "en": "Revised",
+          "zh": "修回"
+        }
+      },
+      "description": {
+        "en": "Revised submission requires tracked/highlighted changes and point-by-point response.",
+        "zh": "修回须标示修改并逐条回复审稿意见。"
+      }
+    },
+    "agro_total_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Total words including references",
+        "zh": "含文献总字数"
+      },
+      "description": {
+        "en": "Agroforestry Systems requires this count at the manuscript end; enter the number.",
+        "zh": "农林复合系统要求在稿末列此项字数，请填写数字。"
+      }
+    },
+    "agro_text_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Total words excluding references",
+        "zh": "不含文献总字数"
+      },
+      "description": {
+        "en": "Agroforestry Systems requires this count at the manuscript end; enter the number.",
+        "zh": "农林复合系统要求在稿末列此项字数，请填写数字。"
+      }
+    },
+    "agro_abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要字数"
+      },
+      "description": {
+        "en": "Agroforestry Systems requires this count at the manuscript end; enter the number.",
+        "zh": "农林复合系统要求在稿末列此项字数，请填写数字。"
+      }
+    },
+    "agro_supplement_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Supplementary information word count",
+        "zh": "补充材料字数"
+      },
+      "description": {
+        "en": "Agroforestry Systems requires this count at the manuscript end; enter the number.",
+        "zh": "农林复合系统要求在稿末列此项字数，请填写数字。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-animal-compliance",
+    "human-animal-compliance-blind",
+    "trial-registration",
+    "reviewer-suggestions",
+    "reviewer-exclusions",
+    "reuse-material",
+    "review-response",
+    "review-response-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "reviewer-suggestions",
+      "reviewer-exclusions",
+      "reuse-material",
+      "human-animal-compliance",
+      "review-response"
+    ]
+  }
+}

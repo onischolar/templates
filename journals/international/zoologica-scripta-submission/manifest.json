@@ -1,0 +1,182 @@
+{
+  "id": "zoologica-scripta-submission",
+  "name": {
+    "en": "Zoologica Scripta",
+    "zh": "《动物系统学纪事》投稿稿"
+  },
+  "description": {
+    "en": "Submission manuscript for Zoologica Scripta: articles, short communications, letters and application notes.",
+    "zh": "适用于《动物系统学纪事》的研究论文、短篇、来信及应用札记投稿稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Zoologica Scripta author guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14636409/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格另件"
+        },
+        "supplement": {
+          "en": "Supplementary online material",
+          "zh": "在线补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main has insertion markers and end captions; original artwork and supplementary files are uploaded separately.",
+        "zh": "主稿原位注明图表及文末图题；原图与补材另交。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Abbreviated title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Running title up to 45 characters.",
+        "zh": "不超过45字符的页眉短题。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "article",
+      "setup": true,
+      "options": [
+        "article",
+        "short",
+        "letter",
+        "application"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Article (≤15 printed pages)",
+          "zh": "研究论文（≤15刊页）"
+        },
+        "short": {
+          "en": "Short Communication (≤5 printed pages)",
+          "zh": "短篇（≤5刊页）"
+        },
+        "letter": {
+          "en": "Letter (≤5 printed pages)",
+          "zh": "来信（≤5刊页）"
+        },
+        "application": {
+          "en": "Application Note (≤5 printed pages)",
+          "zh": "应用札记（≤5刊页）"
+        }
+      },
+      "description": {
+        "en": "Articles are about 40 manuscript pages; short types about 14 pages including figures, tables, references.",
+        "zh": "论文约40稿页，短稿约14稿页，均含图表及参考文献。"
+      }
+    },
+    "spacing_mode": {
+      "type": "string",
+      "label": {
+        "en": "Spacing",
+        "zh": "行距"
+      },
+      "default": "onehalf",
+      "setup": true,
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "en": "1.5 (manuscript preparation)",
+          "zh": "1.5倍（主稿专条）"
+        },
+        "double": {
+          "en": "Double (electronic text instruction)",
+          "zh": "双倍（电子文本说明）"
+        }
+      },
+      "description": {
+        "en": "The specific manuscript Text section asks for 1.5; the later electronic text section asks for double.",
+        "zh": "主稿Text专条要求1.5倍，后段电子文本说明为双倍。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "taxon-descriptions",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "author-contributions",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter",
+    "reviewers",
+    "author-note",
+    "contact-details",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "cover-letter",
+      "reviewers",
+      "author-note",
+      "contact-details"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

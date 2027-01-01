@@ -93,8 +93,26 @@
       else{sect(label,k)}
     }
   }
-  let ai()=sect("Declaration of generative artificial intelligence use",if named{"ai-declaration"}else{"ai-declaration-blind"})
-  let private()={sect("Acknowledgments","acknowledgements");declarations();ai()}
+  let ai-label(x)={
+    if x.func()==text{x.text}else if x.has("children"){x.children.map(ai-label).join("")}else if x.has("body"){ai-label(x.body)}else{""}
+  }
+  let body-with-ai()={
+    let body=s("body")
+    let key=if named{"ai-declaration"}else{"ai-declaration-blind"}
+    if not has(s(key)){body;return}
+    let items=if has(body){body.at("children",default:(body,))}else{()}
+    let hi=items.position(x=>x.func()==heading and ai-label(x.body).match(regex("(?i)\\b(methods?|methodology)\\b"))!=none)
+    if hi==none{body;heading(numbering:none)[Declaration of generative artificial intelligence use];s(key);parbreak()}
+    else{
+      let depth=items.at(hi).at("depth",default:1)
+      let stop=range(hi+1,items.len()).find(k=>items.at(k).func()==heading and items.at(k).at("depth",default:1)<=depth)
+      if stop==none{stop=items.len()}
+      items.slice(0,stop).join()
+      heading(level:depth+1)[Declaration of generative artificial intelligence use];s(key);parbreak()
+      items.slice(stop).join()
+    }
+  }
+  let private()={sect("Acknowledgments","acknowledgements");declarations()}
   let abstract()={
     if available("abstract"){
       heading(numbering:none)[Abstract]
@@ -147,12 +165,11 @@
       if available("body") or available("abstract"){pagebreak(weak:true);title-block()}
     }
     abstract()
-    oni-run-in-headings(s("body"),levels:(4,5))
+    oni-run-in-headings(body-with-ai(),levels:(4,5))
     sect("Tables","tables")
     sect("Figures","figures")
     appendix()
     sect("Additional figure captions","figure-legends")
-    ai()
     refs()
     declarations()
     if mode=="complete"{if available("supplement") or available("supplementary-caption"){pagebreak(weak:true);supplement()};if named{sect("Cover letter","cover-letter")}}

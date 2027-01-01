@@ -1,0 +1,346 @@
+{
+  "id": "pulmonary-circulation-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Pulmonary Circulation Submission",
+    "zh": "《肺循环》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, state-of-the-art reviews, case reports and research letters for Pulmonary Circulation.",
+    "zh": "适用于《肺循环》研究论文、前沿综述、病例报告及研究通讯投稿。"
+  },
+  "reference": {
+    "title": "Pulmonary Circulation Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/20458940/homepage/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pulmonary-circulation-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main includes title, abstract, text, declarations, references, appendices, legends and tables; upload original figures separately.",
+        "zh": "主稿含各分节、文献、附录、图例及文末表，原图另交。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图例"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Corresponding author name, address, telephone, fax and e-mail.",
+        "zh": "通讯作者姓名、地址、电话、传真及邮箱。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Disclose all authors’ financial relationships, patents, offices or other interests; choose none only if confirmed.",
+        "zh": "填写所有作者财务关系、专利、职务等利益；确认无则选无。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "state-review",
+        "case",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "state-review": {
+          "en": "State-of-the-art review",
+          "zh": "前沿综述"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例报告"
+        },
+        "letter": {
+          "en": "Research letter",
+          "zh": "研究通讯"
+        }
+      },
+      "description": {
+        "en": "Research 9000 words, abstract 250; state review 3000/250; case 1000; research letter 1500/50. See guide for figure/reference limits.",
+        "zh": "研究9000词/摘要250；前沿综述3000/250；病例1000；通讯1500/50。图表及文献上限见须知。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项基金"
+      },
+      "description": {
+        "en": "Select only if the authors confirm that no specific grant was received.",
+        "zh": "作者确认未获专项基金时勾选。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Registry and number",
+        "zh": "注册平台及编号"
+      },
+      "description": {
+        "en": "For a clinical trial, include registry name, URL and registration number at the end of the abstract.",
+        "zh": "临床试验填写注册平台名、网址和注册号，显示于摘要末尾。"
+      }
+    },
+    "ethics_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Ethics not applicable",
+        "zh": "伦理不适用"
+      },
+      "description": {
+        "en": "Select only when you have confirmed this declaration is not applicable; otherwise enter the statement.",
+        "zh": "仅确认本声明不适用时勾选，否则填写声明内容。"
+      }
+    },
+    "methods_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Body word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Word count of the body text.",
+        "zh": "正文总词数。"
+      }
+    },
+    "manuscript_pages": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript pages",
+        "zh": "稿件页数"
+      },
+      "description": {
+        "en": "Full manuscript page count (optional override when exporting only the title page).",
+        "zh": "完整稿总页数；可在单独输出题名页时填写。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "图数"
+      },
+      "description": {
+        "en": "Total figures (optional override when exporting only the title page).",
+        "zh": "图总数；可在单独输出题名页时填写。"
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short running title.",
+        "zh": "用于题名页的短标题。"
+      }
+    },
+    "guarantor_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Guarantor not applicable",
+        "zh": "保证人不适用"
+      },
+      "description": {
+        "en": "Confirm that this declaration does not apply.",
+        "zh": "确认此项声明不适用。"
+      }
+    },
+    "contribution_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Contributorship not applicable",
+        "zh": "贡献声明不适用"
+      },
+      "description": {
+        "en": "Confirm that this declaration does not apply.",
+        "zh": "确认此项声明不适用。"
+      }
+    },
+    "ack_na": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Acknowledgements not applicable",
+        "zh": "致谢不适用"
+      },
+      "description": {
+        "en": "Confirm that this declaration does not apply.",
+        "zh": "确认此项声明不适用。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "cover-letter",
+    "reporting-checklist",
+    "permission-statement",
+    "permission-statement-blind",
+    "methods-ethics-statement",
+    "methods-ethics-statement-blind",
+    "graphical-abstract",
+    "guarantor",
+    "guarantor-blind",
+    "acknowledgements-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "animal-studies",
+      "permission-statement",
+      "methods-ethics-statement",
+      "guarantor"
+    ]
+  }
+}

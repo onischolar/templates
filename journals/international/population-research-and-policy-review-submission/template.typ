@@ -180,7 +180,7 @@
   if mode=="supplement"{title();identity();sec("supplement",[Supplementary Material]);s("supplementary");sec("supplement-references",[Supplementary References]);return}
   if mode in ("figures","tables"){set heading(bookmarked:false,outlined:false);set footnote.entry(separator:none);capture({contents();render-appendix()},only:true);replay(if mode=="tables"{table}else{image});return}
   title();identity();abstract();pagebreak(weak:true)
-  capture(contents());capture(render-appendix());subsec("abbreviations",[Abbreviations]);subsec("notes",[Additional notes]);subsec("archival-sources",[Archival Sources]);refs()
+  capture(contents());subsec("abbreviations",[Abbreviations]);subsec("notes",[Additional notes]);subsec("archival-sources",[Archival Sources]);refs();capture(render-appendix())
   replay(table);replay(image);sec("table-legends",[Additional Table Notes]);sec("figure-legends",[Additional Figure Captions])
   if mode=="complete"{if named{pagebreak(weak:true);fields()};sec("supplement",[Supplementary Material]);s("supplementary");sec("supplement-references",[Supplementary References]);sec(if named{"cover-letter"}else{"cover-letter-blind"},[Cover Letter])}
 }

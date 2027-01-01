@@ -174,7 +174,7 @@
     }
   }
   let main-text()={s("body");appendix();s("figures");s("tables")}
-  let title-block()={title();if has(g("word_count")){block([Character count: #g("word_count")])}}
+  let title-block()={title();if has(g("word_count")){block([Número de palabras: #g("word_count")])}}
   let coi()=if named{section("Conflicto de intereses","conflicts")}else{section("Conflicto de intereses","conflicts-blind")}
   let captions()={deferred(image,captions-only:true);section("Pies de figura adicionales","figure-legends")}
   if mode in ("artwork","captions","tables"){

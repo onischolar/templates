@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" demote-non-dropping-particle="sort-only" class="in-text" page-range-format="expanded" default-locale="en-US">
+  <!-- This style was edited with the Visual CSL Editor (https://editor.citationstyles.org/visualEditor/) -->
+  <info>
+    <title>Ultraschall in der Medizin / European Journal of Ultrasound (Thieme English)</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ultraschall-in-der-medizin-eju-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ultraschall-in-der-medizin-eju-submission/citation.csl" rel="self"/>
+    <link href="http://www.zotero.org/styles/thieme-german" rel="template"/>
+    <link href="https://connect.thieme.com/en/journals/ultraschall-in-der-medizin/author-guidelines" rel="documentation"/>
+    <link href="https://connect.thieme.com/en/journals/ultrasound-international-open/author-guidelines" rel="documentation"/>
+    <link href="http://www.thieme.de/de/autorenlounge/fuer-zeitschriftenautoren-1789.htm" rel="documentation"/>
+    <author>
+      <name>Sebastian Karcher</name>
+    </author>
+    <contributor>
+      <name>Michael Berkowitz</name>
+      <email>mberkowi@gmu.edu</email>
+    </contributor>
+    <contributor>
+      <name>Sean Takats</name>
+      <email>stakats@gmu.edu</email>
+    </contributor>
+    <contributor>
+      <name>Christoph Mann</name>
+      <email>rounzli@googlemail.com</email>
+    </contributor>
+    <category citation-format="numeric"/>
+    <category field="medicine"/>
+    <summary>Modified version of the "Vancouver Bracket" for Thieme Journals</summary>
+    <updated>2020-06-30T08:44:34+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <locale xml:lang="en">
+    <terms>
+      <term name="et-al">et al.</term>
+    </terms>
+  </locale>
+  <macro name="author">
+    <choose>
+      <if type="article-journal article-magazine" match="any">
+        <names suffix=". " variable="author"><name sort-separator=" " name-as-sort-order="all" initialize-with="" et-al-use-first="3" et-al-min="4" delimiter-precedes-et-al="never" delimiter=", "/></names>
+      </if>
+      <else>
+        <names suffix=". " variable="author"><name sort-separator=" " name-as-sort-order="all" initialize-with="" delimiter=", "/><substitute><names variable="editor"/></substitute></names>
+      </else>
+    </choose>
+  </macro>
+  <macro name="editor">
+    <names suffix=" " variable="editor">
+      <name sort-separator=" " name-as-sort-order="all" initialize-with="" delimiter-precedes-last="always" delimiter=", "/>
+      <label prefix=" (" suffix="): " form="short"/>
+    </names>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=", ">
+      <group delimiter=": ">
+        <text variable="publisher-place"/>
+        <text variable="publisher"/>
+      </group>
+      <group>
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </group>
+    </group>
+  </macro>
+  <macro name="access">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix="doi:"/>
+      </if>
+      <else>
+        <group delimiter="; ">
+          <group>
+            <text value="Online: "/>
+            <text variable="URL"/>
+          </group>
+          <date variable="accessed" prefix="last accessed: " delimiter="."><date-part name="day" form="numeric-leading-zeros"/><date-part name="month" form="numeric-leading-zeros"/><date-part name="year"/></date>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <macro name="journal-title">
+    <text form="short" variable="container-title"/>
+  </macro>
+  <macro name="title">
+    <text variable="title"/>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number form="ordinal" variable="edition"/>
+          <text form="short" term="edition"/>
+        </group>
+      </if>
+      <else>
+        <text suffix="." variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group>
+    </layout>
+  </citation>
+  <bibliography second-field-align="flush">
+    <layout vertical-align="baseline" font-variant="normal">
+      <text prefix="[" suffix="] " variable="citation-number" strip-periods="false" vertical-align="baseline" quotes="false" text-case="title"/>
+      <text macro="author"/>
+      <text macro="title" suffix=". "/>
+      <choose>
+        <if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+          <group prefix=" " delimiter=" ">
+            <text macro="edition"/>
+            <text macro="publisher"/>
+          </group>
+        </if>
+        <else-if type="chapter paper-conference" match="any">
+          <group prefix=" " suffix=".">
+            <text suffix=": " term="in" text-case="capitalize-first"/>
+            <text macro="editor"/>
+            <choose><if variable="container-title"><text variable="container-title"/></if><else><text variable="event"/></else></choose>
+          </group>
+          <text prefix=" " macro="publisher"/>
+          <text prefix=": " variable="page"/>
+        </else-if>
+        <else-if type="webpage post-weblog" match="any">
+          <group delimiter=". ">
+            <choose><if variable="container-title"><text variable="container-title"/></if><else><text variable="publisher"/></else></choose>
+            <date variable="issued"><date-part name="year"/></date>
+          </group>
+        </else-if>
+        <else>
+          <group delimiter=" ">
+            <text macro="journal-title"/>
+            <group delimiter="; ">
+              <date variable="issued" form="numeric" date-parts="year"/>
+              <group delimiter=" "><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group>
+            </group>
+          </group>
+          <text prefix=": " variable="page"/>
+        </else>
+      </choose>
+      <text macro="access" prefix=". "/>
+    </layout>
+  </bibliography>
+</style>

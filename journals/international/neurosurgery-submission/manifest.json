@@ -1,0 +1,213 @@
+{
+  "id": "neurosurgery-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Neurosurgery Research Submission",
+    "zh": "《神经外科学》研究投稿稿"
+  },
+  "description": {
+    "en": "Clinical, laboratory and trial research, and quantitative or qualitative reviews for Neurosurgery.",
+    "zh": "适用于《神经外科学》临床、实验、试验研究及定量、定性综述投稿稿。"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Neurosurgery Instructions for Authors",
+    "url": "https://www.ovid.com/jnls/neurosurgery/pages/instructions-for-authors"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "clinical",
+      "setup": true,
+      "options": [
+        "clinical",
+        "laboratory",
+        "trial",
+        "quantitative",
+        "qualitative"
+      ],
+      "optionLabels": {
+        "clinical": {
+          "en": "Clinical Research",
+          "zh": "临床研究"
+        },
+        "laboratory": {
+          "en": "Laboratory Research",
+          "zh": "实验研究"
+        },
+        "trial": {
+          "en": "Clinical Trial",
+          "zh": "临床试验"
+        },
+        "quantitative": {
+          "en": "Quantitative Review",
+          "zh": "定量综述"
+        },
+        "qualitative": {
+          "en": "Qualitative Review",
+          "zh": "定性综述"
+        }
+      },
+      "description": {
+        "en": "Research/trials ≤2750 words, reviews ≤3000 excluding abstract, refs and displays; abstract ≤300, qualitative unstructured.",
+        "zh": "研究/试验≤2750词，综述≤3000，不含摘要、文献和图表；摘要≤300，定性非结构。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "导出部分"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "tables": {
+          "en": "Tables file",
+          "zh": "表格文件"
+        },
+        "figures": {
+          "en": "Figures file",
+          "zh": "图件文件"
+        },
+        "captions": {
+          "en": "Figure legends",
+          "zh": "图题"
+        },
+        "supplement": {
+          "en": "Supplemental digital content",
+          "zh": "独立补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main text with figure/video/supplement legends; original figures and tables separately. Complete manuscript includes all parts.",
+        "zh": "主稿含正文及图、视频和补材题注；图表另交，完整稿含各部分。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Maximum 50 characters.",
+        "zh": "不超过50个字符。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "default": "",
+      "description": {
+        "en": "",
+        "zh": ""
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "default": "",
+      "description": {
+        "en": "",
+        "zh": ""
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abbreviations",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "limitations",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "bibliography",
+    "figure-legends",
+    "video-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary-legends",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "data-availability",
+      "trial-registration",
+      "ai-disclosure",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter"
+    ]
+  }
+}

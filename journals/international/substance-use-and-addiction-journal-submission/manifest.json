@@ -1,0 +1,270 @@
+{
+  "id": "substance-use-and-addiction-journal-submission",
+  "name": {
+    "en": "Substance Use & Addiction Journal",
+    "zh": "《物质使用与成瘾杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews, cases, commentary and protocol narratives for Substance Use & Addiction Journal (formerly Substance Abuse).",
+    "zh": "适用于《物质使用与成瘾杂志》（原《物质滥用》）的研究、综述、病例、评论及研究方案稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Substance Use & Addiction Journal submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/saj"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figure-proof",
+        "tables",
+        "captions",
+        "supplement",
+        "protocol",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "figure-proof": {
+          "en": "Collected figures",
+          "zh": "集中图件"
+        },
+        "tables": {
+          "en": "Collected tables",
+          "zh": "集中表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "captions": {
+          "en": "Figure caption list",
+          "zh": "图题列表"
+        },
+        "protocol": {
+          "en": "Supplement – Approved Protocol",
+          "zh": "补充材料：批准方案"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Tables and figures are separate files; approved protocol and original ethics approval letter accompany protocol narratives separately.",
+        "zh": "图表独立文件；方案叙事稿另交已批准方案及机构伦理批准原件。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "qualitative",
+        "brief",
+        "review",
+        "case",
+        "comment",
+        "protocol",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Research (3500 words)",
+          "zh": "原创研究（3500词）"
+        },
+        "qualitative": {
+          "en": "Qualitative Research (4000 words)",
+          "zh": "定性研究（4000词）"
+        },
+        "brief": {
+          "en": "Brief Report (2000 words)",
+          "zh": "简报（2000词）"
+        },
+        "review": {
+          "en": "Review (4000 words)",
+          "zh": "综述（4000词）"
+        },
+        "case": {
+          "en": "Case Report (2500 words)",
+          "zh": "病例（2500词）"
+        },
+        "comment": {
+          "en": "Commentary (3000 words)",
+          "zh": "评论（3000词）"
+        },
+        "protocol": {
+          "en": "Commentary with Study Protocol (2500 words)",
+          "zh": "研究方案评论（2500词）"
+        },
+        "letter": {
+          "en": "Letter to Editor (1000 words)",
+          "zh": "致编辑信（1000词）"
+        }
+      },
+      "description": {
+        "en": "Title ≤50 words; abstract ≤300 (optional letter); 3 MeSH keywords, 2–4 highlights each ≤85 characters.",
+        "zh": "题名≤50词，摘要≤300词（来信选填）；3个MeSH词，2–4条要点每条≤85字符。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full postal address with postal code and country.",
+        "zh": "通讯作者完整地址、邮编和国家。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone, including country code.",
+        "zh": "通讯作者电话含国际区号。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registry, URL and number",
+        "zh": "试验登记平台、网址及编号"
+      },
+      "description": {
+        "en": "Trial registry name, URL, and registration number; placed at the end of the abstract.",
+        "zh": "试验登记平台名称、网址及注册号，排在摘要末尾。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Body including headings, excluding abstract, highlights, title page, refs, figures/tables/captions and supplements.",
+        "zh": "正文含标题，不含摘要、要点、题页、文献、图表题及补充材料。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项资助"
+      },
+      "description": {
+        "en": "Select only if the article received no specific funding.",
+        "zh": "仅在该声明确实成立时选中。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors declare no potential conflicts.",
+        "zh": "仅在该声明确实成立时选中。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "highlights",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "contact-details",
+    "author-note",
+    "source-note",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "approved-protocol",
+    "cover-letter",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "approved-protocol-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "source-note",
+      "cover-letter",
+      "approved-protocol"
+    ]
+  }
+}
