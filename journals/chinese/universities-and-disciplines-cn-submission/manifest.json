@@ -1,0 +1,125 @@
+{
+  "id": "universities-and-disciplines-cn-submission",
+  "name": {
+    "zh": "《大学与学科》投稿稿",
+    "en": "Universities and Disciplines Submission"
+  },
+  "description": {
+    "zh": "适用于《大学与学科》普通研究论文，不超过18000字（含注释），题≤20字、摘要300–500字、词3–5。",
+    "en": "Ordinary research papers, ≤18,000 Chinese characters including notes, titles ≤20 characters, abstracts 300–500, 3–5 keywords."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《大学与学科》投稿须知",
+    "url": "https://dxxk.cbpt.cnki.net/EditorBN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "姓名、性别、工作单位、单位二级部门、职务、职称。",
+        "en": "Name, gender, affiliation, department, position and academic title."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "工作单位、详细通讯地址、邮政编码、手机号码及电子邮箱。",
+        "en": "Affiliation, full postal address, postal code, mobile number and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "课题来源、项目名称及项目编号。",
+        "en": "Funding source, project name and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

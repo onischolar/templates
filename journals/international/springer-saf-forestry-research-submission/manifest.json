@@ -1,0 +1,291 @@
+{
+  "id": "springer-saf-forestry-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "SAF 林业期刊原创研究投稿",
+    "en": "Society of American Foresters research submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Forestry 和 Forest Science 的 Springer 现行普通原创研究投稿。",
+    "en": "Current Springer research submission for Journal of Forestry and Forest Science, with journal-specific target choices."
+  },
+  "reference": {
+    "label": "Journal of Forestry Submission Guidelines",
+    "url": "https://link.springer.com/journal/44392/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/springer-saf-forestry-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "data-availability",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "cover-letter",
+    "reporting-checklist",
+    "reporting-checklist-blind",
+    "writing-assistance",
+    "writing-assistance-blind",
+    "conflict-of-interest-blind",
+    "data-availability-blind",
+    "funding-blind",
+    "reviewer-response",
+    "ai-research",
+    "ai-research-blind",
+    "author-contributions-blind",
+    "code-availability",
+    "code-availability-blind",
+    "permissions",
+    "permissions-blind",
+    "management-applications",
+    "clinical-registration",
+    "clinical-registration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "cover-letter",
+      "reporting-checklist",
+      "writing-assistance",
+      "reviewer-response",
+      "ai-research",
+      "code-availability",
+      "permissions",
+      "clinical-registration"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "supplement",
+        "cover-letter",
+        "reporting-checklist",
+        "response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Cover page"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "reporting-checklist": {
+          "zh": "报告清单",
+          "en": "Reporting checklist"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "zh": "原著≤10000词（含图表、文献），≤10图表，摘要150–250词，4–6关键词；不用行号。",
+        "en": "Research ≤10,000 words incl. displays/references; ≤10 displays; abstract 150–250, 4–6 keywords; no line numbers."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写通讯作者电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": "",
+      "setup": false
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突状态",
+        "en": "Competing interests status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确实无/不适用",
+          "en": "None"
+        }
+      },
+      "description": {
+        "zh": "选择适用状态，或填写对应声明。",
+        "en": "Select the applicable status or enter the corresponding statement."
+      }
+    },
+    "word_count_total": {
+      "type": "string",
+      "label": {
+        "zh": "总词数（含文献）",
+        "en": "Total words including references"
+      },
+      "description": {
+        "zh": "填写统计所得词数。",
+        "en": "Word count for this portion."
+      },
+      "default": "",
+      "setup": false
+    },
+    "word_count_without_refs": {
+      "type": "string",
+      "label": {
+        "zh": "总词数（不含文献）",
+        "en": "Total words excluding references"
+      },
+      "description": {
+        "zh": "填写统计所得词数。",
+        "en": "Word count for this portion."
+      },
+      "default": "",
+      "setup": false
+    },
+    "word_count_abstract": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "填写统计所得词数。",
+        "en": "Word count for this portion."
+      },
+      "default": "",
+      "setup": false
+    },
+    "word_count_supplement": {
+      "type": "string",
+      "label": {
+        "zh": "补材词数",
+        "en": "Supplementary information word count"
+      },
+      "description": {
+        "zh": "填写统计所得词数。",
+        "en": "Word count for this portion."
+      },
+      "default": "",
+      "setup": false
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "default": "jof",
+      "setup": true,
+      "options": [
+        "jof",
+        "fs"
+      ],
+      "optionLabels": {
+        "jof": {
+          "zh": "Journal of Forestry 原著（含管理应用）",
+          "en": "Journal of Forestry research (Management Applications)"
+        },
+        "fs": {
+          "zh": "Forest Science 原著",
+          "en": "Forest Science research"
+        }
+      },
+      "description": {
+        "zh": "JOF 原著通常需管理应用栏目；Forest Science 按正文实际章节填写。",
+        "en": "JOF normally includes Management Applications; Forest Science follows its research sections."
+      }
+    }
+  }
+}

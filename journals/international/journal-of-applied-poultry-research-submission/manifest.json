@@ -1,0 +1,193 @@
+{
+  "id": "journal-of-applied-poultry-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Journal of Applied Poultry Research 原著投稿",
+    "en": "Journal of Applied Poultry Research research submission"
+  },
+  "description": {
+    "zh": "原始研究报告：双倍行距、连续行页号、独立图件和文末逐页表图说明；按本刊投稿引文格式。",
+    "en": "Original research report with double spacing, continuous line and page numbers, end tables and figure legends, and journal-specific references."
+  },
+  "reference": {
+    "label": "Journal of Applied Poultry Research Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-applied-poultry-research/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-applied-poultry-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "type": "string",
+      "default": "main",
+      "description": {
+        "zh": "短题≤30字符、Summary≤250词、关键词3–8项；主稿表逐页排在文末、图件另交。",
+        "en": "Running title ≤30 characters, Summary ≤250 words, 3–8 keywords; each table on its own end page; submit artwork separately."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "response",
+        "tables"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "correspondence": {
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "type": "string",
+      "default": "",
+      "description": {
+        "zh": "通讯作者的邮寄地址。",
+        "en": "Postal address of the corresponding author."
+      },
+      "setup": false
+    },
+    "include_orcid": {
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "type": "boolean",
+      "default": true,
+      "description": {
+        "zh": "是否显示已填写的 ORCID。",
+        "en": "Show the supplied ORCID identifiers."
+      },
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "短题不超过30字符（含空格）。",
+        "en": "Running title of at most 30 characters including spaces."
+      },
+      "default": "",
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "主稿默认连续行号；仅阅读核对时可关闭。",
+        "en": "Continuous line numbers for submission; turn off only for a reading copy."
+      },
+      "default": true,
+      "setup": false
+    },
+    "primary_audience": {
+      "type": "string",
+      "label": {
+        "zh": "目标读者",
+        "en": "Primary audience"
+      },
+      "description": {
+        "zh": "例如家禽营养师、兽医或生产管理人员。",
+        "en": "State the audience likely to benefit, e.g. poultry nutritionists, veterinarians or plant managers."
+      },
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "contact-details",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-research",
+    "ai-research-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-research",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "reviewer-response",
+      "contact-details"
+    ]
+  }
+}

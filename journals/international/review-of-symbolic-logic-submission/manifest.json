@@ -1,0 +1,161 @@
+{
+  "id": "review-of-symbolic-logic-submission",
+  "name": {
+    "en": "The Review of Symbolic Logic",
+    "zh": "符号逻辑评论投稿稿"
+  },
+  "description": {
+    "en": "The Review of Symbolic Logic manuscript in its March 2026 author layout, with numeric alphabetic references and separate supplements.",
+    "zh": "适用于《符号逻辑评论》投稿，采用其2026年3月作者版式、按姓排序的数字引文及独立补材。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/review-of-symbolic-logic-submission/citation.csl",
+  "reference": {
+    "label": "The Review of Symbolic Logic Author Instructions",
+    "url": "https://www.cambridge.org/core/journals/review-of-symbolic-logic/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "title": {
+          "en": "Title and author information",
+          "zh": "题名及作者信息"
+        }
+      },
+      "description": {
+        "en": "Initial PDF in grayscale. Initial 25 RSL pages (revision 30) normally; longer manuscripts may be considered. LaTeX source at acceptance.",
+        "zh": "初投灰度PDF，通常25印页、修订30页，长稿酌情审；接收后需LaTeX源。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": {
+        "en": "Short running title on odd pages.",
+        "zh": "奇数页页眉用短题名。"
+      }
+    },
+    "short_author": {
+      "type": "string",
+      "label": {
+        "en": "Running author(s)",
+        "zh": "短署名"
+      },
+      "default": "",
+      "description": {
+        "en": "Short author names used in the header of even pages.",
+        "zh": "偶数页页眉用作者署名简写。"
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "en": "Primary MSC",
+        "zh": "主要MSC"
+      },
+      "default": "",
+      "description": {
+        "en": "Primary Mathematics Subject Classification, e.g. 03A05.",
+        "zh": "主要数学主题分类，例如03A05。"
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "en": "Secondary MSC",
+        "zh": "次要MSC"
+      },
+      "default": "",
+      "description": {
+        "en": "Secondary Mathematics Subject Classification, if applicable.",
+        "zh": "次要数学主题分类，适用时填写。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "ai-declaration",
+    "bibliography",
+    "author-homepages",
+    "contact-details",
+    "author-note",
+    "supplement",
+    "supplementary-caption",
+    "figure-legends",
+    "table-legends",
+    "cover-letter",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-homepages",
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "short_author"
+    ]
+  },
+  "requires": "0.19.0"
+}

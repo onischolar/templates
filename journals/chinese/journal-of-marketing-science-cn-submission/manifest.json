@@ -1,0 +1,125 @@
+{
+  "id": "journal-of-marketing-science-cn-submission",
+  "name": {
+    "zh": "《营销科学学报》投稿稿",
+    "en": "Journal of Marketing Science Submission"
+  },
+  "description": {
+    "zh": "《营销科学学报》普通论文，A4单栏五号字、1.5倍行距。投稿时开启匿名，作者及基金另填系统。",
+    "en": "Ordinary Journal of Marketing Science papers, single-column A4, 10.5 pt, 1.5 spacing. Enable blind review for submission; enter author data separately."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-marketing-science-cn-submission/references.csl",
+  "reference": {
+    "label": "《营销科学学报》投稿指南",
+    "url": "https://jms.ptpress.com.cn/CN/column/column6.shtml"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名相应的英文题名。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "各作者姓名、学校学院、职称、邮箱及通讯作者。",
+        "en": "Authors’ names, school/department, titles, emails, and corresponding author."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "学历、职称、单位、联系电话和电子邮箱。",
+        "en": "Academic degree, title, affiliation, telephone and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "基金项目名称和编号，多个项目号用顿号分隔。",
+        "en": "Grant names and identifiers, separate multiple identifiers with ideographic commas."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录补录",
+        "en": "English reference supplement"
+      },
+      "description": {
+        "zh": "中文期刊文献的英文译著录，每行引用键=英文完整著录（含In Chinese）。",
+        "en": "English references for Chinese journal articles, one key=complete English entry (including In Chinese) per line."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

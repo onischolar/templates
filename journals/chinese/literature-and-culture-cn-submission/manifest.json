@@ -1,0 +1,125 @@
+{
+  "id": "literature-and-culture-cn-submission",
+  "name": {
+    "zh": "《文学与文化》投稿稿",
+    "en": "Literature and Culture Submission"
+  },
+  "description": {
+    "zh": "《文学与文化》论文投稿，中英文提要≤300字、关键词3–5个，正文五号宋体单倍，圈码页注。非高级职称作者须实名推荐。",
+    "en": "Literature and Culture submissions: bilingual abstracts ≤300 characters, 3–5 keywords, single spacing and circled footnotes."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/literature-and-culture-cn-submission/references.csl",
+  "reference": {
+    "label": "南开大学《文学与文化》期刊介绍",
+    "url": "https://journal.nankai.edu.cn/2026/0706/c38387a599806/page.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应，附于文末。",
+        "en": "Corresponding English title, printed at the end."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "姓名、性别、出生年、供职机构、职称及学术职务。",
+        "en": "Name, gender, birth year, institution, academic rank and academic position."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "邮编、通信地址、固定或移动电话、传真、电子邮箱。",
+        "en": "Postal code, postal address, telephone, mobile, fax and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目类别、正式名称和项目编号。",
+        "en": "Project category, official name and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

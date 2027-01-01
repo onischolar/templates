@@ -1,0 +1,125 @@
+{
+  "id": "journal-of-art-communication-cn-submission",
+  "name": {
+    "zh": "《艺术传播研究》投稿稿",
+    "en": "Journal of Art Communication Submission"
+  },
+  "description": {
+    "zh": "《艺术传播研究》普通研究论文，8000–15000字，摘要约200字、关键词3–8个，全文连续页下注。",
+    "en": "Journal of Art Communication research, 8,000–15,000 Chinese characters, abstract about 200, 3–8 keywords; continuous footnotes."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-art-communication-cn-submission/references.csl",
+  "reference": {
+    "label": "《艺术传播研究》投稿简则",
+    "url": "https://ysyjy.cuc.edu.cn/8966/list.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应，附于文末。",
+        "en": "Corresponding English title, printed at the end."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "姓名、单位、职务职称、最高学位门类、研究方向；在读者加培养单位院系专业入学年。",
+        "en": "Name, affiliation, title, highest degree/discipline, research interests; students: institution, department, specialty, entry year."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "详细通信地址、邮编、电话和电子邮箱。",
+        "en": "Full postal address, postal code, telephone and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目类别、正式名称和项目编号。",
+        "en": "Project category, official name and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

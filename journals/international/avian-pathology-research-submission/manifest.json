@@ -1,0 +1,163 @@
+{
+  "id": "avian-pathology-research-submission",
+  "name": {
+    "en": "Avian Pathology Research Submission",
+    "zh": "《禽病学》研究投稿稿"
+  },
+  "description": {
+    "en": "Avian Pathology original research manuscript, independent title page, end artwork and author-date references.",
+    "zh": "《禽病学》研究投稿稿，独立题页、文末图表与著者年份制文献。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Avian Pathology Instructions for Authors",
+    "url": "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=cavp20"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main includes end artwork. Title, supplement and cover can be exported separately.",
+        "zh": "主稿末置图表，题页、补材及投稿信可另导。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full postal address.",
+        "zh": "完整通讯地址。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Correspondence telephone.",
+        "zh": "通讯作者电话。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Enable continuous line numbering, as observed in the accepted manuscript.",
+        "zh": "启用实际接受稿采用的连续行号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "code-availability",
+    "code-availability-blind",
+    "trial-registration-url",
+    "trial-registration-url-blind",
+    "cover-letter",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "trial-registration",
+      "consent-publication",
+      "code-availability",
+      "trial-registration-url",
+      "cover-letter",
+      "biography"
+    ]
+  }
+}

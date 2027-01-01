@@ -1,0 +1,137 @@
+{
+  "id": "library-theory-and-practice-cn-submission",
+  "name": {
+    "zh": "《图书馆理论与实践》投稿稿",
+    "en": "Library Theory and Practice Submission"
+  },
+  "description": {
+    "zh": "适用于《图书馆理论与实践》论文投稿预览，中英文摘要、关键词3–5个，参考文献采用GB/T 7714-2015。",
+    "en": "Library Theory and Practice manuscript preview, Chinese and English abstracts, 3–5 keywords, GB/T 7714-2015 references."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《图书馆理论与实践》论文模板",
+    "url": "https://publishmedia.cbpt.cnki.net/portal/minio/webs/lsgl/media/web/2024/11/01/%E8%AE%BA%E6%96%87%E6%A8%A1%E7%89%88.docx"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名相应的英文题名。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "姓名、出生年、性别、职务职称、研究方向；学生注明学校院系及年级。",
+        "en": "Name, birth year, gender, position/title and interests; students specify institution, department and year."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "学历、职称、单位、联系电话和电子邮箱。",
+        "en": "Academic degree, title, affiliation, telephone and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "研究基金项目名称及编号，置于首页脚注。",
+        "en": "Research grant names and numbers; in a first-page footnote."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": {
+        "zh": "论文中图分类号。",
+        "en": "Chinese Library Classification code."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "manchu-studies-cn-submission",
+  "name": {
+    "zh": "《满语研究》投稿稿",
+    "en": "Manchu Studies Submission"
+  },
+  "description": {
+    "zh": "《满语研究》普通学术论文，建议12000–15000字、摘要约300字、关键词3–5个；题名作者单位摘要关键词中英双语、圈码页注。",
+    "en": "Ordinary research (12,000–15,000 Chinese characters), abstract about 300, 3–5 keywords, bilingual title, byline and abstract; footnotes."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/manchu-studies-cn-submission/references.csl",
+  "reference": {
+    "label": "《满语研究》2026年投稿须知",
+    "url": "https://myyj.cbpt.cnki.net/portal/journal/portal/client/paper/fdf59725950cb668c8cc27e79252042b"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "姓名、出生年、性别、民族、籍贯、毕业学校、学位、职称、研究方向、工作单位。",
+        "en": "Name, birth year, gender, ethnicity, native place, school, degree, title, research interests and affiliation."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "通信地址、邮编、电话、电子信箱。",
+        "en": "Mailing address, postcode, telephone and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "真实资助项目名称和编号。",
+        "en": "Actual project name and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

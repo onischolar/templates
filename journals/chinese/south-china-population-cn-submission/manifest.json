@@ -1,0 +1,113 @@
+{
+  "id": "south-china-population-cn-submission",
+  "name": {
+    "zh": "《南方人口》投稿稿",
+    "en": "South China Population Submission"
+  },
+  "description": {
+    "zh": "适用于《南方人口》双语普通研究投稿；建议10000–12000字，摘要500字以内。",
+    "en": "Ordinary bilingual research submissions to South China Population; 10,000–12,000 Chinese characters recommended, abstract ≤500 Chinese characters."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/south-china-population-cn-submission/references.csl",
+  "reference": {
+    "label": "《南方人口》征稿启事",
+    "url": "https://ssa.sysu.edu.cn/article/3788"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "姓名、出生年月、性别、民族、籍贯、职称、单位、简历及研究方向。",
+        "en": "Names, birth dates, gender, ethnicity, origins, titles, institutions, biographies, and research interests."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "作者姓名、单位、通讯地址、邮政编码、联系电话。",
+        "en": "Names, institutions, mailing addresses, postal codes, telephone numbers."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目正式名称及编号。",
+        "en": "Official project name and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

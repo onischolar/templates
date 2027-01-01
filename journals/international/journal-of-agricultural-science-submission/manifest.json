@@ -1,0 +1,247 @@
+{
+  "id": "journal-of-agricultural-science-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "The Journal of Agricultural Science 学术原著投稿",
+    "en": "The Journal of Agricultural Science research submission"
+  },
+  "description": {
+    "zh": "按当前 Cambridge Word 原件的单栏双倍行距、连续行号与原著声明；初稿内嵌，修订图表分件。",
+    "en": "Research manuscript using the current Cambridge Word format: double spacing, continuous line numbers, required declarations and revised separate artwork."
+  },
+  "reference": {
+    "label": "The Journal of Agricultural Science Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/journal-of-agricultural-science/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-agricultural-science-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "type": "string",
+      "default": "main",
+      "description": {
+        "zh": "摘要≤250词；原著分别写Results与Discussion，图摘要、ARRIVE原件等单独提交。",
+        "en": "Abstract ≤250 words; separate Results and Discussion. Submit graphical abstract and official ARRIVE checklist separately."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "graphical-abstract",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "response",
+        "reporting-checklist"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "supplement": {
+          "zh": "独立匿名补充材料",
+          "en": "Separate supplementary material (anonymize for review)"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "reporting-checklist": {
+          "zh": "独立报告清单",
+          "en": "Reporting checklist"
+        }
+      }
+    },
+    "correspondence": {
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "type": "string",
+      "default": "",
+      "description": {
+        "zh": "通讯作者当前单位及联系地址。",
+        "en": "Current affiliation and contact address of corresponding author."
+      },
+      "setup": false
+    },
+    "include_orcid": {
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "type": "boolean",
+      "default": true,
+      "description": {
+        "zh": "是否显示已填写的 ORCID。",
+        "en": "Show the supplied ORCID identifiers."
+      },
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿须连续行号，核对稿可关闭。",
+        "en": "Continuous line numbering is required for review; turn off only for a reading copy."
+      },
+      "default": true,
+      "setup": false
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Submission stage"
+      },
+      "description": {
+        "zh": "初次投稿图表内嵌；修订稿表格各独页置文末，图件可独立导出。",
+        "en": "Initial submission includes inline displays; revised submission uses end-page tables and separate artwork or legends."
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "初次投稿"
+        },
+        "revision": {
+          "en": "Revision",
+          "zh": "修订稿"
+        }
+      },
+      "setup": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "勾选表示无利益冲突。",
+        "en": "Select to declare that there are no competing interests."
+      },
+      "default": false,
+      "setup": false
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项资助",
+        "en": "No specific funding"
+      },
+      "description": {
+        "zh": "确认本稿符合时勾选。",
+        "en": "Select if this statement applies to your manuscript."
+      },
+      "default": false,
+      "setup": false
+    },
+    "no_ethical": {
+      "type": "boolean",
+      "label": {
+        "zh": "不涉及脊椎动物",
+        "en": "No vertebrate animal research"
+      },
+      "description": {
+        "zh": "确认本稿符合时勾选。",
+        "en": "Select if this statement applies to your manuscript."
+      },
+      "default": false,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-research",
+    "ai-research-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "contact-details",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "graphical-abstract",
+    "cover-letter",
+    "reviewer-response",
+    "reporting-checklist"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-research",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

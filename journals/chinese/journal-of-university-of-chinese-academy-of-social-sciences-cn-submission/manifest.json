@@ -1,0 +1,161 @@
+{
+  "id": "journal-of-university-of-chinese-academy-of-social-sciences-cn-submission",
+  "name": {
+    "zh": "《中国社会科学院大学学报》投稿稿",
+    "en": "Journal of University of Chinese Academy of Social Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于《中国社会科学院大学学报》普通学术投稿，建议约15000字。依官网稿件体例与格式模板排版。",
+    "en": "Ordinary scholarly submissions to Journal of University of Chinese Academy of Social Sciences; about 15,000 Chinese characters recommended."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-university-of-chinese-academy-of-social-sciences-cn-submission/references.csl",
+  "reference": {
+    "label": "《中国社会科学院大学学报》投稿须知及格式模板",
+    "url": "https://xbbjb.ucass.edu.cn/tgxz.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "姓名、学位（一级学科）、单位、职称职务、导师身份等。",
+        "en": "Names, degrees and discipline, institutions, titles or positions, and supervisory status."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "作者所在单位、所在省市、通讯地址、邮编、电话、电子邮箱。",
+        "en": "Affiliation, province/city, postal address and code, telephone, and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目正式名称及编号。",
+        "en": "Official project name and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    },
+    "section_name": {
+      "type": "string",
+      "label": {
+        "zh": "专栏专题",
+        "en": "Section or topic"
+      },
+      "description": {
+        "zh": "投稿专栏或专题名称（如秦汉史研究）。",
+        "en": "Section or special-topic title if applicable."
+      },
+      "default": ""
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": {
+        "zh": "有明确标识时填写。",
+        "en": "Enter the identifier if known."
+      },
+      "default": ""
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": {
+        "zh": "有明确标识时填写。",
+        "en": "Enter the identifier if known."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "central-european-forestry-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Central European Forestry Journal 原著投稿",
+    "en": "Central European Forestry Journal submission"
+  },
+  "description": {
+    "zh": "本刊普通原创投稿，A4、12点Times、1.5倍行距、连续行号和内嵌图表，审稿回复可另导。",
+    "en": "Original research manuscript with A4 Times 12 pt, 1.5 spacing, continuous line numbers, inline displays and separate reviewer response."
+  },
+  "reference": {
+    "label": "Central European Forestry Journal Instructions for authors",
+    "url": "https://journal.nlcsk.org/instructions-for-authors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/central-european-forestry-journal-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "type": "string",
+      "default": "main",
+      "description": {
+        "zh": "原著≤20页、摘要≤250词、关键词5–6个；初投图表内嵌。",
+        "en": "Research ≤20 pages, abstract ≤250 words, 5–6 keywords. Initial submission includes inline figures and tables."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "response"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "独立匿名补充材料",
+          "en": "Separate supplementary material (anonymize for review)"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话号码",
+        "en": "Telephone"
+      },
+      "default": "",
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿稿默认开启，关闭用于阅读稿。",
+        "en": "Keep on for submission; switch off for reading copy."
+      },
+      "default": true,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "contact-details",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "supplementary-caption",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "telephone"
+    ],
+    "privateSlots": [
+      "ai-research",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "reviewer-response"
+    ]
+  }
+}

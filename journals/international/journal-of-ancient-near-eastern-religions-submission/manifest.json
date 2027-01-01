@@ -1,0 +1,123 @@
+{
+  "id": "journal-of-ancient-near-eastern-religions-submission",
+  "name": {
+    "en": "Journal of Ancient Near Eastern Religions Manuscript",
+    "zh": "古代近东宗教期刊投稿稿"
+  },
+  "description": {
+    "en": "For research manuscripts on ancient Near Eastern religions, with numbered notes, optional bibliography and end artwork.",
+    "zh": "适用于古代近东宗教研究论文，脚注编号、可选文献表及文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "Journal of Ancient Near Eastern Religions Instructions for Authors (29 November 2021)",
+    "url": "https://brill.com/fileasset/downloads_products/Author_Instructions/JANE.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格另件"
+        },
+        "supplement": {
+          "en": "Supplementary online material",
+          "zh": "在线补充资料"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        }
+      },
+      "description": {
+        "en": "Main manuscript puts references, appendices, figure captions, tables and figures in the journal’s order. Export the title page separately.",
+        "zh": "主稿按须知顺序排文献、附录、图题、表格、图件；另可导出题名页。"
+      }
+    },
+    "include_reading_list": {
+      "type": "boolean",
+      "label": {
+        "en": "Generated bibliography",
+        "zh": "自动文献表"
+      },
+      "default": true,
+      "description": {
+        "en": "The bibliography is optional. Turn off to use notes only; an existing manually written list is always retained.",
+        "zh": "文献表可选。关闭仅保脚注；已手写的文献表始终保留。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "tables",
+    "figures",
+    "table-legends",
+    "acknowledgements",
+    "funding",
+    "author-note",
+    "contact-details",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "supplement",
+    "supplementary-caption",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "contact-details",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "conflicts",
+      "data-availability"
+    ]
+  },
+  "requires": "0.19.0"
+}

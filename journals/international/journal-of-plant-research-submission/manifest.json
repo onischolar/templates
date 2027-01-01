@@ -1,0 +1,312 @@
+{
+  "id": "journal-of-plant-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Journal of Plant Research 原著投稿",
+    "en": "Journal of Plant Research submission"
+  },
+  "description": {
+    "zh": "本刊普通研究论文，独立封面、题名摘要页、声明及正文，文末图表与图例或内嵌布局。",
+    "en": "Regular Paper manuscript with a distinct cover page, title/abstract page, declarations, and selectable end or inline artwork."
+  },
+  "reference": {
+    "label": "Journal of Plant Research Submission guidelines",
+    "url": "https://link.springer.com/journal/10265/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-plant-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "type": "string",
+      "default": "main",
+      "description": {
+        "zh": "普通研究论文无页数上限；摘要≤300词、关键词4–6。提交可编辑原稿及图件源。",
+        "en": "Regular Papers have no page limit; abstract ≤300 words, 4–6 keywords. Submit editable manuscript and source artwork."
+      },
+      "options": [
+        "main",
+        "complete",
+        "cover-page",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "response"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "supplement": {
+          "zh": "独立匿名补充材料",
+          "en": "Separate supplementary material (anonymize for review)"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-page": {
+          "zh": "独立封面",
+          "en": "Cover page"
+        }
+      }
+    },
+    "subject_area": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Subject area"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "taxonomy",
+        "ecology",
+        "morphology",
+        "genetics",
+        "physiology",
+        "biophysics"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Select subject area"
+        },
+        "taxonomy": {
+          "zh": "分类学／系统发育／进化生物学",
+          "en": "Taxonomy / Phylogenetics / Evolutionary Biology"
+        },
+        "ecology": {
+          "zh": "生态学／生态生理／环境生物学",
+          "en": "Ecology / Ecophysiology / Environmental Biology"
+        },
+        "morphology": {
+          "zh": "形态学／解剖学／结构生物学",
+          "en": "Morphology / Anatomy / Structural Biology"
+        },
+        "genetics": {
+          "zh": "遗传学／发育生物学",
+          "en": "Genetics / Developmental Biology"
+        },
+        "physiology": {
+          "zh": "生理学／生物化学／分子与细胞生物学",
+          "en": "Physiology / Biochemistry / Molecular and Cellular Biology"
+        },
+        "biophysics": {
+          "zh": "生物物理学／理论与系统生物学",
+          "en": "Biophysics / Theoretical and Systems Biology"
+        }
+      },
+      "setup": false
+    },
+    "display_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图表位置",
+        "en": "Display placement"
+      },
+      "options": [
+        "end",
+        "inline"
+      ],
+      "optionLabels": {
+        "end": {
+          "zh": "文末图表与图例",
+          "en": "End tables and figures"
+        },
+        "inline": {
+          "zh": "正文内嵌",
+          "en": "Inline displays"
+        }
+      },
+      "default": "end",
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "现行须知仅要求连续页码；可按稿件需要开启连续行号。",
+        "en": "Current instructions require consecutive page numbers; turn on line numbering if desired, as in accepted manuscript examples."
+      },
+      "default": false,
+      "setup": false
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Mailing address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话号码",
+        "en": "Telephone"
+      },
+      "default": "",
+      "setup": false
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "setup": false
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数",
+        "en": "Number of figures"
+      },
+      "default": "",
+      "setup": false
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表数",
+        "en": "Number of tables"
+      },
+      "default": "",
+      "setup": false
+    },
+    "supplement_figures": {
+      "type": "string",
+      "label": {
+        "zh": "补材图数",
+        "en": "Supplementary figures"
+      },
+      "default": "",
+      "setup": false
+    },
+    "supplement_tables": {
+      "type": "string",
+      "label": {
+        "zh": "补材表数",
+        "en": "Supplementary tables"
+      },
+      "default": "",
+      "setup": false
+    },
+    "preprint": {
+      "type": "string",
+      "label": {
+        "zh": "预印本信息",
+        "en": "Preprint information"
+      },
+      "description": {
+        "zh": "已在预印本发布时，填写平台、链接或标识。",
+        "en": "If previously posted, give the preprint server, link or identifier."
+      },
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "source-note",
+    "source-note-blind",
+    "ai-research",
+    "ai-research-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "financial-interests",
+    "financial-interests-blind",
+    "non-financial-interests",
+    "non-financial-interests-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "contact-details",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "cover-confirmation",
+    "doctoral-thesis",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "fax",
+      "preprint"
+    ],
+    "privateSlots": [
+      "source-note",
+      "ai-research",
+      "acknowledgements",
+      "funding",
+      "financial-interests",
+      "non-financial-interests",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics-statement",
+      "consent",
+      "contact-details",
+      "cover-letter",
+      "cover-confirmation",
+      "doctoral-thesis",
+      "reviewer-response"
+    ]
+  }
+}

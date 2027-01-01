@@ -1,0 +1,200 @@
+{
+  "id": "phyton-international-journal-of-experimental-botany-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Phyton – International Journal of Experimental Botany Submission",
+    "zh": "《国际实验植物学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research articles and reviews for Phyton, with the official single-column Word submission layout and separate supporting information.",
+    "zh": "适用于该刊研究论文和综述的官方单栏投稿版式及独立补充材料。"
+  },
+  "reference": {
+    "label": "Phyton Instructions for Authors and Word Template",
+    "url": "https://www.techscience.com/phyton/info/auth_instru"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/phyton-international-journal-of-experimental-botany-submission/references.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "ai-research",
+    "ai-research-blind",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "supplementary-note",
+    "glossary",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ai-declaration",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "competing-interests",
+      "cover-letter",
+      "ai-research"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "支持材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main includes all manuscript sections and appendices; upload supporting material and cover letter separately.",
+        "zh": "主稿含正文及附录，补充材料与投稿信另交。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Research abstract typically 200–400 words; reviews 150–300 words. Supply 3–10 keywords.",
+        "zh": "研究摘要通常200–400词，综述150–300词，关键词3–10个。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "description": "Continuous line numbers as in the official Word template."
+    },
+    "no_acknowledgements": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无致谢",
+        "en": "No acknowledgements"
+      },
+      "description": {
+        "zh": "仅在确认此声明属实时勾选。",
+        "en": "Select only if this statement applies to your study."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无经费资助",
+        "en": "No funding"
+      },
+      "description": {
+        "zh": "仅在确认此声明属实时勾选。",
+        "en": "Select only if this statement applies to your study."
+      }
+    },
+    "ethics_not_applicable": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "伦理审批不适用",
+        "en": "Ethics approval not applicable"
+      },
+      "description": {
+        "zh": "仅在确认此声明属实时勾选。",
+        "en": "Select only if this statement applies to your study."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "description": {
+        "zh": "仅在确认此声明属实时勾选。",
+        "en": "Select only if this statement applies to your study."
+      }
+    }
+  }
+}

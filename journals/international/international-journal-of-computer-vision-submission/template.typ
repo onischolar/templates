@@ -10,7 +10,9 @@
   let mode=meta.at("document_part",default:"main")
   let typ=meta.at("article_type",default:"research")
   let lead=4pt
-  let two=mode in ("main","complete")
+  let ar=meta.at("journal",default:"ijcv")=="ar"
+  let venue=if ar{"Autonomous Robots"}else{"International Journal of Computer Vision"}
+  let two=mode in ("main","complete") and meta.at("column_layout",default:"iicol")!="single"
   set document(title:meta.title,author:people.map(a=>a.name))
   set columns(gutter:8mm)
   set page(paper:"a4",columns:if two{2}else{1},margin:(inside:66.9pt,outside:74.8pt,top:26mm,bottom:55mm),numbering:"1",number-align:bottom+center)
@@ -95,7 +97,7 @@
   let declarations()={
     heading(numbering:none)[Statements and Declarations]
     for (label,k) in (("Funding","funding"),("Competing interests","conflicts"),("Author contributions","author-contributions"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"),("Ethics approval","ethics"),("Consent to participate","consent"),("Consent for publication","consent-publication")){
-      if k=="conflicts" or (k=="data-availability" and typ in ("research","rapid")){heading(numbering:none,label);s(key(k));parbreak()}else{section(label,key(k))}
+      if k=="conflicts" or (ar and k=="funding") or (k=="data-availability" and typ in ("research","rapid")){heading(numbering:none,label);s(key(k));parbreak()}else{section(label,key(k))}
     }
   }
   let abstract()={
@@ -120,7 +122,7 @@
   let cover()=if named{heading(numbering:none)[Cover letter];s("cover-letter")}
   if mode=="cover"{title-page();cover();return}
   if mode=="title"{title-page();abstract();return}
-  if mode=="supplement"{title();block([International Journal of Computer Vision]);identity();heading(numbering:none)[Supplementary material];set figure(numbering:"S1");set math.equation(numbering:"(S1)");s("supplement");section("Supplementary material captions","supplementary-caption");references();return}
+  if mode=="supplement"{title();block(venue);identity();heading(numbering:none)[Supplementary material];set figure(numbering:"S1");set math.equation(numbering:"(S1)");s("supplement");section("Supplementary material captions","supplementary-caption");references();return}
   let front()={
     set par(first-line-indent:0pt,justify:false)
     v(50pt)
@@ -152,9 +154,10 @@
     s("appendix")
   }}
   section("Additional notes","notes")
-  if present("body") or present("abstract"){declarations()}
+  if not ar and (present("body") or present("abstract")){declarations()}
   references()
-  section("Additional figure legends","figure-legends");section("Table legends","table-legends");section("Supplementary material captions","supplementary-caption")
+  if ar and (present("body") or present("abstract")){declarations()}
+  section("Additional figure legends","figure-legends");section("Table legends","table-legends");if not ar or mode!="complete" or not present("supplement"){section("Supplementary material captions","supplementary-caption")}
   if named and present("cover-letter"){if mode=="complete"{cover()}else{block([The cover letter accompanies the submission separately.])}}
-  if present("supplement"){if mode=="complete"{section("Supplementary material","supplement")}else{block([Supplementary material is supplied separately.])}}
+  if present("supplement"){if mode=="complete"{if ar{heading(numbering:none)[Supplementary material];set figure(numbering:"S1");set math.equation(numbering:"(S1)");counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);s("supplement");section("Supplementary material captions","supplementary-caption")}else{section("Supplementary material","supplement")}}else{block([Supplementary material is supplied separately.])}}
 }

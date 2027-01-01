@@ -1,0 +1,197 @@
+{
+  "id": "health-affairs-scholar-submission",
+  "name": {
+    "en": "Health Affairs Scholar",
+    "zh": "卫生事务学者投稿稿"
+  },
+  "description": {
+    "en": "Seven manuscript types for Health Affairs Scholar, with separate figures, online appendix and cover letter.",
+    "zh": "适用于《卫生事务学者》七类稿件，含独立图件、在线附录与投稿信。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/health-affairs-scholar-submission/citation.csl",
+  "reference": {
+    "label": "Health Affairs Scholar Instructions to Authors",
+    "url": "https://academic.oup.com/healthaffairsscholar/pages/general-instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "abstract",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        },
+        "figures": {
+          "en": "Figures preview",
+          "zh": "图件预览"
+        },
+        "supplement": {
+          "en": "Online appendix and supplement",
+          "zh": "在线附录及补材"
+        }
+      },
+      "description": {
+        "en": "Main includes tables at the end and figure captions with Alt text. Submit original figures and online appendix PDF separately.",
+        "zh": "主稿文末含表格，图题下有替代文字；原图、在线附录PDF另交。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "policy",
+        "brief",
+        "commentary",
+        "research-letter",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research (4000 words; 4 displays)",
+          "zh": "研究（4000词/4图表）"
+        },
+        "review": {
+          "en": "Review (4000 words; 4 displays)",
+          "zh": "综述（4000词/4图表）"
+        },
+        "policy": {
+          "en": "Policy inquiry (4000 words; 4 displays)",
+          "zh": "政策探讨（4000词/4图表）"
+        },
+        "brief": {
+          "en": "Brief report (2000 words; 2 displays)",
+          "zh": "简报（2000词/2图表）"
+        },
+        "commentary": {
+          "en": "Commentary (1200 words; 1 display)",
+          "zh": "评论（1200词/1图表）"
+        },
+        "research-letter": {
+          "en": "Research letter (1000 words; 1–2 displays)",
+          "zh": "研究信（1000词/1–2图表）"
+        },
+        "letter": {
+          "en": "Letter (400 words; 3 authors max)",
+          "zh": "致编辑信（400词/最多3作者）"
+        }
+      },
+      "description": {
+        "en": "Title ≤100 characters; abstract ≤200 words and 1–15 keywords. Research/Review/Brief structured; the two letter types need no abstract.",
+        "zh": "标题≤100字符，摘要≤200词、关键词1–15；研究/综述/简报结构化，两种来信不要求摘要。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if all authors confirm ICMJE disclosures are none declared. Each author supplies the separate ICMJE form.",
+        "zh": "全体作者确认无利益冲突时勾选，每位作者另交ICMJE表。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract",
+    "key-takeaways",
+    "teaser-text",
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "appendix",
+    "supplement",
+    "supplementary-caption",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "conflicts-blind",
+    "consent-blind",
+    "author-contributions-blind",
+    "cover-letter",
+    "related-submissions",
+    "recommended-reviewers",
+    "opposed-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "related-submissions",
+      "recommended-reviewers",
+      "opposed-reviewers"
+    ]
+  },
+  "requires": "0.19.0"
+}

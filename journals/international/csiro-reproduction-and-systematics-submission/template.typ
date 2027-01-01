@@ -8,10 +8,11 @@
   let has(k)=s(k) not in (none,[],[ ])
   let mode=g("document_mode",d:"manuscript")
   let target=g("journal_profile",d:"rfd-research")
+  let mfr=target.starts-with("mfr-")
   let is-systematics=target.starts-with("is-")
-  let structured=target in ("rfd-research","rfd-technical","is-research","wr-research","cp-research")
+  let structured=target in ("rfd-research","rfd-technical","is-research","wr-research","cp-research","mfr-research","mfr-review")
   let am=target.starts-with("am-")
-  let toc-image-required=not (target.starts-with("cp-") or am)
+  let toc-image-required=not (target.starts-with("cp-") or am or mfr)
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let private(k)=if named{k}else{k+"-blind"}
@@ -85,17 +86,52 @@
   let body=s("body")
   let bits=if body==none{()}else{body.at("children",default:(body,))}
   let eth-text()=if ethics-required{block([*Ethics statement:* #if has(eth){s(eth)}])}
-  part("introduction","Introduction")
-  if has("methods"){part("methods","Materials and Methods");eth-text()}
-  part("results","Results")
-  for x in bits{x;if not has("methods") and methods-heading(x){eth-text()}}
-  if ethics-required and not has("methods") and not bits.any(methods-heading){heading(numbering:none)[Methods];eth-text()}
-  part("discussion","Discussion");part("conclusion","Conclusions")
+  let mfr-method-heading(h)=h.func()==heading and h.depth==1 and lower(number-text(h.body)) in ("methods","materials and methods","methodology","method")
+  if mfr{
+    let ai=private("ai-declaration")
+    let parts=(("introduction",[Introduction]),("methods",[Materials and Methods]),("results",[Results]),("discussion",[Discussion]),("conclusion",[Conclusions]))
+    let iof(el)=if el.func()==heading and el.depth==1{parts.position(p=>lower(number-text(el.body))==lower(number-text(p.last())) or (p.first()=="methods" and mfr-method-heading(el)) or (p.first()=="conclusion" and lower(number-text(el.body))=="conclusion"))}else{none}
+    let explicit=bits.map(iof).filter(v=>v!=none)
+    let done=()
+    let methods-last()={
+      eth-text()
+      if has(ai){heading(numbering:none,level:2,[Declaration of use of AI]);s(ai)}
+    }
+    let method=bits.position(mfr-method-heading)
+    let next=if method==none{none}else{bits.slice(method+1).position(x=>x.func()==heading and x.depth==1)}
+    let stop=if method==none{none}else if next==none{bits.len()}else{method+1+next}
+    let put(i,heading-needed:false)={
+      let k=parts.at(i).first()
+      if has(k) or (i==1 and ethics-required){
+        if heading-needed{heading(numbering:none,parts.at(i).last())}
+        if has(k){s(k);parbreak()}
+        if i==1 and method==none{methods-last()}
+      }
+    }
+    for (idx,node) in bits.enumerate(){
+      if stop==idx{methods-last()}
+      let i=iof(node)
+      if i!=none{
+        for j in range(i){if j not in explicit and j not in done{put(j,heading-needed:true);done.push(j)}}
+        node
+        if i not in done{put(i);done.push(i)}
+      }else{node}
+    }
+    if stop==bits.len(){methods-last()}
+    for i in range(parts.len()){if i not in done{put(i,heading-needed:true)}}
+  }else{
+    part("introduction","Introduction")
+    if has("methods"){part("methods","Materials and Methods");eth-text()}
+    part("results","Results")
+    for x in bits{x;if not has("methods") and methods-heading(x){eth-text()}}
+    if ethics-required and not has("methods") and not bits.any(methods-heading){heading(numbering:none)[Methods];eth-text()}
+  }
+  if not mfr{part("discussion","Discussion");part("conclusion","Conclusions")}
   part("tables","Tables");part("figure-legends","Figure legends");part("figures","Figures")
-  for (k,label) in (("competing-interests","Conflicts of interest"),("funding","Declaration of funding"),("data-availability","Data availability statement")){part(private(k),label,required:true)}
+  for (k,label) in (("competing-interests","Conflicts of interest"),("funding","Declaration of funding"),("data-availability","Data availability statement")){part(private(k),label,required:not mfr or named)}
   part(eth,"Ethics statement",required:ethics-required)
   if named{part("acknowledgements","Acknowledgements");part("author-contributions","Author contributions")}
-  part(private("ai-declaration"),"Declaration of use of AI")
+  if not mfr or (not has("methods") and not bits.any(mfr-method-heading) and not ethics-required){part(private("ai-declaration"),"Declaration of use of AI")}
   refs()
   if mode=="review-copy"{
     if has("appendix") or has("supporting-information"){pagebreak(weak:true);sup()}
@@ -104,6 +140,7 @@
   }else{
     if has("appendix") or has("supporting-information"){block([Supplementary material is supplied separately.])}
     if has("short-summary") or has("graphical-abstract") or (named and g("toc_credit")!=""){block([Online table-of-contents material is supplied separately.])}
+    if mfr and named and has("cover-letter"){block([Cover letter is supplied separately.])}
   }
 }
 

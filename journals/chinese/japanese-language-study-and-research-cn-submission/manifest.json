@@ -1,0 +1,113 @@
+{
+  "id": "japanese-language-study-and-research-cn-submission",
+  "name": {
+    "zh": "《日语学习与研究》投稿稿",
+    "en": "Japanese Language Study and Research Submission"
+  },
+  "description": {
+    "zh": "《日语学习与研究》普通论文，正文12000字以上，中文摘要约300字，中英文关键词3–5个。作者限两位，双盲稿不含身份及基金。",
+    "en": "Ordinary articles, 12,000+ Chinese characters, Chinese abstract about 300 characters, 3–5 bilingual keywords and at most two authors."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/japanese-language-study-and-research-cn-submission/references.csl",
+  "reference": {
+    "label": "《日语学习与研究》2027年投稿体例规范",
+    "url": "https://publishmedia.cbpt.cnki.net/portal/minio/webs/ryxy/media/web/2026/12/31/%E3%80%90%E7%A4%BA%E4%BE%8B%E3%80%91%E7%BC%96%E5%86%99%E8%A7%84%E8%8C%83.docx"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "英文题名置于参考文献后。",
+        "en": "English title follows references."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "作者单位须包括二级单位，作者最多两位。",
+        "en": "Affiliations include secondary units; at most two authors."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "邮编、通信地址、固定或移动电话、传真、电子邮箱。",
+        "en": "Postal code, postal address, telephone, mobile, fax and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目类别、正式名称和项目编号。",
+        "en": "Project category, official name and grant number."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

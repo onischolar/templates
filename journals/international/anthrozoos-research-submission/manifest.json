@@ -1,0 +1,186 @@
+{
+  "id": "anthrozoos-research-submission",
+  "name": {
+    "en": "Anthrozoös Research Submission",
+    "zh": "《人类动物关系研究》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Anthrozoös research reports, APA references, double spacing, numbered endnotes and end artwork.",
+    "zh": "《人类动物关系研究》研究报告，APA文献、双倍行距、编号尾注及文末图表。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Anthrozoös: Instructions for Authors",
+    "url": "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=rfan20#submission"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "captions"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "figures": {
+          "en": "Separate figure artwork",
+          "zh": "独立图片稿"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Separate figure captions",
+          "zh": "独立图注"
+        }
+      },
+      "description": {
+        "en": "Main includes end tables and figures; separate artwork and captions are available for production after acceptance.",
+        "zh": "初投主稿包含文末图表，接收后可单独导出图表及图注。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding author telephone",
+        "zh": "通讯作者电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone including country code.",
+        "zh": "通讯作者电话，含国家代码。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Required in submission manuscripts. Turn off only for an alternate personal preview.",
+        "zh": "投稿稿须连续行号，个人预览可关闭。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Research report up to 5,000 words including endnotes, excluding abstract, artwork, references and supplementary files (2025 guide).",
+        "zh": "2025须知：研究报告至多5000词，含尾注，不含摘要、图表、文献及补材。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "code-availability",
+    "code-availability-blind",
+    "trial-registration-url",
+    "trial-registration-url-blind",
+    "cover-letter",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "trial-registration",
+      "consent-publication",
+      "code-availability",
+      "trial-registration-url",
+      "cover-letter",
+      "biography"
+    ]
+  }
+}

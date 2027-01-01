@@ -3,7 +3,7 @@
 
 #let oni-template(meta: (:),slots: (:)) = {
   let meta = if meta.is_blind { meta + (ai_disclosure: meta.at("ai_disclosure_blind", default: "")) } else { meta }
-  show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block({[（續）];v(4pt)})},repeat-caption:true)
+  show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block({[（續）];v(4pt)})},repeat-caption:true,quote-inset:(left:2.5em))
   show: oni-figures
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
@@ -59,10 +59,6 @@
     show heading:set text(font:zh-strong,size:11pt,weight:"bold")
     show heading:set par(first-line-indent:0pt,justify:false)
     show heading:set block(width:100%,above:8pt,below:8pt,sticky:true)
-    show quote.where(block:true):q=>block(width:100%,{
-      set par(first-line-indent:0pt)
-      pad(left:2.5em,q.body)
-    })
     set figure(numbering:"1",gap:4pt)
     show figure:set block(above:6pt,below:6pt)
     show figure.where(kind:image):set figure(supplement:[圖])
@@ -120,12 +116,21 @@
     if has(s("appendix")){render-appendix(s("appendix"), bare:{heading(numbering:none)[附錄]})}
     if has(s("notes")){s("notes")}
     if has(m("ai_disclosure")){row([AI使用說明：#m("ai_disclosure")])}
-    let entries=slots.at("bib_entries",default:()).map(e=>{let copy=e;copy.insert("label",none);copy})
+    let own-style=meta.at("style",default:none) in (none,"","https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bulletin-institute-history-philology-academia-sinica-submission/references.csl")
+    let entries=slots.at("bib_entries",default:()).map(e=>{
+      let copy=e
+      if own-style and e.label!=none{
+        let old-line=e.type=="classic" or e.key in traditional or e.id in traditional
+        copy.insert("body",if old-line {[#e.label，#e.body]}else{[#e.label#linebreak()#e.body]})
+      }
+      copy.insert("label",none)
+      copy
+    })
     let manual=s("bib_manual")
     if has(manual) or entries.len()>0{
       row([引用書目],face:zh-strong,size:13pt,weight:"bold",pos:center,above:12pt,sticky:true)
       if has(manual){manual}
-      if slots.bib_entries.any(e=>e.label!=none){
+      if not own-style and slots.bib_entries.any(e=>e.label!=none){
         oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:2em,leading:5pt,entry-spacing:5pt)
       }else{
         let is-old(e)=e.type=="classic" or e.key in traditional or e.id in traditional
@@ -155,6 +160,6 @@
     if has(m("title_en")){row(m("title_en"),face:latin-serif,size:14pt,weight:"bold",pos:center,above:12pt,sticky:true)}
     if has(s("abstract-en")){row(s("abstract-en"),face:latin-serif,indent:2em)}
     if meta.keywords_en_list.len()>0{row([#strong[Keywords: ]#meta.keywords_en_list.join(", ")],face:latin-serif)}
-    if not meta.is_blind and has(s("acknowledgements")){row([致謝另列於「作者資料附件」，請選擇該文件匯出。],size:10pt)}
+    if not meta.is_blind and has(s("acknowledgements")){row([致謝：#s("acknowledgements")],size:10pt)}
   }
 }

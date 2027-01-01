@@ -1,0 +1,172 @@
+{
+  "id": "journal-of-postsecondary-student-success-submission",
+  "name": {
+    "en": "Journal of Postsecondary Student Success",
+    "zh": "高等教育学生成功期刊投稿稿"
+  },
+  "description": {
+    "en": "Four manuscript types for Journal of Postsecondary Student Success, with an APA 7 professional layout and separate title page.",
+    "zh": "适用于《高等教育学生成功期刊》四类稿件，采用APA7专业稿及独立题名页。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Postsecondary Student Success Author Guidelines",
+    "url": "https://journals.flvc.org/jpss/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Choose the manuscript or title page. Submit editable Word text and the separately uploaded named title page.",
+        "zh": "选择主稿或题名页；投稿需可编辑Word稿及独立具名题名页。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select when the authors confirm no potential competing interests.",
+        "zh": "作者确认无潜在利益冲突时勾选。"
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短页眉"
+      },
+      "default": "",
+      "setup": true,
+      "description": {
+        "en": "Short uppercase running title, at most 50 characters.",
+        "zh": "页眉简短题名，不超过50字符。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "featured",
+      "setup": true,
+      "options": [
+        "featured",
+        "essay",
+        "policy",
+        "editorial"
+      ],
+      "optionLabels": {
+        "featured": {
+          "en": "Featured article (5000–10000 words)",
+          "zh": "专题文章（5000–10000词）"
+        },
+        "essay": {
+          "en": "Essay (3000–6000 words)",
+          "zh": "论说（3000–6000词）"
+        },
+        "policy": {
+          "en": "Policy and practices (3000–6000 words)",
+          "zh": "政策与实践（3000–6000词）"
+        },
+        "editorial": {
+          "en": "Editorial (400–1200 words)",
+          "zh": "社论（400–1200词）"
+        }
+      },
+      "description": {
+        "en": "All: abstract ≤200 words. Appendix ≤5 manuscript pages. Exceptions to article length may be considered by the journal.",
+        "zh": "各类摘要≤200词；附录≤5稿页。稿件字数例外由期刊核准。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "biography",
+    "ai-declaration",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-blind",
+    "author-contributions-blind",
+    "ai-declaration-blind",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "biography",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

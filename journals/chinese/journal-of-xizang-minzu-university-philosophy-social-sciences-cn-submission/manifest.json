@@ -1,0 +1,142 @@
+{
+  "id": "journal-of-xizang-minzu-university-philosophy-social-sciences-cn-submission",
+  "name": {
+    "zh": "《西藏民族大学学报（哲学社会科学版）》投稿稿",
+    "en": "Journal of Xizang Minzu University (Philosophy and Social Sciences) Submission"
+  },
+  "description": {
+    "zh": "适用于《西藏民族大学学报（哲学社会科学版）》普通论文，约1万字，题名20字内，中英文摘要300字内，关键词3–8个。",
+    "en": "Ordinary scholarly submissions, around 10,000 Chinese characters, titles ≤20 characters, abstracts ≤300 characters, and 3–8 keywords."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-xizang-minzu-university-philosophy-social-sciences-cn-submission/references.csl",
+  "reference": {
+    "label": "《西藏民族大学学报》投稿指南",
+    "url": "https://xzmz.cbpt.cnki.net/portal/journal/portal/client/news/xzmz_0a96be87-490b-49ff-90aa-bee7b5d1b2cc"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "全体作者姓名、性别、出生年月、民族、籍贯、单位、学位、职称及研究方向。",
+        "en": "Author names, gender, birth date, ethnicity, origins, affiliations, degree, titles and research interests."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "联系电话、邮箱、通信地址和邮编。",
+        "en": "Telephone, email, full postal address and postcode."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目正式名称、编号及获批时间。",
+        "en": "Official project name, grant number and approval date."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    },
+    "notes_placement": {
+      "type": "string",
+      "label": {
+        "zh": "注释位置",
+        "en": "Notes placement"
+      },
+      "description": {
+        "zh": "foot为页脚注，end为文末注。",
+        "en": "Foot places explanatory notes at the page bottom; end places notes at the end."
+      },
+      "options": [
+        "foot",
+        "end"
+      ],
+      "default": "end"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "notes",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

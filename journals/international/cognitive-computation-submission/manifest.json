@@ -1,0 +1,186 @@
+{
+  "id": "cognitive-computation-submission",
+  "name": {
+    "en": "Cognitive Computation manuscript",
+    "zh": "《认知计算》投稿稿"
+  },
+  "description": {
+    "en": "Regular, short, review and correspondence manuscripts for Cognitive Computation with structured research abstracts and automatic artwork placement.",
+    "zh": "适用于《认知计算》的常规论文、短文、综述及通信投稿，支持结构化研究摘要及自动图表排放。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cognitive-computation-submission/citation.csl",
+  "reference": {
+    "label": "Cognitive Computation submission guidelines",
+    "url": "https://link.springer.com/journal/12559/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Combined figures",
+          "zh": "合并图件"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Main manuscript, complete copy, title page, cover letter, combined figures or supplementary material.",
+        "zh": "主稿、完整稿、题页、投稿信、合并图件或补材。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "short",
+        "review",
+        "correspondence"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Regular article",
+          "zh": "常规论文"
+        },
+        "short": {
+          "en": "Short paper / research letter",
+          "zh": "短文／研究通信"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "correspondence": {
+          "en": "Other correspondence",
+          "zh": "其他通信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Regular ≤10,000 words; short ≤3,000 incl. refs, ≤3 figures/1 table; correspondence ≤1,000 and 1 figure/table. Reviews consult editor.",
+        "zh": "常规≤10000词；短文含文献≤3000词、3图1表；其他通信≤1000词、1图或表；综述先咨询编辑。"
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "en": "Figure placement",
+        "zh": "图片位置"
+      },
+      "default": "end",
+      "options": [
+        "end",
+        "inline"
+      ],
+      "optionLabels": {
+        "end": {
+          "en": "After references and tables",
+          "zh": "文献与表格之后"
+        },
+        "inline": {
+          "en": "Within the text",
+          "zh": "随正文"
+        }
+      },
+      "description": {
+        "en": "End follows the original-research checklist; inline follows the general illustration guideline. Tables remain after references.",
+        "zh": "默认按原研清单放文末；也可按通用插图须知随文。表格始终在文献后。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ai-research",
+    "ai-research-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-note",
+    "contact-details",
+    "cover-letter",
+    "cover-letter-blind",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-research",
+      "ai-declaration",
+      "author-note",
+      "contact-details",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

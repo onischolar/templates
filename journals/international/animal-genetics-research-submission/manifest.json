@@ -1,0 +1,219 @@
+{
+  "id": "animal-genetics-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Animal Genetics 动物遗传学原著投稿",
+    "en": "Animal Genetics research submission"
+  },
+  "description": {
+    "zh": "普通研究原著自由格式初稿与修订分件；独立支持材料及附录，Harvard 著者-出版年引用。",
+    "en": "Free-format original research and separate-file revision with supporting information, appendices and consistent Harvard author–date references."
+  },
+  "reference": {
+    "label": "Animal Genetics Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/13652052/homepage/forauthors.html"
+  },
+  "citationStyle": "harvard-cite-them-right",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "type": "string",
+      "default": "main",
+      "description": {
+        "zh": "原著总词数通常≤5000（含文献、图表及说明等），Summary≤250词、关键词≤7。",
+        "en": "Research normally ≤5,000 words including references and displays; Summary ≤250, up to seven keywords."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "response"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "supplement": {
+          "zh": "独立匿名补充材料",
+          "en": "Separate supplementary material (anonymize for review)"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "correspondence": {
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "type": "string",
+      "default": "",
+      "description": {
+        "zh": "通讯作者当前单位及联系地址。",
+        "en": "Current affiliation and contact address of corresponding author."
+      },
+      "setup": false
+    },
+    "include_orcid": {
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "type": "boolean",
+      "default": true,
+      "description": {
+        "zh": "是否显示已填写的 ORCID。",
+        "en": "Show the supplied ORCID identifiers."
+      },
+      "setup": false
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Submission stage"
+      },
+      "description": {
+        "zh": "初次投稿图表内嵌；修订稿图和表分别独立导出，支持材料始终另交。",
+        "en": "Initial manuscript may include figures and tables; revision submits both separately, and supporting information remains separate."
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "初次投稿"
+        },
+        "revision": {
+          "en": "Revision",
+          "zh": "修订稿"
+        }
+      },
+      "setup": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "勾选表示无利益冲突。",
+        "en": "Select to declare that there are no competing interests."
+      },
+      "default": false,
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题少于40字符。",
+        "en": "Running title shorter than 40 characters."
+      },
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-research",
+    "ai-research-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "permissions",
+    "permissions-blind",
+    "consent",
+    "consent-blind",
+    "clinical-registration",
+    "clinical-registration-blind",
+    "contact-details",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "supporting-legends",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-research",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "permissions",
+      "consent",
+      "clinical-registration",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

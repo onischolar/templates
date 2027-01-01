@@ -1,0 +1,127 @@
+{
+  "id": "social-epistemology-submission",
+  "name": {
+    "en": "Social Epistemology",
+    "zh": "社会认识论投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Social Epistemology, following Chicago author-date citations with separate figure files and manuscript captions.",
+    "zh": "适用于《社会认识论》研究稿，采用芝加哥著者年份引文，图件另交，主稿保留图题。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/social-epistemology-submission/citation.csl",
+  "reference": {
+    "label": "Social Epistemology journal and author information",
+    "url": "https://www.tandfonline.com/journals/TSEP"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Figures preview",
+          "zh": "图件预览"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Main includes tables after the manuscript and separate figure captions; submit original figure files with the text.",
+        "zh": "主稿文末保留表格及图题；原图文件另交。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if all authors confirm there is nothing to declare.",
+        "zh": "全体作者确认无相应声明事项时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "contact-details",
+    "author-note",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "acknowledgements",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "biography",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "data-availability-blind",
+    "ethics-blind",
+    "conflicts-blind",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "acknowledgements",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "biography",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

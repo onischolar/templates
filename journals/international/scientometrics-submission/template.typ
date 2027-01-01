@@ -8,13 +8,14 @@
   let named=not meta.is_blind
   let people=if named{meta.authors}else{()}
   let mode=meta.at("document_part",default:"main")
-  let venue="Scientometrics"
+  let fodm=meta.at("target_journal",default:"scientometrics")=="fodm"
+  let venue=if fodm{"Fuzzy Optimization and Decision Making"}else{"Scientometrics"}
   let lead=3.8pt
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+right)
   set text(font:latin-serif,size:10pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
   set par(leading:lead,spacing:lead,justify:false)
-  set heading(numbering:none)
+  set heading(numbering:if fodm{(..n)=>if n.pos().len()<=3{numbering("1.1.1",..n.pos())}else{none}}else{none})
   show heading:set text(size:10pt,weight:"bold")
   show heading:set block(width:100%,above:lead+8pt,below:lead,sticky:true)
   show heading.where(level:1):set text(size:10pt)
@@ -105,7 +106,7 @@
       }
     }
   }
-  let classifications()={for (label,key) in (("MSC","msc_codes"),("JEL","jel_codes")){if present("body") or present("abstract") or has(meta.at(key,default:"")){block(width:100%,[#strong(label): #meta.at(key,default:"")])}}}
+  let classifications()={for (label,key) in (("MSC","msc_codes"),("JEL","jel_codes")){if (not fodm and (present("body") or present("abstract"))) or has(meta.at(key,default:"")){block(width:100%,[#strong(label): #meta.at(key,default:"")])}}}
   if mode=="title"{title();identity();if named{section("Title note","source-note");section("Acknowledgements","acknowledgements");section("Author note","author-note")};section("Abstract","abstract");if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(" · ")])};classifications();return}
   if mode=="supplement"{title();block(venue);identity();heading(numbering:none)[Supplementary material];set figure(numbering:"S1");set math.equation(numbering:"(S1)");s("supplement");section("Supplementary material captions","supplementary-caption");references();return}
   let separate=named and (people.len()>0 or ("source-note","acknowledgements","funding","author-note","contact-details","conflicts","author-contributions","ethics","consent","data-availability").any(present))
@@ -130,5 +131,5 @@
   section("Additional figure legends","figure-legends")
   section("Table legends","table-legends")
   section("Supplementary material captions","supplementary-caption")
-  if present("supplement"){if mode=="complete"{section("Supplementary material","supplement")}else{block([Supplementary material is supplied separately.])}}
+  if present("supplement"){if mode=="complete"{if fodm{counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);{set figure(numbering:"S1");set math.equation(numbering:"(S1)");section("Supplementary material","supplement")}}else{section("Supplementary material","supplement")}}else{block([Supplementary material is supplied separately.])}}
 }

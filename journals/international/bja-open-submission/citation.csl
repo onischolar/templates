@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-GB" page-range-format="minimal">
+  <info>
+    <title>BJA Open</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bja-open-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bja-open-submission/citation.csl" rel="self"/>
+    <link href="https://www.sciencedirect.com/journal/bja-open/publish/guide-for-authors" rel="documentation"/>
+    <link href="http://www.zotero.org/styles/british-journal-of-anaesthesia" rel="template"/>
+    <category citation-format="numeric"/><category field="medicine"/>
+    <updated>2027-01-01T00:00:00+00:00</updated>
+  </info>
+  <macro name="author"><names variable="author"><name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", " delimiter-precedes-last="always"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+  <macro name="editor"><names variable="editor"><name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", "/><label form="short" prefix=", "/></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="publisher"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+  <macro name="edition"><choose><if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group></if><else><text variable="edition"/></else></choose></macro>
+  <macro name="source">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <group delimiter=" ">
+          <text variable="container-title" form="short" font-style="italic" strip-periods="true"/>
+          <group delimiter="; "><text macro="year"/><group delimiter=":"><text variable="volume" font-weight="bold"/><text variable="page"/></group></group>
+        </group>
+      </if>
+      <else-if type="chapter paper-conference" match="any">
+        <group delimiter=". ">
+          <text macro="editor" prefix="In: "/><text variable="container-title" font-style="italic"/>
+          <group delimiter=", "><text variable="volume" prefix="Vol. "/><text macro="publisher"/><group delimiter="; "><text macro="year"/><text variable="page"/></group></group>
+        </group>
+      </else-if>
+      <else-if type="webpage post-weblog" match="any"><group delimiter=". "><text variable="container-title"/><text macro="year"/><group delimiter=" "><text variable="URL" prefix="Available from "/><date variable="accessed" delimiter=" " prefix="(accessed " suffix=")"><date-part name="day"/><date-part name="month"/><date-part name="year"/></date></group></group></else-if>
+      <else><group delimiter=". "><text macro="edition"/><text variable="genre"/><text variable="version" prefix="Version "/><group delimiter=", "><text macro="publisher"/><text macro="year"/></group></group></else>
+    </choose>
+  </macro>
+  <citation collapse="citation-number"><sort><key variable="citation-number"/></sort>
+    <layout delimiter=", " vertical-align="sup"><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout>
+  </citation>
+  <bibliography et-al-min="7" et-al-use-first="3" second-field-align="flush">
+    <layout>
+      <text variable="citation-number" suffix=". "/>
+      <group delimiter=". "><text macro="author"/><text variable="title"/><text macro="source"/><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if type="webpage post-weblog" match="any"/><else><text variable="URL"/></else></choose></group>
+    </layout>
+  </bibliography>
+</style>

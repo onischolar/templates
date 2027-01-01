@@ -1,0 +1,212 @@
+{
+  "id": "psychoanalysis-self-and-context-research-submission",
+  "name": {
+    "en": "Psychoanalysis, Self and Context Research Submission",
+    "zh": "《精神分析、自我与情境》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Psychoanalysis, Self and Context articles and discussions, APA references, independent title page and confidentiality statement.",
+    "zh": "《精神分析、自我与情境》论文及讨论稿，APA引文、独立题页与保密声明。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "IAPSP: Submitting a Manuscript to PSC",
+    "url": "https://iapsp.org/manuscript_submission.php"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main includes artwork. Title page, supplement and cover can be exported separately.",
+        "zh": "主稿保留图表，题页、补材及投稿信可单独导出。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full postal address.",
+        "zh": "完整通讯地址。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Correspondence telephone.",
+        "zh": "通讯作者电话。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Running head of no more than 50 characters, used to identify the submission.",
+        "zh": "填写不超过50个字符的短标题，供投稿识别。"
+      }
+    },
+    "patient_anonymization": {
+      "type": "string",
+      "label": {
+        "en": "Patient anonymization statement",
+        "zh": "患者匿名声明"
+      },
+      "default": "",
+      "description": {
+        "en": "Author-confirmed statement of confidentiality and anonymization under the IAPSP policy, printed before references.",
+        "zh": "按IAPSP规定填写本人确认的保密及匿名处理声明，印于文献前。"
+      }
+    },
+    "patient_anonymization_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymous patient anonymization statement",
+        "zh": "匿名稿患者匿名声明"
+      },
+      "default": "",
+      "description": {
+        "en": "Corresponding disclosure for anonymous review without identifying persons or authors.",
+        "zh": "匿名审稿所用的保密声明，不含个人或作者身份。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "discussion"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article",
+          "zh": "原著"
+        },
+        "discussion": {
+          "en": "Discussion",
+          "zh": "讨论"
+        }
+      },
+      "description": {
+        "en": "Original articles include an abstract; discussions may omit it. Provide at least five keywords.",
+        "zh": "原著需摘要，讨论稿可不填摘要。提供至少5个关键词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "code-availability",
+    "code-availability-blind",
+    "trial-registration-url",
+    "trial-registration-url-blind",
+    "cover-letter",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "trial-registration",
+      "consent-publication",
+      "code-availability",
+      "trial-registration-url",
+      "cover-letter",
+      "biography"
+    ]
+  }
+}

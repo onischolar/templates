@@ -1,0 +1,126 @@
+{
+  "id": "arts-criticism-cn-submission",
+  "name": {
+    "zh": "《艺术评论》投稿稿",
+    "en": "Arts Criticism Submission"
+  },
+  "description": {
+    "zh": "《艺术评论》研究与评论投稿预览，8000–12000字、提要约200字；文后数字尾注。正式投稿为Word。",
+    "en": "Arts Criticism research and criticism preview: 8,000–12,000 Chinese characters, abstract about 200; numbered endnotes. Submit Word."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/arts-criticism-cn-submission/references.csl",
+  "reference": {
+    "label": "中国艺术研究院《艺术评论》编辑部",
+    "url": "https://www.zgysyjy.org.cn/pub_detail/55.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "作者姓名、单位、一个职务及一个职称、学术简历。",
+        "en": "Author name, institution, one administrative position and one academic title, and academic biography."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "详细通信地址、电话、邮政编码及电子邮箱。",
+        "en": "Full postal address, telephone, postal code and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目来源、正式项目名称及项目编号，一般一个项目。",
+        "en": "Funding source, official project name and grant number; usually one project."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "有副题名时填写，一般不超过30字。",
+        "en": "Optional subtitle, generally up to 30 Chinese characters."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "notes",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

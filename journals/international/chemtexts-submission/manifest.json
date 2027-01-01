@@ -1,0 +1,174 @@
+{
+  "id": "chemtexts-submission",
+  "name": {
+    "en": "ChemTexts lecture manuscript",
+    "zh": "《ChemTexts》教学论文投稿稿"
+  },
+  "description": {
+    "en": "Lecture Text and Correspondence manuscripts for ChemTexts, with educational level, optional graphical abstract and supplementary translation.",
+    "zh": "适用于《ChemTexts》的教学论文与通信投稿稿，支持教学层级、可选图文摘要与补充译文。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chemtexts-submission/citation.csl",
+  "reference": {
+    "label": "ChemTexts submission guidelines",
+    "url": "https://link.springer.com/journal/40828/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "graphical"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "graphical": {
+          "en": "Graphical abstract preview",
+          "zh": "图文摘要预览"
+        }
+      },
+      "description": {
+        "en": "Main, title page, supplement/translation, graphical abstract preview (submit original image), or complete copy.",
+        "zh": "主稿、题页、补材／译文、图文摘要预览（投稿用原图）或完整稿。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "lecture",
+      "setup": true,
+      "options": [
+        "lecture",
+        "correspondence"
+      ],
+      "optionLabels": {
+        "lecture": {
+          "en": "Lecture Text",
+          "zh": "讲授文本"
+        },
+        "correspondence": {
+          "en": "Correspondence",
+          "zh": "通信"
+        }
+      },
+      "description": {
+        "en": "Lecture Text or Correspondence. Authors are advised to contact an editor before submitting.",
+        "zh": "讲授文本或通信；投稿前建议先与编辑联系。"
+      }
+    },
+    "educational_level": {
+      "type": "string",
+      "label": {
+        "en": "Educational level",
+        "zh": "教学层级"
+      },
+      "default": "",
+      "description": {
+        "en": "State the intended level, e.g. undergraduate, graduate, or advanced undergraduate.",
+        "zh": "填写适用教学层级，如本科、研究生或高年级本科。"
+      }
+    },
+    "contains_original_research": {
+      "type": "boolean",
+      "label": {
+        "en": "Contains original research",
+        "zh": "含原创研究"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if original research is included; a data availability statement is then required.",
+        "zh": "含原创研究时勾选，需提供数据可用性声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "notes",
+    "acknowledgements",
+    "author-note",
+    "contact-details",
+    "author-biography",
+    "author-photo",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ai-research",
+    "ai-research-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figure-legends",
+    "table-legends",
+    "graphical-abstract",
+    "supplement",
+    "supplementary-caption",
+    "native-language-translation"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "contact-details",
+      "author-biography",
+      "author-photo",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "materials-availability",
+      "code-availability",
+      "ai-research",
+      "ai-declaration"
+    ]
+  }
+}

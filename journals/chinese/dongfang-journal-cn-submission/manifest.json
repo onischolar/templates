@@ -1,0 +1,125 @@
+{
+  "id": "dongfang-journal-cn-submission",
+  "name": {
+    "zh": "《东方学刊》投稿稿",
+    "en": "Dongfang Journal Submission"
+  },
+  "description": {
+    "zh": "东方学刊研究及调研论文1–2万字、专题8000–10000字、书评5000–20000字；研究提要约200字。",
+    "en": "Research 10–20k, topics 8–10k, book reviews 5–20k Chinese characters; research abstract about 200 characters, 3–5 keywords."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/dongfang-journal-cn-submission/references.csl",
+  "reference": {
+    "label": "《东方学刊》发文形式规范（2023年版）",
+    "url": "https://cifu.fudan.edu.cn/_upload/article/files/ee/66/b23929ec4f858f4fc7169c1f204d/893b3786-1375-4a95-bb90-b06d78b507d0.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名相应的英文题名。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "作者姓名、学位、职称、工作单位等基本信息。",
+        "en": "Author names, degrees, academic titles and affiliations."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "联系电话、电子邮箱、通信地址及邮政编码。",
+        "en": "Telephone, email, postal address and postcode."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "基金项目名称及编号（如有）。",
+        "en": "Funding project name and number, if applicable."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

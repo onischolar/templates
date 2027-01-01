@@ -1,0 +1,126 @@
+{
+  "id": "art-work-cn-submission",
+  "name": {
+    "zh": "《艺术工作》投稿稿",
+    "en": "Art Work Submission"
+  },
+  "description": {
+    "zh": "《艺术工作》普通研究论文投稿预览，采用现刊文末数字注释、正文图表与作者单位、基金格式。",
+    "en": "Art Work ordinary research preview with numbered endnotes, in-text figures and tables, and author affiliation and funding details."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/art-work-cn-submission/references.csl",
+  "reference": {
+    "label": "《艺术工作》编辑部现刊范例",
+    "url": "https://www.lumei.edu.cn/ysgzbjb/info/1003/1407.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "姓名、职称、学位、单位、研究方向。",
+        "en": "Name, professional title, degree, affiliation and research interests."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "详细通信地址、电话、邮政编码及电子邮箱。",
+        "en": "Full postal address, telephone, postal code and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "填写真实项目名称和编号，多个项目逐项列出。",
+        "en": "Provide actual grant names and numbers, listing each project."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "有副题名时填写。",
+        "en": "Optional subtitle."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "notes",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

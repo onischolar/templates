@@ -1,0 +1,212 @@
+{
+  "id": "annals-of-the-international-communication-association-submission",
+  "name": {
+    "en": "Annals of the International Communication Association",
+    "zh": "国际传播学会年刊投稿稿"
+  },
+  "description": {
+    "en": "Review articles, theoretical articles, critical essays, letters and book reviews for Annals of the International Communication Association.",
+    "zh": "适用于《国际传播学会年刊》综述、理论文章、评论、致编辑信及书评。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Annals of the International Communication Association General Instructions",
+    "url": "https://academic.oup.com/anncom/pages/general-instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Figures preview",
+          "zh": "图件预览"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Tables follow the text; images are separate original files. Figure captions and Alt text remain in the main manuscript.",
+        "zh": "表格置文末，原图另交，图题及替代文字留在主稿。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "review",
+      "setup": true,
+      "options": [
+        "review",
+        "theory",
+        "essay",
+        "letter",
+        "book",
+        "invited"
+      ],
+      "optionLabels": {
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "theory": {
+          "en": "Theoretical article",
+          "zh": "理论文章"
+        },
+        "essay": {
+          "en": "Critical essay",
+          "zh": "评论"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "致编辑信"
+        },
+        "book": {
+          "en": "Book review",
+          "zh": "书评"
+        },
+        "invited": {
+          "en": "Invited article",
+          "zh": "邀稿"
+        }
+      },
+      "description": {
+        "en": "No fixed word limit. All types: unstructured abstract ≤250 words, 3–8 keywords; optional lay summary ≤200 words.",
+        "zh": "不限篇幅。摘要最多250词、3–8关键词；可选通俗摘要不超过200词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "正文词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Total manuscript word count for the title page, e.g. 6500.",
+        "zh": "题名页所需稿件总词数，例如6500。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if all authors confirm there is nothing to declare.",
+        "zh": "全体作者确认无相应声明事项时勾选。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if all authors confirm there is nothing to declare.",
+        "zh": "全体作者确认无相应声明事项时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translated",
+    "lay-summary",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "contact-details",
+    "author-note",
+    "equal-contributions",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "acknowledgements",
+    "ethics",
+    "consent",
+    "trial-registration",
+    "permissions",
+    "author-contributions",
+    "biography",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "related-submissions",
+    "recommended-reviewers",
+    "opposed-reviewers",
+    "data-availability-blind",
+    "ethics-blind",
+    "conflicts-blind",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "equal-contributions",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "acknowledgements",
+      "ethics",
+      "consent",
+      "trial-registration",
+      "permissions",
+      "author-contributions",
+      "biography",
+      "ai-declaration",
+      "cover-letter",
+      "related-submissions",
+      "recommended-reviewers",
+      "opposed-reviewers"
+    ]
+  },
+  "requires": "0.19.0"
+}

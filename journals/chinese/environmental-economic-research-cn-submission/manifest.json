@@ -1,0 +1,157 @@
+{
+  "id": "environmental-economic-research-cn-submission",
+  "name": {
+    "zh": "《环境经济研究》投稿稿",
+    "en": "Environmental Economic Research Submission"
+  },
+  "description": {
+    "zh": "《环境经济研究》普通论文，通常不少于12000字。按须知匿名主稿不印身份，作者资料在投稿系统填写。",
+    "en": "Research papers normally ≥12,000 Chinese characters. Submit the main text anonymously; enter identifying details in the submission system."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/environmental-economic-research-cn-submission/references.csl",
+  "reference": {
+    "label": "《环境经济研究》投稿指南与稿件模板",
+    "url": "https://eer.hbue.edu.cn/7739/list.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "各作者姓名、完整单位和地址、邮编。",
+        "en": "Names, full affiliations, mailing addresses and postal codes."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "各作者电子邮箱及电话，供投稿系统填写。",
+        "en": "Each author email and telephone for the submission system."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目全称及编号，供投稿系统填写。",
+        "en": "Full project title and grant number for the submission system."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "主稿不印身份；作者资料用于投稿系统，完整核对稿保留两部分。",
+        "en": "Main text has no identifying information. Review author details separately for the submission system, or export the complete proof."
+      },
+      "options": [
+        "complete",
+        "title-page",
+        "main"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "作者资料",
+          "en": "Author details"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        }
+      },
+      "default": "main",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

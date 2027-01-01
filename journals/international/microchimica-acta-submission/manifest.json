@@ -1,0 +1,153 @@
+{
+  "id": "microchimica-acta-submission",
+  "name": {
+    "en": "Microchimica Acta Manuscript",
+    "zh": "《微量化学学报》投稿稿"
+  },
+  "description": {
+    "en": "For Microchimica Acta research and brief reports, or review articles after discussing the proposal with the editor.",
+    "zh": "适用于《微量化学学报》研究、简报及事先与编辑沟通的综述稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/microchimica-acta-submission/citation.csl",
+  "reference": {
+    "label": "Microchimica Acta Submission Guidelines",
+    "url": "https://link.springer.com/journal/604/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "graphical"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "graphical": {
+          "en": "Graphical abstract preview",
+          "zh": "图形摘要预览"
+        }
+      },
+      "description": {
+        "en": "Mandatory graphical abstract is separate (original 920×300 px, ≤150 KB JPEG/PNG/SVG). Preview and complete copy preserve it.",
+        "zh": "图形摘要须另交920×300像素、≤150KB原图；可独立预览，完整稿保留。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "brief",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "研究"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "简报"
+        },
+        "review": {
+          "en": "Review (proposal discussed)",
+          "zh": "综述（已沟通选题）"
+        }
+      },
+      "description": {
+        "en": "Research ≤6000 words/8 visuals/35 refs; brief ≤3500/5/30. Required: Introduction, Experimental, Results and Discussion, Conclusions.",
+        "zh": "研究6000词/8图表/35文献，简报3500/5/30；按引言、实验、结果与讨论、结论四节。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "code-availability",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "supplementary-caption",
+    "graphical-abstract",
+    "graphical-abstract-ai",
+    "graphical-abstract-ai-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "graphical-abstract-ai"
+    ]
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "id": "computers-and-composition-submission",
+  "name": {
+    "en": "Computers and Composition manuscript",
+    "zh": "《计算机与写作》投稿稿"
+  },
+  "description": {
+    "en": "Double-anonymous writing and educational research manuscripts for Computers and Composition, with separate title page, artwork and required highlights.",
+    "zh": "适用于《计算机与写作》的双盲写作与教育研究投稿稿，支持独立题页、图件及必需研究亮点。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/computers-and-composition-submission/apa7-website-access.csl",
+  "reference": {
+    "label": "Computers and Composition Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/computers-and-composition/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "highlights",
+        "cover",
+        "biography",
+        "figures",
+        "captions",
+        "declaration"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "biography": {
+          "zh": "作者简介",
+          "en": "Author biographies"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "declaration": {
+          "en": "Competing interests file",
+          "zh": "利益冲突文件"
+        }
+      },
+      "description": {
+        "en": "Anonymity controls identity only. Main, title page, full copy, supplement, highlights, cover, biography, figures, captions or declaration.",
+        "zh": "匿名只控制身份。主稿、题页、完整稿、补材、亮点、投稿信、简介、图件、图题或声明。"
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Type a short running title when required."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专门资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if the study received no specific grant; the journal’s standard declaration is then printed.",
+        "zh": "研究确无专门经费资助时勾选，自动印期刊规定声明。"
+      }
+    },
+    "coi_placement": {
+      "type": "string",
+      "label": {
+        "en": "Competing interest statement",
+        "zh": "利益冲突声明位置"
+      },
+      "default": "title",
+      "options": [
+        "title",
+        "separate"
+      ],
+      "optionLabels": {
+        "title": {
+          "en": "On the title page",
+          "zh": "题名页"
+        },
+        "separate": {
+          "en": "Separate declaration file",
+          "zh": "独立声明文件"
+        }
+      },
+      "description": {
+        "en": "Print on the title page unless you provide the separate declaration file.",
+        "zh": "默认印题名页；也可选独立利益冲突声明文件。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "notes",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "conflicts",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "supplement",
+    "supplementary-caption",
+    "highlights",
+    "cover-letter",
+    "cover-letter-blind",
+    "biography",
+    "table-legends",
+    "conflicts-blind",
+    "consent",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "ai-methods",
+      "biography",
+      "cover-letter",
+      "consent"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.19.0"
+}

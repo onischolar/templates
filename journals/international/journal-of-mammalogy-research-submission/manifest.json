@@ -1,0 +1,189 @@
+{
+  "id": "journal-of-mammalogy-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Mammalogy Research Submission",
+    "zh": "《哺乳动物学杂志》研究稿"
+  },
+  "description": {
+    "en": "Original research for Journal of Mammalogy, with distinct initial-review and revision submission layouts.",
+    "zh": "适用于该刊原创研究论文，区分初投稿与修回稿。"
+  },
+  "reference": {
+    "label": "Journal of Mammalogy Author Guidelines",
+    "url": "https://academic.oup.com/jmammal/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-mammalogy-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "type": "string",
+      "default": "main",
+      "description": {
+        "en": "Teaser text <280 characters before abstract; abstract ≤5% of main text, 3–10 keywords. Original teaser image separately.",
+        "zh": "摘要≤正文5%，关键词3–10个；摘要前导语少于280字符，目录原图另交。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "response",
+        "teaser-image"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "supplement": {
+          "zh": "独立匿名补充材料",
+          "en": "Separate supplementary material (anonymize for review)"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "teaser-image": {
+          "en": "Teaser image",
+          "zh": "目录图"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Page line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "zh": "投稿稿全篇连续行号。",
+        "en": "Continuous line numbering is required throughout the submission."
+      },
+      "default": true,
+      "setup": false
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors confirm none.",
+        "zh": "仅全体作者确认无利益冲突时勾选。"
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial review",
+          "zh": "初投稿"
+        },
+        "revision": {
+          "en": "Revision",
+          "zh": "修回稿"
+        }
+      },
+      "label": {
+        "en": "Submission stage",
+        "zh": "投稿阶段"
+      },
+      "description": {
+        "en": "Initial includes tables and figures after References; revision includes legends/tables, original figures separately.",
+        "zh": "初投稿参考文献后附表图；修回稿含图题和表格，原图另交。"
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "teaser-text",
+    "abstract",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplementary-note",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "contact-details",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "teaser-image",
+    "cover-letter",
+    "cover-related-work",
+    "cover-ai",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ai-research",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "cover-ai",
+      "reviewer-response",
+      "author-contributions",
+      "cover-related-work"
+    ]
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "id": "inter-research-research-manuscript-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Inter-Research 海洋与保护生态学原创研究投稿",
+    "en": "Inter-Research original research submission"
+  },
+  "description": {
+    "zh": "适用于 Aquaculture Environment Interactions、Marine Ecology Progress Series、Endangered Species Research 原著。",
+    "en": "Original research for Aquaculture Environment Interactions, Marine Ecology Progress Series and Endangered Species Research."
+  },
+  "reference": {
+    "label": "Inter-Research Author Guidelines",
+    "url": "https://www.int-res.com/for-authors/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/inter-research-research-manuscript-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "type": "string",
+      "default": "main",
+      "description": {
+        "zh": "研究建议4000–12000词，题名≤150字符，摘要≤250词，3–8关键词，修订另交Alt。",
+        "en": "Research 4,000–12,000 words suggested; title ≤150 chars, abstract ≤250, 3–8 keywords; separate Alt texts at revision."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "response",
+        "tables",
+        "accessibility"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "accessibility": {
+          "zh": "独立替代文字",
+          "en": "Separate Alt texts"
+        }
+      }
+    },
+    "line_numbers": {
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "type": "boolean",
+      "default": true,
+      "description": {
+        "zh": "主稿默认印连续行号，预览需要时可关闭。",
+        "en": "Print continuous line numbers by default; turn off for a reading copy."
+      },
+      "setup": false
+    },
+    "correspondence": {
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "type": "string",
+      "default": "",
+      "description": {
+        "zh": "通讯作者的邮寄地址。",
+        "en": "Postal address of the corresponding author."
+      },
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "运行短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "运行题名3–6词。",
+        "en": "Running page head of 3–6 words."
+      },
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-research",
+    "ai-research-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "permissions",
+    "permissions-blind",
+    "accessibility-descriptions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "ai-research",
+      "ai-declaration",
+      "cover-letter",
+      "reviewer-response",
+      "permissions"
+    ]
+  }
+}

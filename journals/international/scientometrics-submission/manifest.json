@@ -1,12 +1,12 @@
 {
   "id": "scientometrics-submission",
   "name": {
-    "en": "Scientometrics",
-    "zh": "《科学计量学》投稿稿"
+    "en": "Scientometrics / Fuzzy Optimization and Decision Making",
+    "zh": "《科学计量学》／《模糊优化与决策》"
   },
   "description": {
-    "en": "Original research and review manuscripts for Scientometrics.",
-    "zh": "适用于《科学计量学》原创研究与综述投稿稿。"
+    "en": "Original research and review manuscripts for Scientometrics and Fuzzy Optimization and Decision Making, with target-specific section numbering.",
+    "zh": "适用于《科学计量学》和《模糊优化与决策》的原创研究与综述投稿稿，支持各刊标题编号。"
   },
   "category": "journal",
   "class": "article",
@@ -18,6 +18,33 @@
   },
   "requires": "0.19.0",
   "params": {
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "scientometrics",
+      "options": [
+        "scientometrics",
+        "fodm"
+      ],
+      "optionLabels": {
+        "scientometrics": {
+          "en": "Scientometrics",
+          "zh": "科学计量学"
+        },
+        "fodm": {
+          "en": "Fuzzy Optimization and Decision Making",
+          "zh": "模糊优化与决策"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Scientometrics uses unnumbered headings; FODM uses up to three decimal levels.",
+        "zh": "科学计量学标题不编号；模糊优化与决策使用至多三级十进制编号。"
+      }
+    },
     "document_part": {
       "type": "string",
       "label": {

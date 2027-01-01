@@ -1,0 +1,157 @@
+{
+  "id": "fiscal-science-cn-submission",
+  "name": {
+    "zh": "《财政科学》投稿稿",
+    "en": "Fiscal Science Submission"
+  },
+  "description": {
+    "zh": "《财政科学》普通论文，5000–15000字，中英文摘要200–300字、关键词3–5个，首页身份信息独立。",
+    "en": "Ordinary papers: 5,000–15,000 Chinese characters, bilingual abstracts 200–300 and 3–5 keywords; separate identifying title page."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/fiscal-science-cn-submission/references.csl",
+  "reference": {
+    "label": "《财政科学》投稿须知",
+    "url": "https://czkx.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "各作者单位全称（含院系）、职务、职称。",
+        "en": "Each author’s full affiliation (including department), position, and professional title."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "各作者通信地址、邮编、电话、电子邮箱。",
+        "en": "Each author’s mailing address, postal code, telephone and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "资助项目名称与编号，列于首页。",
+        "en": "Grant title and number on the first page."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "完整稿含独立首页与正文；主稿不含身份资料，首页可独立导出。",
+        "en": "Complete draft has a separate identifying cover and main text; export either part separately."
+      },
+      "options": [
+        "complete",
+        "title-page",
+        "main"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "title-page": {
+          "zh": "首页",
+          "en": "Title page"
+        },
+        "main": {
+          "zh": "主稿",
+          "en": "Main text"
+        }
+      },
+      "default": "complete",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

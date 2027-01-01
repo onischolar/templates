@@ -1,0 +1,99 @@
+{
+  "id": "studia-logica-submission",
+  "name": {
+    "en": "Studia Logica manuscript",
+    "zh": "《逻辑研究》投稿稿"
+  },
+  "description": {
+    "en": "Ordinary English manuscripts for Studia Logica, with numbered logic sections, theorems and alphabetical numeric references.",
+    "zh": "适用于《逻辑研究》英文普通投稿稿，支持数字标题、定理与按作者字母序排列的数字引文。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/studia-logica-submission/citation.csl",
+  "reference": {
+    "label": "Studia Logica submission guidelines",
+    "url": "https://link.springer.com/journal/11225/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Ordinary manuscript (typically 8,000–10,000 words, max 25 printed pages), complete copy or supplementary material.",
+        "zh": "普通稿通常8000–10000词，成刊不超过25页；也可导出完整稿或补材。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "ai-declaration",
+    "bibliography",
+    "author-homepages",
+    "contact-details",
+    "author-note",
+    "supplement",
+    "supplementary-caption",
+    "figure-legends",
+    "table-legends",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-homepages",
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-declaration"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

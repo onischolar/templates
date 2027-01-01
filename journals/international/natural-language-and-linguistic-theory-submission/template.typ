@@ -7,6 +7,8 @@
   let has(v)=v not in (none,"",[],[ ],())
   let named=not meta.is_blind
   let au=if named{meta.authors}else{()}
+  let nls=g("target_journal",d:"nllt")=="nls"
+  let journal=if nls{[Natural Language Semantics]}else{[Natural Language & Linguistic Theory]}
   let mode=g("document_part",d:"submission")
   let main=mode in ("submission","complete")
   let inline=true
@@ -48,7 +50,8 @@
 
     
   }
-  let abstract()={sec("abstract",[Abstract]);if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join(", ")])}}
+  let word-count()=if nls and has(g("word_count")){block([Word count: #g("word_count")])}
+  let abstract()={sec("abstract",[Abstract]);word-count();if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join(", ")])}}
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     heading(numbering:none,outlined:false)[References]
     if has(s("bibliography")){render-bib(s("bibliography"),size:10pt,leading:lead,entry-spacing:lead,hanging-indent:0.5in)}else{s("bib_manual")}
@@ -68,9 +71,9 @@
       body
     }
     context{
-      for m in query(selector(<export-table-note>).after(start).before(here())){
-        block(width:100%,above:4pt,[#super(emph(m.value.mark)) #m.value.body])
-      }
+      let notes=query(selector(<export-table-note>).after(start).before(here()))
+      for m in notes{block(width:100%,above:4pt,[#super(emph(m.value.mark)) #m.value.body])}
+      if notes.len()>0{counter(footnote).update(n=>n - notes.len())}
     }
   }
   let source(note)=if has(note){note;parbreak()}
@@ -163,9 +166,13 @@
       if has(val) or k=="conflicts" and mode=="title"{heading(numbering:none,outlined:false,t);if has(val){val;parbreak()}}
     }
   }
-  let details()={block([Article type: #if g("article_type",d:"full")=="short"{[Short article]}else{[Full-length article]}]);if has(g("page_count")){block([Page count: #g("page_count")])};sec(if named{"data-location"}else{"data-location-blind"},[Data collection location])}
-  if mode=="supplement"{title();block([Natural Language & Linguistic Theory]);identity();sec("supplement",[Supplementary material]);s("supplementary");sec("supplement-references",[Supplementary references]);return}
-  if mode=="title"{title();identity();if named{sec("biography",[Author biography])};details();statement-list();return}
+  let details()={if not nls{block([Article type: #if g("article_type",d:"full")=="short"{[Short article]}else{[Full-length article]}]);if has(g("page_count")){block([Page count: #g("page_count")])};sec(if named{"data-location"}else{"data-location-blind"},[Data collection location])}else{sec(if named{"data-location"}else{"data-location-blind"},[Data collection location])}}
+  let supplement()={
+    if nls{counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)}
+    sec("supplement",[Supplementary material]);s("supplementary");sec("supplement-references",[Supplementary references])
+  }
+  if mode=="supplement"{title();block(journal);identity();supplement();return}
+  if mode=="title"{title();identity();if nls{abstract()};if named{sec("biography",[Author biography])};details();statement-list();return}
   if mode=="cover"{title();if named{identity();sec("cover-letter",[Cover letter])}else{sec("cover-letter-blind",[Cover letter])};details();return}
   if mode in ("artwork","figures","tables"){set heading(bookmarked:false,outlined:false);set footnote.entry(separator:none);capture({contents();render-appendix()},only:true);replay();return}
   title();identity();abstract();sec("abbreviations",[Abbreviations])
@@ -174,6 +181,7 @@
   sec("archival-sources",[Archival sources]);refs()
   sec("figure-legends",[Additional figure captions])
   sec("table-legends",[Additional table notes])
-  if mode=="complete"{sec("supplement",[Supplementary material]);s("supplementary");sec("supplement-references",[Supplementary references]);if named{sec("cover-letter",[Cover letter]);sec("biography",[Author biography]);details()}else{sec("cover-letter-blind",[Cover letter]);details()}}
+  sec("supplementary-caption",[Online Resource captions])
+  if mode=="complete"{supplement();if named{sec("cover-letter",[Cover letter]);sec("biography",[Author biography]);details()}else{sec("cover-letter-blind",[Cover letter]);details()}}
   else{if has(s("supplement")) or has(s("supplementary")) or has(s("supplement-references")){block([Supplementary material is supplied separately.])};if has(s(if named{"cover-letter"}else{"cover-letter-blind"})){block([The cover letter is supplied separately.])}}
 }

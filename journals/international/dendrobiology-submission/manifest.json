@@ -1,0 +1,161 @@
+{
+  "id": "dendrobiology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Dendrobiology Submission",
+    "zh": "《树木生物学》投稿稿"
+  },
+  "description": {
+    "en": "Original research, reviews and short notes for Dendrobiology; the combined manuscript includes numbered display items, with separate exports.",
+    "zh": "适用于该刊原创研究、综述和简报，含完整图表及独立导出。"
+  },
+  "reference": {
+    "label": "Dendrobiology Author Guidelines",
+    "url": "https://www.idpan.poznan.pl/en-us/library?catid=160&id=1676:author-guidelines&view=article"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/dendrobiology-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "type": "string",
+      "default": "main",
+      "description": {
+        "en": "Main includes all manuscript figures and tables; also upload the editable tables and original artwork separately.",
+        "zh": "主稿含所有图表，并另交可编辑表格和原始图文件。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "response"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "supplement": {
+          "zh": "独立匿名补充材料",
+          "en": "Separate supplementary material (anonymize for review)"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Page line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Page and line numbers are required for submission.",
+        "zh": "投稿稿须印页码和行号。"
+      },
+      "default": true,
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "short-note"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "short-note": {
+          "en": "Short note",
+          "zh": "简报"
+        }
+      },
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "description": {
+        "en": "Research ≤8,000 words; review ≤10,000; short note ≤5,000, ≤3 displays and ≤25 references. All include references.",
+        "zh": "原创≤8,000词，综述≤10,000词，简报≤5,000词、3图表及25条文献，均含参考文献。"
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-aims",
+    "abstract-scope",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "contact-details",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "cover-letter",
+      "reviewer-response"
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "journal-of-yunnan-university-social-sciences-cn-submission",
+  "name": {
+    "zh": "《云南大学学报（社会科学版）》投稿稿",
+    "en": "Journal of Yunnan University (Social Sciences) Submission"
+  },
+  "description": {
+    "zh": "适用于《云南大学学报（社会科学版）》普通论文的页下注体例，英文题名、摘要及关键词置文后。",
+    "en": "Ordinary scholarly submissions to the Journal of Yunnan University (Social Sciences), with footnote citations and English abstract at the end."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-yunnan-university-social-sciences-cn-submission/references.csl",
+  "reference": {
+    "label": "《云南大学学报（社会科学版）》2024年第4期样刊",
+    "url": "https://www.wkxb.ynu.edu.cn/yunnandaxue2024-04.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应，附于文末。",
+        "en": "Corresponding English title, printed at the end."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "作者姓名、单位、学位、职称和研究方向等。",
+        "en": "Author name, institution, degree, professional title and research interests."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "作者联系方式。",
+        "en": "Author contact details."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "省部级及以上学术基金项目名称、编号。",
+        "en": "Grant name and number for provincial/ministerial or higher-level funding."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

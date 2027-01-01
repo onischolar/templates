@@ -1,0 +1,113 @@
+{
+  "id": "journal-of-harbin-university-of-commerce-social-science-cn-submission",
+  "name": {
+    "zh": "《哈尔滨商业大学学报（社会科学版）》投稿稿",
+    "en": "Journal of Harbin University of Commerce (Social Science Edition) Submission"
+  },
+  "description": {
+    "zh": "适用于《哈尔滨商业大学学报（社会科学版）》学术论文投稿，正文一般10000字以上。",
+    "en": "Scholarly submissions to Journal of Harbin University of Commerce (Social Science Edition); body generally over 10,000 Chinese characters."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-harbin-university-of-commerce-social-science-cn-submission/references.csl",
+  "reference": {
+    "label": "《哈尔滨商业大学学报（社会科学版）》投稿须知",
+    "url": "https://hljc.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "中文题名一般20字以内，英文与中文对应。",
+        "en": "Chinese title generally at most 20 characters; corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "姓名、出生年、性别、籍贯、职称职务、学位、最后学历、研究方向。",
+        "en": "Names, birth years, gender, origins, titles/positions, degrees, highest education and research interests."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "作者所在单位、所在省市、通讯地址、邮编、电话、电子邮箱。",
+        "en": "Affiliation, province/city, postal address and code, telephone, and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目正式名称及编号。",
+        "en": "Official project name and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

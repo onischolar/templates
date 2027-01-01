@@ -1,0 +1,217 @@
+{
+  "id": "animal-behaviour-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Animal Behaviour 原创研究投稿",
+    "en": "Animal Behaviour research submission"
+  },
+  "description": {
+    "zh": "英国英语原著初投与修订稿；独立题名页、致谢利益声明、亮点、补充材料和图件，APA 引文。",
+    "en": "British English research papers with initial and revised layouts, separate title page, acknowledgments, highlights, supplement and artwork."
+  },
+  "reference": {
+    "label": "Animal Behaviour Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/animal-behaviour/publish/guide-for-authors"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "type": "string",
+      "default": "main",
+      "description": {
+        "zh": "题名≤120字符，摘要≤300词，亮点3–5条各≤85字符；初投或修订稿及各独立文件。",
+        "en": "Title ≤120 characters; abstract ≤300 words; 3–5 highlights ≤85 characters each. Export manuscript and separate files."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "acknowledgements-file",
+        "highlights",
+        "figures",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "response",
+        "tables"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "supplement": {
+          "zh": "独立匿名补充材料",
+          "en": "Separate supplementary material (anonymize for review)"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "acknowledgements-file": {
+          "zh": "致谢与利益声明",
+          "en": "Acknowledgments and declaration"
+        }
+      }
+    },
+    "correspondence": {
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "type": "string",
+      "default": "",
+      "description": {
+        "zh": "通讯作者当前单位及联系地址。",
+        "en": "Current affiliation and contact address of corresponding author."
+      },
+      "setup": false
+    },
+    "include_orcid": {
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "type": "boolean",
+      "default": true,
+      "description": {
+        "zh": "是否显示已填写的 ORCID。",
+        "en": "Show the supplied ORCID identifiers."
+      },
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿须连续行号，核对稿可关闭。",
+        "en": "Continuous line numbering is required for review; turn off only for a reading copy."
+      },
+      "default": true,
+      "setup": false
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Submission stage"
+      },
+      "description": {
+        "zh": "初投图表可内嵌；修订稿把表放文末、图单交，图说明随后。",
+        "en": "Initial submission includes figures and tables; revision moves tables and captions to the end and supplies separate figures."
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial submission",
+          "zh": "初次投稿"
+        },
+        "revision": {
+          "en": "Revision",
+          "zh": "修订稿"
+        }
+      },
+      "setup": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "勾选表示无利益冲突。",
+        "en": "Select to declare that there are no competing interests."
+      },
+      "default": false,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "contact-details",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-research",
+    "ai-research-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "highlights",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "ai-research",
+      "ai-declaration",
+      "cover-letter",
+      "reviewer-response",
+      "contact-details"
+    ]
+  }
+}

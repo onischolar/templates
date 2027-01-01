@@ -1,0 +1,182 @@
+{
+  "class": "article",
+  "category": "journal",
+  "requires": "0.19.0",
+  "id": "journal-of-family-communication-submission",
+  "name": {
+    "en": "Journal of Family Communication manuscript",
+    "zh": "《家庭传播学刊》投稿稿"
+  },
+  "description": {
+    "en": "APA 7 manuscripts for Journal of Family Communication, including original, replication, brief and two-stage preregistered reports.",
+    "zh": "适用于《家庭传播学刊》的 APA 7 投稿稿，含原创、重复验证、简报及两阶段预注册报告。"
+  },
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Family Communication article types and submission guidelines",
+    "url": "https://www.tandfonline.com/hjfc"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Submission manuscript, separate title page, supplementary material, or complete copy.",
+        "zh": "投稿正文、独立题页、补充材料或完整稿。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "replication",
+        "brief",
+        "plan1",
+        "plan2"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "replication": {
+          "en": "Replication article",
+          "zh": "重复验证"
+        },
+        "brief": {
+          "en": "Brief Research Report",
+          "zh": "研究简报"
+        },
+        "plan1": {
+          "en": "Preregistered report — Stage 1",
+          "zh": "预注册报告第一阶段"
+        },
+        "plan2": {
+          "en": "Preregistered report — Stage 2",
+          "zh": "预注册报告第二阶段"
+        }
+      },
+      "description": {
+        "en": "Original/replication: 8,000 words excluding refs, tables, figures, appendices. Brief: 4,000–5,500 inclusive. Stage 1/2 use plan rules.",
+        "zh": "原创与重复验证8000词（不含文献图表附录）；简报4000–5500词（全含）；预注册按阶段规则。"
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短页眉"
+      },
+      "default": "",
+      "description": {
+        "en": "Up to 50 characters for the running title.",
+        "zh": "填写不超过50字符的短题名。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Actual count under the selected article type’s rule, e.g. 7250.",
+        "zh": "按稿型规则填写实际词数，如7250。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "study-materials",
+    "study-materials-blind",
+    "research-timeline",
+    "research-timeline-blind",
+    "registered-plan",
+    "registered-plan-blind",
+    "posthoc-analyses",
+    "practical-implications",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "appendix",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "figure-legends",
+    "table-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "study-materials",
+      "research-timeline",
+      "registered-plan",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-methods",
+      "ai-declaration"
+    ]
+  }
+}

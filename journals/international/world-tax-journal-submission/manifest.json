@@ -1,0 +1,157 @@
+{
+  "id": "world-tax-journal-submission",
+  "name": {
+    "en": "World Tax Journal",
+    "zh": "世界税务期刊投稿稿"
+  },
+  "description": {
+    "en": "International tax research for World Tax Journal, with Chicago 18 notes and bibliography, contents and separate editorial references.",
+    "zh": "适用于《世界税务期刊》的国际税收研究，含芝加哥第18版脚注引文、目录及独立编辑书目。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/world-tax-journal-submission/citation.csl",
+  "reference": {
+    "label": "IBFD Instructions to Authors: Journals",
+    "url": "https://www.ibfd.org/sites/default/files/2025-07/ibfd_author_instructions_journals_july-2025.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "bibliography",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete submission",
+          "zh": "完整投稿稿"
+        },
+        "title": {
+          "en": "Title / author details",
+          "zh": "题名及作者信息"
+        },
+        "bibliography": {
+          "en": "Editorial bibliography",
+          "zh": "编辑书目"
+        },
+        "figures": {
+          "en": "Figure source preview",
+          "zh": "图件预览"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter / AI record",
+          "zh": "投稿信/AI记录"
+        }
+      },
+      "description": {
+        "en": "Submit editable Word manuscript and original editable figure files. Enter jurisdiction-specific neutral legal citations directly in notes.",
+        "zh": "投稿需可编辑Word及原始图件；依法域要求在脚注直接写中性法律引文。"
+      }
+    },
+    "topic": {
+      "type": "string",
+      "label": {
+        "en": "Region / country / topic",
+        "zh": "区域/国家/主题"
+      },
+      "default": "",
+      "setup": true,
+      "description": {
+        "en": "Region, country or topic for the manuscript.",
+        "zh": "稿件涉及的区域、国家或主题。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL codes",
+        "zh": "JEL代码"
+      },
+      "default": "",
+      "description": {
+        "en": "JEL classification codes, if applicable, e.g. K34, H25.",
+        "zh": "适用的JEL分类代码，如K34、H25。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Current journal guidance: 10,000–22,000 words, editorial exceptions possible; abstract approximately 150 words.",
+        "zh": "现行须知建议10000–22000词，例外由编辑定；摘要约150词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "ai-declaration",
+    "ai-documentation",
+    "cover-letter",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-declaration",
+      "ai-documentation",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

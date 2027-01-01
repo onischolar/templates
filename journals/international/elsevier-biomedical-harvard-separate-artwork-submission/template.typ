@@ -184,7 +184,7 @@
     }
     author-front()
     if has(s("abstract")) or has(s("trial-registration")){
-      heading(numbering:none,outlined:false,level:1,if target in ("mce","mcn","mi","taap","ejcb","fgb","gene"){[Abstract]}else{[Summary]})
+      heading(numbering:none,outlined:false,level:1,if target in ("mce","mcn","mi","taap","ejcb","fgb","gene","fisheries","arid","ppees","cbpa","behavioural-processes"){[Abstract]}else{[Summary]})
       s("abstract")
       if has(s("trial-registration")){parbreak();[#strong[Trial registration:] #s("trial-registration")];parbreak()}
     }

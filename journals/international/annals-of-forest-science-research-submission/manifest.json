@@ -1,0 +1,190 @@
+{
+  "id": "annals-of-forest-science-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Annals of Forest Science Research Submission",
+    "zh": "《森林科学年鉴》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Original research submissions for Annals of Forest Science, with the September 2026 Cambridge manuscript and separate title-page formats.",
+    "zh": "适用于该刊原创研究，按2026年9月剑桥主稿与独立题名页格式排版。"
+  },
+  "reference": {
+    "label": "Annals of Forest Science Author Instructions",
+    "url": "https://www.cambridge.org/core/journals/annals-of-forest-science/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-of-forest-science-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "type": "string",
+      "default": "main",
+      "description": {
+        "en": "Impact ≈60 words; abstract ≈200, 5 sections; ≤6 keywords. Anonymous main; submit named title page and original artwork separately.",
+        "zh": "影响摘要约60词，摘要约200词、五段，关键词≤6。匿名主稿另交署名题页和原图。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Page line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Continuous line numbering is required in the main manuscript.",
+        "zh": "主稿须印连续行号。"
+      },
+      "default": true,
+      "setup": false
+    },
+    "not_applicable_declarations": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Optional declarations not applicable",
+        "zh": "选填声明不适用"
+      },
+      "description": {
+        "en": "Confirm that all blank optional declaration sections are not applicable. Complete the required statements separately.",
+        "zh": "确认空白的选填声明均不适用，必填声明请单独填写。"
+      },
+      "setup": false
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Enter the manuscript word count.",
+        "zh": "填写稿件字数。"
+      },
+      "setup": false
+    },
+    "figure_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Figure count",
+        "zh": "图数"
+      },
+      "description": {
+        "en": "Enter the manuscript figure count.",
+        "zh": "填写稿件图数。"
+      },
+      "setup": false
+    },
+    "table_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Table count",
+        "zh": "表数"
+      },
+      "description": {
+        "en": "Enter the manuscript table count.",
+        "zh": "填写稿件表数。"
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "impact-statement",
+    "abstract",
+    "abstract-context",
+    "abstract-aims",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "bibliography",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "funding",
+    "funding-blind",
+    "preprint",
+    "themed-collection",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "ai-declaration",
+      "author-contributions",
+      "data-availability",
+      "code-availability",
+      "competing-interests",
+      "ethics",
+      "funding",
+      "preprint",
+      "themed-collection",
+      "consent-participate",
+      "consent-publication",
+      "contact-details",
+      "cover-letter"
+    ]
+  }
+}

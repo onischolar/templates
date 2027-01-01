@@ -1,0 +1,169 @@
+{
+  "id": "journal-of-china-university-of-mining-and-technology-social-sciences-cn-submission",
+  "name": {
+    "zh": "《中国矿业大学学报（社会科学版）》其他学科脚注稿",
+    "en": "Journal of China University of Mining & Technology (Social Sciences) — Footnote Submission"
+  },
+  "description": {
+    "zh": "普通非经济管理类投稿，脚注体例。不少于12000字、题≤20字、摘要约450字、关键词3–5个，AI使用说明如有另交。",
+    "en": "Ordinary non-economics/management submissions, footnote citations. At least 12,000 Chinese characters, abstract about 450, and 3–5 keywords."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-china-university-of-mining-and-technology-social-sciences-cn-submission/references.csl",
+  "reference": {
+    "label": "《中国矿业大学学报（社会科学版）》2026投稿须知",
+    "url": "https://kdsk.cbpt.cnki.net/portal/journal/portal/client/news/kdsk_8182b3d2-d41d-4e68-9bee-d099c68d1eeb"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应，附于文末。",
+        "en": "Corresponding English title, printed at the end."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "经济、管理、社会学不超过2位作者；其他学科仅1位。多人须说明实际贡献。",
+        "en": "Up to two authors in economics, management or sociology; one in other fields. Give actual contributions for multiple authors."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "作者联系方式。",
+        "en": "Author contact details."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "省部级及以上学术基金项目名称、编号。",
+        "en": "Grant name and number for provincial/ministerial or higher-level funding."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": {
+        "zh": "填写适合论文研究主题的中图分类号，如F272.92。",
+        "en": "Supply the appropriate Chinese Library Classification, e.g. F272.92."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "AI说明需另交，填工具版本、日期、用途、原提示与生成记录截图及最终体现。完整稿含全部。",
+        "en": "Submit AI disclosure separately: tool/version, dates, use, actual prompts/records/screenshots and final usage. Complete proof includes all."
+      },
+      "options": [
+        "main",
+        "complete",
+        "ai-disclosure"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "ai-disclosure": {
+          "zh": "生成式人工智能工具使用情况说明",
+          "en": "Generative AI disclosure"
+        }
+      },
+      "default": "main",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

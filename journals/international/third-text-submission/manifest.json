@@ -1,0 +1,149 @@
+{
+  "id": "third-text-submission",
+  "name": {
+    "en": "Third Text",
+    "zh": "《第三文本》投稿稿"
+  },
+  "description": {
+    "en": "Critical art and visual culture articles for Third Text, with house-style source footnotes.",
+    "zh": "适用于《第三文本》艺术与视觉文化批评论文，采用本刊脚注文献格式。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/third-text-submission/citation.csl",
+  "reference": {
+    "label": "Third Text Author Guidelines and Style Sheet (January 2026)",
+    "url": "https://www.thirdtext.org/domains/thirdtext.com/local/media/images/medium/SUBMISSION_GUIDELINES_JANUARY_2026.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover",
+        "thumbnails"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        },
+        "thumbnails": {
+          "en": "Thumbnail sheet",
+          "zh": "缩略图页"
+        }
+      },
+      "description": {
+        "en": "Initial text excludes images; export thumbnails. Accepted artwork uses original files; enter captions and placement text separately.",
+        "zh": "初投稿不嵌图，另导缩略图页；接收稿提交原图，图题定位句可独立填写。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "5,000–7,000 words excluding notes; exceptionally up to 8,000. Abstract 150 words; ten keywords starting with author name.",
+        "zh": "正文5000–7000词（不计注），特殊情况至8000；摘要150词，10个关键词从作者姓名开始。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "notes",
+    "endnotes",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "preregistration",
+    "preregistration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "social-media",
+    "present-address",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "preregistration",
+      "author-contributions",
+      "social-media",
+      "present-address"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

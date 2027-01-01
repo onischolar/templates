@@ -14,7 +14,8 @@
   let jo=target=="jo"
   let acta=target=="acta"
   let jic=target=="jic"
-  let venue=if eaa{"Experimental and Applied Acarology"}else if jcpb{"Journal of Comparative Physiology B"}else if jo{"Journal of Ornithology"}else if acta{"acta ethologica"}else if jic{"Journal of Insect Conservation"}else{"European Journal of Wildlife Research"}
+  let aquatic=target=="aquatic"
+  let venue=if eaa{"Experimental and Applied Acarology"}else if jcpb{"Journal of Comparative Physiology B"}else if jo{"Journal of Ornithology"}else if acta{"acta ethologica"}else if jic{"Journal of Insect Conservation"}else if aquatic{"Aquatic Sciences"}else{"European Journal of Wildlife Research"}
   let lead=if jcpb{13pt}else{3.8pt}
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+right)

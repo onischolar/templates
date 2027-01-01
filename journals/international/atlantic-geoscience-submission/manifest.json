@@ -1,0 +1,154 @@
+{
+  "id": "atlantic-geoscience-submission",
+  "name": {
+    "en": "Atlantic Geoscience (formerly Atlantic Geology)",
+    "zh": "大西洋地球科学投稿稿（原大西洋地质学）"
+  },
+  "description": {
+    "en": "Atlantic Geoscience research papers, notes and discussions, formerly Atlantic Geology.",
+    "zh": "适用于《大西洋地球科学》（原《大西洋地质学》）研究、短文及讨论稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-CA",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/atlantic-geoscience-submission/citation.csl",
+  "reference": {
+    "label": "Atlantic Geoscience Detailed Guide for Authors (August 2026)",
+    "url": "https://journals.lib.unb.ca/ag/en/libraryFiles/downloadPublic/88"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "text",
+        "figures",
+        "tables",
+        "supplement",
+        "reviewers"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figures preview",
+          "zh": "图件预览"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "text": {
+          "en": "Text-only copy",
+          "zh": "纯文字稿"
+        },
+        "reviewers": {
+          "en": "Reviewer suggestions",
+          "zh": "审稿人建议"
+        }
+      },
+      "description": {
+        "en": "Main is the initial compiled PDF, text followed by figures and tables. Text-only and artwork files are separate; complete keeps extras.",
+        "zh": "主稿为正文后排图表的初投稿PDF；纯文字、图件可另导，完整稿保留另交信息。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "article",
+      "setup": true,
+      "options": [
+        "article",
+        "note",
+        "discussion"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Article / research review",
+          "zh": "论文及研究综述"
+        },
+        "note": {
+          "en": "Note",
+          "zh": "短文"
+        },
+        "discussion": {
+          "en": "Discussion / reply",
+          "zh": "讨论及答复"
+        }
+      },
+      "description": {
+        "en": "Article abstract ≤300 words, shorter for Notes; no abstract for Discussion or Reply.",
+        "zh": "论文摘要≤300词，短文更短，讨论或答复无需摘要。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Sequential review lines in manuscript text; required by the submission checklist.",
+        "zh": "投稿检查表要求审稿正文连续行号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-translated",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "recommended-reviewers",
+    "editor-comments"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "recommended-reviewers",
+      "editor-comments"
+    ]
+  },
+  "requires": "0.19.0"
+}

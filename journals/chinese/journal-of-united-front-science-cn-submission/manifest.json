@@ -1,0 +1,152 @@
+{
+  "id": "journal-of-united-front-science-cn-submission",
+  "name": {
+    "zh": "《统一战线学研究》投稿稿",
+    "en": "Journal of United Front Science Submission"
+  },
+  "description": {
+    "zh": "《统一战线学研究》普通研究投稿稿，13000字以上（含参考文献），摘要约500字，宋体五号、1.5倍行距。",
+    "en": "Ordinary research submission, at least 13,000 Chinese characters including references, abstract about 500, Song 10.5pt, 1.5 spacing."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-united-front-science-cn-submission/references.csl",
+  "reference": {
+    "label": "《统一战线学研究》2025年9月投稿模板和体例规范",
+    "url": "https://ydtzb.ybu.edu.cn/article_content.jsp?urltype=news.NewsContentUrl&wbnewsid=1509&wbtreeid=1157"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "作者的真实工作单位、职称、学位和基本研究资料。",
+        "en": "Actual affiliation, professional title, degree and research information."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "作者的真实通讯地址、电话或电子邮箱。",
+        "en": "Actual correspondence address, telephone or email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目正式名称及编号。",
+        "en": "Official project name and grant number."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": {
+        "zh": "有明确标识时填写。",
+        "en": "Enter the identifier if known."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "完整稿或AI使用说明。AIGC检测报告由作者另附。",
+        "en": "Complete manuscript or AI disclosure. Attach actual AIGC report separately."
+      },
+      "options": [
+        "complete",
+        "ai-declaration"
+      ],
+      "default": "complete",
+      "optionLabels": {
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "ai-declaration": {
+          "zh": "AI使用说明",
+          "en": "AI disclosure"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "notes",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

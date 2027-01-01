@@ -1,0 +1,123 @@
+{
+  "id": "australasian-journal-of-logic-submission",
+  "name": {
+    "en": "Australasian Journal of Logic",
+    "zh": "澳大拉西亚逻辑学杂志投稿稿"
+  },
+  "description": {
+    "en": "Australasian Journal of Logic initial PDF submissions, with numbered references following a current journal example.",
+    "zh": "适用于《澳大拉西亚逻辑学杂志》PDF初投稿，按近期原刊数字引文格式排版。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-NZ",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/australasian-journal-of-logic-submission/citation.csl",
+  "reference": {
+    "label": "Australasian Journal of Logic Author Guidelines",
+    "url": "https://ojs.victoria.ac.nz/ajl/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Initial submission PDF with inline figures and tables. Complete copy adds separate material. Accepted articles require TeX/LaTeX source.",
+        "zh": "初投稿PDF，图表正文内排；完整稿保留另交资料。录用后期刊另需TeX/LaTeX源码。"
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "en": "Primary MSC",
+        "zh": "主要MSC"
+      },
+      "default": "",
+      "description": {
+        "en": "Primary Mathematics Subject Classification, e.g. 03A05.",
+        "zh": "主要数学主题分类，例如03A05。"
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "en": "Secondary MSC",
+        "zh": "次要MSC"
+      },
+      "default": "",
+      "description": {
+        "en": "Secondary Mathematics Subject Classification, if applicable.",
+        "zh": "次要数学主题分类，适用时填写。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "ai-declaration",
+    "bibliography",
+    "author-homepages",
+    "contact-details",
+    "author-note",
+    "supplement",
+    "supplementary-caption",
+    "figure-legends",
+    "table-legends",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-homepages",
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-declaration"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

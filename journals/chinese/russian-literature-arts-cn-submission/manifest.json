@@ -1,0 +1,157 @@
+{
+  "id": "russian-literature-arts-cn-submission",
+  "name": {
+    "zh": "《俄罗斯文艺》投稿稿",
+    "en": "Russian Literature & Arts Submission"
+  },
+  "description": {
+    "zh": "《俄罗斯文艺》普通论文12000–15000字，主稿与作者附页分开；网络资料须用页注引出。",
+    "en": "Research papers, 12,000–15,000 Chinese characters. Separate manuscript and author sheet; cite online sources in a footnote."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/russian-literature-arts-cn-submission/references.csl",
+  "reference": {
+    "label": "《俄罗斯文艺》参考文献规范（修订版）",
+    "url": "https://elsw.cbpt.cnki.net/portal/journal/portal/client/news/ELSW_0a96be87-490b-49ff-90aa-bee7b5d1b2cc"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "作者姓名、工作单位、通信地址、邮编，用于独立作者附页。",
+        "en": "Author names, affiliations, mailing addresses and postal codes for the separate author sheet."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "各作者电子邮箱及电话，供投稿系统填写。",
+        "en": "Each author email and telephone for the submission system."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "基金项目名称及项目号；中文题名下*标识，页下注。",
+        "en": "Full project name and number in a first-page asterisk note."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "主稿不印作者姓名与单位；独立作者附页含中文题名摘要及实名资料。",
+        "en": "Main manuscript excludes authors and affiliations. The separate author sheet has the Chinese title, abstract and identifying details."
+      },
+      "options": [
+        "complete",
+        "title-page",
+        "main"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "作者附页",
+          "en": "Author sheet"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        }
+      },
+      "default": "main",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

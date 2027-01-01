@@ -1,0 +1,125 @@
+{
+  "id": "journal-of-yantai-university-philosophy-social-sciences-cn-submission",
+  "name": {
+    "zh": "《烟台大学学报（哲学社会科学版）》投稿稿",
+    "en": "Journal of Yantai University (Philosophy and Social Sciences) Submission"
+  },
+  "description": {
+    "zh": "适用于《烟台大学学报（哲学社会科学版）》普通论文，题名20字内，摘要200–300字；引用和注释均用页下脚注。",
+    "en": "Ordinary scholarly submissions, titles ≤20 Chinese characters, abstracts 200–300 characters, references and explanatory notes in footnotes."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-yantai-university-philosophy-social-sciences-cn-submission/references.csl",
+  "reference": {
+    "label": "《烟台大学学报（哲学社会科学版）》来稿须知",
+    "url": "https://ytxs.cbpt.cnki.net/EditorHN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应，附于文末。",
+        "en": "Corresponding English title, printed at the end."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "全体作者姓名、出生年、性别、民族、籍贯、学位、单位、职称和研究方向。",
+        "en": "Names, birth year, gender, ethnicity, native place, degrees, affiliations, titles and research interests."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "详细通信地址、邮编、电话和电子邮件。",
+        "en": "Full postal addresses, postcode, telephone and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "省部级及以上学术基金项目名称、编号。",
+        "en": "Grant name and number for provincial/ministerial or higher-level funding."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

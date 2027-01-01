@@ -1,0 +1,243 @@
+{
+  "id": "osteoarthritis-and-cartilage-open-submission",
+  "name": {
+    "en": "Osteoarthritis and Cartilage Open",
+    "zh": "骨关节炎与软骨开放期刊投稿稿"
+  },
+  "description": {
+    "en": "Osteoarthritis and Cartilage Open submissions, with separate title and structured abstract, article-specific manuscript and artwork.",
+    "zh": "适用于《骨关节炎与软骨开放期刊》各类投稿稿，含独立题页和结构式摘要、正文及图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/osteoarthritis-and-cartilage-open-submission/citation.csl",
+  "reference": {
+    "label": "Osteoarthritis and Cartilage Open Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/osteoarthritis-and-cartilage-open/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "cover",
+        "declaration",
+        "supplement",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page and abstract",
+          "zh": "题页及摘要"
+        },
+        "figures": {
+          "en": "Figures preview",
+          "zh": "图件预览"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "declaration": {
+          "en": "Author disclosure",
+          "zh": "作者披露"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Title and abstract, main manuscript, figures and other files are submitted separately. Complete copy retains all content.",
+        "zh": "题页和摘要、主稿、图件及其他文件分别提交；完整稿保留全部内容。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "brief",
+        "experimental",
+        "clinical",
+        "editorial",
+        "review",
+        "systematic",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research (4000 / 50 / 8)",
+          "zh": "原创研究（4000词/50文献/8图表）"
+        },
+        "brief": {
+          "en": "Brief report (2000 / 15 / 2)",
+          "zh": "简报（2000词/15文献/2图表）"
+        },
+        "experimental": {
+          "en": "Experimental protocol (3000)",
+          "zh": "实验方案（3000词）"
+        },
+        "clinical": {
+          "en": "Clinical protocol (3000)",
+          "zh": "临床方案（3000词）"
+        },
+        "editorial": {
+          "en": "Editorial (1500 / 15 / 2)",
+          "zh": "社论（1500词/15文献/2图表）"
+        },
+        "review": {
+          "en": "Narrative review (4000 / 100 / 8)",
+          "zh": "叙述综述（4000词/100文献/8图表）"
+        },
+        "systematic": {
+          "en": "Systematic review / meta-analysis (4000 / 100 / 8)",
+          "zh": "系统综述/荟萃分析（4000词/100文献/8图表）"
+        },
+        "letter": {
+          "en": "Letter (800 / 8 / 0)",
+          "zh": "来信（800词/8文献/无图表）"
+        }
+      },
+      "description": {
+        "en": "Labels give words / references / displays; abstract ≤250 words. Letter omits abstract and displays; complete copy preserves them.",
+        "zh": "选项为词数/文献/图表数，摘要≤250词；来信无摘要及图表，完整稿保留已写内容。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "Running headline ≤40 characters including spaces; needed if the full title is longer.",
+        "zh": "短标题≤40字符（含空格）；全文题名超过40字符时须填。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if every author has confirmed no competing interests.",
+        "zh": "仅在全体作者确认无竞争利益时勾选。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Continuous manuscript review line numbers, including title, abstracts, text, references, legends and tables.",
+        "zh": "题页、摘要、正文、文献、图题及表格连续审稿行号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "guarantor",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent",
+    "ai-declaration",
+    "ai-research",
+    "funding-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "conflicts-blind",
+    "consent-blind",
+    "ai-declaration-blind",
+    "ai-research-blind",
+    "trial-registration-blind",
+    "prospero-registration",
+    "prospero-registration-blind",
+    "cover-letter",
+    "cover-related-work",
+    "author-disclosure",
+    "response-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "guarantor",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "ai-research",
+      "trial-registration",
+      "prospero-registration",
+      "cover-letter",
+      "cover-related-work",
+      "author-disclosure",
+      "response-reviewers"
+    ]
+  },
+  "requires": "0.19.0"
+}

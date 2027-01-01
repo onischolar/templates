@@ -1,0 +1,201 @@
+{
+  "id": "journal-of-jiangsu-university-social-science-cn-submission",
+  "name": {
+    "zh": "《江苏大学学报（社会科学版）》投稿稿",
+    "en": "Journal of Jiangsu University (Social Science Edition) Submission"
+  },
+  "description": {
+    "zh": "适用于《江苏大学学报（社会科学版）》普通论文及青年园地。普通稿10000–12000字（含图表、注释及参考文献），中文摘要约500字，关键词4–8。",
+    "en": "Ordinary submissions (10,000–12,000 Chinese characters including figures, notes and references) and Youth Forum; abstract about 500 characters and 4–8 keywords."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "《江苏大学学报（社会科学版）》投稿指南",
+    "url": "https://zzs.ujs.edu.cn/xbskb/CN/column/item80.shtml"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "姓名、出生年、工作单位、学位、职务职称、研究方向。",
+        "en": "Names, birth years, institutions, degrees, positions or titles, and research interests."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "详细通讯地址、邮编、电话、电子邮箱。",
+        "en": "Postal address, postal code, telephone and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目正式名称及编号。",
+        "en": "Official project name and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": {
+        "zh": "《中国图书馆分类法》第5版分类标识。",
+        "en": "Classification code from the 5th edition of Chinese Library Classification."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Manuscript type"
+      },
+      "description": {
+        "zh": "青年园地正文宜10000–15000字，另附作者简介和联系方式。",
+        "en": "Youth Forum: body 10,000–15,000 Chinese characters; attach author biographies and contacts separately."
+      },
+      "options": [
+        "ordinary",
+        "youth"
+      ],
+      "optionLabels": {
+        "ordinary": {
+          "zh": "普通论文",
+          "en": "Ordinary article"
+        },
+        "youth": {
+          "zh": "青年园地",
+          "en": "Youth Forum"
+        }
+      },
+      "default": "ordinary",
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "AI使用情况说明需另附；青年园地另选作者信息页。完整稿包含各部分。",
+        "en": "Submit the AI disclosure separately; Youth Forum also needs author information. Complete proof includes all parts."
+      },
+      "options": [
+        "main",
+        "complete",
+        "author-info",
+        "ai-disclosure"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "author-info": {
+          "zh": "作者信息页",
+          "en": "Author information sheet"
+        },
+        "ai-disclosure": {
+          "zh": "AIGC使用情况说明",
+          "en": "AIGC disclosure"
+        }
+      },
+      "default": "main",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

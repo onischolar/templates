@@ -1,0 +1,211 @@
+{
+  "id": "renewable-agriculture-and-food-systems-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Renewable Agriculture and Food Systems 原著投稿",
+    "en": "Renewable Agriculture and Food Systems research submission"
+  },
+  "description": {
+    "zh": "原著研究双倍行距连续行页号；独立题名页、图表、补材及修订图摘要，Harvard 引文。",
+    "en": "Original research with double spacing, continuous line and page numbers, separate title page, displays and supplementary files."
+  },
+  "reference": {
+    "label": "Renewable Agriculture and Food Systems Preparing Your Materials",
+    "url": "https://www.cambridge.org/core/journals/renewable-agriculture-and-food-systems/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/renewable-agriculture-and-food-systems-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "type": "string",
+      "default": "main",
+      "description": {
+        "zh": "正文≤7500词（不含摘要、文献、图表），摘要200–400词，修订图摘要另交。",
+        "en": "Main text ≤7,500 words excluding abstract, references and displays; abstract 200–400 words; separate graphical abstract at revision."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter",
+        "response"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "匿名投稿信",
+          "en": "Anonymous cover letter"
+        },
+        "response": {
+          "zh": "匿名审稿回复",
+          "en": "Anonymous response to reviewers"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      }
+    },
+    "correspondence": {
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "type": "string",
+      "default": "",
+      "description": {
+        "zh": "通讯作者当前单位及联系地址。",
+        "en": "Current affiliation and contact address of corresponding author."
+      },
+      "setup": false
+    },
+    "include_orcid": {
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "type": "boolean",
+      "default": true,
+      "description": {
+        "zh": "是否显示已填写的 ORCID。",
+        "en": "Show the supplied ORCID identifiers."
+      },
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿须连续行号，核对稿可关闭。",
+        "en": "Continuous line numbering is required for review; turn off only for a reading copy."
+      },
+      "default": true,
+      "setup": false
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author telephone"
+      },
+      "description": {
+        "zh": "通讯电话（如适用）。",
+        "en": "Corresponding author telephone (if applicable)."
+      },
+      "default": "",
+      "setup": false
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Corresponding author fax"
+      },
+      "description": {
+        "zh": "通讯传真（如适用）。",
+        "en": "Corresponding author fax (if applicable)."
+      },
+      "default": "",
+      "setup": false
+    },
+    "appointments": {
+      "type": "string",
+      "label": {
+        "zh": "现职位及资格",
+        "en": "Authors’ current appointments and qualifications"
+      },
+      "description": {
+        "zh": "现职位及资格（如适用）。",
+        "en": "Authors’ current appointments and qualifications (if applicable)."
+      },
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "contact-details",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-research",
+    "ai-research-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "graphical-abstract",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "telephone",
+      "fax",
+      "appointments"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-research",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "contact-details"
+    ]
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "id": "the-vldb-journal-submission",
+  "name": {
+    "en": "The VLDB Journal",
+    "zh": "VLDB期刊"
+  },
+  "description": {
+    "en": "Two-column manuscript for The VLDB Journal, formatted according to its specified SVJour3 author template.",
+    "zh": "适用于VLDB期刊，按指定SVJour3双栏作者模板排版。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/the-vldb-journal-submission/citation.csl",
+  "reference": {
+    "label": "The VLDB Journal submission guidelines",
+    "url": "https://link.springer.com/journal/778/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover",
+        "declarations",
+        "overlap"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Two-column manuscript",
+          "zh": "双栏主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "declarations": {
+          "en": "Declaration information",
+          "zh": "声明信息"
+        },
+        "overlap": {
+          "en": "Overlap and revision explanation",
+          "zh": "重叠及返修说明"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words; 4–6 keywords; initial PDF accepted, ≤25 pages; editable LaTeX source required upon acceptance.",
+        "zh": "摘要150–250词，4–6关键词；初投PDF限25页，接收后交LaTeX源文件。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "other"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "other": {
+          "en": "Other eligible manuscript",
+          "zh": "其他适用稿件"
+        }
+      },
+      "description": {
+        "en": "Original research requires a Data Availability Statement.",
+        "zh": "原创研究须填写数据可用性声明。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional subtitle, e.g. An empirical comparison.",
+        "zh": "如：一项实证比较（可选）。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional short running title for facing pages.",
+        "zh": "可选页眉短标题。"
+      }
+    },
+    "overlap_type": {
+      "type": "string",
+      "default": "none",
+      "setup": true,
+      "label": {
+        "en": "Prior overlapping work",
+        "zh": "既有重叠工作"
+      },
+      "options": [
+        "none",
+        "extended",
+        "resubmission"
+      ],
+      "optionLabels": {
+        "none": {
+          "en": "None",
+          "zh": "无"
+        },
+        "extended": {
+          "en": "Extended previous work",
+          "zh": "先前研究扩展"
+        },
+        "resubmission": {
+          "en": "Previous rejected manuscript",
+          "zh": "先前退稿"
+        }
+      },
+      "description": {
+        "en": "For extended work, provide the separate explanation of ≥30% new content; resubmissions identify the earlier submission number/date.",
+        "zh": "扩展稿另交至少30%新内容的说明；重新投稿须说明原稿编号和日期。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "overlap-explanation",
+    "overlap-explanation-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "overlap-explanation"
+    ],
+    "privateFields": []
+  }
+}

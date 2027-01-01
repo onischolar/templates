@@ -1,0 +1,261 @@
+{
+  "id": "journal-of-abdominal-wall-surgery-submission",
+  "name": {
+    "en": "Journal of Abdominal Wall Surgery",
+    "zh": "腹壁外科杂志投稿稿"
+  },
+  "description": {
+    "en": "Journal of Abdominal Wall Surgery submissions, including its regular research, review and short article types.",
+    "zh": "适用于《腹壁外科杂志》研究、综述及各类常规短稿投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-abdominal-wall-surgery-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Abdominal Wall Surgery Author Guidelines",
+    "url": "https://www.frontierspartnerships.org/journals/journal-of-abdominal-wall-surgery/for-authors/author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "supplement",
+        "contribution"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Figures preview",
+          "zh": "图件预览"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "contribution": {
+          "en": "Contribution statement",
+          "zh": "领域贡献说明"
+        }
+      },
+      "description": {
+        "en": "Main includes end tables and figure captions. Original images upload separately. Complete preserves the manuscript and separate material.",
+        "zh": "主稿文末排表和图题，原图另交；完整稿保留正文与另交材料。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "systematic",
+        "mini",
+        "case",
+        "brief",
+        "protocol",
+        "commentary",
+        "letter",
+        "editorial",
+        "opinion"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Research (12000 / 15)",
+          "zh": "原创研究（12000词/15图表）"
+        },
+        "review": {
+          "en": "Review (12000 / 15)",
+          "zh": "综述（12000词/15图表）"
+        },
+        "systematic": {
+          "en": "Systematic Review (12000)",
+          "zh": "系统综述（12000词）"
+        },
+        "mini": {
+          "en": "Mini Review (3000 / 2)",
+          "zh": "小综述（3000词/2图表）"
+        },
+        "case": {
+          "en": "Case Report (3000 / 4)",
+          "zh": "病例报告（3000词/4图表）"
+        },
+        "brief": {
+          "en": "Brief Research Report (4000 / 4)",
+          "zh": "研究简报（4000词/4图表）"
+        },
+        "protocol": {
+          "en": "Protocol (3000 / 4)",
+          "zh": "方案（3000词/4图表）"
+        },
+        "commentary": {
+          "en": "Commentary (1000 / 1)",
+          "zh": "评论（1000词/1图表）"
+        },
+        "letter": {
+          "en": "Letter (1000 / 1)",
+          "zh": "来信（1000词/1图表）"
+        },
+        "editorial": {
+          "en": "Editorial (1000)",
+          "zh": "社论（1000词）"
+        },
+        "opinion": {
+          "en": "Opinion (2000 / 1)",
+          "zh": "观点（2000词/1图表）"
+        }
+      },
+      "description": {
+        "en": "Limits are words / total figures and tables. Protocol abstract ≤250 words, ≤15 references, ≤8 authors unless justified.",
+        "zh": "选项为词数/图表总数。方案摘要≤250词，文献≤15篇，作者通常≤8人。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "Running title, at most five words.",
+        "zh": "短标题，最多5词。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Main word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Main text words including footnotes/citations, excluding abstract, headings, captions, funding, acknowledgments and references.",
+        "zh": "正文词数（含脚注和引文），不含摘要、标题、图表题、资助、致谢和文献表。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表格数"
+      },
+      "description": {
+        "en": "Number of tables.",
+        "zh": "表格数量。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图件数"
+      },
+      "description": {
+        "en": "Number of figures.",
+        "zh": "图件数量。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Continuous review line numbers; supplementary files always omit them.",
+        "zh": "审稿连续行号，补材始终不印行号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "contact-details",
+    "author-note",
+    "group-authorship",
+    "group-members",
+    "abbreviations",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent",
+    "credit",
+    "ai-declaration",
+    "ai-research",
+    "ai-declaration-blind",
+    "ai-research-blind",
+    "funding-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "conflicts-blind",
+    "consent-blind",
+    "trial-registration-blind",
+    "contribution-statement",
+    "commented-article",
+    "case-perspective",
+    "protocol-author-justification"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "group-authorship",
+      "group-members",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent",
+      "credit",
+      "ai-declaration",
+      "ai-research",
+      "trial-registration",
+      "contribution-statement",
+      "protocol-author-justification"
+    ]
+  },
+  "requires": "0.19.0"
+}

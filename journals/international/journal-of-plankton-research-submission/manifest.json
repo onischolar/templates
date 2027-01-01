@@ -1,0 +1,180 @@
+{
+  "id": "journal-of-plankton-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Journal of Plankton Research Submission",
+    "zh": "《浮游生物研究期刊》投稿稿"
+  },
+  "description": {
+    "en": "Original research and brief communications for Journal of Plankton Research, with its specific 1.5-spaced manuscript and Roman-numbered tables.",
+    "zh": "适用于该刊原创研究和短篇通讯，采用官方1.5倍行距与罗马数字表号。"
+  },
+  "reference": {
+    "label": "Journal of Plankton Research Author Guidelines",
+    "url": "https://academic.oup.com/plankt/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-plankton-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "type": "string",
+      "default": "main",
+      "description": {
+        "en": "Main includes all manuscript figures and tables; also upload the editable tables and original artwork separately.",
+        "zh": "主稿含所有图表，并另交可编辑表格和原始图文件。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "response"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "supplement": {
+          "zh": "独立匿名补充材料",
+          "en": "Separate supplementary material (anonymize for review)"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Page line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "zh": "投稿稿全篇连续行号。",
+        "en": "Continuous line numbering is required throughout the submission."
+      },
+      "default": true,
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "options": [
+        "research",
+        "brief"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article",
+          "zh": "原创研究"
+        },
+        "brief": {
+          "en": "Brief communication",
+          "zh": "短篇通讯"
+        }
+      },
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "description": {
+        "en": "Original body normally ≤7,000 words, abstract ≤200; Brief body ≤1,000, abstract ≤150, ≤2 displays and ≤20 references.",
+        "zh": "原创正文通常≤7000词、摘要≤200；短讯正文≤1000、摘要≤150、≤2图表与20条文献。"
+      },
+      "setup": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors confirm none; submit each author’s official conflict form separately.",
+        "zh": "仅全体作者确认无利益冲突时勾选；每位作者另提交官方声明表。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "significance",
+    "why-jpr",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "conclusions",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "contact-details",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "table-legends",
+    "figure-legends",
+    "supplementary",
+    "cover-letter",
+    "cover-ai",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ai-research",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "cover-ai",
+      "reviewer-response"
+    ]
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "id": "journal-of-analysis-and-testing-submission",
+  "name": {
+    "en": "Journal of Analysis and Testing Manuscript",
+    "zh": "《分析检测》投稿稿"
+  },
+  "description": {
+    "en": "For original research, rapid communications and critical reviews submitted to Journal of Analysis and Testing.",
+    "zh": "适用于《分析检测》的原创论文、快速通讯和专题综述投稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-analysis-and-testing-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Analysis and Testing Submission Guidelines",
+    "url": "https://link.springer.com/journal/41664/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Full named main manuscript is the normal submission. A separate title page, supplement or cover letter can be exported.",
+        "zh": "默认投稿为具名完整主稿。也可另行导出题名页、补充材料或投稿信。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯作者电话"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding fax",
+        "zh": "通讯作者传真"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if authors declare no conflict of interest.",
+        "zh": "作者声明无利益冲突时选择。"
+      }
+    },
+    "highlight_1": {
+      "type": "string",
+      "label": {
+        "en": "Article Highlight 1",
+        "zh": "文章亮点 1"
+      },
+      "description": {
+        "en": "A key finding or implication, in non-technical language, at most 120 characters.",
+        "zh": "通俗写出关键发现或意义，不超过120字符。"
+      }
+    },
+    "highlight_2": {
+      "type": "string",
+      "label": {
+        "en": "Article Highlight 2",
+        "zh": "文章亮点 2"
+      },
+      "description": {
+        "en": "A key finding or implication, in non-technical language, at most 120 characters.",
+        "zh": "通俗写出关键发现或意义，不超过120字符。"
+      }
+    },
+    "highlight_3": {
+      "type": "string",
+      "label": {
+        "en": "Article Highlight 3",
+        "zh": "文章亮点 3"
+      },
+      "description": {
+        "en": "A key finding or implication, in non-technical language, at most 120 characters.",
+        "zh": "通俗写出关键发现或意义，不超过120字符。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication"
+    ],
+    "privateFields": []
+  }
+}

@@ -1,12 +1,12 @@
 {
   "id": "natural-language-and-linguistic-theory-submission",
   "name": {
-    "en": "Natural Language & Linguistic Theory manuscript",
-    "zh": "《自然语言与语言学理论》投稿稿"
+    "en": "Natural Language & Linguistic Theory / Natural Language Semantics",
+    "zh": "《自然语言与语言学理论》／《自然语言语义学》"
   },
   "description": {
-    "en": "Full-length and short linguistic manuscripts for Natural Language & Linguistic Theory, with decimal headings and data-collection details.",
-    "zh": "适用于《自然语言与语言学理论》的长篇与短篇论文，支持十进制标题与语言数据采集说明。"
+    "en": "Submission manuscripts for Natural Language & Linguistic Theory and Natural Language Semantics with full-name author–year references and target-specific length and title-page fields.",
+    "zh": "适用于《自然语言与语言学理论》和《自然语言语义学》的投稿稿，支持全名著者—出版年引文及各刊篇幅、题名页栏目。"
   },
   "category": "journal",
   "class": "article",
@@ -17,6 +17,33 @@
   },
   "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/natural-language-and-linguistic-theory-submission/citation.csl",
   "params": {
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "nllt",
+      "description": {
+        "en": "NLLT: full/short page limits. NLS: up to 18,000 words, including references, tables, appendices and notes.",
+        "zh": "NLLT 按长短稿页数；NLS 全文不超过18000词，含参考文献、表、附录和脚注。"
+      },
+      "options": [
+        "nllt",
+        "nls"
+      ],
+      "optionLabels": {
+        "nllt": {
+          "en": "Natural Language & Linguistic Theory",
+          "zh": "自然语言与语言学理论"
+        },
+        "nls": {
+          "en": "Natural Language Semantics",
+          "zh": "自然语言语义学"
+        }
+      },
+      "setup": true
+    },
     "document_part": {
       "type": "string",
       "label": {
@@ -97,8 +124,8 @@
       },
       "setup": true,
       "description": {
-        "en": "Full-length ≤40 single-spaced manuscript pages; short ≤15. Abstract 150–250 words; 4–6 keywords.",
-        "zh": "长篇单倍行距≤40页，短篇≤15页；摘要150–250词，关键词4–6。"
+        "en": "NLLT only: full-length ≤40 single-spaced pages; short ≤15. Both journals: abstract 150–250 words; 4–6 keywords.",
+        "zh": "仅 NLLT：长篇至多40个单倍行距页，短篇至多15页。两刊摘要150–250词，关键词4–6个。"
       }
     },
     "page_count": {
@@ -112,6 +139,18 @@
         "en": "Total manuscript pages, e.g. 25.",
         "zh": "稿件总页数，例如25。"
       }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Total word count",
+        "zh": "全文词数"
+      },
+      "description": {
+        "en": "NLS only. Actual words including tables, references, appendices and footnotes; exclude separate supplementary material.",
+        "zh": "仅 NLS。填写含表、文献、附录和脚注的实际全文词数，不含独立补充材料。"
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -156,7 +195,8 @@
     "supplement-references",
     "notes",
     "archival-sources",
-    "biography"
+    "biography",
+    "supplementary-caption"
   ],
   "review": {
     "privateSlots": [

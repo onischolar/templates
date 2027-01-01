@@ -1,0 +1,221 @@
+{
+  "id": "environmental-conservation-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Environmental Conservation 原创研究投稿",
+    "en": "Environmental Conservation research submission"
+  },
+  "description": {
+    "zh": "双倍行距、连续行号、独立图件、文末声明和图例，作者年份引用。",
+    "en": "Research submission with double spacing, line numbers, separate artwork and end declarations/legends."
+  },
+  "reference": {
+    "label": "Environmental Conservation Author Guidelines",
+    "url": "https://www.cambridge.org/core/journals/environmental-conservation/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/environmental-conservation-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "type": "string",
+      "default": "main",
+      "description": {
+        "zh": "研究论文≤6000词，≤6图表，摘要用Summary；图件另交；表和框可主稿内嵌且另交。",
+        "en": "Research ≤6,000 words, ≤6 displays; separate figures and editable tables/boxes; use the official accessibility form."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "response",
+        "tables",
+        "boxes",
+        "accessibility"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "boxes": {
+          "zh": "独立框",
+          "en": "Separate boxes"
+        },
+        "accessibility": {
+          "zh": "无障碍描述核对",
+          "en": "Accessibility descriptions"
+        }
+      }
+    },
+    "line_numbers": {
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "type": "boolean",
+      "default": true,
+      "description": {
+        "zh": "主稿默认印连续行号，预览需要时可关闭。",
+        "en": "Print continuous line numbers by default; turn off for a reading copy."
+      },
+      "setup": false
+    },
+    "correspondence": {
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "type": "string",
+      "default": "",
+      "description": {
+        "zh": "通讯作者的邮寄地址。",
+        "en": "Postal address of the corresponding author."
+      },
+      "setup": false
+    },
+    "include_orcid": {
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "type": "boolean",
+      "default": true,
+      "description": {
+        "zh": "是否显示已填写的 ORCID。",
+        "en": "Show the supplied ORCID identifiers."
+      },
+      "setup": false
+    },
+    "funding_none": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项资助",
+        "en": "No specific funding"
+      },
+      "description": {
+        "zh": "仅作者确认时勾选。",
+        "en": "Select only after the author confirms this applies."
+      },
+      "default": false,
+      "setup": false
+    },
+    "conflict_none": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "仅作者确认时勾选。",
+        "en": "Select only after the author confirms this applies."
+      },
+      "default": false,
+      "setup": false
+    },
+    "ethics_none": {
+      "type": "boolean",
+      "label": {
+        "zh": "无适用伦理要求",
+        "en": "No applicable ethical requirements"
+      },
+      "description": {
+        "zh": "仅作者确认时勾选。",
+        "en": "Select only after the author confirms this applies."
+      },
+      "default": false,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-research",
+    "ai-research-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "reviewer-response",
+    "permissions",
+    "permissions-blind",
+    "boxes",
+    "accessibility-descriptions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "ai-research",
+      "ai-declaration",
+      "cover-letter",
+      "reviewer-response",
+      "permissions"
+    ]
+  }
+}

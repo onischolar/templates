@@ -1,0 +1,287 @@
+{
+  "id": "fire-ecology-submission",
+  "name": {
+    "en": "Fire Ecology Manuscript",
+    "zh": "火生态学期刊投稿稿"
+  },
+  "description": {
+    "en": "Research and other article types for Fire Ecology, with a separate cover letter and supplementary material.",
+    "zh": "适用于《火生态学》九类稿件，含独立投稿信及补材。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/fire-ecology-submission/citation.csl",
+  "reference": {
+    "label": "Fire Ecology Manuscript Requirements and Guidelines",
+    "url": "https://docs.google.com/document/d/1rmmUWuocSg7F8MFSQVeeN35qlI52g_xS/edit"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Figures preview",
+          "zh": "图件预览"
+        }
+      },
+      "description": {
+        "en": "Main embeds figures and tables. Cover letter, original figure preparation and optional supplement are separate.",
+        "zh": "主稿内嵌图表；投稿信、图件原图及可选补材另交。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "editorial",
+        "case",
+        "book",
+        "conference",
+        "obituary",
+        "perspective"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "简报"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        },
+        "case": {
+          "en": "Case study",
+          "zh": "案例研究"
+        },
+        "book": {
+          "en": "Book review (approved)",
+          "zh": "书评（已获准）"
+        },
+        "conference": {
+          "en": "Conference proceedings",
+          "zh": "会议论文"
+        },
+        "obituary": {
+          "en": "Obituary (approved)",
+          "zh": "讣告（已获准）"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点文章"
+        }
+      },
+      "description": {
+        "en": "Words: research/perspective 8k, review 10k, brief/case 4k, editorial 2k, book 3k, conference 5k, obituary 1k. Book/obituary need approval.",
+        "zh": "字数：研究/观点8000、综述10000、简报/案例4000、社论2000、书评3000、会议5000、讣告1000。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required on submissions. Disable only for accessible checking of long lists or cross-page tables.",
+        "zh": "投稿须连续行号；跨页长表或长列表仅无障碍核对稿可关闭。"
+      }
+    },
+    "na_ethics": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Ethics not applicable",
+        "zh": "伦理不适用"
+      },
+      "description": {
+        "en": "Select only when the authors confirm this statement applies.",
+        "zh": "作者确认适用该声明时勾选。"
+      }
+    },
+    "na_consent": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Consent not applicable",
+        "zh": "发表同意不适用"
+      },
+      "description": {
+        "en": "Select only when the authors confirm this statement applies.",
+        "zh": "作者确认适用该声明时勾选。"
+      }
+    },
+    "na_data": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Data not applicable",
+        "zh": "数据不适用"
+      },
+      "description": {
+        "en": "Select only when the authors confirm this statement applies.",
+        "zh": "作者确认适用该声明时勾选。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only when the authors confirm this statement applies.",
+        "zh": "作者确认适用该声明时勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only when the authors confirm this statement applies.",
+        "zh": "作者确认适用该声明时勾选。"
+      }
+    },
+    "no_ack": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No acknowledgments",
+        "zh": "无致谢"
+      },
+      "description": {
+        "en": "Select only when the authors confirm this statement applies.",
+        "zh": "作者确认适用该声明时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "code-availability",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "supplementary-caption",
+    "abbreviations",
+    "book-details",
+    "cover-letter",
+    "recommended-reviewers",
+    "opposed-reviewers",
+    "prior-submissions",
+    "special-collection",
+    "editor-approval"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "recommended-reviewers",
+      "opposed-reviewers",
+      "prior-submissions",
+      "special-collection",
+      "editor-approval"
+    ]
+  }
+}

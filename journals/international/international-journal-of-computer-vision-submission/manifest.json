@@ -1,12 +1,12 @@
 {
   "id": "international-journal-of-computer-vision-submission",
   "name": {
-    "en": "International Journal of Computer Vision",
-    "zh": "《国际计算机视觉杂志》投稿稿"
+    "en": "International Journal of Computer Vision / Autonomous Robots",
+    "zh": "计算机视觉与自主机器人期刊投稿稿"
   },
   "description": {
-    "en": "Two-column manuscripts for International Journal of Computer Vision.",
-    "zh": "适用于《国际计算机视觉杂志》双栏投稿稿。"
+    "en": "Springer iicol APA 7 manuscripts for International Journal of Computer Vision and Autonomous Robots.",
+    "zh": "适用于计算机视觉与自主机器人期刊的Springer iicol及APA7投稿稿。"
   },
   "category": "journal",
   "class": "article",
@@ -96,6 +96,55 @@
       "description": {
         "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
         "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    },
+    "journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "ijcv",
+      "setup": true,
+      "options": [
+        "ijcv",
+        "ar"
+      ],
+      "optionLabels": {
+        "ijcv": {
+          "en": "International Journal of Computer Vision",
+          "zh": "International Journal of Computer Vision"
+        },
+        "ar": {
+          "en": "Autonomous Robots",
+          "zh": "Autonomous Robots"
+        }
+      }
+    },
+    "column_layout": {
+      "type": "string",
+      "label": {
+        "en": "Column layout",
+        "zh": "栏式"
+      },
+      "default": "iicol",
+      "options": [
+        "iicol",
+        "single"
+      ],
+      "optionLabels": {
+        "iicol": {
+          "en": "Two columns (recommended)",
+          "zh": "双栏（推荐）"
+        },
+        "single": {
+          "en": "Single column",
+          "zh": "单栏"
+        }
+      },
+      "description": {
+        "en": "Springer recommends iicol; a single-column Word-style manuscript is also accepted.",
+        "zh": "推荐iicol双栏，也接受单栏Word式稿件。"
       }
     }
   },

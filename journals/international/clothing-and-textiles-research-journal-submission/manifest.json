@@ -1,0 +1,151 @@
+{
+  "id": "clothing-and-textiles-research-journal-submission",
+  "name": {
+    "zh": "Clothing and Textiles Research Journal 投稿稿",
+    "en": "Clothing and Textiles Research Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于服装与纺织研究期刊投稿，最多30页（正文、文献、图表和附录合计）；摘要150词另交。",
+    "en": "For Clothing and Textiles Research Journal submissions, up to 30 total manuscript and artwork pages; submit the 150-word abstract separately."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/clothing-and-textiles-research-journal-submission/citation.csl",
+  "reference": {
+    "label": "Clothing and Textiles Research Journal Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/CTR"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "abstract",
+        "tables",
+        "figures",
+        "appendix",
+        "biography",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格另件"
+        },
+        "supplement": {
+          "en": "Supplementary online material",
+          "zh": "在线补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "abstract": {
+          "zh": "摘要另交",
+          "en": "Separate abstract"
+        },
+        "appendix": {
+          "zh": "附录另件",
+          "en": "Separate appendices"
+        },
+        "biography": {
+          "zh": "作者简介",
+          "en": "Author biography"
+        }
+      },
+      "description": {
+        "en": "Choose a submission part. Abstract and keywords, figures, tables, appendices and author biographies are supplied separately.",
+        "zh": "选择投稿文件。摘要关键词、图表、附录和作者简介分别提交。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required on the main submission; disable only for a reading copy.",
+        "zh": "投稿主稿须开启；阅读稿可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "acknowledgements",
+    "funding",
+    "author-note",
+    "contact-details",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-biography",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "response-to-reviewers",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "data-availability",
+      "conflicts",
+      "author-contributions",
+      "cover-letter",
+      "response-to-reviewers",
+      "author-note",
+      "contact-details",
+      "author-biography"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

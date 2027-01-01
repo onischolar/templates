@@ -1,0 +1,332 @@
+{
+  "id": "bja-open-submission",
+  "name": {
+    "en": "BJA Open",
+    "zh": "英国麻醉学开放期刊投稿稿"
+  },
+  "description": {
+    "en": "Ordinary BJA Open papers and editor-approved types, with journal-specific abstract, revised-manuscript structure and separate artwork.",
+    "zh": "适用于 BJA Open 普通论文及编辑准可稿型，含专门摘要、修订稿结构和独立图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bja-open-submission/citation.csl",
+  "reference": {
+    "label": "BJA Open Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/bja-open/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "abstract",
+        "figures",
+        "declaration",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "abstract": {
+          "en": "Abstract",
+          "zh": "摘要"
+        },
+        "figures": {
+          "en": "Figures preview",
+          "zh": "图件预览"
+        },
+        "declaration": {
+          "en": "Competing interests",
+          "zh": "利益冲突声明"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "zh": "主稿、完整稿或单独提交的题页、投稿信、摘要、图件、声明、补材。",
+        "en": "Choose main manuscript, complete copy, title page, cover letter, abstract, figures, declaration or supplementary material."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "clinical",
+      "setup": true,
+      "options": [
+        "clinical",
+        "laboratory",
+        "translational",
+        "systematic",
+        "narrative",
+        "editorial",
+        "special",
+        "case",
+        "protocol",
+        "qi",
+        "pilot",
+        "guideline",
+        "survey",
+        "book",
+        "correspondence",
+        "communication"
+      ],
+      "optionLabels": {
+        "clinical": {
+          "en": "Clinical investigation (3000 / 40 / 6)",
+          "zh": "临床研究（3000词/40文献/6图表）"
+        },
+        "laboratory": {
+          "en": "Laboratory investigation (3000 / 75 / 8)",
+          "zh": "实验研究（3000词/75文献/8图表）"
+        },
+        "translational": {
+          "en": "Translational investigation (3000 / 40 / 6)",
+          "zh": "转化研究（3000词/40文献/6图表）"
+        },
+        "systematic": {
+          "en": "Systematic review (4000 / 150 / 6)",
+          "zh": "系统综述（4000词/150文献/6图表）"
+        },
+        "narrative": {
+          "en": "Narrative review (5000 / 150 / 6)",
+          "zh": "叙述综述（5000词/150文献/6图表）"
+        },
+        "editorial": {
+          "en": "Editor-approved editorial (2500 / 25 / 2)",
+          "zh": "获准社论（2500词/25文献/2图表）"
+        },
+        "special": {
+          "en": "Editor-approved special article (4000 / 150 / 4)",
+          "zh": "获准特别文章（4000词/150文献/4图表）"
+        },
+        "case": {
+          "en": "Case report (2500 / 30 / 2)",
+          "zh": "病例（2500词/30文献/2图表）"
+        },
+        "protocol": {
+          "en": "Trial protocol (2500 / 30 / 2)",
+          "zh": "试验方案（2500词/30文献/2图表）"
+        },
+        "qi": {
+          "en": "Quality improvement (3000 / 40 / 6)",
+          "zh": "质量改进（3000词/40文献/6图表）"
+        },
+        "pilot": {
+          "en": "Pilot study (2500 / 30 / 4)",
+          "zh": "先导研究（2500词/30文献/4图表）"
+        },
+        "guideline": {
+          "en": "Consensus guideline (4000 / 75 / 6)",
+          "zh": "共识指南（4000词/75文献/6图表）"
+        },
+        "survey": {
+          "en": "Survey (3000 / 30 / 6)",
+          "zh": "调查（3000词/30文献/6图表）"
+        },
+        "book": {
+          "en": "Approved book report (1000 / 10 / 1)",
+          "zh": "获准书评（1000词/10文献/1图表）"
+        },
+        "correspondence": {
+          "en": "Correspondence (1000 / 10 / 1)",
+          "zh": "通讯（1000词/10文献/1图表）"
+        },
+        "communication": {
+          "en": "Research communication (1000 / 15 / 1)",
+          "zh": "研究简报（1000词/15文献/1图表）"
+        }
+      },
+      "description": {
+        "en": "Labels: words / refs / displays. Abstract ≤250 if applicable; reviews/guidelines consult editor first; case permission required.",
+        "zh": "选项为词数/文献/图表数；适用摘要≤250；综述/指南先咨询编辑；病例须同意。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "Running title, at most 50 characters.",
+        "zh": "短题不超过50字符。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Main word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Actual main text word count, excluding the title page, abstract, appendices, references and declarations.",
+        "zh": "正文词数，不含题页、摘要、附录、书目及声明。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": {
+        "en": "Actual abstract or summary count.",
+        "zh": "实际摘要或概述词数。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表格数"
+      },
+      "description": {
+        "en": "Number of tables.",
+        "zh": "表格数量。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图件数"
+      },
+      "description": {
+        "en": "Number of figures.",
+        "zh": "图件数量。"
+      }
+    },
+    "reference_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Number of references",
+        "zh": "文献数"
+      },
+      "description": {
+        "en": "Number of references.",
+        "zh": "参考文献数量。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only when all authors have explicitly confirmed no conflicts of interest.",
+        "zh": "仅在所有作者明确确认无利益冲突时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract",
+    "trial-registration",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "contact-details",
+    "author-note",
+    "group-authorship",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "conflicts-blind",
+    "consent-blind",
+    "author-contributions-blind",
+    "trial-registration-blind",
+    "cover-letter",
+    "cover-related-work",
+    "prospero-registration",
+    "protocol-access",
+    "preliminary-publication",
+    "group-members",
+    "prospero-registration-blind",
+    "protocol-access-blind",
+    "patient-consent",
+    "supplement-list",
+    "preliminary-publication-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "group-authorship",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent",
+      "author-contributions",
+      "ai-declaration",
+      "trial-registration",
+      "cover-letter",
+      "cover-related-work",
+      "prospero-registration",
+      "protocol-access",
+      "group-members",
+      "patient-consent",
+      "preliminary-publication"
+    ]
+  },
+  "requires": "0.19.0"
+}

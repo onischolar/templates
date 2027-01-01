@@ -1,0 +1,174 @@
+{
+  "id": "geohumanities-submission",
+  "name": {
+    "en": "GeoHumanities",
+    "zh": "《地理人文》投稿稿"
+  },
+  "description": {
+    "en": "Regular manuscripts and Practices and Curations submissions for GeoHumanities.",
+    "zh": "适用于《地理人文》常规研究及实践与策展稿件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/geohumanities-submission/citation.csl",
+  "reference": {
+    "label": "GeoHumanities Style Sheet",
+    "url": "https://www.aag.org/geohumanities-style-sheet/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "accepted",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        },
+        "accepted": {
+          "en": "Accepted manuscript",
+          "zh": "接收稿"
+        }
+      },
+      "description": {
+        "en": "Main lists captions and tables; original artwork separate. Accepted adds author details after references; complete includes all content.",
+        "zh": "主稿列图题及表格，原图另交；接收稿在文献后列作者详情，完整稿涵盖全部内容。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Manuscript word count including abstract, references, notes, tables and figure captions.",
+        "zh": "含摘要、文献、注、表和图题的稿件字数。"
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "regular",
+      "options": [
+        "regular",
+        "practices-and-curations"
+      ],
+      "optionLabels": {
+        "regular": {
+          "en": "Regular manuscript",
+          "zh": "常规研究稿"
+        },
+        "practices-and-curations": {
+          "en": "Practices and Curations",
+          "zh": "实践与策展"
+        }
+      },
+      "description": {
+        "en": "Regular: ≤8,000 words; Practices and Curations: ≤4,000, including abstract, references, notes, tables, and figure captions.",
+        "zh": "常规稿≤8000词，实践与策展≤4000词；均含摘要、文献、注、表及图题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "notes",
+    "endnotes",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "preregistration",
+    "preregistration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "social-media",
+    "present-address"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "preregistration",
+      "author-contributions",
+      "social-media",
+      "present-address"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,206 @@
+{
+  "id": "huawen-teaching-and-research-cn-submission",
+  "name": {
+    "zh": "《华文教学与研究》投稿稿",
+    "en": "Huawen Teaching and Research Submission"
+  },
+  "description": {
+    "zh": "适用于《华文教学与研究》普通投稿，约10000字。分别导出首页、匿名全文及中英文长摘要，完整核对稿保留全部。",
+    "en": "Ordinary submissions to Huawen Teaching and Research, about 10,000 Chinese characters, with title page, anonymous main text and long abstracts."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/huawen-teaching-and-research-cn-submission/references.csl",
+  "reference": {
+    "label": "《华文教学与研究》2026投稿指南及格式模板",
+    "url": "https://jnhw.cbpt.cnki.net/portal/journal/portal/client/news/JNHW_7e326c0c-f61d-4b7f-8495-97e39cba8045"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "对应英文题目采用句首字母大写；英文署名姓全大写，名首字母大写。",
+        "en": "English title in sentence case; author surnames in uppercase, given names initially capitalized."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "作者姓名、职称、学位、研究方向与联系信息。",
+        "en": "Names, professional titles, degrees, research interests, and contact details."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "作者详细通信方式，包括电话、传真、电子邮箱、地址等。",
+        "en": "Postal contact details, telephone, fax and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目正式名称及编号。",
+        "en": "Official project name and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": {
+        "zh": "填写对应中图分类号。",
+        "en": "Chinese Library Classification code if known."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": {
+        "zh": "投稿另交首页和匿名全文，长摘要/实验附件可独立导出。完整核对稿含全部。",
+        "en": "Submit title page and anonymous main text separately. Export long abstracts and research materials separately, or review everything."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "long-abstracts",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "投稿首页",
+          "en": "Title page"
+        },
+        "long-abstracts": {
+          "zh": "中英文长摘要",
+          "en": "Long abstracts (Chinese and English)"
+        },
+        "supplement": {
+          "zh": "实验及研究附件",
+          "en": "Research materials"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": {
+        "zh": "已知文献标识码时填写。",
+        "en": "Document code if known."
+      },
+      "default": ""
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": {
+        "zh": "已分配文章编号时填写。",
+        "en": "Article number if assigned."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "bibliography",
+    "abstract-en",
+    "long-abstract",
+    "long-abstract-en",
+    "supplement",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

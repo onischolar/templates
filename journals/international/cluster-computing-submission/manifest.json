@@ -1,0 +1,201 @@
+{
+  "id": "cluster-computing-submission",
+  "name": {
+    "en": "Cluster Computing Manuscript",
+    "zh": "集群计算期刊投稿稿"
+  },
+  "description": {
+    "en": "Submission manuscripts and accepted-author biographies for Cluster Computing.",
+    "zh": "适用于《集群计算》投稿稿及接收后的作者简介材料。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cluster-computing-submission/citation.csl",
+  "reference": {
+    "label": "Cluster Computing Submission Guidelines",
+    "url": "https://link.springer.com/journal/10586/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "biography"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "biography": {
+          "en": "Accepted author biographies/photos",
+          "zh": "接收后作者简介及照片"
+        }
+      },
+      "description": {
+        "en": "iicol or single-column manuscript; separate biography/photo file for the accepted paper; title, cover, supplement available.",
+        "zh": "双栏或单栏主稿；接收后作者简介及照片另件；题页、投稿信、补材可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Abstract 100–150 words, 4–6 keywords; numeric MathPhys references.",
+        "zh": "摘要100–150词，4–6关键词；MathPhys数字引文。"
+      }
+    },
+    "column_layout": {
+      "type": "string",
+      "label": {
+        "en": "Column layout",
+        "zh": "栏式"
+      },
+      "default": "iicol",
+      "options": [
+        "iicol",
+        "single"
+      ],
+      "optionLabels": {
+        "iicol": {
+          "en": "Two columns (recommended)",
+          "zh": "双栏（推荐）"
+        },
+        "single": {
+          "en": "Single column",
+          "zh": "单栏"
+        }
+      },
+      "description": {
+        "en": "Springer recommends iicol; a single-column Word-style manuscript is also accepted.",
+        "zh": "推荐iicol双栏，也接受单栏Word式稿件。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding fax",
+        "zh": "通讯作者传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "通讯作者的传真号（如有）。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "author-biographies"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "author-biographies"
+    ],
+    "privateFields": [
+      "correspondence_fax"
+    ]
+  }
+}

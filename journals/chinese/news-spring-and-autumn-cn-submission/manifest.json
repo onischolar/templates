@@ -1,0 +1,138 @@
+{
+  "id": "news-spring-and-autumn-cn-submission",
+  "name": {
+    "zh": "《新闻春秋》投稿稿",
+    "en": "News Spring and Autumn Submission"
+  },
+  "description": {
+    "zh": "《新闻春秋》研究论文投稿预览，8000–15000字，摘要200–300字、关键词3–5个；正式匿名投稿须另交Word。",
+    "en": "News Spring and Autumn research manuscript preview: 8,000–15,000 characters, abstract 200–300, 3–5 keywords. Submit anonymous Word separately."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/news-spring-and-autumn-cn-submission/references.csl",
+  "reference": {
+    "label": "《新闻春秋》投稿指南",
+    "url": "https://xwcq.ruc.edu.cn/CN/column/column3.shtml"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "Corresponding English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "作者姓名、单位院系、职称、城市邮编及电子邮箱。",
+        "en": "Authors’ names, departments, titles, cities, postal codes, and email addresses."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "作者联系电话或电子邮箱，置于文末。",
+        "en": "Author telephone or email, at the end of the manuscript."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "基金类别、名称及项目编号。",
+        "en": "Grant category, title and reference number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "有副题名时填写，一般不超过30字。",
+        "en": "Optional subtitle, generally up to 30 Chinese characters."
+      },
+      "default": ""
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": {
+        "zh": "默认新闻传播学分类G210，按文章实际分类修改。",
+        "en": "Default G210 (journalism and communication); adjust to the article’s classification if needed."
+      },
+      "default": "G210"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "notes",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

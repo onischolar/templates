@@ -1,0 +1,177 @@
+{
+  "id": "avian-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Avian Research Submission",
+    "zh": "《鸟类研究》投稿稿"
+  },
+  "description": {
+    "en": "Ordinary research submissions for Avian Research, with author-date references and figures and tables grouped after the reference list.",
+    "zh": "适用于《鸟类研究》原创研究，采用作者年份引文，图表集中于文献表后。"
+  },
+  "reference": {
+    "label": "Avian Research Guide for Authors",
+    "url": "https://www.keaipublishing.com/en/journals/avian-research/guide-for-authors/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/avian-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Research usually ≥5,000 words; abstract 200–300, 3–8 keywords. Main includes all figures/tables; submit original artwork separately.",
+        "zh": "原创通常≥5000词；摘要200–300词、关键词3–8个。主稿含图表，原图另交。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "cover-letter",
+        "declaration",
+        "supplement",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Competing interests declaration"
+        },
+        "complete": {
+          "en": "Complete reading copy",
+          "zh": "完整核对稿"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors declare no competing interests.",
+        "zh": "仅当所有作者确认无利益冲突时勾选。"
+      },
+      "setup": false
+    },
+    "telephone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "description": {
+        "en": "Corresponding author’s telephone number, if applicable.",
+        "zh": "通讯作者电话号码（如适用）。"
+      },
+      "setup": false
+    },
+    "fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author’s fax number, if applicable.",
+        "zh": "通讯作者传真号码（如适用）。"
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "highlights",
+    "graphical-abstract",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "telephone",
+      "fax"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "cover-letter"
+    ]
+  }
+}

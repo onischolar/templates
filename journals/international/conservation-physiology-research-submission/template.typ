@@ -215,7 +215,7 @@
     s("tables");s("figures");render-appendix()
     if not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
     sec("author-contributions",[Author Contributions])
-    sec("competing-interests",[Conflicts of Interest]);sec("funding",[Funding]);sec("data-availability",[Data Availability]);sec("ai-declaration",[AI use in manuscript preparation])
+    sec("competing-interests",[Conflicts of Interest]);sec("funding",[Funding]);if revised{heading(numbering:none,[Data Availability]);if has(s("data-availability")){s("data-availability")}}else{sec("data-availability",[Data Availability])};sec("ai-declaration",[AI use in manuscript preparation])
   }
   bib([References],12pt,leading)
   if collect-table{context if query(<export-art>).any(m=>m.value.kind==table){heading(numbering:none,[Tables]);separate-art(table)}}

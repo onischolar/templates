@@ -1,0 +1,125 @@
+{
+  "id": "journal-of-huaqiao-university-philosophy-and-social-sciences-cn-submission",
+  "name": {
+    "zh": "《华侨大学学报（哲学社会科学版）》投稿稿",
+    "en": "Journal of Huaqiao University (Philosophy & Social Sciences) Submission"
+  },
+  "description": {
+    "zh": "适用于《华侨大学学报（哲学社会科学版）》普通论文，题名不超过20字，摘要100–300字、关键词3–5个；图件原文件另附。",
+    "en": "Ordinary scholarly submissions; title up to 20 Chinese characters, abstract 100–300 characters and 3–5 keywords. Attach original figures separately."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-huaqiao-university-philosophy-and-social-sciences-cn-submission/references.csl",
+  "reference": {
+    "label": "《华侨大学学报（哲学社会科学版）》投稿须知",
+    "url": "https://xbzsb.hqu.edu.cn/tgxz.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应，作者英文姓名按姓及名首字母大写填写。",
+        "en": "Corresponding English title; capitalize the initial letters of authors’ family and given names."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "姓名、性别、出生年、民族、籍贯、学位、单位职务、研究方向。",
+        "en": "Names, birth year, gender, ethnicity, native place, degree, affiliation and position, and research interests."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "所在城市、通讯地址、邮编、电话或电子信箱；英文单位信息填作者单位栏。",
+        "en": "City, postal address and code, telephone or email; provide corresponding English details in affiliations."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "项目正式名称及编号。",
+        "en": "Official project name and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

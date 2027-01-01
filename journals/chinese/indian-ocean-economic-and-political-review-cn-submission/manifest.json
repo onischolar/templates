@@ -1,0 +1,125 @@
+{
+  "id": "indian-ocean-economic-and-political-review-cn-submission",
+  "name": {
+    "zh": "《印度洋经济体研究》投稿稿",
+    "en": "Indian Ocean Economic and Political Review Submission"
+  },
+  "description": {
+    "zh": "《印度洋经济体研究》普通论文，约18000字，首页中英文题名、内容提要及关键词约600字；作者信息仅首页，逐页脚注。",
+    "en": "Ordinary papers around 18,000 Chinese characters; bilingual title, abstract and keywords on first page, author details there, per-page notes."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/indian-ocean-economic-and-political-review-cn-submission/references.csl",
+  "reference": {
+    "label": "云南财经大学《印度洋经济体研究》投稿须知",
+    "url": "https://www.ynufe.edu.cn/qkzx/info/1221/4931.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "首页英文题名，与中文题名对应。",
+        "en": "Corresponding first-page English title."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "首页补充作者职务、职称或单位信息（如有）。",
+        "en": "Any additional first-page author position, title or affiliation details."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Contact details"
+      },
+      "description": {
+        "zh": "首页作者工作单位、通讯地址、邮编、电话和电子信箱。",
+        "en": "First-page affiliation, postal address, postcode, phone and email."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "真实资助项目名称和编号。",
+        "en": "Actual project name and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含身份信息的基金声明。",
+        "en": "Funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": {
+        "zh": "需要补充说明具体内容时填写。",
+        "en": "Optional subtitle needed to specify the topic."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "ai-disclosure"
+    ]
+  }
+}

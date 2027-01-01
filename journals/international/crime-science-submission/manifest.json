@@ -1,0 +1,152 @@
+{
+  "id": "crime-science-submission",
+  "name": {
+    "en": "Crime Science",
+    "zh": "犯罪科学投稿稿"
+  },
+  "description": {
+    "en": "Crime Science research, short contributions, systematic reviews, theoretical articles and book reviews.",
+    "zh": "适用于《犯罪科学》的研究、短篇、系统综述、理论论文及书评。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/crime-science-submission/citation.csl",
+  "reference": {
+    "label": "Crime Science Submission Guidelines",
+    "url": "https://link.springer.com/journal/40163/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Title page and submission manuscript. Separate supplementary material. Figures and tables inline.",
+        "zh": "题名页、投稿正文与独立补材；图表正文内排。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "short",
+        "systematic",
+        "theory",
+        "book"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article (6000 words)",
+          "zh": "研究论文（6000词）"
+        },
+        "short": {
+          "en": "Short contribution (2000 words)",
+          "zh": "短篇（2000词）"
+        },
+        "systematic": {
+          "en": "Systematic review (8000 words)",
+          "zh": "系统综述（8000词）"
+        },
+        "theory": {
+          "en": "Theoretical article (5000 words)",
+          "zh": "理论论文（5000词）"
+        },
+        "book": {
+          "en": "Book review",
+          "zh": "书评"
+        }
+      },
+      "description": {
+        "en": "Structured Purpose/Methods/Results/Conclusions abstract 150–250 words; up to 450 if justified, 4–6 keywords.",
+        "zh": "四段结构摘要150–250词，必要时可至450词；4–6关键词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "ai-research",
+    "author-contributions",
+    "consent",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "ai-research-blind",
+    "author-contributions-blind",
+    "consent-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "ai-research",
+      "author-contributions",
+      "consent"
+    ]
+  }
+}

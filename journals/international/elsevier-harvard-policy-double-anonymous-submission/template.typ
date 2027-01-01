@@ -6,10 +6,9 @@
   let s(k) = slots.at(k,default:none)
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
-  let selected-file=g("document_part",d:"manuscript")
-  let mode=selected-file
-  let neurotox=g("target_journal",d:"generic")=="neurotox"
-  let end-ack=neurotox or g("acknowledgments_placement",d:"title-page")=="end-of-manuscript"
+  let mode=g("document_part",d:"manuscript")
+  let target=g("target_journal",d:"generic")
+  let end-ack=target in ("neurotox","za","zoology") or g("acknowledgments_placement",d:"title-page")=="end-of-manuscript"
   let named = not meta.is_blind
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
@@ -21,7 +20,7 @@
   let review-leading=if g("review_line_spacing",d:"double")=="single"{1.8pt}else if g("review_line_spacing",d:"double")=="one-and-half"{8.7pt}else{15.6pt}
   let section-gap=calc.max(6pt,review-leading)
   set par(first-line-indent:(amount:.5in,all:true),leading:review-leading,spacing:review-leading,justify:false)
-  set par.line(numbering:n=>text(size:8pt,str(n)),numbering-scope:"document",number-margin:left,number-align:right,number-clearance:10pt) if g("line_numbers",d:false) and mode in ("manuscript","review-copy")
+  set par.line(numbering:n=>text(size:8pt,str(n)),numbering-scope:"document",number-margin:left,number-align:right,number-clearance:10pt) if (g("line_numbers",d:false) or (target=="zoology" and g("zoology_line_numbers",d:true))) and mode in ("manuscript","review-copy")
   set heading(numbering:none)
   show heading: set par(first-line-indent:0pt, justify:false,leading:10pt)
   show heading: set block(width:100%,above:24pt,below:section-gap,sticky:true)
@@ -33,15 +32,16 @@
   set figure(gap:8pt)
   show figure.caption: set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   show figure.caption: set block(width:100%,below:4pt)
-  show figure.where(kind:image): set figure(supplement:[Fig.]) if g("figure_label",d:"full")=="short"
+  show figure.where(kind:image): set figure(supplement:[Fig.]) if g("figure_label",d:"full")=="short" or target in ("za","zoology")
   show figure.where(kind:table): set figure.caption(position:if g("table_caption_position",d:"top")=="bottom"{bottom}else{top})
   set table(align:left+top,inset:(x:4pt,y:4pt),fill:none)
+  set table(stroke:(x:none,y:.5pt)) if target in ("za","zoology")
   show table.cell: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   show table: set text(size:12pt)
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show raw.where(block:true): oni-raw-block
-  let letter-notes=neurotox or g("table_note_style",d:"number")=="letter"
+  let letter-notes=target in ("neurotox","za","zoology") or g("table_note_style",d:"number")=="letter"
   show footnote.entry:e=>context {if not letter-notes or not query(<harvard-table-note>).any(m=>m.value.loc==e.note.location()){e}}
   let table-body(body)=context{
     let owner=here()
@@ -50,6 +50,7 @@
     {
       show footnote:f=>context{
         tc.step()
+        if target in ("za","zoology"){counter(footnote).update(n=>n - 1)}
         context{
           let mark=numbering("a",tc.get().first())
           [#metadata((owner:owner,loc:f.location(),mark:mark,body:f.body))<harvard-table-note>#super(mark)]
@@ -115,9 +116,6 @@
       } else { s("bib_manual") }
     }
   }
-  let flow(x,levels:()) = {
-    if has(x) { if levels.len()>0 { oni-run-in-headings(x,levels:levels) } else {x} }
-  }
   let ack-nil=g("acknowledgements_status",d:"unspecified")=="nil" and not available("acknowledgements")
   let acknowledgements()=if available("acknowledgements"){section("Acknowledgments","acknowledgements")}else if ack-nil{heading(numbering:none)[Acknowledgments];[Nil];parbreak()}
   let private() = {
@@ -163,6 +161,7 @@
     first-title(t:[Supplementary material])
     first-title()
     set figure(numbering:"S1")
+    show figure.where(kind:image):set figure(supplement:[Figure]) if target=="zoology"
     set math.equation(numbering:"(S1)")
     for c in (figure.where(kind:image),figure.where(kind:table),math.equation){counter(c).update(0)}
     s("supplement")
@@ -227,14 +226,14 @@
   else if mode=="biography" {first-title(t:[Author biographies]);if named{s("biography")}}
   else if mode=="supplement" {suppl();if available("supplement") or available("appendix"){refs()}}
   else if mode=="highlights" {first-title(t:[Highlights]);first-title();s("highlights")}
-  else if mode=="graphical-abstract"{set page(width:13cm,height:5cm,margin:0pt,numbering:none);show image:set image(width:100%,height:100%,fit:"contain");show figure:it=>it.body;s("graphical-abstract")}
+  else if mode=="graphical-abstract"{set page(width:13cm,height:if target=="zoology"{auto}else{5cm},margin:0pt,numbering:none);show image:set image(width:100%,height:if target=="zoology"{auto}else{100%},fit:"contain");show figure:it=>it.body;s("graphical-abstract")}
   else {
     first-title(t:if available("abbreviations"){[#title#footnote(s("abbreviations"))]}else{title})
     if named{ident()}
     abstract()
     if available("nomenclature"){pagebreak(weak:true);section("Nomenclature","nomenclature");pagebreak(weak:true)}
-    let manuscript()={flow(s("body"));if available("policy-implications"){heading(numbering:"1.1")[Policy implications];s("policy-implications");parbreak()};s("tables");s("figures");appendix()}
-    if mode=="manuscript" and (neurotox or g("figure_placement",d:"separate")=="separate"){figures-only(manuscript())}else{manuscript()}
+    let manuscript()={s("body");if available("policy-implications"){heading(numbering:"1.1")[Policy implications];s("policy-implications");parbreak()};s("tables");s("figures");appendix()}
+    if mode=="manuscript" and (target in ("neurotox","za","zoology") or g("figure_placement",d:"separate")=="separate"){figures-only(manuscript())}else{manuscript()}
     section("Additional figure captions","figure-legends")
     if not named or not available("data-availability"){section("Data availability","data-availability-blind")}
     if named{private()}
