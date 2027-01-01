@@ -1,0 +1,162 @@
+{
+  "id": "journal-of-pharmaceutical-investigation-submission",
+  "name": {
+    "en": "Journal of Pharmaceutical Investigation",
+    "zh": "《药学研究杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Pharmaceutical Investigation original research and reviews, with double-spaced manuscripts and required separate components.",
+    "zh": "适用于《药学研究杂志》原创研究和综述，全文双倍行距并按规定分件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-pharmaceutical-investigation-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Pharmaceutical Investigation submission guidelines",
+    "url": "https://link.springer.com/journal/40005/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "A4 ≥25 mm margins, 12-point Times, double spacing. Attach the signed official checklist from the guide and a cover letter.",
+        "zh": "A4四边至少25毫米，12点Times双倍行距。投稿另附指南中的签署核对表及投稿信。"
+      }
+    },
+    "article_format": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original research",
+          "zh": "原创"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Research summary: Purpose, Methods, Results, Conclusion; review: Background, Area Covered, Expert Opinion. Both 150–250 words.",
+        "zh": "原创摘要目的、方法、结果、结论；综述背景、涵盖范围、专家观点。均150–250词。"
+      }
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author fax",
+        "zh": "通讯作者传真"
+      },
+      "default": "",
+      "description": {
+        "en": "Fax number of the corresponding author.",
+        "zh": "通讯作者传真号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-background",
+    "abstract-area-covered",
+    "abstract-expert-opinion",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication",
+      "cover-letter"
+    ]
+  }
+}

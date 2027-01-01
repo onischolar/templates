@@ -1,0 +1,172 @@
+{
+  "id": "journal-of-zoology-submission",
+  "name": {
+    "en": "Journal of Zoology",
+    "zh": "《动物学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research submission for Journal of Zoology with separate figure files and supplementary material.",
+    "zh": "适用于《动物学杂志》研究稿，含独立图件及补充材料。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-zoology-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Zoology author guidelines",
+    "url": "https://zslpublications.onlinelibrary.wiley.com/hub/journal/14697998/author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "graphical"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格另件"
+        },
+        "supplement": {
+          "en": "Supplementary online material",
+          "zh": "在线补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical": {
+          "en": "Graphical table of contents (revision)",
+          "zh": "修订稿图文目录"
+        }
+      },
+      "description": {
+        "en": "Review text has end legends/tables and separate figures. Complete preview retains all; original artwork uploaded separately.",
+        "zh": "审稿主稿图题与表格文末、图件另交；完整稿保留全部。原图另交。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Abbreviated title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Short title for page headings (maximum eight words).",
+        "zh": "供页眉使用的短标题（最多8词）。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research (≤5000 words)",
+          "zh": "研究稿（≤5000词）"
+        },
+        "review": {
+          "en": "Commissioned / agreed review",
+          "zh": "受邀或获准综述"
+        }
+      },
+      "description": {
+        "en": "5000-word research limit excludes references, abstract and figure/table legends.",
+        "zh": "研究稿5000词上限不含文献、摘要与图表题注。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Page line numbering",
+        "zh": "逐页行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Journal requires line numbers, preferably restarting each page.",
+        "zh": "期刊要求行号，优先逐页重新编号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "ethics",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "data-availability",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "translated-abstract",
+    "cover-letter",
+    "reviewers",
+    "author-note",
+    "contact-details",
+    "notes",
+    "graphical-abstract",
+    "graphical-summary",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "cover-letter",
+      "reviewers",
+      "author-note",
+      "contact-details",
+      "ai-declaration",
+      "data-availability"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,168 @@
+{
+  "id": "mutagenesis-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Mutagenesis 原创研究论文",
+    "en": "Mutagenesis Original Article"
+  },
+  "description": {
+    "zh": "适用于 Mutagenesis 原创研究，独立摘要页、正文圆括号引用、文末罗马数字表格和独立图件。",
+    "en": "Original Article for Mutagenesis, with standalone abstract, parenthetical numeric citations, Roman-numbered tables and separate artwork."
+  },
+  "reference": {
+    "label": "Mutagenesis Instructions to Authors",
+    "url": "https://academic.oup.com/mutage/pages/Instructions_To_Authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mutagenesis-original-article-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-description"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "ai-disclosure"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "初稿（含图表）",
+          "en": "Initial manuscript"
+        },
+        "author-details": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "zh": "投稿主稿附图例和文末表，图件另交；完整稿含全部内容。",
+        "en": "Main manuscript includes figure legends and separate end tables. Artwork and supporting material may be exported independently."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Corresponding author fax"
+      },
+      "default": "",
+      "setup": false
+    }
+  }
+}

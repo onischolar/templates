@@ -1,0 +1,314 @@
+{
+  "id": "medknow-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Medknow 双盲医学期刊原创研究投稿稿",
+    "en": "Medknow Double-anonymous Original Research"
+  },
+  "description": {
+    "zh": "适用于 Libyan Journal of Medicine 和 International Journal of Veterinary Science and Medicine 原创研究。",
+    "en": "Original Research for Libyan Journal of Medicine and International Journal of Veterinary Science and Medicine."
+  },
+  "reference": {
+    "label": "Libyan Journal of Medicine Instructions for Authors",
+    "url": "https://www.ovid.com/jnls/ljm/pages/instructions-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/medknow-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-credentials",
+    "author-note",
+    "abstract",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "funding-blind",
+    "conflict-of-interest-blind",
+    "author-approval",
+    "guarantor",
+    "prior-publication",
+    "abstract-settings-design",
+    "abstract-statistical-analysis",
+    "abstract-background",
+    "abstract-objectives",
+    "key-messages",
+    "meeting-presentation",
+    "intro-discussion-word-count"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "short_title",
+      "text_word_count",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-credentials",
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "author-approval",
+      "guarantor",
+      "prior-publication",
+      "trial-registration",
+      "meeting-presentation",
+      "intro-discussion-word-count"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "首件（投稿信及题页）",
+          "en": "First file (cover and title page)"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "zh": "主稿末表及图题，原图另交；可导出题页及补材。",
+        "en": "Main manuscript with end tables and legends, separate title page, graphics, tables or supplementary material."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "zh": "短题名不超过50个字符。",
+        "en": "Running title of no more than 50 characters."
+      }
+    },
+    "text_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "zh": "填写正文词数（不含摘要、文献、表格）；IJVSM要求3000–5000词。",
+        "en": "Enter text word count excluding abstract, references and tables. IJVSM: 3,000–5,000 words."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表格数量"
+      },
+      "description": {
+        "en": "Enter the number of tables.",
+        "zh": "填写表格数量。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图片数量"
+      },
+      "description": {
+        "en": "Enter the number of figures.",
+        "zh": "填写图片数量。"
+      }
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "default": "ljm",
+      "options": [
+        "ljm",
+        "ijvsm"
+      ],
+      "optionLabels": {
+        "ljm": {
+          "zh": "Libyan Journal of Medicine",
+          "en": "Libyan Journal of Medicine"
+        },
+        "ijvsm": {
+          "zh": "International Journal of Veterinary Science and Medicine",
+          "en": "International Journal of Veterinary Science and Medicine"
+        }
+      },
+      "description": {
+        "zh": "选择投稿期刊，以相应结构摘要和投稿细则排版。",
+        "en": "Choose the target journal to apply its structured abstract and submission requirements."
+      },
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "setup": false
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "填写摘要词数，原创研究不超过250词。",
+        "en": "Enter the abstract word count (maximum 250 for original research)."
+      }
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件页数",
+        "en": "Manuscript page count"
+      },
+      "description": {
+        "zh": "填写文稿总页数。",
+        "en": "Enter total manuscript pages."
+      }
+    }
+  }
+}

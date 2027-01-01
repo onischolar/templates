@@ -1,0 +1,248 @@
+{
+  "id": "medical-science-educator-submission",
+  "name": {
+    "en": "Medical Science Educator Submission",
+    "zh": "《医学科学教育者》投稿稿"
+  },
+  "description": {
+    "en": "Research, review, brief report, innovation, protocol and comment manuscripts for Medical Science Educator.",
+    "zh": "适用于 Medical Science Educator 的研究、综述、简报、创新、研究方案及评论稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/medical-science-educator-submission/references.csl",
+  "reference": {
+    "label": "Medical Science Educator Submission Guidelines",
+    "url": "https://link.springer.com/journal/40670/submission-guidelines"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Choose the manuscript, complete review copy, title page, supplement or cover letter.",
+        "zh": "选择投稿正文、完整核对稿、题名页、独立补材或投稿信。"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "title-page",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": {
+        "en": "Research 250-word abstract, 3000–5000 words; review, brief report, protocol or comment 100-word abstract. Innovation under 750 words.",
+        "zh": "研究论文摘要250词、正文约3000–5000词；综述、简报、研究方案及评论摘要100词；创新稿少于750词。"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "innovation",
+        "protocol",
+        "comment",
+        "matter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "brief": {
+          "en": "Brief Report",
+          "zh": "简报"
+        },
+        "innovation": {
+          "en": "Innovation",
+          "zh": "创新"
+        },
+        "protocol": {
+          "en": "Protocol",
+          "zh": "研究方案"
+        },
+        "comment": {
+          "en": "Comment",
+          "zh": "评论"
+        },
+        "matter": {
+          "en": "Matters Arising",
+          "zh": "通信意见"
+        }
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select if the authors confirm no funds, grants or other support were received.",
+        "zh": "作者确认未获经费、基金或其他资助时勾选。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "en": "Competing interests",
+        "zh": "竞争利益"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Unspecified",
+          "zh": "未填写"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        },
+        "declared": {
+          "en": "Declared",
+          "zh": "有声明"
+        }
+      },
+      "description": {
+        "en": "Select none if confirmed or enter the competing interests statement, and provide it in the submission interface.",
+        "zh": "确认无则选无，否则填写竞争利益声明，并在投稿界面提供。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "Registry, registration number and date; state whether registered retrospectively.",
+        "zh": "登记平台、编号、日期；如回顾性登记请注明。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "acknowledgements",
+    "abstract",
+    "abstract-purpose",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-trial-registration",
+    "introduction",
+    "methods",
+    "ai-methods",
+    "ai-methods-blind",
+    "activity",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent-to-participate",
+    "consent-to-participate-blind",
+    "consent-to-publish",
+    "consent-to-publish-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-approval",
+      "consent-to-participate",
+      "consent-to-publish",
+      "data-availability",
+      "code-availability",
+      "materials-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

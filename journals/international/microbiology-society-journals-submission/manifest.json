@@ -47,10 +47,14 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Submission manuscript omits supporting material. Export it separately; use a new supplement manuscript for independent reference lists.",
+      "description": {
+        "en": "Microbiology submits main and separate supplement; complete review copy includes all. Use separate artwork for uploads.",
+        "zh": "Microbiology主稿与补材分件；完整审阅稿保留全部。上传原图另交。"
+      },
       "setup": true,
-      "default": "review-copy",
+      "default": "submission-default",
       "options": [
+        "submission-default",
         "review-copy",
         "manuscript",
         "supplement",
@@ -82,6 +86,10 @@
         "manuscript": {
           "zh": "投稿主稿",
           "en": "Submission manuscript"
+        },
+        "submission-default": {
+          "en": "Recommended submission output",
+          "zh": "推荐投稿文件"
         }
       }
     },
@@ -102,13 +110,14 @@
         "zh": "期刊格式"
       },
       "description": {
-        "en": "Choose the Journal of General Virology format when submitting there; general retains the other Microbiology Society format.",
-        "zh": "投Journal of General Virology时选该刊；其余用学会通用格式。"
+        "en": "Select Microbiology or Journal of General Virology when submitting there; general retains the other Society layout.",
+        "zh": "投Microbiology或Journal of General Virology时选择对应格式，其余保留学会通用格式。"
       },
       "default": "general",
       "options": [
         "general",
-        "jgv"
+        "jgv",
+        "micro"
       ],
       "optionLabels": {
         "general": {
@@ -118,6 +127,10 @@
         "jgv": {
           "en": "Journal of General Virology",
           "zh": "Journal of General Virology"
+        },
+        "micro": {
+          "en": "Microbiology",
+          "zh": "Microbiology"
         }
       },
       "setup": true
@@ -145,6 +158,30 @@
         "en": "Select only if no conflicts of interest exist for the JGV manuscript.",
         "zh": "JGV稿件无利益冲突时选择。"
       }
+    },
+    "micro_no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No specific grant (Microbiology)",
+        "zh": "无专项资助（Microbiology）"
+      },
+      "description": {
+        "en": "Select only when this declaration is accurate.",
+        "zh": "仅在该声明符合实际时勾选。"
+      },
+      "default": false
+    },
+    "micro_no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict (Microbiology)",
+        "zh": "无利益冲突（Microbiology）"
+      },
+      "description": {
+        "en": "Select only when this declaration is accurate.",
+        "zh": "仅在该声明符合实际时勾选。"
+      },
+      "default": false
     }
   },
   "slotOrder": [
@@ -184,7 +221,11 @@
     "figure-legends",
     "figures",
     "appendix",
-    "supporting-information"
+    "supporting-information",
+    "ai-research",
+    "ai-research-blind",
+    "ai-writing",
+    "ai-writing-blind"
   ],
   "requires": "0.18.4",
   "review": {
@@ -202,7 +243,9 @@
       "consent",
       "ethics",
       "consent-participation",
-      "consent-publication"
+      "consent-publication",
+      "ai-research",
+      "ai-writing"
     ]
   }
 }

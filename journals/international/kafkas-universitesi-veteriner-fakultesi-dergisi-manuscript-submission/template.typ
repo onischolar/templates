@@ -105,8 +105,8 @@
     }
     section(safe("consent"),[Informed consent])
   }
+  let running-title()=if has(g("running_title")){block(width:100%,align(center,[*Running Title:* #g("running_title")]))}
   let abstract()={
-    if has(g("running_title")){block(width:100%,align(center,[*Running Title:* #g("running_title")]))}
     let parts=("abstract","abstract-background","abstract-objectives","abstract-methods","abstract-results","abstract-conclusions").map(s).filter(has)
     if parts.len()>0{heading(numbering:none)[Abstract];parts.join([ ]);parbreak()}
     if has(s("trial-registration")){section("trial-registration",[Trial registration])}
@@ -195,7 +195,7 @@
     }
     if kind==image and not display{section("figure-legends",[Additional figure legends])}
   }
-  if mode=="title"{title();ident()}
+  if mode=="title"{title();ident();running-title()}
   else if mode=="cover"{title(t:[Cover letter]);title();ident();if named{s("cover-letter");section("ai-declaration",[AI use disclosure])}}
   else if mode in ("figures","legends","tables"){
     set footnote.entry(separator:none)
@@ -208,6 +208,7 @@
   else{
     title()
     if named{ident()}
+    running-title()
     if named and authors.len()>0 and (has(s("abstract")) or has(s("body")) or meta.keywords_list.len()>0){pagebreak(weak:true)}
     abstract()
     collect(main-content(),images:true,tables:true,move:true,tail:false)

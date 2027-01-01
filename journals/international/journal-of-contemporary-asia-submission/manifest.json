@@ -1,0 +1,203 @@
+{
+  "id": "journal-of-contemporary-asia-submission",
+  "name": {
+    "en": "Journal of Contemporary Asia manuscript",
+    "zh": "《当代亚洲期刊》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, commentaries and review articles for Journal of Contemporary Asia, with complete and anonymised text and separate artwork.",
+    "zh": "适用于《当代亚洲期刊》研究论文、评论和综述文章，含具名与匿名稿及独立图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-contemporary-asia-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Contemporary Asia — For authors",
+    "url": "https://journalofcontemporaryasia.wordpress.com/instructions-for-authors/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "figures",
+        "captions",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "en": "Complete draft with artwork",
+          "zh": "含图完整稿"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "en": "Export the named and anonymised manuscripts for review, with artwork separately. Complete draft includes all original content.",
+        "zh": "分别导出具名及匿名主稿、独立图件；完整稿保留全部内容。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declaration supplied"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选择无，否则在声明栏目填写。",
+        "en": "Select none only if no conflicts exist; otherwise supply the declaration."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "commentary",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述文章"
+        }
+      },
+      "description": {
+        "en": "Research 7500–14000; commentary 4500–7000; review 3500–6000 words (prior inquiry). Abstract 150–200 words; 5–6 keywords.",
+        "zh": "研究7500–14000、评论4500–7000、综述3500–6000词（先联系编辑）；摘要150–200词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary-caption",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "cover-letter",
+    "endnotes",
+    "cover-letter-blind",
+    "conflicts-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -168,6 +168,7 @@
     }
   }
   let main-text()={
+    set par(first-line-indent:(amount:.5in,all:true),spacing:lead)
     s("body");appendix();s("figures");s("tables")
   }
   let title-block()={title();if has(g("word_count")){block([Word count: #g("word_count")])}}
@@ -185,10 +186,10 @@
   else if mode=="cover"{if named{section("Cover letter","cover-letter")}}
   else if mode=="response"{if named{section("Response to reviewers","reviewer-response")}}
   else{
-    title-block();if named{identity()}
+    title();if named and people.len()>0{block(people.map(a=>a.name).join([, ]))}
     abstract();section("Résumé","abstract-fr")
     {show figure.where(kind:image):f=>context{let p=oni-parts(f);let caption=if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title};let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:image)).at(f.location()))};pdf.artifact([#metadata((n:n,caption:caption))<inline-image-caption>]);f};main-text()}
-    if named{coi();if present("acknowledgements") or present("funding"){heading(numbering:none)[Acknowledgement];s("acknowledgements");if present("acknowledgements") and present("funding"){parbreak()};s("funding")};if mode=="complete"{section("Author biography","biography")};section("AI disclosure","ai-use")}
+    if named{coi();if present("acknowledgements") or present("funding"){heading(numbering:none)[Acknowledgement];s("acknowledgements");if present("acknowledgements") and present("funding"){parbreak()};s("funding")};if mode=="complete"{section("Author biography","biography");identity();if has(g("word_count")){block([Word count: #g("word_count")])}};section("AI disclosure","ai-use")}
     else{coi();section("AI disclosure","ai-use-blind")}
     if mode=="complete"{refs()}else if present("bib_manual"){section("References supplied by author","bib_manual")}
     context{let rows=query(<inline-image-caption>).map(x=>x.value).filter(x=>has(x.caption));if rows.len()>0 or present("figure-legends"){heading(numbering:none)[Figure captions and credits];for row in rows{block([Figure #row.n: #row.caption])};s("figure-legends")}}

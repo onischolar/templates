@@ -1,0 +1,206 @@
+{
+  "id": "journal-of-biochemical-and-molecular-toxicology-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Biochemical and Molecular Toxicology Research Article",
+    "zh": "《生物化学与分子毒理学杂志》研究论文投稿"
+  },
+  "description": {
+    "en": "Research Article manuscript for Journal of Biochemical and Molecular Toxicology, with separate figures, appendices and supporting material.",
+    "zh": "适用于 Journal of Biochemical and Molecular Toxicology 原创研究，支持图件、附录和补材独立导出。"
+  },
+  "reference": {
+    "label": "Journal of Biochemical and Molecular Toxicology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10990461/homepage/forauthors.html"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "affiliation-addresses",
+    "abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "funding-role",
+    "funding-role-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "abbreviations",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-description",
+    "cover-letter",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "author-note",
+      "affiliation-addresses",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "trial-registration",
+      "acknowledgements",
+      "funding",
+      "funding-role",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-writing",
+      "cover-letter"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "appendix"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "appendix": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤250, ≤5 keywords; free format. Figures and appendices/supplement separate, complete figure legends in main.",
+        "zh": "摘要≤250、关键词≤5；初稿自由格式，图件、附录、补材另交，图题在主稿列全。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    }
+  }
+}

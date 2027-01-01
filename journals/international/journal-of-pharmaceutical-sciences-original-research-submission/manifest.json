@@ -1,0 +1,239 @@
+{
+  "id": "journal-of-pharmaceutical-sciences-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Pharmaceutical Sciences Original Research",
+    "zh": "《药物科学杂志》原创研究投稿"
+  },
+  "description": {
+    "en": "Original research manuscript, separate figures, table file, legends, highlights and declarations.",
+    "zh": "适用于原创研究投稿，支持独立图件、表格、图题、亮点及声明。"
+  },
+  "reference": {
+    "label": "Journal of Pharmaceutical Sciences Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-pharmaceutical-sciences/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-pharmaceutical-sciences-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "affiliation-addresses",
+    "abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "funding-role",
+    "funding-role-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "abbreviations",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-description",
+    "cover-letter",
+    "author-contributions-blind",
+    "highlights",
+    "graphical-abstract",
+    "print-colour",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "author-note",
+      "affiliation-addresses",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "trial-registration",
+      "acknowledgements",
+      "funding",
+      "funding-role",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-writing",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "appendix",
+        "highlights",
+        "graphical-abstract",
+        "declaration"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "appendix": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "独立亮点"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        },
+        "declaration": {
+          "en": "Declaration of interest",
+          "zh": "独立利益声明"
+        }
+      },
+      "description": {
+        "en": "Abstract 80–200 words; ≤10 keywords; 3–5 highlights. Manuscript line/page numbers; tables, figures and legends separate.",
+        "zh": "摘要80–200词，最多10个关键词，3–5条亮点；主稿带行码页码，图、表及图题另交。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "en": "Continuous line numbers in the submission manuscript.",
+        "zh": "投稿主稿连续行号。"
+      }
+    }
+  }
+}

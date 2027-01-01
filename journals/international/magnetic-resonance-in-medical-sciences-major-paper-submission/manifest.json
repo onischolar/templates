@@ -1,0 +1,219 @@
+{
+  "id": "magnetic-resonance-in-medical-sciences-major-paper-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "en": "Magnetic Resonance in Medical Sciences major paper",
+    "zh": "《医学磁共振科学》原创论文投稿稿"
+  },
+  "description": {
+    "en": "Magnetic Resonance in Medical Sciences (JSMRM) major paper submissions, with separate table, figure and supplementary files.",
+    "zh": "适用于日本磁共鸣医学会《医学磁共振科学》原创论文投稿，支持图件、表格核对稿和补充材料分件。"
+  },
+  "reference": {
+    "label": "JSMRM Instructions for Authors",
+    "url": "https://www.jsmrm.jp/modules/mrms/index.php?content_id=6"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/magnetic-resonance-in-medical-sciences-major-paper-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Major paper ≤6,400 words (each display counts 400), excluding references and legends; structured abstract ≤300. Tables and art separate.",
+        "zh": "原创≤6400词（每图表计400），不含参考文献与图题；结构摘要≤300词，图表另交。"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Corresponding author's full postal address and contact details."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short running head: fewer than 42 characters including spaces.",
+        "zh": "短页眉少于42字符（含空格）。"
+      },
+      "default": ""
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "en": "Paper size",
+        "zh": "纸型"
+      },
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "en": "A4",
+          "zh": "A4"
+        },
+        "us-letter": {
+          "en": "US Letter",
+          "zh": "US Letter"
+        }
+      },
+      "default": "a4",
+      "setup": true
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Phone",
+        "zh": "电话"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplement-summary",
+    "contact-details",
+    "reviewer-suggestions",
+    "cover-letter",
+    "cover-letterhead",
+    "cover-signature",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "contact-details",
+      "cover-letter",
+      "cover-letterhead",
+      "cover-signature",
+      "reviewer-response",
+      "ai-writing",
+      "reviewer-suggestions"
+    ]
+  }
+}

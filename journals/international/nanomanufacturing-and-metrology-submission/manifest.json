@@ -1,0 +1,180 @@
+{
+  "id": "nanomanufacturing-and-metrology-submission",
+  "name": {
+    "en": "Nanomanufacturing and Metrology Manuscript",
+    "zh": "《纳米制造与计量》投稿稿"
+  },
+  "description": {
+    "en": "Nanomanufacturing and Metrology original articles, communications, and invited or approved review manuscripts with separate title page.",
+    "zh": "适用于《纳米制造与计量》原著、通信及已获准综述，独立题名页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nanomanufacturing-and-metrology-submission/citation.csl",
+  "reference": {
+    "label": "Nanomanufacturing and Metrology submission guidelines and Word templates",
+    "url": "https://link.springer.com/journal/41871/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main uses the journal two-column Word geometry; title page has author declarations. Anonymous export omits identities.",
+        "zh": "主稿按原Word双栏版心；题名页含作者声明，匿名不印身份。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "communication",
+        "technical",
+        "perspective"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review (invited or approved proposal)",
+          "zh": "综述（邀约或提案获准）"
+        },
+        "communication": {
+          "en": "Communication",
+          "zh": "通信"
+        },
+        "technical": {
+          "en": "Technical report",
+          "zh": "技术报告"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        }
+      },
+      "description": {
+        "en": "At least six single-spaced pages. Review submission by invitation or approved proposal; 150–250 abstract and 4–6 keywords.",
+        "zh": "至少6页单倍行距；综述须邀约或提案获准。摘要150–250词、关键词4–6。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "highlights",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  }
+}

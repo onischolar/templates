@@ -1,0 +1,173 @@
+{
+  "id": "journal-of-energy-and-natural-resources-law-submission",
+  "name": {
+    "en": "Journal of Energy & Natural Resources Law Manuscript",
+    "zh": "《能源与自然资源法杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Energy & Natural Resources Law research articles and comments, with IBA legal-note conventions.",
+    "zh": "适用于《能源与自然资源法杂志》研究论文和短评，采用IBA法律脚注规则。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-energy-and-natural-resources-law-submission/citation.csl",
+  "reference": {
+    "label": "IBA JERL Guidelines and Information for Contributors",
+    "url": "https://www.ibanet.org/document?id=JERL-Guidelines-Information-Authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Manuscript with legal footnotes; author title page, cover letter and supplemental material can be exported separately.",
+        "zh": "主稿连续法律脚注；题页、投稿信和补材可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "comment"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article (normally ≤10,000 words)",
+          "zh": "研究论文（通常≤10000词）"
+        },
+        "comment": {
+          "en": "Note / Comment (≤3,000 words)",
+          "zh": "注释或短评（≤3000词）"
+        }
+      },
+      "description": {
+        "en": "Word count includes footnotes. Approximately 100-word headnote; legal sources may use the approved national convention.",
+        "zh": "词数包括脚注，卷首摘要约100词；法源可用所属国认可的引注方式。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count (including footnotes)",
+        "zh": "字数（含脚注）"
+      },
+      "description": {
+        "en": "Total words including footnotes, e.g. 8200.",
+        "zh": "填含脚注的总词数，例如8200。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-animal-compliance-blind",
+    "biography",
+    "reviewer-suggestions",
+    "prior-publication",
+    "permission-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "biography",
+      "reviewer-suggestions",
+      "prior-publication",
+      "permission-details"
+    ]
+  }
+}

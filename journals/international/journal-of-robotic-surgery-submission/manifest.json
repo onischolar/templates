@@ -1,0 +1,162 @@
+{
+  "id": "journal-of-robotic-surgery-submission",
+  "name": {
+    "en": "Journal of Robotic Surgery",
+    "zh": "《机器人外科学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original and review articles for Journal of Robotic Surgery, with independent declaration title page.",
+    "zh": "适用于《机器人外科学杂志》原创研究及综述，含独立声明题页。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-robotic-surgery-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Robotic Surgery submission guidelines",
+    "url": "https://link.springer.com/journal/11701/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Separate title page with declarations; 150–250 word abstract, 4–6 keywords. Human studies require ethics and patient consent.",
+        "zh": "独立声明题页；摘要150–250词，关键词4–6；涉人研究须伦理与患者知情同意。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Original ≤4000 words/45 refs/6 displays; review ≤10000 words/100 refs/10 figures.",
+        "zh": "原创≤4000词、45文献、6图表；综述≤10000词、100文献、10图。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    },
+    "human_study": {
+      "type": "boolean",
+      "label": {
+        "en": "Human participant study",
+        "zh": "人体参与者研究"
+      },
+      "default": false,
+      "description": {
+        "en": "Select for studies reporting human subjects; provide ethics approval and patient consent statements.",
+        "zh": "报告人体参与者研究时选择，填写伦理批准和患者知情同意。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability"
+    ]
+  }
+}

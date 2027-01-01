@@ -1,0 +1,209 @@
+{
+  "id": "journal-of-personality-assessment-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《人格评估杂志》投稿稿",
+    "en": "Journal of Personality Assessment Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Personality Assessment 普通原创研究，APA 7。",
+    "en": "Regular original research for Journal of Personality Assessment, APA 7."
+  },
+  "reference": {
+    "label": "Journal of Personality Assessment Instructions for Authors",
+    "url": "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=hjpa20"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含文末表及图说明，图片另交，不列关键词；完整稿保留全文。",
+        "en": "Main has end tables and figure captions; figures are separate. No keywords. Complete proof retains all content."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者地址及联系方式，可含社交媒体账号。",
+        "en": "Correspondence address and contact information, including social handles if available."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Select none if confirmed, or write the title-page statement covering all authors.",
+        "zh": "确认无则选无，否则填写所有作者的题页声明。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running head",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short running title, at most 50 characters (APA 7).",
+        "zh": "APA 7页眉短标题，不超过50字符。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项资助"
+      },
+      "description": {
+        "en": "Select only when the authors confirm no specific funding was received.",
+        "zh": "作者确认未获专项经费时勾选。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "稿件字数；通常全文不超过40页，超长须预先获准。",
+        "en": "Manuscript word count. Typically up to 40 pages in total; longer requires prior permission."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-note",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "methods-ai",
+    "methods-ai-blind",
+    "consent-publication",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "contact-details",
+      "cover-letter",
+      "author-note",
+      "consent-participate",
+      "data-availability",
+      "code-availability",
+      "methods-ai",
+      "consent-publication"
+    ]
+  }
+}

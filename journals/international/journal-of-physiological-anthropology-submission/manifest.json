@@ -1,0 +1,267 @@
+{
+  "id": "journal-of-physiological-anthropology-submission",
+  "name": {
+    "zh": "《生理人类学杂志》投稿稿",
+    "en": "Journal of Physiological Anthropology Manuscript"
+  },
+  "description": {
+    "zh": "适用于日本生理人类学会 Journal of Physiological Anthropology 原著、方法学论文、综述、短报和评论。",
+    "en": "For Journal of Physiological Anthropology original research, methodology articles, reviews, short reports and commentaries."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-physiological-anthropology-submission/citation.csl",
+  "reference": {
+    "label": "JPA 投稿規程日本語版",
+    "url": "https://jspa.net/wp-content/uploads/2016/10/JPA-Submission-guidelineJapanese2016-.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图件"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main includes tables and figure captions; figures supplied separately. Complete retains all content.",
+        "zh": "主稿排表格和图题；图件独立提交，可导完整稿。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "methodology",
+        "review",
+        "short",
+        "comment"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article",
+          "zh": "原著"
+        },
+        "methodology": {
+          "en": "Methodology article",
+          "zh": "方法学论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "short": {
+          "en": "Short report",
+          "zh": "短报"
+        },
+        "comment": {
+          "en": "Commentary",
+          "zh": "评论"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤350 words; 3–10 keywords. Short report 1000–1500 words and ≤25 references; commentary ≤10 references.",
+        "zh": "摘要≤350词，关键词3–10；短报1000–1500词、≤25篇文献；评论≤10篇文献。"
+      }
+    },
+    "no_clinical_data": {
+      "type": "boolean",
+      "label": {
+        "en": "No clinical studies or patient data",
+        "zh": "无临床研究或患者数据"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if the manuscript does not contain clinical studies or patient data.",
+        "zh": "稿件不含临床研究或患者数据时选择。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if authors declare no conflict of interest.",
+        "zh": "作者声明无利益冲突时选择。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通信传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "通信传真。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通信电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone.",
+        "zh": "通信电话。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Corresponding author postal address.",
+        "zh": "通信地址。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "setup": true,
+      "default": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Continuous line numbering for submission.",
+        "zh": "投稿稿连续行号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-study-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-discussion",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "abbreviations",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "animal-care",
+    "data-availability",
+    "materials-availability",
+    "code-availability",
+    "conflicts",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "author-note",
+    "author-biographies",
+    "contact-details",
+    "source-note",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "supplement-legends",
+    "cover-letter",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "preprint",
+    "prior-presentation",
+    "ai-declaration",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "animal-care-blind",
+    "data-availability-blind",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "author-contributions-blind",
+    "ai-declaration-blind",
+    "source-note-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "author-biographies",
+      "contact-details",
+      "preprint",
+      "prior-presentation",
+      "cover-letter",
+      "trial-registration",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "animal-care",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "conflicts",
+      "funding",
+      "author-contributions",
+      "ai-declaration",
+      "source-note"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  }
+}

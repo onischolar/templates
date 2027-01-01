@@ -1,0 +1,339 @@
+{
+  "id": "journal-of-lower-genital-tract-disease-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Journal of Lower Genital Tract Disease 投稿稿",
+    "en": "Journal of Lower Genital Tract Disease"
+  },
+  "description": {
+    "zh": "适用于 Journal of Lower Genital Tract Disease 原创研究投稿，含独立标题页、图表及图形摘要。",
+    "en": "Original research submissions to Journal of Lower Genital Tract Disease, with separate title page, artwork and graphical abstract."
+  },
+  "reference": {
+    "label": "Journal of Lower Genital Tract Disease Instructions for Authors",
+    "url": "https://edmgr.ovid.com/jlgtd/accounts/ifauth.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-lower-genital-tract-disease-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-credentials",
+    "author-note",
+    "reprint-address",
+    "precis",
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "irb-status",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "funding-role",
+    "conflict-of-interest",
+    "author-contributions",
+    "trial-registration",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "abbreviations",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-credentials",
+      "author-note",
+      "reprint-address",
+      "irb-status",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "funding-role",
+      "conflict-of-interest",
+      "author-contributions",
+      "trial-registration",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "独立图形摘要"
+        }
+      },
+      "description": {
+        "en": "Original: main text ≤3000 words, title ≤120 characters, précis ≤25, abstract ≤250, ≤6 figures/tables and ≤30 references.",
+        "zh": "原创：正文≤3000词，题名≤120字符，精要≤25词、摘要≤250词，图表≤6、参考文献≤30。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿信日期",
+        "en": "Cover letter date"
+      },
+      "description": {
+        "zh": "投稿信日期。",
+        "en": "Date of the cover letter."
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Running title, maximum 40 characters including spaces.",
+        "zh": "短题名不超过40字符（含空格）。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "All financial relationships in the past 36 months; use written disclosure when applicable.",
+        "zh": "过去36个月内所有财务关系；如有则填写声明。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text words",
+        "zh": "正文词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Word count excluding abstract, references, figures and tables.",
+        "zh": "正文词数。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract words",
+        "zh": "摘要词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Abstract word count.",
+        "zh": "摘要词数。"
+      }
+    },
+    "precis_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Précis words",
+        "zh": "精要词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Précis word count.",
+        "zh": "精要词数。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figures",
+        "zh": "图数量"
+      },
+      "default": "",
+      "description": {
+        "en": "Number of figures in the manuscript.",
+        "zh": "图数量。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Tables",
+        "zh": "表数量"
+      },
+      "default": "",
+      "description": {
+        "en": "Number of tables in the manuscript.",
+        "zh": "表数量。"
+      }
+    },
+    "online_figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Online-only figures",
+        "zh": "在线图数量"
+      },
+      "default": "",
+      "description": {
+        "en": "Number of online-only figures.",
+        "zh": "在线图数量。"
+      }
+    },
+    "online_table_count": {
+      "type": "string",
+      "label": {
+        "en": "Online-only tables",
+        "zh": "在线表数量"
+      },
+      "default": "",
+      "description": {
+        "en": "Number of online-only tables.",
+        "zh": "在线表数量。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": "",
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "传真。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Required for submission; disable only for a separate accessibility reading copy if necessary.",
+        "zh": "投稿要求连续行号；无障碍阅读副本必要时可关闭。"
+      }
+    }
+  }
+}

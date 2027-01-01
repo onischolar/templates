@@ -1,0 +1,294 @@
+{
+  "id": "molecular-pharmacology-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Molecular Pharmacology original research",
+    "zh": "《分子药理学》原创研究投稿稿"
+  },
+  "description": {
+    "en": "For Molecular Pharmacology original full-length research, with significance statement and independent artworks.",
+    "zh": "适用于《分子药理学》原创研究投稿，含研究意义声明及独立图件。"
+  },
+  "reference": {
+    "label": "Molecular Pharmacology Guide for Authors",
+    "url": "https://molpharm.aspetjournals.org/authorinfo"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "affiliation-addresses",
+    "abstract",
+    "significance-statement",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "funding-role",
+    "funding-role-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "abbreviations",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-description",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "author-note",
+      "affiliation-addresses",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "trial-registration",
+      "acknowledgements",
+      "funding",
+      "funding-role",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-writing",
+      "cover-letter"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "独立图文摘要图",
+          "en": "Graphical Abstract Image"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤250 words; significance statement ≤80 words, 1–2 sentences; 3–6 keywords. Double-spaced manuscript and displays.",
+        "zh": "摘要≤250词、研究意义≤80词且1–2句、3–6关键词。正文及图表、文献双倍。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "table_placement": {
+      "type": "string",
+      "label": {
+        "en": "Table placement",
+        "zh": "表格位置"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "end"
+      ],
+      "optionLabels": {
+        "inline": {
+          "en": "Embedded in main text",
+          "zh": "嵌入正文"
+        },
+        "end": {
+          "en": "After references",
+          "zh": "文献后"
+        }
+      },
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "setup": false
+    },
+    "number_tables": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表格数"
+      },
+      "setup": false
+    },
+    "number_figures": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图件数"
+      },
+      "setup": false
+    },
+    "number_references": {
+      "type": "string",
+      "label": {
+        "en": "Number of references",
+        "zh": "文献数"
+      },
+      "setup": false
+    },
+    "text_pages": {
+      "type": "string",
+      "label": {
+        "en": "Text pages",
+        "zh": "正文页数"
+      },
+      "setup": false
+    },
+    "abstract_words": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "setup": false
+    },
+    "introduction_words": {
+      "type": "string",
+      "label": {
+        "en": "Introduction word count",
+        "zh": "引言词数"
+      },
+      "setup": false
+    },
+    "discussion_words": {
+      "type": "string",
+      "label": {
+        "en": "Discussion word count",
+        "zh": "讨论词数"
+      },
+      "setup": false
+    }
+  }
+}

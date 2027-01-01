@@ -1,0 +1,237 @@
+{
+  "id": "journal-of-obstetrics-and-gynaecology-canada-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-CA",
+  "name": {
+    "zh": "Journal of Obstetrics and Gynaecology Canada 英文原创研究投稿稿",
+    "en": "Journal of Obstetrics and Gynaecology Canada English Research"
+  },
+  "description": {
+    "zh": "适用于 Journal of Obstetrics and Gynaecology Canada 英文原创研究论文，含独立封页、结构摘要和临床意义。",
+    "en": "English-language original research submissions to Journal of Obstetrics and Gynaecology Canada, with cover page, structured abstract and clinical implications."
+  },
+  "reference": {
+    "label": "Journal of Obstetrics and Gynaecology Canada Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-obstetrics-and-gynaecology-canada/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-obstetrics-and-gynaecology-canada-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-credentials",
+    "author-note",
+    "presentation",
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-fr",
+    "key-points",
+    "clinical-implications",
+    "trial-registration",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-credentials",
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "presentation"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "en": "Original research ≤3000 words; abstract ≤250, ≤6 MeSH keywords, ≤30 refs. Key Points and Clinical Implications: 1–3 bullets each.",
+        "zh": "原创研究≤3000词；摘要≤250词、MeSH关键词≤6、文献≤30；要点和临床意义各1–3条。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Conflict of interest or declaration of no conflict.",
+        "zh": "利益冲突或无利益冲突声明。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用情况",
+        "en": "AI use"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "No AI used"
+        },
+        "declared": {
+          "zh": "已声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "zh": "材料与方法须声明AI用途；确未使用时选择未使用。",
+        "en": "Declare AI use in Materials and Methods; select No AI used only if none was used."
+      }
+    }
+  }
+}

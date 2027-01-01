@@ -1,0 +1,262 @@
+{
+  "id": "magnetic-resonance-materials-in-physics-biology-and-medicine-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《磁共振物理、生物学和医学材料》投稿稿",
+    "en": "Magnetic Resonance Materials in Physics, Biology and Medicine Submission"
+  },
+  "description": {
+    "zh": "适用于《磁共振物理、生物学和医学材料》原创研究、简报、综述、评论与来信。",
+    "en": "Research, brief reports, reviews, commentaries and letters for Magnetic Resonance Materials in Physics, Biology and Medicine."
+  },
+  "reference": {
+    "title": "Magnetic Resonance Materials in Physics, Biology and Medicine Submission Guidelines",
+    "url": "https://link.springer.com/journal/10334/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/magnetic-resonance-materials-in-physics-biology-and-medicine-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "10pt双倍行距，主稿图表原位；补材另交。评论无摘要，完整稿可核对。",
+        "en": "10pt double-spaced, inline artwork. Supplements separate; commentary has no abstract, retained in complete proof."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "reporting-checklist",
+        "response-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "reporting-checklist": {
+          "zh": "报告核对表及附件",
+          "en": "Reporting checklists and attachments"
+        },
+        "response-letter": {
+          "zh": "返修回复信",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著摘要≤200词，3–5 MeSH关键词；简报约4印刷页；评论通常<3页无摘要；综述先咨询主编。",
+        "en": "Research abstract ≤200, 3–5 MeSH keywords; brief ~4 printed pages; commentary <3 without abstract; consult Editor for reviews."
+      },
+      "options": [
+        "original",
+        "brief",
+        "meta",
+        "systematic",
+        "review",
+        "commentary",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Research article"
+        },
+        "brief": {
+          "zh": "研究简报",
+          "en": "Brief report"
+        },
+        "meta": {
+          "zh": "荟萃分析",
+          "en": "Meta-analysis"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        },
+        "review": {
+          "zh": "专家综述",
+          "en": "Expert review"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "letter": {
+          "zh": "致编辑来信",
+          "en": "Letter to the editor"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及机构邮箱。",
+        "en": "Corresponding author postal address and institutional email."
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "临床试验必须填注册平台名称、编号及日期。题名页和摘要末行显示。",
+        "en": "Clinical trial registry name, number and date; shown on title page and last abstract line."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "审阅时可显示连续行号。",
+        "en": "Optional continuous line numbers for review."
+      },
+      "default": false,
+      "setup": true
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者传真",
+        "en": "Corresponding author fax"
+      },
+      "description": {
+        "zh": "通讯作者传真及区号。",
+        "en": "Fax number of corresponding author, including area code."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-discussion",
+    "body",
+    "abbreviations",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "reporting-checklist",
+    "contact-details",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind",
+    "response-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "corresponding_phone",
+      "corresponding_fax"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent-participate",
+      "animal-studies",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "sponsor-role",
+      "author-contributions",
+      "ai-methods",
+      "acknowledgements",
+      "contact-details",
+      "cover-letter",
+      "code-availability",
+      "response-letter"
+    ]
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "id": "journal-of-imaging-informatics-in-medicine-submission",
+  "name": {
+    "en": "Journal of Imaging Informatics in Medicine",
+    "zh": "《医学影像信息学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews and technical reports for Journal of Imaging Informatics in Medicine, formerly Journal of Digital Imaging.",
+    "zh": "适用于《医学影像信息学杂志》（原《数字影像杂志》）研究、综述和技术报告。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-imaging-informatics-in-medicine-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Imaging Informatics in Medicine submission guidelines",
+    "url": "https://link.springer.com/journal/10278/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy with figures",
+          "zh": "含图完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Collected figure files",
+          "zh": "集中图件"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Figures are preferably separate, with captions in the manuscript. Complete copy retains figures in the text.",
+        "zh": "优先图件分交、题注在主稿，完整稿保留正文图。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "experience",
+        "technical",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Hypothesis-driven research",
+          "zh": "假设驱动研究"
+        },
+        "experience": {
+          "en": "Experience report",
+          "zh": "经验报告"
+        },
+        "technical": {
+          "en": "Technical note / tutorial",
+          "zh": "技术说明或教程"
+        },
+        "review": {
+          "en": "Review / tutorial",
+          "zh": "综述或教程"
+        }
+      },
+      "description": {
+        "en": "Research: Introduction, Methods, Results, Discussion, Conclusions. Experience/technical: Background then Methods; reviews: review + summary.",
+        "zh": "研究：引言方法结果讨论结论；经验/技术：背景后方法；综述含文献评述和总结。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "试验注册号及日期"
+      },
+      "description": {
+        "en": "Registry identifier and date; indicate retrospective registration if applicable.",
+        "zh": "注册号及日期，回顾性注册请注明。"
+      }
+    },
+    "tcia_data": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "TCIA data DOI or link",
+        "zh": "TCIA数据DOI或链接"
+      },
+      "description": {
+        "en": "Required when TCIA imaging data are used; enter the link or DOI to the exact data used in the publication.",
+        "zh": "使用TCIA影像数据时，填写所用数据的DOI或链接。"
+      }
+    },
+    "tcia_data_blind": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Anonymized TCIA data link",
+        "zh": "匿名TCIA数据链接"
+      },
+      "description": {
+        "en": "If appropriate for blind review, provide a data link that does not disclose author identity.",
+        "zh": "匿名审稿可提供不暴露作者身份的数据链接。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "contact-details",
+    "author-note",
+    "source-note",
+    "ai-declaration",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "data-availability-blind",
+    "source-note-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "contact-details",
+      "author-note",
+      "source-note",
+      "ai-declaration"
+    ]
+  }
+}

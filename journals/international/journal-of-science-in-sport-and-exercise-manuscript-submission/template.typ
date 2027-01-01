@@ -92,7 +92,7 @@
       for (k,label) in fields{
         let v=s(if named{k}else{k+"-blind"})
         if has(v){heading(level:2,numbering:none,label);v;parbreak()}
-        else if k=="conflicts" and g("no_competing_interests",d:false){heading(level:2,numbering:none,label);[The authors have no relevant financial or non-financial interests to disclose.]}
+        else if named and k=="conflicts" and g("no_competing_interests",d:false){heading(level:2,numbering:none,label);[The authors have no relevant financial or non-financial interests to disclose.]}
       }
     }
   }
@@ -189,7 +189,7 @@
     if kind==image and not display{section("figure-legends",[Additional figure legends])}
   }
   let title-disclosures()=if named{declarations()}
-  if mode=="title"{title();ident()}
+  if mode=="title"{title();ident();title-disclosures()}
   else if mode=="cover"{title(t:[Cover letter]);title();ident();if named{s("cover-letter")}}
   else if mode in ("figures","legends","tables"){
     set footnote.entry(separator:none)

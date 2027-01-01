@@ -1,0 +1,301 @@
+{
+  "id": "journal-of-cognition-submission",
+  "name": {
+    "en": "Journal of Cognition",
+    "zh": "《认知学报》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Cognition submissions including research, brief, review, Registered Reports and other official article types.",
+    "zh": "适用于认知学报研究、简报、综述、注册报告及其他官规稿型。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-cognition-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Cognition submission guidelines",
+    "url": "https://journalofcognition.org/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "figures": {
+          "en": "Figures (separate upload)",
+          "zh": "图件（另交）"
+        },
+        "supplement": {
+          "en": "Supplementary files",
+          "zh": "补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main prints figure captions; original images accompany submission separately. Complete retains all.",
+        "zh": "主稿保图题，原图另交；完整稿保留全部。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "brief",
+        "review",
+        "rr1",
+        "rr2",
+        "data",
+        "materials",
+        "methods",
+        "primer",
+        "commentary"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research (up to 6000 words)",
+          "zh": "研究（≤6000词）"
+        },
+        "brief": {
+          "en": "Brief article (up to 3000)",
+          "zh": "简报（≤3000词）"
+        },
+        "review": {
+          "en": "Review (up to 6000)",
+          "zh": "综述（≤6000词）"
+        },
+        "rr1": {
+          "en": "Registered Report Stage 1",
+          "zh": "注册报告阶段1"
+        },
+        "rr2": {
+          "en": "Registered Report Stage 2 (up to 6000)",
+          "zh": "注册报告阶段2（≤6000词）"
+        },
+        "data": {
+          "en": "Data report (up to 3000)",
+          "zh": "数据报告（≤3000词）"
+        },
+        "materials": {
+          "en": "Material Development Report (up to 3000)",
+          "zh": "材料报告（≤3000词）"
+        },
+        "methods": {
+          "en": "Methods note (up to 3000)",
+          "zh": "方法报告（≤3000词）"
+        },
+        "primer": {
+          "en": "Primer (up to 6000)",
+          "zh": "导读（≤6000词）"
+        },
+        "commentary": {
+          "en": "Commentary (up to 1000)",
+          "zh": "评论（≤1000词）"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤250 words; ≤6 keywords. Word limits include references. Stage 1: Introduction, Methods and optional Pilot Data.",
+        "zh": "摘要≤250词、关键词≤6；篇幅含文献。阶段1仅引言、方法及选填预实验。"
+      }
+    },
+    "uses_data": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Uses research data",
+        "zh": "使用研究数据"
+      },
+      "description": {
+        "en": "Enable if this article uses data and needs a Data Accessibility Statement.",
+        "zh": "稿件使用数据时选择，须数据可用性声明。"
+      }
+    },
+    "ethics_not_required": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Ethical approval not required",
+        "zh": "无需伦理审批"
+      },
+      "description": {
+        "en": "Select only if ethical approval is not required for your study.",
+        "zh": "仅当研究确实无需伦理审批时选择。"
+      }
+    },
+    "consent_not_required": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Consent not required",
+        "zh": "无需参与者同意"
+      },
+      "description": {
+        "en": "Select only if participant consent is not required.",
+        "zh": "仅当确实无需参与者同意时选择。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Select only if no author has any competing interests.",
+        "zh": "仅当所有作者确实无竞争利益时选择。"
+      }
+    },
+    "preregistered_protocol_url": {
+      "type": "string",
+      "label": {
+        "en": "Approved Stage 1 protocol URL",
+        "zh": "已批准阶段1注册链接"
+      },
+      "description": {
+        "en": "Stage 2 required public protocol URL, e.g. OSF registry.",
+        "zh": "阶段2必需，已公开注册方案链接。"
+      }
+    },
+    "preregistered_protocol_url_blind": {
+      "type": "string",
+      "label": {
+        "en": "Anonymised protocol URL",
+        "zh": "匿名注册链接"
+      },
+      "description": {
+        "en": "Optional for anonymous review. Use a link without author-identifying information.",
+        "zh": "匿名审稿选填，链接不得透露作者身份。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-animal-compliance",
+    "human-animal-compliance-blind",
+    "trial-registration",
+    "reviewer-suggestions",
+    "reviewer-exclusions",
+    "reuse-material",
+    "endnotes",
+    "permissions",
+    "permissions-blind",
+    "analysis-plan",
+    "pilot-data",
+    "rr-timeline",
+    "rr-scientific-case",
+    "rr-support-approvals",
+    "rr-data-sharing",
+    "rr-protocol-registration",
+    "rr-post-ipa-data",
+    "rr-lab-log",
+    "exploratory-analyses"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "reviewer-suggestions",
+      "reviewer-exclusions",
+      "reuse-material",
+      "human-animal-compliance",
+      "permissions",
+      "rr-scientific-case",
+      "rr-support-approvals",
+      "rr-data-sharing",
+      "rr-protocol-registration",
+      "rr-post-ipa-data",
+      "rr-lab-log"
+    ],
+    "privateFields": [
+      "preregistered_protocol_url"
+    ]
+  }
+}

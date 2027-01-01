@@ -1,0 +1,282 @@
+{
+  "id": "journal-of-otology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《耳科学杂志（英文）》投稿稿",
+    "en": "Journal of Otology Submission"
+  },
+  "description": {
+    "zh": "适用于清华大学出版社《耳科学杂志（英文）》原创研究、病例、综述和来信。",
+    "en": "Research, cases, reviews and letters for Journal of Otology (Tsinghua University Press)."
+  },
+  "reference": {
+    "title": "Journal of Otology Submission Guidelines",
+    "url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1864917559008661506&issn=1672-2930"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-otology-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含图表、首作者和通讯作者简介及彩照；图文摘要和一两句摘要另导。",
+        "en": "Main includes artwork, first/corresponding biographies and photos. Export required graphical abstract and 1–2 sentence summary separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "cover-letter",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "graphical-abstract",
+        "biographies",
+        "highlights"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "图例",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "电子补充材料",
+          "en": "Electronic supplementary material"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "biographies": {
+          "zh": "作者简介",
+          "en": "Author biographies"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Corresponding author name, address, e-mail, telephone and fax.",
+        "zh": "通讯作者姓名、地址、邮箱、电话和传真。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Disclose all authors’ financial relationships, patents, offices or other interests; choose none only if confirmed.",
+        "zh": "填写所有作者财务关系、专利、职务等利益；确认无则选无。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "研究稿可采用目的、方法、结果、结论四段摘要；综述可用非结构式。",
+        "en": "Research abstracts can use Objective, Methods, Results and Conclusion; reviews may use an unstructured abstract."
+      },
+      "options": [
+        "original",
+        "short",
+        "review",
+        "case",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original research"
+        },
+        "short": {
+          "zh": "简短通讯",
+          "en": "Short communication"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "case": {
+          "zh": "病例",
+          "en": "Case report"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter to the Editor"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "equal_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "同等贡献",
+        "en": "Equal contribution"
+      },
+      "description": {
+        "zh": "同等贡献作者姓名（如张三、李四）。",
+        "en": "Names of equally contributing authors."
+      },
+      "default": ""
+    },
+    "funding_role": {
+      "type": "string",
+      "label": {
+        "zh": "资助者作用",
+        "en": "Funder role"
+      },
+      "description": {
+        "zh": "作者确认资助者无作用时才选择无作用，其他情况填声明。",
+        "en": "Choose no role only when confirmed; otherwise provide a statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "资助者无作用",
+          "en": "Funders had no role"
+        }
+      },
+      "default": "unspecified",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplementary-caption",
+    "bibliography",
+    "author-biography",
+    "corresponding-author-biography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "reporting-checklist",
+    "graphical-abstract",
+    "graphical-abstract-summary",
+    "highlights"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "equal_contribution"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "competing-interests",
+      "author-contributions",
+      "funding",
+      "data-availability",
+      "sponsor-role",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "acknowledgements",
+      "author-biography",
+      "corresponding-author-biography",
+      "cover-letter",
+      "reporting-checklist",
+      "contact-details"
+    ]
+  }
+}

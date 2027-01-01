@@ -1,0 +1,221 @@
+{
+  "id": "journal-of-ayurveda-and-integrative-medicine-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Journal of Ayurveda and Integrative Medicine 原创研究投稿稿",
+    "en": "Journal of Ayurveda and Integrative Medicine Original Research"
+  },
+  "description": {
+    "zh": "适用于 Journal of Ayurveda and Integrative Medicine 临床及实验原创研究，含独立题页、投稿信和图件。",
+    "en": "Experimental and clinical Original Research for Journal of Ayurveda and Integrative Medicine, with separate title page, cover letter and artwork."
+  },
+  "reference": {
+    "label": "Journal of Ayurveda and Integrative Medicine Guide for authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-ayurveda-and-integrative-medicine/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-ayurveda-and-integrative-medicine-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "funding-blind",
+    "conflict-of-interest-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "code-availability",
+    "code-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "supplementary-description",
+    "cover-letter",
+    "trial-registration-blind",
+    "group-authorship",
+    "group-members",
+    "raw-material-authentication",
+    "raw-material-authentication-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "consent-publication",
+      "code-availability",
+      "materials-availability",
+      "cover-letter",
+      "trial-registration",
+      "group-authorship",
+      "group-members",
+      "raw-material-authentication"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "supplement",
+        "figures",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "en": "Separate figure artwork",
+          "zh": "独立图件"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "zh": "主稿图表原位；图件原图另交，可导出题页、投稿信、补材与完整核对稿。",
+        "en": "Main retains inline figures and tables. Export title page, separate artwork, cover letter, supplement or complete manuscript."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "experimental",
+      "setup": true,
+      "options": [
+        "experimental",
+        "clinical"
+      ],
+      "optionLabels": {
+        "experimental": {
+          "zh": "实验原创研究",
+          "en": "Original Research (Experimental)"
+        },
+        "clinical": {
+          "zh": "临床原创研究",
+          "en": "Original Research (Clinical)"
+        }
+      },
+      "description": {
+        "zh": "两类原创摘要最多250词，正文约5000词、约70条文献与8个非文字项目。",
+        "en": "Both: structured abstract 250 words, about 5,000 words, 70 references and 8 non-text items."
+      }
+    }
+  }
+}

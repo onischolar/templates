@@ -1,0 +1,215 @@
+{
+  "id": "journal-of-current-chinese-affairs-submission",
+  "name": {
+    "en": "Journal of Current Chinese Affairs",
+    "zh": "《当代中国研究学报》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Current Chinese Affairs research, analysis and review submissions.",
+    "zh": "适用于《当代中国研究学报》研究、分析及综述投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-current-chinese-affairs-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Current Chinese Affairs submission guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/CCA"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "biography",
+        "figures",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "biography": {
+          "en": "Biographical note",
+          "zh": "作者简介"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补材"
+        }
+      },
+      "description": {
+        "en": "Anonymous review manuscript requires separate identifying title page and author biographies (max 100 words each).",
+        "zh": "匿名主稿的具名题页及每位最多100词作者简介须另交。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "analysis",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article (≤10,000 words)",
+          "zh": "研究论文（≤10000词）"
+        },
+        "analysis": {
+          "en": "Analysis (≤5,000 words)",
+          "zh": "分析（≤5000词）"
+        },
+        "review": {
+          "en": "Review article (5,000–10,000 words)",
+          "zh": "综述（5000–10000词）"
+        }
+      },
+      "description": {
+        "en": "Word counts include abstract and references. Abstract 150 words and 3–4 or more keywords.",
+        "zh": "字数含摘要及文献；摘要150词，关键词至少3–4个。"
+      }
+    },
+    "ethics_not_required": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Ethics approval not required",
+        "zh": "无需伦理审批"
+      },
+      "description": {
+        "en": "Select when ethical approval was not required.",
+        "zh": "确实无需伦理审批时勾选。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无竞争利益"
+      },
+      "description": {
+        "en": "Select when all authors have no competing interests.",
+        "zh": "所有作者确无竞争利益时勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select when the research received no specific funding.",
+        "zh": "确实未获得专项资助时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "materials-availability",
+    "code-availability",
+    "author-note",
+    "contact-details",
+    "author-biography",
+    "source-note",
+    "ai-declaration",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "conflicts-blind",
+    "funding-blind",
+    "data-availability-blind",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "author-contributions-blind",
+    "source-note-blind",
+    "ai-declaration-blind",
+    "trial-registration",
+    "notes",
+    "endnotes",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter",
+    "reviewer-suggestions",
+    "reviewer-exclusions",
+    "reuse-material"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "author-note",
+      "contact-details",
+      "author-biography",
+      "source-note",
+      "ai-declaration",
+      "cover-letter",
+      "reviewer-suggestions",
+      "reviewer-exclusions",
+      "reuse-material"
+    ],
+    "privateFields": []
+  }
+}

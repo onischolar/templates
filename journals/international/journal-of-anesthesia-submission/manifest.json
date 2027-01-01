@@ -1,0 +1,338 @@
+{
+  "id": "journal-of-anesthesia-submission",
+  "name": {
+    "zh": "《麻醉学杂志》投稿稿",
+    "en": "Journal of Anesthesia Manuscript"
+  },
+  "description": {
+    "zh": "适用于日本麻醉科学会 Journal of Anesthesia 原著、综述、专题、临床报告、短报、致编辑及社论。",
+    "en": "For Journal of Anesthesia original and review articles, special articles, clinical reports, short communications, letters, book reviews and editorials."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-anesthesia-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Anesthesia Instructions for Authors",
+    "url": "https://link.springer.com/journal/540/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "tables",
+        "figures",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图题"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Numbered manuscript with title, abstract, body, reference list, tables, figure legends and figures on separate pages.",
+        "zh": "题名、摘要、正文、文献、表格、图题和图件分节另页；可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "special",
+        "clinical",
+        "short",
+        "letter",
+        "book-review",
+        "editorial"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original article",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "special": {
+          "en": "Special article",
+          "zh": "专题"
+        },
+        "clinical": {
+          "en": "Clinical report",
+          "zh": "临床报告"
+        },
+        "short": {
+          "en": "Short communication",
+          "zh": "短报"
+        },
+        "letter": {
+          "en": "Letter to the editor",
+          "zh": "致编辑信"
+        },
+        "book-review": {
+          "en": "Book and multimedia review",
+          "zh": "书及多媒体评论"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        }
+      },
+      "description": {
+        "en": "Max words: original4000, review5000, special2000, clinical/short1500, letter1200, book750, editorial1500. Short: no subheadings.",
+        "zh": "上限词数：原著4000、综述5000、专题2000、临床短报1500、来信1200。短报不分小节。"
+      }
+    },
+    "no_clinical_data": {
+      "type": "boolean",
+      "label": {
+        "en": "No clinical studies or patient data",
+        "zh": "无临床研究或患者数据"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if the manuscript does not contain clinical studies or patient data.",
+        "zh": "稿件不含临床研究或患者数据时选择。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if authors declare no conflict of interest.",
+        "zh": "作者声明无利益冲突时选择。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence fax",
+        "zh": "通信传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number.",
+        "zh": "通信传真。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通信电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone.",
+        "zh": "通信电话。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Corresponding author postal address.",
+        "zh": "通信地址。"
+      }
+    },
+    "paper_size": {
+      "type": "string",
+      "default": "a4",
+      "setup": true,
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "label": {
+        "en": "Paper size",
+        "zh": "纸张"
+      },
+      "optionLabels": {
+        "a4": {
+          "en": "A4",
+          "zh": "A4"
+        },
+        "us-letter": {
+          "en": "US Letter",
+          "zh": "美国信纸"
+        }
+      },
+      "description": {
+        "en": "Wide-margin A4 or US Letter manuscript.",
+        "zh": "宽页边距A4或美国信纸。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count / letter count",
+        "zh": "词数／字母数"
+      },
+      "description": {
+        "en": "Manuscript word count; letter count for Letter to the Editor.",
+        "zh": "填写词数／字母数。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表数"
+      },
+      "description": {
+        "en": "Number of tables in the manuscript.",
+        "zh": "填写表数。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图数"
+      },
+      "description": {
+        "en": "Number of figures in the manuscript.",
+        "zh": "填写图数。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-study-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-discussion",
+    "abstract-case-presentation",
+    "abbreviations",
+    "reporting-guidelines",
+    "reporting-checklist",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-care",
+    "animal-care-blind",
+    "preprint",
+    "prior-presentation",
+    "cover-letter",
+    "supplement-legends",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "consent-publication",
+      "animal-care",
+      "preprint",
+      "prior-presentation",
+      "cover-letter",
+      "trial-registration"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_phone",
+      "correspondence_address"
+    ]
+  }
+}

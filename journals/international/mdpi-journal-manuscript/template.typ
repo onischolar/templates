@@ -27,7 +27,7 @@
   let writing=filled(slots.at("body",default:none)) or filled(slots.at("abstract",default:none)) or structured.len()>0
   let equal=authors.filter(a=>a.at("equal_contribution",default:false))
 
-  let simple-required=lower(journal) in ("animals","insects","biology","current oncology")
+  let simple-required=lower(journal) in ("animals","insects","biology","current oncology","tomography")
   let date = value("version_date")
   let version = if journal != "" and date != "" { [Version #date submitted to #journal] }
     else if journal != "" { [Submitted to #journal] } else { [] }

@@ -1,0 +1,209 @@
+{
+  "id": "medscience-hep-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《医学科学》（MedScience）投稿稿",
+    "en": "MedScience Submission"
+  },
+  "description": {
+    "zh": "适用于 MedScience 原创研究、综述、来信、评论、观点及病例报告投稿。",
+    "en": "Research, reviews, letters, comments, perspectives and case reports for MedScience (formerly Frontiers of Medicine)."
+  },
+  "reference": {
+    "title": "MedScience Instructions for Authors (2026v4)",
+    "url": "https://journal.hep.com.cn/fmd/EN/guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/medscience-hep-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿保留正文原位图表；可另导图件及补材。",
+        "en": "Main retains inline figures and tables. Figures and supplemental material can also be exported separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原创5000词；综述8000词；来信、评论1500词；观点及病例2000词。",
+        "en": "Research 5,000 words; review 8,000; letter/comment 1,500; perspective/case 2,000 words."
+      },
+      "options": [
+        "original",
+        "review",
+        "letter",
+        "comment",
+        "perspective",
+        "case"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter"
+        },
+        "comment": {
+          "zh": "评论",
+          "en": "Comment"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过60字符。",
+        "en": "Running title, no more than 60 characters."
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通讯作者邮寄地址及联系信息。",
+        "en": "Corresponding author postal address and contact information."
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-methods",
+    "ai-methods-blind",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "corresponding_phone"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "competing-interests",
+      "author-contributions",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "consent-participate",
+      "consent-publication",
+      "animal-studies",
+      "ai-methods",
+      "contact-details",
+      "cover-letter",
+      "acknowledgements"
+    ]
+  }
+}

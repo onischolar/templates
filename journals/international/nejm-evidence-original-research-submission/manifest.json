@@ -1,0 +1,203 @@
+{
+  "id": "nejm-evidence-original-research-submission",
+  "name": {
+    "zh": "《NEJM Evidence》原创研究投稿稿",
+    "en": "NEJM Evidence Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于《NEJM Evidence》原创临床研究，题页、结构式摘要及独立补材，格式依据2026年接受稿。",
+    "en": "Original clinical research, structured abstract, title page and separate supplement, based on a 2026 accepted manuscript."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "NEJM Evidence article types",
+    "url": "https://store.nejm.org/signup/evidence/articles"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nejm-evidence-original-research-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿保正文和图表，补材单独；完整核对稿合并，另可导数据共享声明。",
+        "en": "Main manuscript includes text and end artwork; supplement separate; complete review combines them; data statement can export alone."
+      },
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "data-statement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary appendix"
+        },
+        "data-statement": {
+          "zh": "数据共享声明",
+          "en": "Data sharing statement"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按署名顺序填写，分号分隔。",
+        "en": "Academic degrees in author order, separated by semicolons."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full postal address of corresponding author."
+      },
+      "default": ""
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要字数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "实际摘要词数；接受稿标明上限250词。",
+        "en": "Actual word count; 2026 accepted manuscript indicates limit 250."
+      },
+      "default": ""
+    },
+    "body_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Body word count"
+      },
+      "description": {
+        "zh": "实际正文字数；接受稿标明上限2700词。",
+        "en": "Actual body word count; 2026 accepted manuscript indicates limit 2700."
+      },
+      "default": ""
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献数",
+        "en": "Reference count"
+      },
+      "description": {
+        "zh": "实际条数；接受稿标明上限40条。",
+        "en": "Actual count; 2026 accepted manuscript indicates limit 40."
+      },
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数",
+        "en": "Figure count"
+      },
+      "description": {
+        "zh": "实际主稿图数；接受稿标明图表合计上限5。",
+        "en": "Actual main figures; 2026 accepted manuscript indicates combined figures and tables limit 5."
+      },
+      "default": ""
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表数",
+        "en": "Table count"
+      },
+      "description": {
+        "zh": "实际主稿表数；接受稿标明图表合计上限5。",
+        "en": "Actual main tables; 2026 accepted manuscript indicates combined limit 5."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "注册平台和实际注册号，如 ClinicalTrials.gov NCT…。",
+        "en": "Registry and actual identifier, e.g. ClinicalTrials.gov NCT…."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "figures",
+    "figure-legends",
+    "tables",
+    "representativeness",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "ethics-statement",
+      "competing-interests",
+      "data-availability",
+      "ai-disclosure"
+    ]
+  }
+}

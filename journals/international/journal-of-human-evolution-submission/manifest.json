@@ -1,0 +1,222 @@
+{
+  "id": "journal-of-human-evolution-submission",
+  "name": {
+    "en": "Journal of Human Evolution manuscript",
+    "zh": "《人类演化学报》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, synthetic reviews and short contributions for Journal of Human Evolution, with separate title page, artwork and online material.",
+    "zh": "适用于《人类演化学报》研究论文、综合综述和简短稿件，含独立题名页、图件与在线补材。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-human-evolution-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Human Evolution — Guide for authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-human-evolution/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "highlights",
+        "figures",
+        "captions",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "en": "Enable anonymity for main and supporting material; export the title page named. Separate artwork and optional Highlights.",
+        "zh": "主稿及补材开启匿名；独立导出具名题名页、图件与选填亮点。"
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declaration supplied"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选择无，否则在声明栏目填写。",
+        "en": "Select none only if no conflicts exist; otherwise supply the declaration."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "short",
+        "commentary",
+        "book-review",
+        "obituary"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Full length article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Synthetic review",
+          "zh": "综合综述"
+        },
+        "short": {
+          "en": "Short communication",
+          "zh": "简讯"
+        },
+        "commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        },
+        "book-review": {
+          "en": "Lead book review",
+          "zh": "书评"
+        },
+        "obituary": {
+          "en": "Obituary",
+          "zh": "讣告"
+        }
+      },
+      "description": {
+        "en": "Research/review ≤45000 words; short/commentary <3000 and ≤4 figures/tables, no abstract. Book review/obituary <4000.",
+        "zh": "研究/综述≤45000词；简讯/评论<3000词，至多4个图表且无摘要；书评/讣告<4000词。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary-caption",
+    "bibliography",
+    "contact-details",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "highlights",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "cover-letter",
+    "conflicts-blind",
+    "ethics-blind",
+    "cover-letter-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

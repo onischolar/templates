@@ -1,0 +1,186 @@
+{
+  "id": "living-reviews-review-submission",
+  "name": {
+    "en": "Living Reviews – Relativity and Solar Physics",
+    "zh": "Living Reviews 相对论与太阳物理综述投稿稿"
+  },
+  "description": {
+    "en": "Invited or proposal-approved reviews for Living Reviews in Relativity and Living Reviews in Solar Physics.",
+    "zh": "适用于Living Reviews in Relativity及Living Reviews in Solar Physics已邀约或提案获准的综述稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/living-reviews-review-submission/citation.csl",
+  "reference": {
+    "label": "Living Reviews in Relativity Submission Guidelines",
+    "url": "https://link.springer.com/journal/41114/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Springer Nature single-column manuscript. Separate title page, cover letter and supplementary material available.",
+        "zh": "Springer Nature单栏主稿；题页、投稿信及补材可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "review",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "review"
+      ],
+      "optionLabels": {
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "For invited or approved review proposals only; 150–250-word abstract and 4–6 keywords.",
+        "zh": "仅适用于已邀约或提案获准的综述；摘要150–250词、4–6关键词。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "relativity",
+      "setup": true,
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "options": [
+        "relativity",
+        "solar"
+      ],
+      "optionLabels": {
+        "relativity": {
+          "en": "Living Reviews in Relativity",
+          "zh": "Living Reviews in Relativity"
+        },
+        "solar": {
+          "en": "Living Reviews in Solar Physics",
+          "zh": "Living Reviews in Solar Physics"
+        }
+      },
+      "description": {
+        "en": "Choose the journal for the invited or proposal-approved review.",
+        "zh": "选择邀约或已获准综述提案的期刊。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  }
+}

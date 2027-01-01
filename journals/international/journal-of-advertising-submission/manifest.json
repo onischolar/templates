@@ -1,0 +1,165 @@
+{
+  "id": "journal-of-advertising-submission",
+  "name": {
+    "en": "Journal of Advertising manuscript",
+    "zh": "《广告学期刊》投稿稿"
+  },
+  "description": {
+    "en": "Ordinary research submissions for Journal of Advertising, with separate title and abstract, research ethics appendix, and numbered end-positioned artwork.",
+    "zh": "适用于《广告学期刊》普通研究初投，含独立题名页、摘要、研究伦理附录及文末图表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-advertising-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Advertising — Research Quality and Ethics Guidelines",
+    "url": "https://files.taylorandfrancis.com/ujoa-ethical-standards.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        }
+      },
+      "description": {
+        "en": "Enable anonymity for review; anonymize self-citations. Export title, artwork and supporting materials separately if needed.",
+        "zh": "审稿开启匿名并匿名处理自引；需要时题名页、图表及补材可独立导出。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Total manuscript word count. Check the current journal instructions for article-type limits.",
+        "zh": "稿件总字数；按对应稿型须知核对字数要求。"
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short running title, when needed.",
+        "zh": "填写简短题名，可选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "preregistration",
+    "preregistration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "social-media",
+    "present-address",
+    "ethics-details",
+    "ethics-details-blind",
+    "methodological-reporting",
+    "methodological-reporting-blind",
+    "data-materials",
+    "data-materials-blind",
+    "code-availability",
+    "code-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "preregistration",
+      "author-contributions",
+      "social-media",
+      "present-address",
+      "ethics-details",
+      "methodological-reporting",
+      "data-materials",
+      "code-availability"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

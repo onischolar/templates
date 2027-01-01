@@ -1,0 +1,255 @@
+{
+  "id": "journal-of-causal-inference-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Causal Inference Research Article",
+    "zh": "《因果推断杂志》研究论文投稿"
+  },
+  "description": {
+    "en": "Research article submissions to Journal of Causal Inference, with MSC 2020, numbered references, author statements and separate revision artwork.",
+    "zh": "适用于《因果推断杂志》研究论文，MSC 2020、顺序编码文献、作者声明及修回独立图表。"
+  },
+  "reference": {
+    "label": "Journal of Causal Inference Instructions for Authors",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/JCI/downloadAsset/JCI_Instruction%20for%20Authors.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-causal-inference-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "author-contributions-blind",
+    "presentation",
+    "abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "permissions",
+    "permissions-blind",
+    "funding-blind",
+    "conflict-of-interest-blind",
+    "abbreviations",
+    "endnotes",
+    "revision-response",
+    "ai-writing",
+    "ai-writing-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "presentation",
+      "permissions",
+      "revision-response",
+      "ai-writing"
+    ]
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Conflict of interest or declaration of no conflict.",
+        "zh": "利益冲突或无利益冲突声明。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Short title if full title exceeds 75 characters.",
+        "zh": "完整题名超过75字符时可填短题。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "revision-response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "en": "Initial combined manuscript",
+          "zh": "初投合并稿"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "revision": {
+          "zh": "修回主稿（图表独立）",
+          "en": "Revision manuscript (separate displays)"
+        },
+        "revision-response": {
+          "en": "Response to reviewers",
+          "zh": "回复审稿人"
+        }
+      },
+      "description": {
+        "en": "Research no length limit; abstract ≤200 words, keywords ≤6, MSC 2020. Initial combined; revision artwork and response separate.",
+        "zh": "研究无字限，摘要≤200、关键词≤6、MSC 2020；初投合并，修订图表和回复分件。"
+      },
+      "setup": true
+    },
+    "msc": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "MSC 2020 分类号",
+        "en": "MSC 2020"
+      },
+      "description": {
+        "zh": "例如 62D20, 62P10。",
+        "en": "Mathematics Subject Classification codes, e.g., 62D20, 62P10."
+      }
+    },
+    "no_human_animals": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "不涉及人或动物的研究",
+        "en": "No human or animal study"
+      },
+      "description": {
+        "zh": "确认研究不涉及人或动物时启用。",
+        "en": "Select only when the study does not involve humans or animals."
+      }
+    }
+  }
+}

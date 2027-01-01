@@ -1,0 +1,205 @@
+{
+  "id": "journal-of-chinese-pharmaceutical-sciences-manuscript-submission",
+  "name": {
+    "zh": "《中国药学（英文版）》投稿论文",
+    "en": "Journal of Chinese Pharmaceutical Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于《中国药学（英文版）》研究、综述、观点与短篇投稿，含双语文题摘要、独立图解摘要及投稿信。",
+    "en": "Research, reviews, perspectives and short communications for JCPS, with bilingual front matter, graphical abstract and cover letter."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-chinese-pharmaceutical-sciences-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Journal of Chinese Pharmaceutical Sciences — Information for Authors",
+    "url": "https://ccj.pku.edu.cn/journal/SubmissionInstructions?jid=544821950849093"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "正文含中英文信息，投稿信及接收后图解摘要可单独导出。",
+        "en": "Main includes bilingual details. Export the cover letter and accepted-paper graphical abstract separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图解摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "研究、综述、观点或短篇通信。",
+        "en": "Research, review, perspective or short communication."
+      },
+      "options": [
+        "original",
+        "review",
+        "perspective",
+        "brief"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "brief": {
+          "zh": "短篇通信",
+          "en": "Short communication"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文题名",
+        "en": "Chinese title"
+      },
+      "description": {
+        "zh": "填写对应中文题名。",
+        "en": "Chinese counterpart to the English title."
+      },
+      "default": ""
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文关键词",
+        "en": "Chinese keywords"
+      },
+      "description": {
+        "zh": "与英文关键词含义一致，用分号分隔。",
+        "en": "Chinese counterparts to English keywords, separated with semicolons."
+      },
+      "default": ""
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者联系电话。",
+        "en": "Corresponding author telephone."
+      },
+      "default": ""
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通信作者传真。",
+        "en": "Corresponding author fax."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "填写资助项目名称与编号。",
+        "en": "Funding agency and grant number."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金声明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "填写不含可识别作者信息的资助声明。",
+        "en": "Funding statement without author-identifying details."
+      },
+      "default": ""
+    },
+    "reference_translations": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录补录",
+        "en": "English reference entries"
+      },
+      "description": {
+        "zh": "非英文文献须以英文著录，每行引用键=完整英文条目，不含编号。",
+        "en": "For non-English sources, enter the complete English bibliographic entry: one citation key=entry per line, without numbering."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-zh",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "cover-letter",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_phone",
+      "corresponding_fax",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "cover-letter",
+      "competing-interests"
+    ]
+  }
+}

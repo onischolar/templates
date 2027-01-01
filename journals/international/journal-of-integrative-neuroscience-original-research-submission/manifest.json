@@ -1,0 +1,212 @@
+{
+  "id": "journal-of-integrative-neuroscience-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Integrative Neuroscience original research",
+    "zh": "《整合神经科学杂志》原创研究投稿稿"
+  },
+  "description": {
+    "en": "Journal of Integrative Neuroscience original research manuscripts following the official submission Word layout.",
+    "zh": "适用于《整合神经科学杂志》原创研究投稿，依照现行官方 Word 稿件格式。"
+  },
+  "reference": {
+    "label": "Journal of Integrative Neuroscience Instructions for Authors",
+    "url": "https://www.imrpress.com/journal/JIN/page/instructions/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-integrative-neuroscience-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Original research recommended ≤6,000 words excluding references; abstract ≤350, ≤12 figures/tables; 3–10 keywords. Supplement separate.",
+        "zh": "原创建议≤6000词（不含文献），摘要≤350，图表≤12，关键词3–10；补材另交。"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "cover",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Full postal and corresponding-author contact details.",
+        "zh": "通信作者完整邮寄地址及联系方式。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "setup": true,
+      "description": {
+        "en": "The Word manuscript template numbers lines. Turn off only for an accessible reading proof.",
+        "zh": "官方Word稿件有连续行号；仅无障碍阅览核对时可关闭。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Exclude abstract, acknowledgments, tables, figure legends and references.",
+        "zh": "不含摘要、致谢、表格、图注及参考文献。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图数"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表数"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "通信电话"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "通信传真"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "Confirm no conflicts",
+        "zh": "确认无利益冲突"
+      },
+      "default": false
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "Confirm no external funding",
+        "zh": "确认无外部资助"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "clinical-trial-registration",
+    "dataset-identifier",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "abbreviations",
+    "ethics-declaration",
+    "ethics-declaration-blind",
+    "acknowledgements",
+    "author-contributions",
+    "ai-writing",
+    "ai-writing-blind",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "ai-methods",
+      "acknowledgements",
+      "author-contributions",
+      "ai-writing",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "cover-letter",
+      "ethics-declaration"
+    ]
+  }
+}

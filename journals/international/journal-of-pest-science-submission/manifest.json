@@ -1,0 +1,261 @@
+{
+  "id": "journal-of-pest-science-submission",
+  "name": {
+    "en": "Journal of Pest Science Manuscript",
+    "zh": "《害虫科学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Pest Science and Biogeochemistry research and review manuscripts, with journal-specific article types and submission fields.",
+    "zh": "适用于《害虫科学杂志》和《生物地球化学》研究及综述稿，支持各刊稿型与投稿栏目。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-pest-science-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Pest Science submission guidelines",
+    "url": "https://link.springer.com/journal/10340/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Inline artwork in the main manuscript; separate supplementary information and original title page are available.",
+        "zh": "主稿随文图表；补材和题名页可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "methods",
+        "review",
+        "brief",
+        "comment",
+        "correspondence",
+        "editorial",
+        "bgc-short",
+        "bgc-letter",
+        "bgc-synthesis",
+        "bgc-news"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research (Pest ≤7000 words; BGC 10–30 printed pages)",
+          "zh": "原著（Pest ≤7000词；BGC 10–30刊页）"
+        },
+        "methods": {
+          "en": "Methodological Paper (≤5000 words)",
+          "zh": "方法稿（≤5000词）"
+        },
+        "review": {
+          "en": "Review (Pest ≤13000 words; BGC consult editor)",
+          "zh": "综述（Pest ≤13000词；BGC 先咨询编辑）"
+        },
+        "brief": {
+          "en": "Brief Communication (≤4000 words)",
+          "zh": "短讯（≤4000词）"
+        },
+        "comment": {
+          "en": "Comment (≤2000 words)",
+          "zh": "评论（≤2000词）"
+        },
+        "correspondence": {
+          "en": "Correspondence (≤2000 words, 3–10 refs, ≤2 displays)",
+          "zh": "通讯（≤2000词、3–10文献、≤2图表）"
+        },
+        "editorial": {
+          "en": "Invited Guest Editorial",
+          "zh": "约稿社论"
+        },
+        "bgc-short": {
+          "en": "BGC Short Communication (≤5 printed pages)",
+          "zh": "BGC短讯（≤5刊页）"
+        },
+        "bgc-letter": {
+          "en": "BGC Letter (≤5000 words, 6 displays, 50 refs; contact editor)",
+          "zh": "BGC来信（≤5000词、6图表、50文献；联系编辑）"
+        },
+        "bgc-synthesis": {
+          "en": "BGC Synthesis and Emerging Ideas",
+          "zh": "BGC综合与新思路"
+        },
+        "bgc-news": {
+          "en": "BGC News / Notes",
+          "zh": "BGC新闻或短札"
+        }
+      },
+      "description": {
+        "en": "Pest optional Key Message 3–5 bullets ≤100 chars; corresponding abstract optional. BGC printed page ≈400 words, artwork included.",
+        "zh": "Pest可选要点3–5条每条≤100字符、通讯摘要可选；BGC刊页约400词含图表。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Keep enabled for submission; turn off for a review copy if needed.",
+        "zh": "投稿保持行号；核对稿可关闭。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "Registry number and date with retrospective registration status when applicable.",
+        "zh": "注册编号、日期及适用时回顾性注册说明。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "pest",
+      "setup": true,
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "options": [
+        "pest",
+        "bgc"
+      ],
+      "optionLabels": {
+        "pest": {
+          "en": "Journal of Pest Science",
+          "zh": "Journal of Pest Science"
+        },
+        "bgc": {
+          "en": "Biogeochemistry",
+          "zh": "Biogeochemistry"
+        }
+      },
+      "description": {
+        "en": "Pest abstract 150–250 words; Biogeochemistry interdisciplinary abstract may reach 350 words. Both double-spaced with line numbers.",
+        "zh": "Pest摘要150–250词；Biogeochemistry跨学科摘要可达350词；均双倍行距连续行号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "key-message",
+    "author-biography",
+    "author-portrait",
+    "study-permissions",
+    "study-permissions-blind",
+    "author-expertise",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "author-biography",
+      "author-portrait",
+      "study-permissions",
+      "author-expertise",
+      "suggested-reviewers"
+    ]
+  }
+}

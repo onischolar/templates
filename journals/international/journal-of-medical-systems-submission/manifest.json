@@ -1,0 +1,205 @@
+{
+  "id": "journal-of-medical-systems-submission",
+  "name": {
+    "en": "Journal of Medical Systems Manuscript",
+    "zh": "《医学系统杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews, educational articles, comments, brief reports and correspondence for Journal of Medical Systems.",
+    "zh": "适用于《医学系统杂志》原著、综述、教育论文、评论、简报和来信。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-medical-systems-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Medical Systems – Submission guidelines (2026)",
+    "url": "https://link.springer.com/journal/10916/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main includes body and inline artwork. Checklists and other supplements are separate; Complete copy includes all materials.",
+        "zh": "主稿含正文及随文图表；核对表与其他补材另交，完整稿保留全部。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "education",
+        "comment",
+        "brief",
+        "correspondence"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research (≤4000 words)",
+          "zh": "研究（≤4000词）"
+        },
+        "review": {
+          "en": "Review (≤5500 words)",
+          "zh": "综述（≤5500词）"
+        },
+        "education": {
+          "en": "Educational Article (≤4000 words)",
+          "zh": "教育论文（≤4000词）"
+        },
+        "comment": {
+          "en": "Comment and Editorial (≤2000 words)",
+          "zh": "评论及社论（≤2000词）"
+        },
+        "brief": {
+          "en": "Brief Report (≤2000 words, 2 items, 15 refs)",
+          "zh": "简报（≤2000词、2图表、15文献）"
+        },
+        "correspondence": {
+          "en": "Correspondence (≤1250 words, 1 figure, 5 refs, 3 authors)",
+          "zh": "来信（≤1250词、1图、5文献、3作者）"
+        }
+      },
+      "description": {
+        "en": "Research, Review, Education: structured abstract ≤250 words; other types no abstract. 4–6 keywords. Correspondence: main institution only.",
+        "zh": "研究、综述、教育论文结构摘要≤250词；其他类型无摘要。4–6关键词；来信仅主要机构。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    },
+    "reporting_guideline": {
+      "type": "string",
+      "label": {
+        "en": "Reporting guideline",
+        "zh": "报告规范"
+      },
+      "description": {
+        "en": "Name the study guideline, e.g. PRISMA 2020, TRIPOD+AI, DECIDE-AI, CHERRIES. Upload the completed checklist as supplementary material.",
+        "zh": "如PRISMA 2020、TRIPOD+AI、DECIDE-AI、CHERRIES；核对表放补材。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "search-strategies",
+    "data-provenance",
+    "cohort-labels",
+    "dataset-splits",
+    "baseline-comparators",
+    "calibration",
+    "reproducibility-plan",
+    "model-card",
+    "dataset-datasheet",
+    "reporting-checklist",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  }
+}

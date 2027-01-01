@@ -1,0 +1,194 @@
+{
+  "id": "journal-of-crustacean-biology-submission",
+  "name": {
+    "en": "Journal of Crustacean Biology",
+    "zh": "《甲壳动物生物学杂志》"
+  },
+  "description": {
+    "en": "Research, short and regular reviews and research notes for Journal of Crustacean Biology, with separate figures, tables and supplements.",
+    "zh": "适用于《甲壳动物生物学杂志》研究、综述和研究短讯，图表及补材独立导出。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-crustacean-biology-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Crustacean Biology Instructions to Authors",
+    "url": "https://academic.oup.com/jcb/pages/author_guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格另件"
+        },
+        "supplement": {
+          "en": "Supplementary online material",
+          "zh": "在线补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        }
+      },
+      "description": {
+        "en": "Main preview includes captions and Alt text. Submit native editable Word text and tables plus separate TIFF figures.",
+        "zh": "主稿核对PDF含图题及替代文字。实际提交可编辑Word正文及表格、独立TIFF原图。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "short-review",
+        "review",
+        "note"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Regular-length review",
+          "zh": "常规综述"
+        },
+        "short-review": {
+          "en": "Short review (up to 35 pages excluding figures)",
+          "zh": "短综述（不含图最多35页）"
+        },
+        "note": {
+          "en": "Research note (up to 12 pages)",
+          "zh": "研究短讯（最多12页）"
+        }
+      },
+      "description": {
+        "en": "Research notes use continuous prose without section headings; abstract up to one double-spaced page for regular papers.",
+        "zh": "研究短讯正文连续叙述、不分小节；常规稿摘要最多一页双倍行距。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding to declare",
+        "zh": "确认无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only when there was no funding; the required Funding statement will read “None declared”.",
+        "zh": "仅确无资助时选择，资助声明自动印None declared。"
+      }
+    },
+    "author_display_names": {
+      "type": "string",
+      "label": {
+        "en": "Displayed author names",
+        "zh": "作者显示姓名"
+      },
+      "default": "",
+      "description": {
+        "en": "Optional author names with full first name, middle initial and surname; one name per line.",
+        "zh": "选填每行一位作者：名字全写、中间名缩写、姓氏。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary-caption",
+    "supplement",
+    "funding",
+    "acknowledgements",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "equal-contribution",
+    "cover-letter",
+    "suggested-reviewers",
+    "opposed-reviewers",
+    "response-to-reviewers",
+    "author-note",
+    "contact-details",
+    "notes",
+    "source-note",
+    "source-note-blind",
+    "index"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "data-availability",
+      "conflicts",
+      "author-contributions",
+      "equal-contribution",
+      "cover-letter",
+      "suggested-reviewers",
+      "opposed-reviewers",
+      "response-to-reviewers",
+      "author-note",
+      "contact-details",
+      "source-note"
+    ],
+    "privateFields": [
+      "author_display_names"
+    ]
+  },
+  "requires": "0.19.0"
+}

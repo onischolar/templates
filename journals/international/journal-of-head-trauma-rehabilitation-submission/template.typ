@@ -4,7 +4,7 @@
   let has(x)=x not in (none,"",[],[ ],())
   let m(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
-  let mode=m("document_part",d:"complete")
+  let mode=m("document_part",d:"main")
   let kind=m("article_type",d:"research")
   let named=not meta.is_blind
   let people=if named{meta.authors}else{()}
@@ -96,7 +96,6 @@
     if meta.keywords_list.len()>0{block(width:100%,[*Key words:* #meta.keywords_list.join("; ")])}
   }
   let disclosures()={
-    safe([Ethics approval],"ethics",level:2)
     safe([AI disclosure],"ai-declaration",level:2)
   }
   let raw-marker(t)={
@@ -113,8 +112,19 @@
     let items=if has(b){b.at("children",default:(b,))}else{()}
     let mi=items.position(e=>e.func()==heading and e.at("depth",default:1)==1 and e.body in ([Methods],[METHODS],[Materials and methods],[Materials and Methods]))
     let stop=if mi==none{none}else{range(mi+1,items.len()).find(i=>items.at(i).func()==heading and items.at(i).at("depth",default:1)==1)}
-    for (i,e) in items.enumerate(){if mode in ("main","complete") and e.func()==table{raw-marker(e)}else{e};if mi!=none and i==mi{disclosures()}}
-    if mi==none{disclosures()}
+    let end=if stop==none{items.len()}else{stop}
+    for (i,e) in items.enumerate(){
+      if mode in ("main","complete") and e.func()==table{raw-marker(e)}else{e}
+      if mi!=none and i==mi{
+        let k=if named and has(s("ethics")){"ethics"}else{"ethics-blind"}
+        if has(s(k)){block(width:100%,s(k))}
+      }
+      if mi!=none and i==end - 1{disclosures()}
+    }
+    if mi==none{
+      safe([Ethics approval],"ethics",level:2)
+      disclosures()
+    }
   }
   let refs()=if has(s("bib_manual")) or slots.bib_entries.len()>0{
     heading[References]

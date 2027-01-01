@@ -67,7 +67,7 @@
   let cover()=if named{section("Cover letter","cover-letter");section("Suggested reviewers","suggested-reviewers");section("Excluded reviewers","excluded-reviewers")}
   let abstract()={
     let fields=(("Objectives","abstract-objectives"),("Methods","abstract-methods"),("Results","abstract-results"),("Conclusions","abstract-conclusions"))
-    if present("abstract") or fields.any(p=>present(p.at(1))){heading(numbering:none)[Abstract];s("abstract");for (label,k) in fields{block(width:100%,[#strong(label): #s(k)])}}
+    if present("abstract") or fields.any(p=>present(p.at(1))){heading(numbering:none)[Abstract];s("abstract");for (label,k) in fields{if present(k){block(width:100%,[#strong(label): #s(k)])}}}
   }
   let references()=if present("bibliography") or present("bib_manual"){
     heading(numbering:none)[References]

@@ -1,0 +1,201 @@
+{
+  "id": "molecular-carcinogenesis-submission",
+  "name": {
+    "en": "Molecular Carcinogenesis",
+    "zh": "《分子癌变》投稿稿"
+  },
+  "description": {
+    "en": "Molecular Carcinogenesis research papers and brief communications, with initial and revised manuscript files.",
+    "zh": "适用于《分子癌变》原创研究和简短通讯的初投稿及修回分件。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Molecular Carcinogenesis — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10982744/homepage/forauthors.html"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Initial or revised main manuscript, title page, separate tables, figures, legends, supporting material, or complete copy.",
+        "zh": "初稿、修回主稿、题页、独立表件、图件、图例、补材或完整稿。"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revision",
+        "title",
+        "tables",
+        "figures",
+        "legends",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial manuscript",
+          "zh": "初投稿"
+        },
+        "revision": {
+          "en": "Revised manuscript",
+          "zh": "修回主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题页"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表件"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图件"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "图例"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "补材"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Fax number of corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名 | 现址；多位作者用分号分开。",
+        "en": "Author full name | present address; separate authors with semicolons."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "Research Paper",
+      "options": [
+        "Research Paper",
+        "Brief Communication"
+      ],
+      "setup": true,
+      "description": {
+        "en": "Research papers ≤5,000 main-text words, max 7 figures; brief communications ≤2,500 excluding title and abstract.",
+        "zh": "研究正文≤5000词、图≤7张；简短通讯≤2500词（不含题名和摘要）。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short title for the running head.",
+        "zh": "用于页眉的短标题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abbreviations",
+    "practitioner-points",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "present_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration"
+    ]
+  },
+  "class": "article",
+  "requires": "0.19.0"
+}

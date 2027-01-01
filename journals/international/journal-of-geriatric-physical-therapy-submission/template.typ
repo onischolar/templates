@@ -4,7 +4,7 @@
   let has(x)=x not in (none,"",[],[ ],())
   let m(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
-  let mode=m("document_part",d:"complete")
+  let mode=m("document_part",d:"main")
   let kind=m("article_type",d:"research")
   let fs=if m("body_font_size",d:"12")=="11"{11pt}else{12pt}
   let leading=1.3*fs
@@ -17,14 +17,15 @@
   if corr.len()==0{let first=people.find(a=>has(a.at("email",default:"")));if first!=none{corr=(first,)}}
   set document(title:meta.title,author:authors)
   show:oni-academic-defaults.with(quote-inset:(left:.5in))
-  set page(paper:"us-letter",margin:1in,numbering:none)
+  set page(paper:"us-letter",margin:1in,numbering:"1",number-align:bottom+center)
   set text(font:("Times New Roman",)+latin-serif,size:fs,top-edge:1em,bottom-edge:0pt,lang:"en")
-  set par(first-line-indent:(amount:.5in,all:true),leading:leading,spacing:leading,justify:false)
+  set par(first-line-indent:.5in,leading:leading,spacing:leading,justify:false)
   set heading(numbering:none)
   show heading:set text(size:fs,weight:"bold")
-  show heading.where(level:1).or(heading.where(level:2)):set block(width:100%,sticky:true,above:leading,below:leading)
-  show heading.where(level:1):set align(center)
-  show heading.where(level:2):set align(left)
+  show heading.where(level:1):set block(width:100%,sticky:true,above:leading,below:leading)
+  show heading.where(level:1):set align(left)
+  show heading.where(level:1):h=>upper(h)
+  show heading.where(level:2).or(heading.where(level:3),heading.where(level:4),heading.where(level:5)):h=>emph([#h.body. ])
   show heading.where(level:1).or(heading.where(level:2)):set par(first-line-indent:0pt)
   show figure.where(kind:image):set figure(supplement:[Figure])
   show figure.where(kind:table):set figure(supplement:[Table])
@@ -83,7 +84,6 @@
       heading[Conflicts of Interest and Source of Funding:]
       if has(s("conflicts")){s("conflicts")}else if m("coi_status")=="none"{[None declared.]}
       if has(s("funding")){s("funding")}
-      field([Acknowledgments],"acknowledgements")
       field([Author contributions],"author-contributions")
       field([Prior presentation],"prior-presentation")
       field([Credits and disclaimers],"disclaimers")
@@ -118,8 +118,13 @@
     let items=if has(b){b.at("children",default:(b,))}else{()}
     let mi=items.position(e=>e.func()==heading and e.at("depth",default:1)==1 and e.body in ([Methods],[METHODS],[Materials and methods],[Materials and Methods]))
     let stop=if mi==none{none}else{range(mi+1,items.len()).find(i=>items.at(i).func()==heading and items.at(i).at("depth",default:1)==1)}
-    for (i,e) in items.enumerate(){if mode in ("main","complete") and e.func()==table{raw-marker(e)}else{e};if mi!=none and i==mi{disclosures()}}
-    if mi==none{disclosures()}
+    let emit(seq)=oni-run-in-headings(seq.map(e=>if mode in ("main","complete") and e.func()==table{raw-marker(e)}else{e}).join(),levels:(2,3,4,5))
+    if mi==none{emit(items);disclosures()}else{
+      let end=if stop==none{items.len()}else{stop}
+      emit(items.slice(0,end))
+      oni-run-in-headings(disclosures(),levels:(2,3,4,5))
+      emit(items.slice(end))
+    }
   }
   let refs()=if has(s("bib_manual")) or slots.bib_entries.len()>0{
     heading[References]
@@ -194,7 +199,7 @@
   else{
     authors-page()
     if has(meta.title) or people.len()>0{pagebreak(weak:true)}
-    set page(numbering:"1",number-align:bottom+right)
+    set page(numbering:"1",number-align:bottom+center)
     set par.line(numbering:"1",numbering-scope:"document",number-margin:left,number-align:right,number-clearance:10pt) if mode=="main"
     show selector(figure).or(table,raw,footnote.entry):set par.line(numbering:none)
     abstracts()
@@ -202,6 +207,7 @@
     field([Clinical Implications],"clinical-implications")
     capture(main-content())
     safe([Data availability],"data-availability",level:2)
+    if named{field([Acknowledgments],"acknowledgements")}
     set par.line(numbering:none)
     refs()
     if has(s("appendix")){pagebreak(weak:true);appendices()}

@@ -1,0 +1,251 @@
+{
+  "id": "journal-of-mental-health-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Mental Health Submission",
+    "zh": "《心理健康杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research, evaluation and systematic review submissions for Journal of Mental Health, with separate appendices, tables, artwork and PPI reporting.",
+    "zh": "适用于《心理健康杂志》研究、评估及系统综述投稿，含患者和公众参与说明、独立附录及图表。"
+  },
+  "reference": {
+    "label": "Journal of Mental Health Instructions for Authors",
+    "url": "https://ueaeprints.uea.ac.uk/id/eprint/101643/1/2025NabirindeRClinPsyD_Thesis.pdf#page=123"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main has insertion marks only; export original arrangement of appendices, tables and figures separately. Complete proof retains all.",
+        "zh": "主稿原位标记、附录和图表各自导出；完整稿保留所有内容。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter",
+        "appendix",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "appendix": {
+          "en": "Separate appendices",
+          "zh": "独立附录"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "独立图形摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者地址及联系方式，可含社交媒体账号。",
+        "en": "Correspondence address and contact information, including social handles if available."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Select none only when confirmed; otherwise provide all authors’ disclosure statement.",
+        "zh": "确认无竞争利益时选无，否则填写所有作者的声明。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项资助"
+      },
+      "description": {
+        "en": "Select only when the authors confirm no specific funding was received.",
+        "zh": "作者确认未获专项经费时勾选。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Research ≤4000; reviews ≤6000 words, excluding abstract, tables, references. Abstract 200 words; 3–7 keywords; ≤4 tables, ≤2 figures.",
+        "zh": "研究≤4000词、综述≤6000（不含摘要、表、文献）；摘要200词、3–7关键词、最多4表2图。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "evaluation-review",
+        "systematic-review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research and evaluation",
+          "zh": "研究与评估"
+        },
+        "evaluation-review": {
+          "en": "Evaluation review",
+          "zh": "评估综述"
+        },
+        "systematic-review": {
+          "en": "Systematic review",
+          "zh": "系统综述"
+        }
+      },
+      "description": {
+        "en": "Systematic reviews require PRISMA/PROSPERO at the end of the abstract. All authors include patient and public involvement details or reason.",
+        "zh": "系统综述在摘要末填写PRISMA/PROSPERO；所有稿件需说明患者和公众参与情况或原因。"
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-aims",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "prisma-prospero",
+    "prisma-prospero-blind",
+    "patient-public-involvement",
+    "patient-public-involvement-blind",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-note",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "methods-ai",
+    "methods-ai-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "contact-details",
+      "cover-letter",
+      "author-note",
+      "consent-participate",
+      "data-availability",
+      "code-availability",
+      "methods-ai",
+      "consent-publication",
+      "prisma-prospero",
+      "patient-public-involvement"
+    ]
+  }
+}

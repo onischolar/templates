@@ -1,0 +1,197 @@
+{
+  "id": "journal-of-plant-growth-regulation-submission",
+  "name": {
+    "en": "Journal of Plant Growth Regulation Manuscript",
+    "zh": "《植物生长调节杂志》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Plant Growth Regulation and Alpine Botany manuscript formats, including brief communications and opinions.",
+    "zh": "适用于《植物生长调节杂志》和《高山植物学》投稿，支持短讯与观点。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-plant-growth-regulation-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Plant Growth Regulation submission guidelines",
+    "url": "https://link.springer.com/journal/344/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Inline artwork in the main manuscript; separate supplementary information and original title page are available.",
+        "zh": "主稿随文图表；补材和题名页可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "short",
+        "opinion"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Research (JPGR ~10–15 pages, Alpine ~10–12)",
+          "zh": "原著（JPGR约10–15刊页，高山约10–12）"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "brief": {
+          "en": "JPGR Brief Communication (≤3,000 words, 4 displays, 30 refs)",
+          "zh": "JPGR简讯（≤3000词、4图表、30文献）"
+        },
+        "short": {
+          "en": "Alpine Short Communication (4–6 printed pages)",
+          "zh": "高山短讯（4–6刊页）"
+        },
+        "opinion": {
+          "en": "Alpine Opinion",
+          "zh": "高山观点"
+        }
+      },
+      "description": {
+        "en": "JPGR brief communications combine Results and Discussion. Alpine originals generally ≤60 references. Abstract 150–250 words, 4–6 keywords.",
+        "zh": "JPGR短讯合并结果与讨论；高山原著通常≤60文献。摘要150–250词、4–6关键词。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "jpgr",
+      "setup": true,
+      "options": [
+        "jpgr",
+        "alpine"
+      ],
+      "optionLabels": {
+        "jpgr": {
+          "en": "Journal of Plant Growth Regulation",
+          "zh": "植物生长调节杂志"
+        },
+        "alpine": {
+          "en": "Alpine Botany",
+          "zh": "高山植物学"
+        }
+      },
+      "description": {
+        "en": "Select the journal to apply its article limits, author contribution placement and supplementary material statement.",
+        "zh": "按目标期刊选择稿型限额、贡献声明与补材说明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration",
+    "supplement-file-list"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  }
+}

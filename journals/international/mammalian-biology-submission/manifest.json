@@ -1,0 +1,184 @@
+{
+  "id": "mammalian-biology-submission",
+  "name": {
+    "en": "Mammalian Biology",
+    "zh": "《哺乳动物生物学》投稿稿"
+  },
+  "description": {
+    "en": "Original research, methods, short communications and reviews for Mammalian Biology. Figures and tables follow references.",
+    "zh": "适用于《哺乳动物生物学》研究、方法、短篇及综述稿，图表排在参考文献后。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mammalian-biology-submission/citation.csl",
+  "reference": {
+    "label": "Mammalian Biology submission guidelines",
+    "url": "https://link.springer.com/journal/42991/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格另件"
+        },
+        "supplement": {
+          "en": "Supplementary online material",
+          "zh": "在线补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main ends with figures and tables; supplement and cover/previous reviews can be exported separately.",
+        "zh": "图表置于主稿文末；补材、投稿信及前次评审可分别导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "method",
+        "short",
+        "review",
+        "perspective"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research (normally ≤8000 words)",
+          "zh": "研究稿（通常≤8000词）"
+        },
+        "method": {
+          "en": "Method article (normally ≤8000 words)",
+          "zh": "方法稿（通常≤8000词）"
+        },
+        "short": {
+          "en": "Short communication (≈2000 words, ≤3 items)",
+          "zh": "短篇（约2000词，≤3图表）"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "perspective": {
+          "en": "Perspective (prior editor approval)",
+          "zh": "观点（先获编辑许可）"
+        }
+      },
+      "description": {
+        "en": "Main text limit includes figure/table captions. All types require an abstract.",
+        "zh": "正文词数含图表题注；各稿型均需摘要。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbering",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Journal requires uninterrupted manuscript line numbers, not restarted each page.",
+        "zh": "期刊要求全文连续行号，不逐页重置。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "注册号与日期"
+      },
+      "description": {
+        "en": "If applicable, number/date; label retrospective registration when relevant.",
+        "zh": "适用时填写试验登记号和日期；注明回顾性注册。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "ethics",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "data-availability",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter",
+    "author-note",
+    "contact-details",
+    "notes",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "author-contributions-blind",
+    "source-note",
+    "source-note-blind",
+    "previous-reviews",
+    "response-to-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "cover-letter",
+      "author-note",
+      "contact-details",
+      "ai-declaration",
+      "data-availability",
+      "source-note",
+      "previous-reviews",
+      "response-to-reviewers"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

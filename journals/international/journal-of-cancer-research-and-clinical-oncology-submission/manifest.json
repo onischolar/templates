@@ -1,0 +1,246 @@
+{
+  "id": "journal-of-cancer-research-and-clinical-oncology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《癌症研究与临床肿瘤学》投稿稿",
+    "en": "Journal of Cancer Research and Clinical Oncology Submission"
+  },
+  "description": {
+    "zh": "适用于《癌症研究与临床肿瘤学》原创、综述、病例综述、来信及发表后评议。",
+    "en": "Original articles, reviews, case-based reviews, correspondence and Matters Arising for Journal of Cancer Research and Clinical Oncology."
+  },
+  "reference": {
+    "title": "Journal of Cancer Research and Clinical Oncology Submission Guidelines",
+    "url": "https://link.springer.com/journal/432/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-cancer-research-and-clinical-oncology-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿原位图表；评议不收图表，完整稿可见；声明参考后。预印本DOI列标题脚注，通讯作者须ORCID。",
+        "en": "Inline artwork except Matters Arising; complete proof retains it. Declarations after references. Preprint DOI title note; ORCID required."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "response-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "response-letter": {
+          "zh": "返修回复信",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原创/综述≤5000词；病例综述≤3500；来信及评议≤750且无摘要，评议禁图表。",
+        "en": "Original/review ≤5000 words; case-based review ≤3500; correspondence/Matters Arising ≤750, no abstract; Matters forbids figures/tables."
+      },
+      "options": [
+        "original",
+        "review",
+        "case-review",
+        "correspondence",
+        "matters"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "case-review": {
+          "zh": "病例综述",
+          "en": "Case based review"
+        },
+        "correspondence": {
+          "zh": "来信",
+          "en": "Correspondence"
+        },
+        "matters": {
+          "zh": "发表后评议",
+          "en": "Matters Arising"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及机构邮箱。",
+        "en": "Corresponding author postal address and institutional email."
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "临床试验必须填注册平台名称、编号及日期。题名页和摘要末行显示。",
+        "en": "Clinical trial registry name, number and date; shown on title page and last abstract line."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "审阅时可显示连续行号。",
+        "en": "Optional continuous line numbers for review."
+      },
+      "default": false,
+      "setup": true
+    },
+    "preprint_doi": {
+      "type": "string",
+      "label": {
+        "zh": "预印本 DOI",
+        "en": "Preprint DOI"
+      },
+      "description": {
+        "zh": "已发布预印本时填写DOI，作为标题脚注；匿名稿不显示。",
+        "en": "DOI of an existing preprint, printed as title footnote; hidden in anonymous manuscript."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "abbreviations",
+    "ai-methods",
+    "ai-methods-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "reporting-checklist",
+    "contact-details",
+    "cover-letter",
+    "code-availability",
+    "code-availability-blind",
+    "response-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "corresponding_phone",
+      "preprint_doi"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent-participate",
+      "animal-studies",
+      "consent-publication",
+      "data-availability",
+      "competing-interests",
+      "funding",
+      "sponsor-role",
+      "author-contributions",
+      "ai-methods",
+      "acknowledgements",
+      "contact-details",
+      "cover-letter",
+      "code-availability",
+      "response-letter"
+    ]
+  }
+}

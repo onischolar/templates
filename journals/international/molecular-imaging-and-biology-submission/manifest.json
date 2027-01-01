@@ -1,0 +1,264 @@
+{
+  "id": "molecular-imaging-and-biology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Molecular Imaging and Biology Submission",
+    "zh": "《分子影像与生物学》投稿稿"
+  },
+  "description": {
+    "en": "Research, experience reports, technical notes and tutorials, reviews for Molecular Imaging and Biology.",
+    "zh": "适用于 Molecular Imaging and Biology 的研究、经验报告、技术说明、教程及综述稿。"
+  },
+  "reference": {
+    "label": "Molecular Imaging and Biology Submission Guidelines",
+    "url": "https://www.springer.com/11307/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/molecular-imaging-and-biology-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main includes tables and figure legends; figures supplied separately if possible. Complete proof includes figures.",
+        "zh": "主稿含表格与图说明，图片尽量另交；完整核对稿含图片。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Corresponding author’s full address and telephone.",
+        "zh": "通讯作者完整地址和电话。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Select None if no competing interests; otherwise enter the statement.",
+        "zh": "无竞争利益则选无；否则填写声明。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "experience",
+        "technical",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Research",
+          "zh": "研究"
+        },
+        "experience": {
+          "en": "Experience report",
+          "zh": "经验报告"
+        },
+        "technical": {
+          "en": "Technical note or tutorial",
+          "zh": "技术说明或教程"
+        },
+        "review": {
+          "en": "Review or tutorial",
+          "zh": "综述或教程"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words, 4–6 keywords.",
+        "zh": "摘要150–250词，关键词4–6个。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项基金"
+      },
+      "description": {
+        "en": "Select only if the authors confirm that no specific grant was received.",
+        "zh": "作者确认未获专项基金时勾选。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "Registry number and date; indicate retrospectively registered when applicable.",
+        "zh": "填写注册编号和日期；适用时说明为回顾性注册。"
+      }
+    },
+    "abstract_format": {
+      "type": "string",
+      "default": "structured",
+      "label": {
+        "en": "Abstract format",
+        "zh": "摘要格式"
+      },
+      "options": [
+        "structured",
+        "unstructured"
+      ],
+      "optionLabels": {
+        "structured": {
+          "en": "Structured",
+          "zh": "结构式"
+        },
+        "unstructured": {
+          "en": "Unstructured",
+          "zh": "非结构式"
+        }
+      },
+      "description": {
+        "en": "Research uses Purpose, Procedures, Results, Conclusions; review can use unstructured text.",
+        "zh": "研究摘要用目的、程序、结果、结论；综述可用非结构式。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "cover-letter",
+    "reporting-checklist"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "code-availability"
+    ]
+  }
+}

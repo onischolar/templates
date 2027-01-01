@@ -1,0 +1,199 @@
+{
+  "id": "metals-and-materials-international-submission",
+  "name": {
+    "en": "Metals and Materials International Manuscript",
+    "zh": "《金属与材料国际》投稿稿"
+  },
+  "description": {
+    "en": "Metals and Materials International, Journal of the Korean Ceramic Society and Journal of Cluster Science submission formats.",
+    "zh": "适用于《金属与材料国际》《韩国陶瓷学会杂志》和《团簇科学杂志》投稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/metals-and-materials-international-submission/citation.csl",
+  "reference": {
+    "label": "Metals and Materials International submission guidelines",
+    "url": "https://link.springer.com/journal/12540/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "graphical"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      },
+      "description": {
+        "en": "Main manuscript keeps body artwork inline. Export graphical abstract separately for MMI/JCS; JCS graphic is at most 8 × 3 cm.",
+        "zh": "主稿图表随文；MMI和JCS图文摘要独立导出，JCS图摘尺寸上限8×3厘米。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review (JCS: editor contact advised)",
+          "zh": "综述（JCS建议先联系编辑）"
+        }
+      },
+      "description": {
+        "en": "JCS Review: typically invited or consult editor, ≥10,000 words recommended, abstract ≤200 words, numbered sections and contents.",
+        "zh": "JCS综述通常邀约或先询编辑，建议≥10000词、摘要≤200词、章节编号及目录。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "default": "mmi",
+      "setup": true,
+      "options": [
+        "mmi",
+        "ceramics",
+        "clusters"
+      ],
+      "optionLabels": {
+        "mmi": {
+          "en": "Metals and Materials International",
+          "zh": "金属与材料国际"
+        },
+        "ceramics": {
+          "en": "Journal of the Korean Ceramic Society",
+          "zh": "韩国陶瓷学会杂志"
+        },
+        "clusters": {
+          "en": "Journal of Cluster Science",
+          "zh": "团簇科学杂志"
+        }
+      },
+      "description": {
+        "en": "MMI and JCS require a separate graphical abstract; JCS graphic ≤8 × 3 cm. JKCS lists all reference authors.",
+        "zh": "MMI及JCS须独立图摘，JCS图摘≤8×3厘米；JKCS文献列全作者。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-animal-compliance-blind",
+    "graphical-abstract",
+    "trial-registration",
+    "prime-novelty",
+    "reuse-material",
+    "unpublished-material"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "prime-novelty",
+      "reuse-material",
+      "unpublished-material"
+    ]
+  }
+}

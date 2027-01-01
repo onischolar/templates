@@ -181,8 +181,10 @@
     else{separate-art(if part=="tables"{table}else{image},legends:part=="captions");if part=="captions"{s("figure-legends")}}
     return
   }
+  set par.line(numbering:"1",numbering-scope:"document",number-margin:left,number-align:right,number-clearance:10pt) if part in ("initial","main")
+  show selector(figure).or(table,raw,footnote.entry):set par.line(numbering:none)
   title-page()
-  let style=g("abstract_style",d:"purpose-methods")
+  let style=g("abstract_style",d:"background-methodology")
   let ab=(("abstract-background",if style=="purpose-methods"{[Purpose]}else{[Background]}),("abstract-methods",if style in ("background-methodology","background-methodology-singular"){[Methodology]}else{[Methods]}),("abstract-results",[Results]),("abstract-conclusions",if style=="background-methodology-singular"{[Conclusion]}else{[Conclusions]}))
   if has(s("abstract")) or ab.any(x=>has(s(x.first()))) or has(g("trial_registration")){
     heading(numbering:none,[Abstract])
@@ -194,25 +196,16 @@
   manuscript-body()
   sec("conclusion",[Conclusions])
   sec("abbreviations",[Abbreviations])
-  if has(s("body")) or has(s("ethics-statement")) or has(s("consent-participate")) or has(s("consent-publication")) or has(s("competing-interests")){
-    heading(numbering:none,[Ethics declarations])
-    if has(s("body")) or has(s("ethics-statement")) or has(s("consent-participate")){
-      heading(level:2,numbering:none,[Ethics approval and consent to participate])
-      s("ethics-statement")
-      s("consent-participate")
+  let required=(( [Ethics approval and consent to participate],("ethics-statement","consent-participate")),([Consent for publication],("consent-publication",)),([Availability of data and material],("data-availability",)),([Competing interests],("competing-interests",)),([Funding],("funding","sponsor-role")),([Authors' contributions],("author-contributions",)))
+  if (not meta.is_blind and has(s("body"))) or required.any(p=>p.at(1).any(k=>has(s(k)))) or (not meta.is_blind and has(s("acknowledgements"))){
+    heading(numbering:none)[Declarations]
+    for (label,keys) in required{
+      let values=keys.map(s).filter(has)
+      if not meta.is_blind or values.len()>0{heading(level:2,numbering:none,label);values.join([ ])}
     }
-    sec("consent-publication",[Consent for publication])
-    sec("competing-interests",[Competing interests])
+    if not meta.is_blind{heading(level:2,numbering:none)[Acknowledgements];s("acknowledgements")}
   }
-  sec("funding",[Funding])
-  sec("sponsor-role",[Role of funding source])
-  sec("author-contributions",[Authors' contributions])
-  if not meta.is_blind{
-    sec("acknowledgements",[Acknowledgements])
-    sec("author-information",[Authors' information])
-    sec("group-members",[Group members])
-  }
-  sec("data-availability",[Data availability])
+  if not meta.is_blind{sec("author-information",[Authors' information]);sec("group-members",[Group members])}
   bib([References],12pt,15.6pt)
   render-appendix()
   s("tables")

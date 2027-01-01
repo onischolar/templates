@@ -13,7 +13,7 @@
   set page(paper:"a4",margin:1in,numbering:"1",number-align:top+right)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   let lead=8.7pt
-  let paragraph-gap=8.7pt
+  let paragraph-gap=14.7pt
   set par(first-line-indent:0pt,leading:lead,spacing:paragraph-gap,justify:false)
   show quote.where(block:true):set block(above:20.7pt,below:20.7pt)
   show quote.where(block:true):set par(leading:lead,spacing:paragraph-gap,first-line-indent:0pt)

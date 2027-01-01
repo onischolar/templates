@@ -1,0 +1,127 @@
+{
+  "id": "journal-of-vertebrate-biology-submission",
+  "name": {
+    "en": "Journal of Vertebrate Biology",
+    "zh": "《脊椎动物生物学杂志》"
+  },
+  "description": {
+    "en": "Submission manuscript for Journal of Vertebrate Biology.",
+    "zh": "适用于《脊椎动物生物学杂志》投稿稿件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-vertebrate-biology-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Vertebrate Biology author guidelines",
+    "url": "https://manuscripts.jvertbiol.cz/artkey/inf-990000-0200_Submission-Guidelines.php"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格另件"
+        },
+        "supplement": {
+          "en": "Supplementary online material",
+          "zh": "在线补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main includes figure legends and tables; export image files separately or use the complete preview.",
+        "zh": "主稿含文末图题及表格；图片另件或完整稿导出。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbering",
+        "zh": "连续行号"
+      },
+      "default": false,
+      "description": {
+        "en": "Optional review line numbering for initial free-format manuscript.",
+        "zh": "自由格式初稿可选行号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "ethics",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "data-availability",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter",
+    "author-note",
+    "contact-details",
+    "notes",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "author-contributions-blind",
+    "source-note",
+    "source-note-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "cover-letter",
+      "author-note",
+      "contact-details",
+      "ai-declaration",
+      "data-availability",
+      "source-note"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

@@ -1,0 +1,188 @@
+{
+  "id": "journal-of-mammalian-evolution-submission",
+  "name": {
+    "en": "Journal of Mammalian Evolution",
+    "zh": "《哺乳动物进化杂志》"
+  },
+  "description": {
+    "en": "Initial and revised research submissions for Journal of Mammalian Evolution, including separate tables and revised figure files.",
+    "zh": "适用于《哺乳动物进化杂志》初审及修订稿，支持独立表格、修订图件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-mammalian-evolution-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Mammalian Evolution manuscript guidelines (December 2026)",
+    "url": "https://link.springer.com/journal/10914/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "appendix",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格另件"
+        },
+        "supplement": {
+          "en": "Supplementary online material",
+          "zh": "在线补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "appendix": {
+          "en": "Appendix tables and text",
+          "zh": "附录表及文字"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        }
+      },
+      "description": {
+        "en": "Main includes figure captions; tables, appendices and supplementary items are exported separately. Complete preview retains all.",
+        "zh": "主稿含图题；表格、附录与补材另件；完整稿保留全部。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbering",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Review manuscripts require line numbers; continuous numbering used by default.",
+        "zh": "审稿稿件要求行号，默认连续编号。"
+      }
+    },
+    "revision_stage": {
+      "type": "string",
+      "label": {
+        "en": "Review stage",
+        "zh": "审稿阶段"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revised"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial review",
+          "zh": "初审"
+        },
+        "revised": {
+          "en": "Revised submission",
+          "zh": "修订稿"
+        }
+      },
+      "description": {
+        "en": "Initial review may include figures in the text; revised manuscript keeps only figure captions and separate figure files.",
+        "zh": "初审可随文排图；修订稿图件另交，主稿保留图题。"
+      }
+    },
+    "zoobank": {
+      "type": "string",
+      "label": {
+        "en": "Article ZooBank registration",
+        "zh": "文章ZooBank号"
+      },
+      "description": {
+        "en": "If applicable, paste the article registration URL or LSID, not a guessed number.",
+        "zh": "适用时填文章ZooBank网址或LSID。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration",
+        "zh": "注册号及日期"
+      },
+      "description": {
+        "en": "If applicable, number and registration date. Add retrospectively registered when relevant.",
+        "zh": "适用时填注册号与日期，回顾性注册须注明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "institutional-abbreviations",
+    "specimen-accessions",
+    "taxon-descriptions",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "ethics",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "data-availability",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter",
+    "author-note",
+    "contact-details",
+    "notes",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "author-contributions-blind",
+    "source-note",
+    "source-note-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-contributions",
+      "cover-letter",
+      "author-note",
+      "contact-details",
+      "ai-declaration",
+      "data-availability",
+      "source-note"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

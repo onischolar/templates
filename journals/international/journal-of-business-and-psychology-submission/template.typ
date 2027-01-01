@@ -212,7 +212,8 @@
       x.footnotes
     }
   }
-  if mode=="title"{title-block();if named{author-details();sect("Acknowledgments","acknowledgements");sect("Funding","funding")}}
+  let title-disclosures()=for (label,key) in (("Acknowledgments","acknowledgements"),("Funding","funding"),("Competing interests","conflicts"),("Author contributions","author-contributions")){sect(label,key)}
+  if mode=="title"{title-block();if named{author-details();title-disclosures()}}
   else if mode=="abstract"{title-block();abstract()}
   else if mode in ("figures","captions","tables"){
     show footnote.entry:e=>context{if not query(<jbp-hidden-source-note>).any(m=>m.value==e.note.location()){e}}
@@ -227,20 +228,17 @@
     title-block()
     if named and (authors.len()>0 or ("group-authorship","author-note","contact-details","acknowledgements","funding","conflicts","ethics","consent-participate","consent-publication","author-contributions","data-availability","ai-declaration").any(available)){
       author-details()
-      sect("Acknowledgments","acknowledgements")
-      sect("Funding","funding")
+      title-disclosures()
       if available("body") or available("abstract"){pagebreak(weak:true);counter(footnote).update(0);title-block()}
     }
     abstract()
     if available("abstract") and available("body"){pagebreak(weak:true);title-block()}
     deferred({oni-run-in-headings(s("body"),levels:(4,5));s("tables");s("figures");appendix()})
-    if named and ("conflicts","ethics","consent-participate","consent-publication","author-contributions","ai-declaration").any(available){
+    if named and ("ethics","consent-participate","consent-publication","ai-declaration").any(available){
       heading(numbering:none)[Declarations]
-      sect("Competing interests","conflicts")
       sect("Ethics approval","ethics")
       sect("Consent to participate","consent-participate")
       sect("Consent to publication","consent-publication")
-      sect("Author contributions","author-contributions")
       sect("Use of generative AI","ai-declaration")
     }
     transparency()

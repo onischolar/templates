@@ -1,0 +1,184 @@
+{
+  "id": "journal-of-applied-biomaterials-and-functional-materials-original-research-submission",
+  "name": {
+    "zh": "《应用生物材料与功能材料杂志》原创研究投稿",
+    "en": "Journal of Applied Biomaterials & Functional Materials – Original Research"
+  },
+  "description": {
+    "zh": "适用于 Journal of Applied Biomaterials & Functional Materials 原创研究投稿，非结构摘要和文末声明。",
+    "en": "Original research submissions to Journal of Applied Biomaterials & Functional Materials, with an unstructured abstract and end declarations."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-applied-biomaterials-and-functional-materials-original-research-submission/references.csl",
+  "reference": {
+    "label": "Journal of Applied Biomaterials & Functional Materials: Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/JBF"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "figures",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplemental information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "en": "Figure files proof",
+          "zh": "图件核对稿"
+        }
+      },
+      "description": {
+        "en": "Unstructured abstract up to 300 words, at least three keywords; trial registry URL and number at abstract end.",
+        "zh": "非结构摘要300词以内，至少3个关键词；临床试验登记网址和编号列于摘要末。"
+      },
+      "setup": true
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only when there are no competing interests; a written statement takes precedence.",
+        "zh": "确认无利益冲突时选择，填写声明优先。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the research received no external funding.",
+        "zh": "仅在研究无外部基金支持时选择。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "Optional manuscript information.",
+        "zh": "可选稿件信息。"
+      }
+    },
+    "contact_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Optional manuscript information.",
+        "zh": "可选稿件信息。"
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "tables",
+    "figures",
+    "author-note",
+    "contact-details",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "supplementary-note",
+    "supplementary-information",
+    "supporting-information",
+    "supplementary",
+    "cover-letter",
+    "consent-participate",
+    "consent-participate-blind",
+    "figure-legends",
+    "ai-writing",
+    "ai-writing-blind",
+    "funding-blind",
+    "author-contributions-blind"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateFields": [
+      "contact_phone"
+    ],
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "ai-declaration",
+      "ethics-approval",
+      "consent",
+      "data-availability",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "acknowledgements",
+      "cover-letter",
+      "trial-registration",
+      "consent-participate",
+      "ai-writing"
+    ]
+  }
+}

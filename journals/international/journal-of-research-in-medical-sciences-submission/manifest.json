@@ -1,0 +1,375 @@
+{
+  "id": "journal-of-research-in-medical-sciences-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Research in Medical Sciences Submission",
+    "zh": "《医学科学研究杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research, short communications, systematic or narrative reviews, case reports and letters for Journal of Research in Medical Sciences.",
+    "zh": "适用于 Journal of Research in Medical Sciences 的原创研究、短报、系统及叙述综述、病例报告和通信稿。"
+  },
+  "reference": {
+    "label": "Journal of Research in Medical Sciences Instructions for Authors",
+    "url": "https://www.ovid.com/jnls/jrms/pages/instructions-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-research-in-medical-sciences-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-credentials",
+    "author-note",
+    "abstract",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "funding-blind",
+    "conflict-of-interest-blind",
+    "author-approval",
+    "guarantor",
+    "prior-publication",
+    "abstract-settings-design",
+    "abstract-statistical-analysis",
+    "abstract-background",
+    "abstract-objectives",
+    "key-messages",
+    "meeting-presentation",
+    "intro-discussion-word-count",
+    "supplementary-references",
+    "review-expertise",
+    "reviewer-suggestions",
+    "permissions",
+    "consent-to-publish",
+    "consent-to-publish-blind",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "short_title",
+      "text_word_count",
+      "correspondence_fax",
+      "project_number"
+    ],
+    "privateSlots": [
+      "author-credentials",
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "author-approval",
+      "guarantor",
+      "prior-publication",
+      "trial-registration",
+      "meeting-presentation",
+      "intro-discussion-word-count",
+      "review-expertise",
+      "reviewer-suggestions",
+      "permissions",
+      "consent-to-publish"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "首件（投稿信及题页）",
+          "en": "First file (cover and title page)"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        }
+      },
+      "description": {
+        "zh": "主稿末表及图题，原图另交；可导出题页及补材。",
+        "en": "Main manuscript with end tables and legends, separate title page, graphics, tables or supplementary material."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "zh": "短题名不超过50个字符。",
+        "en": "Running title of no more than 50 characters."
+      }
+    },
+    "text_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "zh": "正文词数，不含摘要、参考文献和表格。原创研究最多3500词。",
+        "en": "Main-text word count, excluding abstract, references and tables. Original research maximum 3500 words."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表格数量"
+      },
+      "description": {
+        "en": "Enter the number of tables.",
+        "zh": "填写表格数量。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图片数量"
+      },
+      "description": {
+        "en": "Enter the number of figures.",
+        "zh": "填写图片数量。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "setup": false
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "填写摘要词数，原创研究不超过250词。",
+        "en": "Enter the abstract word count (maximum 250 for original research)."
+      }
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件页数",
+        "en": "Manuscript page count"
+      },
+      "description": {
+        "zh": "填写文稿总页数。",
+        "en": "Enter total manuscript pages."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "short",
+        "review",
+        "narrative",
+        "case",
+        "letter",
+        "editorial"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原创研究"
+        },
+        "short": {
+          "en": "Short Communication",
+          "zh": "短报"
+        },
+        "review": {
+          "en": "Systematic Review",
+          "zh": "系统综述"
+        },
+        "narrative": {
+          "en": "Narrative Review",
+          "zh": "叙述综述"
+        },
+        "case": {
+          "en": "Case Report",
+          "zh": "病例报告"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        },
+        "editorial": {
+          "en": "Editorial / Commentary",
+          "zh": "评论"
+        }
+      },
+      "description": {
+        "en": "Original ≤3500 words, short/case ≤1000, review ≤5000, letter/editorial ≤500. Abstract: original/review 250, short 100, case 150.",
+        "zh": "原创≤3500、短报/病例≤1000、综述≤5000、来信/评论≤500词；摘要原创/综述250、短报100、病例150"
+      },
+      "setup": true
+    },
+    "project_number": {
+      "type": "string",
+      "label": {
+        "en": "Research project number",
+        "zh": "研究项目编号"
+      },
+      "description": {
+        "en": "Enter the research project number from which the manuscript is derived.",
+        "zh": "填写论文所依托的研究项目编号。"
+      },
+      "default": ""
+    },
+    "nil_declarations": {
+      "type": "string",
+      "label": {
+        "en": "Inapplicable declarations",
+        "zh": "不适用声明"
+      },
+      "description": {
+        "en": "List headings genuinely inapplicable, separated by semicolons (e.g. Funding; Consent to publish). They will display Nil.",
+        "zh": "列出确实不适用的声明标题，以分号分隔，如 Funding; Consent to publish；稿件将印 Nil。"
+      },
+      "default": ""
+    }
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "id": "journal-of-hepato-biliary-pancreatic-sciences-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Hepato-Biliary-Pancreatic Sciences Submission",
+    "zh": "《肝胆胰科学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original, review, systematic review, guidelines, consensus, rapid communications, technique and image/video reports and letters for JHBPS.",
+    "zh": "适用于 JHBPS 原创、综述、系统综述、指南、共识、快报、技术、病例图/视频及来信。"
+  },
+  "reference": {
+    "label": "Journal of Hepato-Biliary-Pancreatic Sciences Instructions for Authors",
+    "url": "https://onlinelibrary.wiley.com/page/journal/18686982/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-hepato-biliary-pancreatic-sciences-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main includes legend list, Supporting Information list and separate end tables. Figure files and graphical abstract separately.",
+        "zh": "主稿含文末图说明、补材清单、逐页表格；图件及图形摘要另交。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Disclose all authors’ financial relationships, patents, offices or other interests; choose none only if confirmed.",
+        "zh": "填写所有作者财务关系、专利、职务等利益；确认无则选无。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "systematic",
+        "guideline",
+        "consensus",
+        "rapid",
+        "technique",
+        "image",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原创论文"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "systematic": {
+          "en": "Systematic Review",
+          "zh": "系统综述"
+        },
+        "guideline": {
+          "en": "Guidelines (after proposal)",
+          "zh": "指南（先提案）"
+        },
+        "consensus": {
+          "en": "Consensus (after proposal)",
+          "zh": "共识（先提案）"
+        },
+        "rapid": {
+          "en": "Rapid Communication",
+          "zh": "快报"
+        },
+        "technique": {
+          "en": "How I Do It",
+          "zh": "技术视频"
+        },
+        "image": {
+          "en": "Case Image / Case Video",
+          "zh": "病例图/视频"
+        },
+        "letter": {
+          "en": "Letter to the Editor",
+          "zh": "来信"
+        }
+      },
+      "description": {
+        "en": "Original 4000 words; review/systematic 5000; rapid 400; techniques and images 300; letters 500. Abstract ≤200 where required.",
+        "zh": "原创4000词，综述/系统5000，快报400，技术/病例图300，来信500；需摘要的≤200。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项基金"
+      },
+      "description": {
+        "en": "Select only if the authors confirm that no specific grant was received.",
+        "zh": "作者确认未获专项基金时勾选。"
+      }
+    },
+    "manuscript_counts": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Word and art counts",
+        "zh": "字数及图表数"
+      },
+      "description": {
+        "en": "Counts for words, tables and figures, e.g. 3100 words; 2 tables; 3 figures.",
+        "zh": "填写字数、表数及图数，例如3100词、2表、3图。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Registry and number",
+        "zh": "注册平台及编号"
+      },
+      "description": {
+        "en": "Name and number of the study/trial registry, or N/A when not applicable.",
+        "zh": "填写研究/试验注册平台及编号；不适用写N/A。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "video-legends",
+    "graphical-abstract",
+    "graphical-abstract-summary",
+    "contact-details",
+    "cover-letter",
+    "reporting-checklist"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "animal-studies"
+    ]
+  }
+}

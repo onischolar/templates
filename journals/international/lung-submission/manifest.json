@@ -1,0 +1,253 @@
+{
+  "id": "lung-submission",
+  "name": {
+    "en": "Lung",
+    "zh": "《肺》投稿稿"
+  },
+  "description": {
+    "en": "Original research, brief reports, correspondence, reviews and editorials for Lung.",
+    "zh": "适用于《肺》期刊原创、短报、通信、综述和社论。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/lung-submission/citation.csl",
+  "reference": {
+    "label": "Lung submission guidelines",
+    "url": "https://link.springer.com/journal/408/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "reviewers"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "reviewers": {
+          "en": "Suggested reviewers",
+          "zh": "推荐审稿人"
+        }
+      },
+      "description": {
+        "en": "Title page counts, full corresponding contact and ORCID; declarations after references.",
+        "zh": "题页词数图表数、通讯作者完整联系及ORCID；声明在文献之后。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "brief",
+        "correspondence",
+        "review",
+        "editorial"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "brief": {
+          "en": "Brief report",
+          "zh": "短报"
+        },
+        "correspondence": {
+          "en": "Correspondence",
+          "zh": "通信"
+        },
+        "review": {
+          "en": "State-of-the-art review",
+          "zh": "综述"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        }
+      },
+      "description": {
+        "en": "Original ≤2600 words/structured ≤250; brief ≤1600/150; correspondence ≤750/no abstract; review ≤3000/250; editorial ≤1000/no abstract.",
+        "zh": "原创≤2600词/结构摘要250；短报≤1600/150；通信≤750无摘要；综述≤3000/250；社论≤1000。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": {
+        "en": "Number of words in abstract, e.g. 235.",
+        "zh": "摘要总词数，如235。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Words in the body, excluding abstract, tables, figures and references.",
+        "zh": "正文词数，不含摘要、图表与文献。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Table count",
+        "zh": "表格数"
+      },
+      "description": {
+        "en": "Number of tables, e.g. 2.",
+        "zh": "表格总数，如2。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "插图数"
+      },
+      "description": {
+        "en": "Number of figures, e.g. 3.",
+        "zh": "插图总数，如3。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full postal address including city and country.",
+        "zh": "完整邮寄地址，含城市及国家。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Telephone number with country code.",
+        "zh": "含国家区号的电话号码。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding fax",
+        "zh": "通讯传真"
+      },
+      "description": {
+        "en": "Fax number with country code.",
+        "zh": "含国家区号的传真号码。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "suggested-reviewers"
+    ]
+  }
+}

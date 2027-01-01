@@ -1,0 +1,178 @@
+{
+  "id": "molecular-reproduction-and-development-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Molecular Reproduction and Development 原创研究投稿",
+    "en": "Molecular Reproduction and Development research submission"
+  },
+  "description": {
+    "zh": "原创研究稿，APA第6版、文末表格图件及尾注、独立补材和可选图摘要。",
+    "en": "Research submissions with APA 6, end tables and figures, endnotes, separate supporting information and optional graphical abstract."
+  },
+  "reference": {
+    "label": "Molecular Reproduction and Development Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10982795/homepage/forauthors.html"
+  },
+  "citationStyle": "apa-6th-edition",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "原著摘要200词、3–5关键词；图摘可选，图50×60毫米，另交50词说明。",
+        "en": "Original research: 200-word abstract, 3–5 keywords; optional graphical abstract 50×60 mm plus separate 50-word caption."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "tables",
+        "graphical-abstract",
+        "graphical-abstract-caption"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "图件核对稿",
+          "en": "Figure proof"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "tables": {
+          "zh": "独立表格核对",
+          "en": "Separate tables"
+        },
+        "graphical-abstract": {
+          "zh": "图摘要核对稿",
+          "en": "Graphical abstract proof"
+        },
+        "graphical-abstract-caption": {
+          "zh": "独立图摘要说明",
+          "en": "Graphical abstract caption"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者姓名、完整邮址、电话、传真和电子邮件。",
+        "en": "Corresponding author name, full postal address, telephone, fax and email."
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "consent",
+    "consent-blind",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary-legends",
+    "supplementary",
+    "cover-letter",
+    "contact-details",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "graphical-abstract",
+    "graphical-abstract-caption",
+    "endnotes",
+    "grant-numbers",
+    "trial-registration",
+    "trial-registration-blind",
+    "permission",
+    "permission-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ethics-statement",
+      "ai-research",
+      "cover-letter",
+      "contact-details",
+      "consent",
+      "ai-declaration",
+      "grant-numbers",
+      "trial-registration",
+      "permission"
+    ]
+  }
+}

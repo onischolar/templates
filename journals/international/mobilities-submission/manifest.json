@@ -1,0 +1,195 @@
+{
+  "id": "mobilities-submission",
+  "name": {
+    "en": "Mobilities research manuscript",
+    "zh": "《流动性研究》投稿稿"
+  },
+  "description": {
+    "en": "Ordinary international, theoretically informed research contributing to mobilities scholarship for initial submission.",
+    "zh": "适用于《流动性研究》普通原创、理论导向的国际流动性研究论文初次投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mobilities-submission/citation.csl",
+  "reference": {
+    "label": "Mobilities — Journal information",
+    "url": "https://www.tandfonline.com/journals/RMOB"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Submission manuscript",
+          "zh": "投稿稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "captions": {
+          "en": "Figure captions",
+          "zh": "图题"
+        }
+      },
+      "description": {
+        "en": "Main manuscript retains all text and artwork. Separate title, figures, tables and supplement can be exported.",
+        "zh": "主稿保留全部正文及图表；可另导题名页、图表和补材。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": {
+        "en": "Manuscript word count, if requested.",
+        "zh": "需要时填写稿件字数。"
+      },
+      "default": ""
+    },
+    "artwork_placement": {
+      "type": "string",
+      "label": {
+        "en": "Artwork placement",
+        "zh": "图表位置"
+      },
+      "default": "end",
+      "options": [
+        "end",
+        "inline"
+      ],
+      "optionLabels": {
+        "end": {
+          "en": "End with callouts",
+          "zh": "文末集中并标原位"
+        },
+        "inline": {
+          "en": "Inline",
+          "zh": "正文原位"
+        }
+      },
+      "description": {
+        "en": "Use end placement with callouts for the observed review layout; inline artwork is also available.",
+        "zh": "可按接受稿样式在原位作标记、文末汇集图表，也可直接排在正文原位。"
+      }
+    },
+    "manuscript_layout": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript layout",
+        "zh": "稿件版式"
+      },
+      "description": {
+        "en": "Separate abstract with unnumbered headings, or compact manuscript with numbered headings.",
+        "zh": "摘要独页及无编号标题，或连续摘要正文及编号标题。"
+      },
+      "default": "separate",
+      "options": [
+        "separate",
+        "compact"
+      ],
+      "optionLabels": {
+        "separate": {
+          "en": "Separate abstract",
+          "zh": "摘要独页"
+        },
+        "compact": {
+          "en": "Compact numbered manuscript",
+          "zh": "连续编号稿"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "bibliography",
+    "notes",
+    "endnotes",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "cover-letter-blind",
+    "author-bios",
+    "preregistration",
+    "preregistration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "social-media",
+    "present-address"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "cover-letter",
+      "author-bios",
+      "preregistration",
+      "author-contributions",
+      "social-media",
+      "present-address"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

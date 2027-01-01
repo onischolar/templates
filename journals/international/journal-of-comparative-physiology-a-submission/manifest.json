@@ -1,0 +1,128 @@
+{
+  "id": "journal-of-comparative-physiology-a-submission",
+  "name": {
+    "en": "Journal of Comparative Physiology A",
+    "zh": "比较生理学杂志A 投稿稿"
+  },
+  "description": {
+    "en": "Research and review manuscripts for Journal of Comparative Physiology A, with Springer Basic author-date references.",
+    "zh": "适用于《比较生理学杂志A：神经行为、感觉、神经与行为生理学》的研究和综述投稿稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-comparative-physiology-a-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Comparative Physiology A — Submission guidelines",
+    "url": "https://link.springer.com/journal/359/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        }
+      },
+      "description": {
+        "en": "150–250-word abstract and 4–6 keywords. Original research needs a data availability statement; figures stay embedded.",
+        "zh": "摘要150–250词、关键词4–6个，原创研究须数据可用性声明，图随文。"
+      }
+    },
+    "original_research": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Original research",
+        "zh": "原创研究"
+      },
+      "description": {
+        "en": "Show the required data availability statement heading for original research.",
+        "zh": "原创研究须显示数据可用性声明标题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "funding-blind",
+    "conflicts-blind",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "animal-welfare",
+    "animal-welfare-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "source-note",
+    "source-note-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "animal-welfare",
+      "materials-availability",
+      "code-availability",
+      "source-note"
+    ]
+  },
+  "requires": "0.19.0"
+}

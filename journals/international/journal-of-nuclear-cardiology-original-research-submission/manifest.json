@@ -1,0 +1,261 @@
+{
+  "id": "journal-of-nuclear-cardiology-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Nuclear Cardiology original research",
+    "zh": "《核心脏病学杂志》原创研究投稿稿"
+  },
+  "description": {
+    "en": "Journal of Nuclear Cardiology original research submissions with separate graphical abstracts and supplementary materials.",
+    "zh": "适用于《核心脏病学杂志》原创研究稿，支持图文摘要与补充材料分件。"
+  },
+  "reference": {
+    "label": "Journal of Nuclear Cardiology Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-nuclear-cardiology/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-nuclear-cardiology-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "present-addresses",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "condensed-abstract",
+    "abbreviations",
+    "statistical-analysis",
+    "statistical-analysis-blind",
+    "data-access-attestation",
+    "data-access-attestation-blind",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "new-knowledge-gained",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "graphical-abstract-legend",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-description",
+    "graphical-abstract",
+    "cover-letter",
+    "reviewer-response"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_home_phone",
+      "correspondence_fax",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "author-note",
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "data-availability",
+      "ai-disclosure",
+      "author-contributions",
+      "present-addresses",
+      "cover-letter",
+      "ai-writing",
+      "trial-registration",
+      "statistical-analysis",
+      "data-access-attestation",
+      "reviewer-response"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter",
+        "response"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "独立图文摘要图",
+          "en": "Graphical Abstract Image"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "en": "Rebuttal letter",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Original ≤4,500 words; abstract ≤250, condensed ≤100; ≤5 figures, ≤5 tables, ≤50 refs. Original files also uploaded separately.",
+        "zh": "原创≤4500词，结构摘要≤250、简明摘要≤100；图、表各≤5，文献≤50。原图另交。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Declare all conflicts of the research team; select None only if none exist.",
+        "zh": "填写整个研究团队的利益冲突，确无时选无。"
+      }
+    },
+    "correspondence_home_phone": {
+      "type": "string",
+      "label": {
+        "en": "Home telephone",
+        "zh": "住宅电话"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Excluding the title page and references.",
+        "zh": "不含题名页和参考文献。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "default": "",
+      "description": {
+        "zh": "按署名顺序填写各作者学位，以分号分隔。",
+        "en": "Degrees in author order, separated by semicolons."
+      }
+    }
+  }
+}

@@ -33,6 +33,24 @@
   show figure.caption:set text(weight:"regular",style:"normal")
   show figure.caption:set par(first-line-indent:0pt,leading:lead,spacing:gap)
   show figure.where(kind:table):set figure.caption(position:top)
+  let image-alts(c)={
+    if c==none{return ()}
+    if c.func()==image{return (c.at("alt",default:none),)}
+    let kids=c.at("children",default:())
+    if c.has("body"){kids.push(c.body)}
+    kids.map(image-alts).flatten()
+  }
+  show:oni-figures.with(layout:p=>{
+    if p.kind!=image{oni-figure-layout(p)}else{
+      p.body
+      p.words
+      p.captions
+      let alts=image-alts(p.body).filter(has).filter(a=>a!=number-text(p.title))
+      block(width:100%,above:3pt,[Alt text: #if alts.len()>0{alts.join("; ")}else{[Not provided.]}])
+      if p.note!=none{block(above:0.35em,align(left,text(size:0.85em,p.note)))}
+      p.footnotes
+    }
+  })
   set table(align:left+top,inset:4pt)
   show table.cell:set par(first-line-indent:0pt,leading:lead,spacing:gap)
   set footnote(numbering:"1")

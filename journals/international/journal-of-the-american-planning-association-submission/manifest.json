@@ -1,0 +1,133 @@
+{
+  "id": "journal-of-the-american-planning-association-submission",
+  "name": {
+    "en": "Journal of the American Planning Association",
+    "zh": "《美国规划协会期刊》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, review essays and planning viewpoints for the Journal of the American Planning Association.",
+    "zh": "适用于《美国规划协会期刊》研究论文、综述和规划观点投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Essential JAPA Style — editor’s checklist",
+    "url": "https://www.tandfonline.com/doi/full/10.1080/01944363.2022.2106737"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "bio",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "bio": {
+          "en": "Author Bio file",
+          "zh": "独立作者简介"
+        }
+      },
+      "description": {
+        "en": "Main text ≤6,000 words; two-part abstract ≤300 words, max five keywords. Figures/tables at end. Bio file separate.",
+        "zh": "正文不超过6000词；两段摘要不超过300词，关键词最多5个；图表文末，作者简介另交。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "viewpoint"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review essay",
+          "zh": "综述"
+        },
+        "viewpoint": {
+          "en": "Planning viewpoint",
+          "zh": "规划观点"
+        }
+      },
+      "description": {
+        "en": "Select the appropriate submission category: research article, review essay or planning viewpoint.",
+        "zh": "选择投稿类别：研究论文、综述或规划观点。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "takeaway-for-practice",
+    "biography",
+    "body",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "endnotes",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "author-note",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "author-note",
+      "cover-letter",
+      "biography"
+    ]
+  },
+  "requires": "0.19.0"
+}

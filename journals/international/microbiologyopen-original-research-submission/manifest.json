@@ -1,0 +1,188 @@
+{
+  "id": "microbiologyopen-original-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "MicrobiologyOpen 原创研究投稿",
+    "en": "MicrobiologyOpen original research submission"
+  },
+  "description": {
+    "zh": "MicrobiologyOpen 初投图文同稿、修回图件另交、附录随主稿、独立图形摘要及投稿信。",
+    "en": "MicrobiologyOpen original research, inline initial submission and separate revision artwork, appendices in manuscript, graphical abstract and cover letter."
+  },
+  "reference": {
+    "label": "MicrobiologyOpen Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/20458827/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/microbiologyopen-original-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初投允许图文同稿，修回图件另交；4–6关键词，建议最多8图；附录随主稿。",
+        "en": "Initial inline artwork is allowed; revision artwork separate. 4–6 keywords, recommend ≤8 figures; appendices in main."
+      },
+      "options": [
+        "complete",
+        "main",
+        "revision-main",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "revision-main": {
+          "zh": "修回正文（图件另交）",
+          "en": "Revised text (separate figures)"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": true,
+      "setup": true
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict to declare"
+      },
+      "description": {
+        "zh": "仅在研究确实符合该情况时启用。",
+        "en": "Enable only when this statement accurately describes the study."
+      },
+      "default": false,
+      "setup": true
+    },
+    "no_ethics_required": {
+      "type": "boolean",
+      "label": {
+        "zh": "不需伦理许可",
+        "en": "Ethics approval not required"
+      },
+      "description": {
+        "zh": "仅在研究确实符合该情况时启用。",
+        "en": "Enable only when this statement accurately describes the study."
+      },
+      "default": false,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-research",
+    "ai-research-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "ai-writing",
+    "ai-writing-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "no_conflict",
+      "no_ethics_required"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ethics-statement",
+      "consent",
+      "ai-research",
+      "cover-letter",
+      "contact-details",
+      "ai-writing"
+    ]
+  }
+}

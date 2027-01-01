@@ -1,0 +1,124 @@
+{
+  "id": "myrmecological-news-submission",
+  "name": {
+    "en": "Myrmecological News",
+    "zh": "《蚁科研究通讯》投稿稿"
+  },
+  "description": {
+    "en": "Original Articles, invited Review Articles, Focus and Forum contributions for Myrmecological News, using the journal’s submission templates.",
+    "zh": "适用于《蚁科研究通讯》原创论文、受邀综述、Focus与Forum投稿稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/myrmecological-news-submission/citation.csl",
+  "reference": {
+    "url": "https://myrmecologicalnews.org/cms/index.php?Itemid=336&id=31&option=com_content&view=article",
+    "label": "Myrmecological News author instructions and Original Article Word template"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        }
+      },
+      "description": {
+        "en": "Main includes front page, captions and separate artwork pages. Supplementary material is supplied separately.",
+        "zh": "主稿含首页、图表题注及逐页图表；附件另交。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "original",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "original",
+        "review",
+        "focus",
+        "forum"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "原创论文"
+        },
+        "review": {
+          "en": "Review Article (invited)",
+          "zh": "受邀综述"
+        },
+        "focus": {
+          "en": "Focus",
+          "zh": "Focus"
+        },
+        "forum": {
+          "en": "Forum",
+          "zh": "Forum"
+        }
+      },
+      "description": {
+        "en": "Original/Review/Forum abstract ≤300 words; Review <20000 words; Focus ≤18000 characters; Forum normally <3200 words.",
+        "zh": "原创/综述/Forum摘要≤300词；综述<20000词；Focus≤18000字符；Forum通常<3200词。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Keep on for submission; turn off only when checking accessibility of long tables.",
+        "zh": "投稿开启；关闭仅用于长表无障碍核对。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "appendix",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ai-declaration"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

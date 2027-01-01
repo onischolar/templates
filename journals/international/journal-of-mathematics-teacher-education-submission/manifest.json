@@ -31,7 +31,8 @@
         "statements",
         "complete",
         "supplement",
-        "cover"
+        "cover",
+        "biography"
       ],
       "optionLabels": {
         "manuscript": {
@@ -57,11 +58,15 @@
         "statements": {
           "en": "Submission-system author statements",
           "zh": "投稿系统作者声明"
+        },
+        "biography": {
+          "en": "Author biographies (AER)",
+          "zh": "作者简介（AER）"
         }
       },
       "description": {
-        "en": "SNAPP collects author details and statements. IJTDE and Research in Higher Education: all applicable declarations on the title page.",
-        "zh": "SNAPP另收作者信息和声明；IJTDE与RHE题页汇总适用声明。"
+        "en": "Choose target-appropriate exports. AER biographies are a separate file; title pages carry private declarations.",
+        "zh": "按目标刊导出；AER作者简介另交，题页包含私有声明。"
       }
     },
     "target_journal": {
@@ -92,7 +97,11 @@
         "ajc",
         "etin",
         "jset",
-        "jrefe"
+        "jrefe",
+        "voc",
+        "naer",
+        "he",
+        "aer"
       ],
       "optionLabels": {
         "jmte": {
@@ -174,11 +183,27 @@
         "jrefe": {
           "en": "The Journal of Real Estate Finance and Economics",
           "zh": "The Journal of Real Estate Finance and Economics"
+        },
+        "voc": {
+          "en": "Vocations and Learning",
+          "zh": "Vocations and Learning"
+        },
+        "naer": {
+          "en": "Journal of New Approaches in Educational Research",
+          "zh": "Journal of New Approaches in Educational Research"
+        },
+        "he": {
+          "en": "Higher Education",
+          "zh": "Higher Education"
+        },
+        "aer": {
+          "en": "The Australian Educational Researcher (6000–8000 words)",
+          "zh": "澳大利亚教育研究（6000–8000词）"
         }
       },
       "description": {
-        "en": "JMTE/SIR/ASAP/IEA numbered; T&S/RHE double; ETIN 5–8k; JSET ≤6k excluding refs; JEC abs ≤450; ECPR 8–10k.",
-        "zh": "JMTE/SIR/ASAP/IEA编号；T&S/RHE双倍；ETIN 5–8k；JSET≤6k；ECPR8–10k"
+        "en": "JMTE/SIR/ASAP/IEA/NAER numbered; T&S/RHE double; ETIN 5–8k; JSET ≤6k; JEC/NAER abs ≤450 if justified; ECPR 8–10k; V&L 6.5–8k.",
+        "zh": "JMTE/SIR/ASAP/IEA/NAER编号；T&S/RHE双倍；ETIN5–8k；V&L6.5–8k"
       }
     },
     "trial_registration": {
@@ -195,24 +220,24 @@
     "word_count": {
       "type": "string",
       "label": {
-        "en": "TEAM word count",
-        "zh": "TEAM词数"
+        "en": "Manuscript word count",
+        "zh": "稿件词数"
       },
       "description": {
-        "en": "Tertiary Education and Management: count tables, figures, notes and references, excluding abstract and keywords; normally ≤7,000.",
-        "zh": "TEAM全文通常≤7000词，含表图注释和参考文献，不含摘要关键词。"
+        "en": "TEAM normally ≤7,000; Higher Education ≤8,000. Count tables, figures, notes and references, excluding abstract and keywords.",
+        "zh": "TEAM通常≤7000词；Higher Education≤8000词；含图表注释文献，不含摘要关键词。"
       }
     },
     "original_research": {
       "type": "boolean",
       "default": true,
       "label": {
-        "en": "Original research (JREFE)",
-        "zh": "原始研究（JREFE）"
+        "en": "Original research (JREFE/V&L/NAER)",
+        "zh": "原始研究（JREFE/V&L/NAER）"
       },
       "description": {
-        "en": "For JREFE, original research requires Data availability. Turn off for non-research articles.",
-        "zh": "JREFE原始研究须数据可用性声明；非原创稿可关闭。"
+        "en": "JREFE, Vocations and Learning, NAER original research requires a Data availability statement; off for non-research articles.",
+        "zh": "JREFE、V&L和NAER原始研究须数据可用性声明；非原创稿可关闭。"
       }
     }
   },
@@ -244,7 +269,14 @@
     "cover-letter",
     "code-availability",
     "code-availability-blind",
-    "funding-blind"
+    "funding-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "author-biography",
+    "indigenous-positionality",
+    "indigenous-positionality-blind",
+    "indigenous-research-protocols",
+    "indigenous-research-protocols-blind"
   ],
   "review": {
     "privateSlots": [
@@ -261,7 +293,11 @@
       "ai-declaration",
       "cover-letter",
       "group-authorship",
-      "code-availability"
+      "code-availability",
+      "materials-availability",
+      "author-biography",
+      "indigenous-positionality",
+      "indigenous-research-protocols"
     ],
     "privateFields": []
   },

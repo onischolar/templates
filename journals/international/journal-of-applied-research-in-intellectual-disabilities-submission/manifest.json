@@ -1,0 +1,228 @@
+{
+  "id": "journal-of-applied-research-in-intellectual-disabilities-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Journal of Applied Research in Intellectual Disabilities 原创研究投稿稿",
+    "en": "Journal of Applied Research in Intellectual Disabilities Research"
+  },
+  "description": {
+    "zh": "适用于 Journal of Applied Research in Intellectual Disabilities 原创研究论文，含结构摘要、通俗摘要与独立题页。",
+    "en": "Original research submissions to Journal of Applied Research in Intellectual Disabilities with structured abstract, lay summary and separate title page."
+  },
+  "reference": {
+    "label": "JARID Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14683148/homepage/forauthors.html"
+  },
+  "citationStyle": "chicago-author-date",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "lay-summary",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "permissions",
+    "permissions-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "data-availability",
+      "conflict-of-interest",
+      "permissions",
+      "trial-registration",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "author-details",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "author-details": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        }
+      },
+      "description": {
+        "en": "Research ≤6000 words including abstract, excluding references and displays; structured abstract ≤150 words, 3–4 lay-summary bullets.",
+        "zh": "原创研究≤6000词（含摘要，不含文献图表）；结构摘要≤150词，通俗摘要3–4条。"
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "default": "",
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding/support",
+        "zh": "基金资助"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Choose no funding only when no funding was received.",
+        "zh": "未获资助时选择无资助。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Financial disclosures",
+        "zh": "财务披露"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use supplied statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None confirmed",
+          "zh": "确认无"
+        }
+      },
+      "description": {
+        "en": "Conflict of interest or declaration of no conflict.",
+        "zh": "利益冲突或无利益冲突声明。"
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用情况",
+        "en": "AI use"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "No AI used"
+        },
+        "declared": {
+          "zh": "已声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "zh": "使用AI须说明工具及用途；未使用时选择未使用。",
+        "en": "Declare tools and purpose if used; otherwise explicitly select No AI used."
+      }
+    }
+  }
+}

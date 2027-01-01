@@ -1,0 +1,190 @@
+{
+  "id": "journal-of-clinical-immunology-submission",
+  "name": {
+    "en": "Journal of Clinical Immunology",
+    "zh": "《临床免疫学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original articles, letters and commentary for Journal of Clinical Immunology.",
+    "zh": "适用于《临床免疫学杂志》的原创研究、来信及评论投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-clinical-immunology-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Clinical Immunology Submission Guidelines",
+    "url": "https://link.springer.com/journal/10875/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figure-proof",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "figure-proof": {
+          "en": "Collected figures",
+          "zh": "集中图件"
+        },
+        "tables": {
+          "en": "Collected tables",
+          "zh": "集中表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "captions": {
+          "en": "Figure caption list",
+          "zh": "图题列表"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Named main includes authors. References followed by tables, figure legends, figures. Supplemental PDF combines ordered S-numbered content.",
+        "zh": "具名主稿含作者；文献后表、图题、图件；单独补材按栏目顺序合成S编号PDF。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "letter",
+        "comment"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original (4000 text words; 7 figures, ~100 refs)",
+          "zh": "原创（正文4000词；7图，约100文献）"
+        },
+        "letter": {
+          "en": "Letter (about 1200 words/1 item/5 refs/5 authors)",
+          "zh": "来信（约1200词/1图表/5文献/5作者）"
+        },
+        "comment": {
+          "en": "Commentary (1500 words/10 refs/1 item/1–2 authors)",
+          "zh": "评论（1500词/10文献/1图表/1–2作者）"
+        }
+      },
+      "description": {
+        "en": "Original abstract single paragraph ≤250 words; letter 75-character title and no abstract; additional letter artwork in supplements.",
+        "zh": "原创摘要单段≤250词；来信题名≤75字符、无摘要；来信其余图表置补材。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors declare no potential conflicts.",
+        "zh": "仅在该声明确实成立时选中。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "试验注册编号及日期"
+      },
+      "description": {
+        "en": "Clinical trial number and date, including retrospective status if relevant.",
+        "zh": "注册号、日期，回顾性注册时注明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "author-contributions",
+    "contact-details",
+    "author-note",
+    "source-note",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "ethics-blind",
+    "consent-blind",
+    "consent-publication-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "commentary-significance",
+    "medical-writing",
+    "supplement-appendix",
+    "supplement-methods",
+    "supplement-tables",
+    "supplement-figures"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "source-note",
+      "cover-letter",
+      "medical-writing"
+    ]
+  }
+}

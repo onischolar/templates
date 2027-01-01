@@ -1,0 +1,134 @@
+{
+  "id": "magyar-allatorvosok-lapja-submission",
+  "name": {
+    "en": "Magyar Állatorvosok Lapja",
+    "zh": "《匈牙利兽医学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Hungarian research and literature-review manuscripts for Magyar Állatorvosok Lapja, with Hungarian and English summaries and captions.",
+    "zh": "适用于《匈牙利兽医学杂志》匈文原创研究及综述，双语摘要与图表题。"
+  },
+  "category": "journal",
+  "lang": "hu",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/magyar-allatorvosok-lapja-submission/citation.csl",
+  "reference": {
+    "label": "Magyar Állatorvosok Lapja — Útmutató a szerzők számára",
+    "url": "https://univet.hu/hu/egyetem/allatorvosok-lapja/utmutato-a-szerzok-szamara/"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Manuscript prints tables and figures on separate sheets after the text; separate exports are also available.",
+        "zh": "主稿末尾图表各自独页，可独立导出图表或补材。"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "tables",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        }
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Literature review",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "HU abstract 500–600 and EN 1500–1800 characters without spaces; research English summary uses four headings, reviews continuous text.",
+        "zh": "匈文摘要500–600字符，英文1500–1800（不含空格）；原创英文摘要分四栏。"
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      },
+      "description": {
+        "en": "English translation of the Hungarian article title.",
+        "zh": "匈文文章标题的英文译名。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-en-background",
+    "abstract-en-objectives",
+    "abstract-en-methods",
+    "abstract-en-results-discussion",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "appendix",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ethics",
+      "competing-interests"
+    ]
+  },
+  "class": "article",
+  "requires": "0.19.0"
+}

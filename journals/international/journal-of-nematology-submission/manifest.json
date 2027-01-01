@@ -1,0 +1,178 @@
+{
+  "id": "journal-of-nematology-submission",
+  "name": {
+    "en": "Journal of Nematology",
+    "zh": "《线虫学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research and research notes for the Journal of Nematology, with its title and abstract pages, separate figures and mandatory Alt Text Table.",
+    "zh": "适用于《线虫学杂志》原创研究及研究简报投稿稿，含专用题页、摘要页、图另件及替代文字表。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-nematology-submission/citation.csl",
+  "reference": {
+    "url": "https://nematologists.org/Journal-of-Nematology",
+    "label": "Journal of Nematology Guidelines for Authors (July 2026)"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete preview",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "图片另件"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤1300 characters. Research notes ≤4500 words/2 illustrations. Main includes title/abstract pages, tables/legends; figures separate.",
+        "zh": "摘要≤1300字符；简报≤4500词和2图/表。主稿含题页、摘要页、表及图题；图片另交。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Keep on for submission; turn off only when checking accessibility of long tables.",
+        "zh": "投稿开启；关闭仅用于长表无障碍核对。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author address",
+        "zh": "通信作者地址"
+      },
+      "description": {
+        "en": "Full mailing address for the corresponding author.",
+        "zh": "通信作者完整通信地址。"
+      }
+    },
+    "paper": {
+      "type": "string",
+      "default": "us-letter",
+      "label": {
+        "en": "Paper size",
+        "zh": "纸张"
+      },
+      "options": [
+        "us-letter",
+        "a4"
+      ],
+      "optionLabels": {
+        "us-letter": {
+          "en": "US Letter",
+          "zh": "美式Letter"
+        },
+        "a4": {
+          "en": "A4",
+          "zh": "A4"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Condensed running head",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Condensed title; title plus author name(s) ≤60 characters.",
+        "zh": "短题名与作者合计不超过60字符。"
+      }
+    },
+    "first_surname": {
+      "type": "string",
+      "label": {
+        "en": "First author surname",
+        "zh": "第一作者姓"
+      },
+      "description": {
+        "en": "Enter the first author surname for the page header and running head.",
+        "zh": "用于页眉和短题名的第一作者姓氏。"
+      }
+    },
+    "second_surname": {
+      "type": "string",
+      "label": {
+        "en": "Second author surname",
+        "zh": "第二作者姓"
+      },
+      "description": {
+        "en": "For exactly two authors; enter the second surname for the running head.",
+        "zh": "恰好两位作者时填第二作者姓氏。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author phone",
+        "zh": "通信作者电话"
+      },
+      "description": {
+        "en": "Telephone number with country code.",
+        "zh": "含国家区号的电话号码。"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author fax",
+        "zh": "通信作者传真"
+      },
+      "description": {
+        "en": "Fax number with country code.",
+        "zh": "含国家区号的传真号码。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "alt-text-table"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "first_surname",
+      "second_surname",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  },
+  "requires": "0.19.0"
+}

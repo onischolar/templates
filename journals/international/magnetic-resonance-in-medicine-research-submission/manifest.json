@@ -1,0 +1,147 @@
+{
+  "id": "magnetic-resonance-in-medicine-research-submission",
+  "name": {
+    "en": "Magnetic Resonance in Medicine — Research Article",
+    "zh": "《Magnetic Resonance in Medicine》研究论文投稿"
+  },
+  "description": {
+    "en": "Research article submissions to Magnetic Resonance in Medicine with 1.5 line spacing, end tables and numbered references.",
+    "zh": "适用于《Magnetic Resonance in Medicine》研究论文投稿，1.5倍行距、文末表格及数字引文。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/magnetic-resonance-in-medicine-research-submission/citation.csl",
+  "reference": {
+    "label": "Magnetic Resonance in Medicine Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15222594/homepage/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Original paper: 250-word structured abstract, 3–6 keywords. Supporting figures and tables are a separate file.",
+        "zh": "原创研究结构式摘要≤250词、关键词3–6个，支持材料图表另交。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "default": "",
+      "description": {
+        "en": "Count main text and appendices; exclude title page, abstract, captions, tables and references.",
+        "zh": "统计正文及附录，不含题页、摘要、图表、图表题注、参考文献。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Manuscript line numbers",
+        "zh": "主稿行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Line numbers mirror review conversion; disable for a clean checking copy.",
+        "zh": "默认提供审稿行号；可关闭用于无行号校对。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "trial-registration",
+    "cover-letter",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-theory-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "supporting-captions",
+    "supporting-information"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "consent-publication",
+      "cover-letter"
+    ]
+  }
+}

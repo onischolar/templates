@@ -1,0 +1,161 @@
+{
+  "id": "journal-of-molecular-medicine-submission",
+  "name": {
+    "en": "Journal of Molecular Medicine",
+    "zh": "《分子医学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original articles, reviews and commentaries for Journal of Molecular Medicine, with separate key messages.",
+    "zh": "适用于《分子医学杂志》原创、综述及评论稿，关键要点独立导出。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-molecular-medicine-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Molecular Medicine submission guidelines",
+    "url": "https://link.springer.com/journal/109/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "key-messages"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "key-messages": {
+          "en": "Key messages",
+          "zh": "关键要点"
+        }
+      },
+      "description": {
+        "en": "Title ≤12 words, abstract ≤200 words. Original key messages: 3–5 separate bullets, ≤85 characters each.",
+        "zh": "题名≤12词，摘要≤200词；原创关键要点3–5条，每条≤85字符，独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "comment"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "comment": {
+          "en": "Comment",
+          "zh": "评论"
+        }
+      },
+      "description": {
+        "en": "Original ≤3500 words/50 refs/8 displays; review ≤15 printed pp; commentary ≤1000 words/2 printed pp, no abstract or IMRaD headings.",
+        "zh": "原创≤3500词、50文献、8图表；综述≤15印刷页；评论≤1000词、2印刷页，不用摘要或研究式小节。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "key-messages",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability"
+    ]
+  }
+}

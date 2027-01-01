@@ -1,0 +1,140 @@
+{
+  "id": "letters-in-spatial-and-resource-sciences-submission",
+  "name": {
+    "en": "Letters in Spatial and Resource Sciences",
+    "zh": "空间与资源科学快报 投稿稿"
+  },
+  "description": {
+    "en": "Research manuscript for Letters in Spatial and Resource Sciences.",
+    "zh": "适用于《空间与资源科学快报》的研究论文投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/letters-in-spatial-and-resource-sciences-submission/citation.csl",
+  "reference": {
+    "label": "Letters in Spatial and Resource Sciences — Submission guidelines",
+    "url": "https://link.springer.com/journal/12076/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        }
+      },
+      "description": {
+        "en": "Separate title page, main manuscript, complete manuscript or supplementary information.",
+        "zh": "单独导出题名页、主稿、完整稿或补充材料。"
+      }
+    },
+    "original_research": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Original research",
+        "zh": "原创研究"
+      },
+      "description": {
+        "en": "Original research requires a Data availability statement; turn off for non-research articles.",
+        "zh": "原创研究须数据可用性声明；非原创研究可关闭。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL分类号"
+      },
+      "description": {
+        "en": "Appropriate Journal of Economic Literature codes, e.g. C23, G21.",
+        "zh": "按研究主题填写JEL分类号，如C23、G21。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "funding-blind",
+    "conflicts-blind",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "animal-welfare",
+    "animal-welfare-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "source-note",
+    "source-note-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "animal-welfare",
+      "materials-availability",
+      "code-availability",
+      "source-note"
+    ]
+  },
+  "requires": "0.19.0"
+}

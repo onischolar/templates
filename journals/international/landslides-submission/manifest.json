@@ -1,0 +1,181 @@
+{
+  "id": "landslides-submission",
+  "name": {
+    "en": "Landslides Manuscript",
+    "zh": "《滑坡》投稿稿"
+  },
+  "description": {
+    "en": "Original/review papers, recent landslides, technical notes/case studies and landslide news; Kyoto Commitment news for eligible partners.",
+    "zh": "适用于《滑坡》原著、综述、近期滑坡、技术或案例报告、滑坡新闻，以及伙伴京都承诺新闻。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/landslides-submission/citation.csl",
+  "reference": {
+    "label": "Landslides – Submission guidelines and article categories",
+    "url": "https://link.springer.com/journal/10346/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Inline artwork in the main manuscript; separate supplementary information and original title page are available.",
+        "zh": "主稿随文图表；补材和题名页可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "recent",
+        "technical",
+        "news",
+        "kyoto"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original paper (<12 printed pages)",
+          "zh": "原著（<12刊页）"
+        },
+        "review": {
+          "en": "Review paper (<12 printed pages)",
+          "zh": "综述（<12刊页）"
+        },
+        "recent": {
+          "en": "Recent Landslides (6–10 printed pages)",
+          "zh": "近期滑坡（6–10刊页）"
+        },
+        "technical": {
+          "en": "Technical note / case study (<10 printed pages)",
+          "zh": "技术或案例报告（<10刊页）"
+        },
+        "news": {
+          "en": "Landslide News (1–4 printed pages)",
+          "zh": "滑坡新闻（1–4刊页）"
+        },
+        "kyoto": {
+          "en": "News / Kyoto Commitment (eligible partners, 1–4 printed pages)",
+          "zh": "京都承诺新闻（伙伴；1–4刊页）"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words, 4–6 keywords. News within three months of event. Printed pages ≈7000 characters or 3 figures/tables per page.",
+        "zh": "摘要150–250词、关键词4–6；滑坡新闻须事发三月内；刊页约7000字符或3图表。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "equipment-details",
+    "event-location",
+    "event-date",
+    "magnitude-area-volume",
+    "velocity-travel-distance",
+    "material-movement",
+    "plan-section",
+    "socioeconomic-impact"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  }
+}

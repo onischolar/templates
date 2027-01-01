@@ -1,0 +1,179 @@
+{
+  "id": "journal-of-economics-and-finance-submission",
+  "name": {
+    "en": "Journal of Economics and Finance",
+    "zh": "经济与金融杂志 投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts using Springer Basic author-date references for these economics and regional science journals.",
+    "zh": "适用于这些经济学及区域科学期刊的研究论文投稿，Springer Basic著者年份制。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-economics-and-finance-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Economics and Finance — Submission guidelines",
+    "url": "https://link.springer.com/journal/12197/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "supplement": {
+          "en": "Supplementary information",
+          "zh": "补充资料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿附信"
+        }
+      },
+      "description": {
+        "en": "Separate named title page, anonymous main, complete manuscript, supplement or cover letter. JEF requires a cover letter.",
+        "zh": "独立具名题名页、匿名主稿、完整稿、补材或投稿附信；JEF须附信。"
+      }
+    },
+    "original_research": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Original research",
+        "zh": "原创研究"
+      },
+      "description": {
+        "en": "IEJ and APJRS original research requires Data availability; JEF always asks for a supporting data statement.",
+        "zh": "IEJ及APJRS原创研究须数据声明；JEF所有投稿须说明支持数据。"
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "jef",
+      "setup": true,
+      "label": {
+        "en": "Target journal",
+        "zh": "目标期刊"
+      },
+      "options": [
+        "jef",
+        "iej",
+        "aprs"
+      ],
+      "optionLabels": {
+        "jef": {
+          "en": "Journal of Economics and Finance",
+          "zh": "Journal of Economics and Finance"
+        },
+        "iej": {
+          "en": "Italian Economic Journal",
+          "zh": "Italian Economic Journal"
+        },
+        "aprs": {
+          "en": "Asia-Pacific Journal of Regional Science",
+          "zh": "Asia-Pacific Journal of Regional Science"
+        }
+      },
+      "description": {
+        "en": "JEF ≤30 double-spaced pages incl. displays/refs; IEJ/APJRS ordinary 10-point. Abstract 150–250 words, 4–6 keywords.",
+        "zh": "JEF全文含图表文献≤30双倍行距页；IEJ/APJRS普通10pt；摘要150–250词，关键词4–6个。"
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "JEL classification",
+        "zh": "JEL分类号"
+      },
+      "description": {
+        "en": "Appropriate Journal of Economic Literature codes, e.g. C23, G21.",
+        "zh": "按研究主题填写JEL分类号，如C23、G21。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "funding-blind",
+    "conflicts-blind",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-blind",
+    "consent-participate-blind",
+    "consent-publication-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "supplementary-caption",
+    "animal-welfare",
+    "animal-welfare-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "source-note",
+    "source-note-blind",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "animal-welfare",
+      "materials-availability",
+      "code-availability",
+      "source-note",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

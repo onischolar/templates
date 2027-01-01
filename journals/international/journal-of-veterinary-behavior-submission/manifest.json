@@ -1,0 +1,284 @@
+{
+  "id": "journal-of-veterinary-behavior-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Veterinary Behavior Submission",
+    "zh": "《兽医行为学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews, case reports, discussions, point/counterpoint, practice and procedure and short communications for Journal of Veterinary Behavior.",
+    "zh": "适用于《兽医行为学杂志》的研究、综述、病例、讨论、观点辩论、实务与简报。"
+  },
+  "reference": {
+    "title": "Journal of Veterinary Behavior Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-veterinary-behavior/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-veterinary-behavior-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main includes tables and legends. Export highlights, figures, graphical abstract and supplements separately.",
+        "zh": "主稿含表格和图例。研究亮点、图片、图形摘要和补材分别导出。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supporting information",
+          "zh": "补充材料"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "captions": {
+          "en": "Figure legends",
+          "zh": "图例"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "highlights": {
+          "en": "Separate highlights",
+          "zh": "独立研究亮点"
+        },
+        "graphical-abstract": {
+          "en": "Separate graphical abstract",
+          "zh": "独立图形摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Corresponding author name, address, e-mail, telephone and fax.",
+        "zh": "通讯作者姓名、地址、邮箱、电话和传真。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Disclose all authors’ financial relationships, patents, offices or other interests; choose none only if confirmed.",
+        "zh": "填写所有作者财务关系、专利、职务等利益；确认无则选无。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "case",
+        "discussion",
+        "point",
+        "practice",
+        "short"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "case": {
+          "en": "Case report",
+          "zh": "病例报告"
+        },
+        "discussion": {
+          "en": "Discussion/Roundtable",
+          "zh": "圆桌讨论"
+        },
+        "point": {
+          "en": "Point/Counterpoint",
+          "zh": "观点辩论"
+        },
+        "practice": {
+          "en": "In Brief: Practice and Procedure",
+          "zh": "实务与程序"
+        },
+        "short": {
+          "en": "Short Communication",
+          "zh": "简报"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤250 words; 1–7 keywords. Short communication ≤6 printed pages (about 12 manuscript pages including artwork/references).",
+        "zh": "摘要≤250词、关键词1–7个；简报至多6个印刷页（约12稿页，含图表和文献）。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项基金"
+      },
+      "description": {
+        "en": "Select only if the authors confirm that no specific grant was received.",
+        "zh": "作者确认未获专项基金时勾选。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Optional continuous line numbers for review.",
+        "zh": "审稿时可选连续行号。"
+      },
+      "setup": true,
+      "default": false
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Clinical trial registration",
+        "zh": "临床试验注册"
+      },
+      "description": {
+        "en": "Registration number, if applicable.",
+        "zh": "如适用，填写临床试验注册号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "animal-studies",
+    "animal-studies-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "cover-letter",
+    "reporting-checklist",
+    "highlights",
+    "graphical-abstract",
+    "sponsor-role",
+    "sponsor-role-blind",
+    "group-authorship",
+    "group-members"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "animal-studies",
+      "sponsor-role",
+      "group-authorship",
+      "group-members"
+    ]
+  }
+}

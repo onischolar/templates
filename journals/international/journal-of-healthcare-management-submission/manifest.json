@@ -1,0 +1,155 @@
+{
+  "id": "journal-of-healthcare-management-submission",
+  "name": {
+    "zh": "《医疗管理杂志》投稿稿",
+    "en": "Journal of Healthcare Management Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Healthcare Management 医疗管理实证研究稿和系统性综述，按 APA 7 排版。",
+    "en": "For Journal of Healthcare Management empirical research and systematic reviews, in APA 7 style."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Healthcare Management Information for Authors",
+    "url": "https://edmgr.ovid.com/jhm/accounts/ifauth.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "tables",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表格"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Summary 400–500 words; text ≤4,000 words; submit a separate title page and anonymized manuscript; at most four figures/tables.",
+        "zh": "摘要400–500词，正文不超过4000词；独立题页与匿名主稿，图表合计至多4个。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短标题"
+      },
+      "default": "",
+      "description": {
+        "en": "Up to eight words.",
+        "zh": "至多8词。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Postgraduate degrees and credentials",
+        "zh": "学位及资质"
+      },
+      "default": "",
+      "description": {
+        "en": "Degrees and credentials in author order, e.g. PhD, FACHE; MD, MPH.",
+        "zh": "按作者顺序填写，如PhD, FACHE；MD, MPH。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-discussion",
+    "practical-applications",
+    "body",
+    "appendix",
+    "notes",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "consent",
+    "consent-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplementary-caption",
+    "supplement",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ai-declaration",
+      "conflicts",
+      "funding",
+      "ethics",
+      "data-availability",
+      "consent",
+      "cover-letter",
+      "contact-details"
+    ],
+    "privateFields": [
+      "author_degrees"
+    ]
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "id": "journal-of-neurorestoratology-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Neurorestoratology research manuscript",
+    "zh": "《神经修复学杂志》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Journal of Neurorestoratology, following the SciOpen author guidelines and journal Word template.",
+    "zh": "适用于《神经修复学杂志》原创研究投稿，依据SciOpen投稿须知及期刊Word原件。"
+  },
+  "reference": {
+    "label": "Journal of Neurorestoratology Submission Guidelines",
+    "url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1405060522752729089&issn=2324-2426"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "slotOrder": [
+    "author-note",
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "writing-assistance",
+    "ai-writing",
+    "ai-writing-blind",
+    "funding",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_email"
+    ],
+    "privateSlots": [
+      "author-note",
+      "trial-registration",
+      "ethics",
+      "consent",
+      "ai-disclosure",
+      "acknowledgements",
+      "writing-assistance",
+      "ai-writing",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "导出部分"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "supplementary",
+        "conflict-declaration",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Research manuscript",
+          "zh": "研究主稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "supplementary": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "conflict-declaration": {
+          "en": "Conflict declaration",
+          "zh": "利益冲突声明"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Research abstract ≤300 words (Purpose, Methods, Results, Conclusion); at least five keywords. Figures and tables are embedded.",
+        "zh": "研究摘要≤300词（目的、方法、结果、结论）；至少5个关键词。图表嵌入主稿。"
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Line numbers follow the Word manuscript template.",
+        "zh": "行号按Word投稿原件排。"
+      },
+      "setup": false
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence email",
+        "zh": "通讯邮箱"
+      },
+      "setup": false
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding status",
+        "zh": "基金状态"
+      },
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Use funding statement",
+          "zh": "填写基金声明"
+        },
+        "none": {
+          "en": "No specific funding",
+          "zh": "无专门基金"
+        }
+      },
+      "default": "provided",
+      "setup": false
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflicts status",
+        "zh": "利益冲突状态"
+      },
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "en": "Use conflict statement",
+          "zh": "填写利益冲突声明"
+        },
+        "none": {
+          "en": "No conflict of interest",
+          "zh": "无利益冲突"
+        }
+      },
+      "default": "provided",
+      "setup": false
+    }
+  }
+}

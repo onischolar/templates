@@ -107,13 +107,13 @@
         let p=oni-parts(f)
         let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},alt:descriptions(if p==none{f.body}else{p.body},if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title})))<muz-art>])
-        if not only{pdf.artifact(block(align(center,[#if f.kind==image{sr("Figure","Слика")}else{sr("Table","Табела")} #if n!=none{n} #sr("here","овде")])))}
+        if not only{block(align(center,[#if f.kind==image{sr("Figure","Слика")}else{sr("Table","Табела")} #if n!=none{n} #sr("here","овде")]))}
       }else if not only{f}
     }
     show image:i=>{
-      pdf.artifact([#metadata((kind:image,n:none,body:i,title:none,translated:none,note:none,footnotes:none,alt:descriptions(i,none)))<muz-art>]);if not only{pdf.artifact(block(sr("Illustration supplied separately.","Илустрација је приложена засебно.")))}
+      pdf.artifact([#metadata((kind:image,n:none,body:i,title:none,translated:none,note:none,footnotes:none,alt:descriptions(i,none)))<muz-art>]);if not only{block(sr("Illustration supplied separately.","Илустрација је приложена засебно."))}
     }
-    show table:t=>{pdf.artifact([#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:none,alt:()))<muz-art>]);if not only{pdf.artifact(block(sr("Table supplied separately.","Табела је приложена засебно.")))}}
+    show table:t=>{pdf.artifact([#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:none,alt:()))<muz-art>]);if not only{block(sr("Uncaptioned table appears at the end of the manuscript.","Табела без наслова налази се на крају рукописа."))}}
     if only{
       show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,line,rect,pagebreak):none
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<muz-source-footnote>])}
@@ -153,10 +153,6 @@
       }
     }
   }
-  let table-list()=context{
-    let items=query(<muz-art>).map(m=>m.value).filter(r=>r.kind==table)
-    if items.len()>0{heading(numbering:none)[Table captions];for r in items{if r.n!=none{block([#sr("Table","Табела") #r.n. #r.title])}else{block([Uncaptioned table supplied in the separate figures and tables file.])};if r.translated!=none{block(r.translated)};if r.note!=none{block(r.note)};if r.footnotes!=none{r.footnotes}}}
-  }
   let body()={s("abstract");s("abstract-en");s("abstract-sr");s("summary-en");s("summary-sr");s("body");s("figures");s("tables");s("musical-examples");appendix()}
   let acknowledgment()=if named and (present("acknowledgements") or present("funding")){
     heading(numbering:none,l("Acknowledgements","Remerciements","Danksagung"));s("acknowledgements");parbreak()
@@ -191,7 +187,7 @@
   sec(sr("Archival sources","Архивски извори"),"archival-sources")
   refs()
   sec(sr("Discography","Дискографија"),"discography")
-  if mode=="manuscript"{legends();table-list()}
+  if mode=="manuscript"{legends();replay(table)}
   sec(sr("List of examples","Списак примера"),"examples-list")
   sec(l("Additional figure captions","Légendes supplémentaires","Weitere Abbildungslegenden"),"figure-legends")
   sec(l("Additional table notes","Notes de tableau supplémentaires","Weitere Tabellenhinweise"),"table-legends")

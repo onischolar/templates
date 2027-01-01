@@ -1,0 +1,172 @@
+{
+  "id": "molecular-biomedicine-submission",
+  "name": {
+    "en": "Molecular Biomedicine Manuscript",
+    "zh": "《分子生物医学》投稿稿"
+  },
+  "description": {
+    "en": "Research, reviews, letters, research highlights and consensus manuscripts for Molecular Biomedicine.",
+    "zh": "适用于《分子生物医学》原著、综述、来信、研究亮点及共识稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/molecular-biomedicine-submission/citation.csl",
+  "reference": {
+    "label": "Molecular Biomedicine submission guidelines",
+    "url": "https://link.springer.com/journal/43556/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main manuscript includes inline display items; additional display items and captions can be included in supplementary export.",
+        "zh": "主稿随文图表；其他展示项目及题注可随独立补材导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "letter",
+        "highlight",
+        "consensus"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research (3000–6000 words, ≤8 display items)",
+          "zh": "原著（3000–6000词、≤8图表）"
+        },
+        "review": {
+          "en": "Review (≥3000 words)",
+          "zh": "综述（≥3000词）"
+        },
+        "letter": {
+          "en": "Letter (≤1200 words, 1 display item, 5 refs)",
+          "zh": "来信（≤1200词、1图表、5篇文献）"
+        },
+        "highlight": {
+          "en": "Research Highlight (≤1000 words, 1 display item, 5 refs)",
+          "zh": "研究亮点（≤1000词、1图表、5篇文献）"
+        },
+        "consensus": {
+          "en": "Consensus",
+          "zh": "共识"
+        }
+      },
+      "description": {
+        "en": "Research/review/consensus abstract ≤250 words; Letter no abstract, ≤10 authors; Highlight abstract 1–2 sentences. 4–6 keywords.",
+        "zh": "原著/综述/共识摘要≤250词；来信无摘要且≤10作者；亮点摘要1–2句；关键词4–6。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "extra-display-items",
+    "stem-cell-ethics",
+    "stem-cell-ethics-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "stem-cell-ethics"
+    ]
+  }
+}

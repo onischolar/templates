@@ -1,0 +1,257 @@
+{
+  "id": "mcn-maternal-child-nursing-manuscript-submission",
+  "name": {
+    "zh": "《MCN美国母婴护理杂志》投稿稿",
+    "en": "MCN: The American Journal of Maternal/Child Nursing Manuscript"
+  },
+  "description": {
+    "zh": "适用于MCN临床研究、临床综述、证据综述及质量改进论文投稿。",
+    "en": "MCN clinical research, clinical articles, evidence reviews and quality improvement manuscripts."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "MCN: The American Journal of Maternal/Child Nursing — Instructions for Authors",
+    "url": "https://edmgr.ovid.com/mcn/accounts/ifauth.htm"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "Main includes title, callouts, abstract, implications and end tables/figures; title, figures, tables and supplement separately if needed.",
+        "zh": "主稿含题页、要点、摘要、护理意义及文末图表；可独立导出题页、图表、补材。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "en": "Title ≤60 characters; abstract ≤250 words; manuscript ≤23 pages, ≤50 references, ≤5 total figures/tables.",
+        "zh": "题名≤60字符；摘要≤250词；总页数≤23；参考文献≤50；图表合计≤5。"
+      },
+      "default": "Clinical Research",
+      "options": [
+        "Clinical Research",
+        "Clinical Article",
+        "Systematic Review",
+        "Quality Improvement"
+      ],
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "通讯作者传真号。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "description": {
+        "en": "Keep continuous line numbers for submission.",
+        "zh": "投稿应保留连续行号。"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author credentials",
+        "zh": "作者资质"
+      },
+      "description": {
+        "en": "Semicolon-separated credentials in author order, e.g. PhD, RN; MSN, RN.",
+        "zh": "作者资质。"
+      }
+    },
+    "data_collection_dates": {
+      "type": "string",
+      "label": {
+        "en": "Data collection dates",
+        "zh": "数据采集时间"
+      },
+      "description": {
+        "en": "Dates data were collected; e.g. January–June 2026.",
+        "zh": "数据采集时间。"
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在确认没有时勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select if no financial support was received.",
+        "zh": "仅在确认没有时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "trial-registration",
+    "author-details",
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "callouts",
+    "clinical-implications",
+    "clinical-implications-body",
+    "abstract-study-design",
+    "abstract-discussion",
+    "abbreviations",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "prior-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "prior-presentation",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "author-details"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees"
+    ]
+  }
+}

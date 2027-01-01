@@ -1,0 +1,196 @@
+{
+  "id": "microbial-ecology-submission",
+  "name": {
+    "en": "Microbial Ecology Manuscript",
+    "zh": "《微生物生态学》投稿稿"
+  },
+  "description": {
+    "en": "Microbial Ecology original research, methods, reviews, mini-reviews, notes and commentary manuscripts.",
+    "zh": "适用于《微生物生态学》原著、方法学、综述、微综述、简讯和评论。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/microbial-ecology-submission/citation.csl",
+  "reference": {
+    "label": "Microbial Ecology submission guidelines",
+    "url": "https://link.springer.com/journal/248/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Inline artwork in the main manuscript; separate supplementary information and original title page are available.",
+        "zh": "主稿随文图表；补材和题名页可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "methods",
+        "review",
+        "mini-review",
+        "note",
+        "commentary",
+        "editorial"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Article (≤4,000 words, 50 refs, 8 displays)",
+          "zh": "原著（≤4000词、50文献、8图表）"
+        },
+        "methods": {
+          "en": "Methods (≤4,000 words, 50 refs, 8 displays)",
+          "zh": "方法学（≤4000词、50文献、8图表）"
+        },
+        "review": {
+          "en": "Review (≤15 printed pages, 3,000–6,000 words)",
+          "zh": "综述（≤15刊页、3000–6000词）"
+        },
+        "mini-review": {
+          "en": "Mini-Review (≤3,000 words, 2 displays, 60 refs)",
+          "zh": "微综述（≤3000词、2图表、60文献）"
+        },
+        "note": {
+          "en": "Note (continuous text, ≤1,200 words, 3 displays)",
+          "zh": "简讯（连续正文、≤1200词、3图表）"
+        },
+        "commentary": {
+          "en": "Commentary (≤1,000 words)",
+          "zh": "评论（≤1000词）"
+        },
+        "editorial": {
+          "en": "Editorial",
+          "zh": "社论"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words, 4–6 keywords. Lettered table notes; use continuous text with methods and references for Notes.",
+        "zh": "摘要150–250词，4–6关键词；表注用小写字母；简讯正文连续，含方法和文献。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Submission manuscript requires line numbers on every page; turn off only for a reading copy.",
+        "zh": "投稿稿每页需有行号，仅阅读稿可关闭。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-animal-compliance",
+    "sequence-accession",
+    "protein-accession",
+    "human-animal-compliance-blind",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "human-animal-compliance"
+    ]
+  }
+}

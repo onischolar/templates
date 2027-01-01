@@ -9,10 +9,12 @@
   }
   show: oni-academic-defaults
   let get(k, default: "") = meta.at(k, default: default)
-  let slot(k) = slots.at(if meta.is_blind and k in ("consent","ethics") {k+"-blind"} else {k}, default: none)
+  let micro=get("journal_profile",default:"general")=="micro"
+  let slot(k) = slots.at(if meta.is_blind and (k in ("consent","ethics") or (micro and k in ("ai-research","ai-writing"))) {k+"-blind"} else {k}, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
   let filled(v) = v not in ("", none, [], [ ])
-  let mode = get("document_mode", default: "review-copy")
+  let selected=get("document_mode", default:"submission-default")
+  let mode=if selected=="submission-default"{if micro{"manuscript"}else{"review-copy"}}else{selected}
   let named = not meta.is_blind
   let jgv = get("journal_profile", default: "general") == "jgv"
   let authors = if named {meta.authors} else {()}
@@ -50,7 +52,7 @@
   show heading.where(level: 4): set text(size: 12pt, weight: "regular", style: "italic")
   show heading.where(level: 5): set text(size: 12pt, weight: "regular")
   show heading.where(level: 6): set text(size: 12pt, weight: "regular", style: "italic")
-  set par.line(numbering: n => text(size: 9pt, str(n)), numbering-scope: "document", number-margin: left, number-align: right, number-clearance: 10pt) if get("line_numbers", default: true)
+  set par.line(numbering: n => text(size: 9pt, str(n)), numbering-scope: "document", number-margin: left, number-align: right, number-clearance: 10pt) if get("line_numbers", default: true) and (not micro or mode in ("manuscript","review-copy"))
   show raw: set par.line(numbering: none)
   show figure: set par.line(numbering: none)
   show footnote.entry: set par.line(numbering: none)
@@ -72,6 +74,7 @@
       show figure: f => context {
         if f.kind in (image,table) {
           let p=oni-parts(f)
+          if micro and p==none{pdf.artifact([#metadata((kind:f.kind,number:if f.numbering==none{none}else{[#f.supplement #f.counter.display(f.numbering)]},body:f.body,title:if f.caption==none{none}else{f.caption.body},translated:none,note:none,separator:[. ]))<independent-object>])}
           if p!=none {
             pdf.artifact([#metadata((kind:f.kind,number:p.number,body:p.body,title:p.title,translated:p.translated,note:p.note,
               separator:if f.caption==none{[. ]}else{f.caption.at("separator",default:[. ])}))<independent-object>])
@@ -105,7 +108,8 @@
   }
   if mode == "supplement" {
     if filled(meta.title) {block(below: 12pt, text(size: 14pt, weight: "bold", meta.title))}
-    if has("supporting-information") or has("appendix") {
+    if micro{part("supporting-information","Supporting information")}
+    else if has("supporting-information") or has("appendix") {
       part("supporting-information", "Supporting information")
       part("appendix", "Appendix")
     } else {
@@ -186,24 +190,40 @@
       part("impact-statement", "Impact statement")
       part("introduction", "Introduction")
       part("methods", "Materials and Methods")
+      let body=slot("body")
+      let nodes=if filled(body){body.at("children",default:(body,))}else{()}
+      let meth=nodes.position(e=>e.func()==heading and e.depth==1 and lower(number-text(e.body)) in ("methods","materials and methods","methodology"))
+      let before-results=if meth==none{none}else{nodes.slice(meth+1).position(e=>e.func()==heading and e.depth==1)}
+      if micro and meth==none and has("ai-research"){heading(level:2,numbering:none)[Use of artificial intelligence in research];slot("ai-research");parbreak()}
+
       part("results", "Results")
-      if has("body") {slot("body");parbreak()}
+      if micro and meth!=none and has("ai-research"){
+        let cut=if before-results==none{nodes.len()}else{meth+1+before-results}
+        nodes.slice(0,cut).join()
+        heading(level:2,numbering:none)[Use of artificial intelligence in research]
+        slot("ai-research");parbreak();nodes.slice(cut).join()
+      }else if has("body"){slot("body");parbreak()}
       part("discussion", "Discussion")
       part("conclusion", "Conclusion")
-      if jgv {
+      if jgv or micro {
         heading(numbering: none)[Funding]
         let v=slot(if named {"funding"} else {"funding-blind"})
-        if filled(v) {v;parbreak()} else if get("jgv_no_funding",default:false) {[This research received no specific grant from any funding agency.];parbreak()}
+        if filled(v) {v;parbreak()} else if (if micro{named and get("micro_no_funding",default:false)}else{get("jgv_no_funding",default:false)}) {if micro{[This work received no specific grant from any funding agency.]}else{[This research received no specific grant from any funding agency.]};parbreak()}
       } else if named {part("funding", "Funding")}
-      if named {part("acknowledgements", "Acknowledgements")}
+      if micro and has("ai-writing"){
+        heading(numbering:none)[Acknowledgements]
+        if named and has("acknowledgements"){slot("acknowledgements");parbreak()}
+        heading(level:2,numbering:none)[AI-assisted writing]
+        slot("ai-writing");parbreak()
+      }else if named{part("acknowledgements","Acknowledgements")}
       if named {part("author-contributions", "Author contributions")}
-      if jgv {
+      if jgv or micro {
         heading(numbering: none)[Conflict of interest]
         let v=slot(if named {"competing-interests"} else {"competing-interests-blind"})
-        if filled(v) {v;parbreak()} else if get("jgv_no_conflict",default:false) {[The authors declare no conflicts of interest.];parbreak()}
+        if filled(v) {v;parbreak()} else if (if micro{named and get("micro_no_conflict",default:false)}else{get("jgv_no_conflict",default:false)}) {if micro{[The authors declare that there are no conflicts of interest.]}else{[The authors declare no conflicts of interest.]};parbreak()}
       } else if named {part("competing-interests", "Conflict of interest")}
       part("ethics", "Ethical statement")
-      if jgv {
+      if jgv or micro {
         part(if named {"consent-participation"} else {"consent-participation-blind"}, "Consent to participate")
         let legacy=slot("consent")
         let specific=slot(if named {"consent-publication"} else {"consent-publication-blind"})
@@ -221,8 +241,9 @@
       part("figure-legends", "Figure legends")
       part("figures", "Figures")
       if mode == "manuscript" {
-        if has("appendix") or has("supporting-information") {
-          block(width: 100%, above: 8pt, oni-export-notice("Supporting information and appendix material are submitted separately.", "支持材料及附录需另交。", "支援材料及附錄須另行提交。"))
+        if micro{part("appendix","Appendix")}
+        if (not micro and has("appendix")) or has("supporting-information") {
+          block(width: 100%, above: 8pt, oni-export-notice(if micro{"Supporting information is supplied separately."}else{"Supporting information and appendix material are submitted separately."}, "支持材料及附录需另交。", "支援材料及附錄須另行提交。"))
         }
       } else {
         part("appendix", "Appendix")

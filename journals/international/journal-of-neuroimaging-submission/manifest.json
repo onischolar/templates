@@ -1,0 +1,245 @@
+{
+  "id": "journal-of-neuroimaging-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Neuroimaging Submission",
+    "zh": "《神经影像学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research, technology updates, reviews, short communications and letters for Journal of Neuroimaging.",
+    "zh": "适用于 Journal of Neuroimaging 原创研究、技术进展、综述、短报和来信投稿。"
+  },
+  "reference": {
+    "label": "Journal of Neuroimaging Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15526569/homepage/ForAuthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-neuroimaging-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Declare competing interests within the preceding two years, or select none if confirmed.",
+        "zh": "填写过去两年的利益关系；确认无则选无。"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone number.",
+        "zh": "通讯作者电话号码。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "technology-study",
+        "technology-review",
+        "review",
+        "short",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original research",
+          "zh": "原创研究"
+        },
+        "technology-study": {
+          "en": "Technology update (research)",
+          "zh": "技术进展（研究）"
+        },
+        "technology-review": {
+          "en": "Technology update (review)",
+          "zh": "技术进展（综述）"
+        },
+        "review": {
+          "en": "Views and Reviews",
+          "zh": "综述"
+        },
+        "short": {
+          "en": "Short communication",
+          "zh": "短报"
+        },
+        "letter": {
+          "en": "Letter to editor",
+          "zh": "来信"
+        }
+      },
+      "description": {
+        "en": "Research 5000 words, technology 4000, reviews 6000, short 2000, letters 500. Abstract 200–250 except letters.",
+        "zh": "研究5000词、技术4000、综述6000、短报2000、来信500；摘要200–250词（来信无）。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Fewer than 45 characters including spaces. Main title maximum 120 characters.",
+        "zh": "含空格少于45字符，主标题≤120字符。"
+      }
+    },
+    "fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author’s fax number.",
+        "zh": "通讯作者传真号码。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出部分"
+      },
+      "options": [
+        "main",
+        "proof",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "proof": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main integrates all tables and figures. Only audio/video supplements are permitted; complete proof retains other material.",
+        "zh": "主稿整合全部图表；仅允许音视频补充材料，完整核对稿保留其他内容。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无基金"
+      },
+      "description": {
+        "en": "Select if the authors confirm no funding was received.",
+        "zh": "作者确认无资助时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "video-legends",
+    "contact-details",
+    "cover-letter",
+    "author-contributions",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "phone",
+      "fax"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "ai-declaration",
+      "contact-details",
+      "cover-letter",
+      "consent-participate",
+      "consent-publication",
+      "data-availability"
+    ]
+  }
+}

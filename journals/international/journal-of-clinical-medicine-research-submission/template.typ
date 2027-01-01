@@ -33,11 +33,21 @@
       if has(x.at("orcid",default:"")){block(width:100%,text(size:11pt,[#x.name: #x.orcid]))}
     }
   }
+  let surnames=g("author_surnames").split(regex("; *"))
+  let marked-name(i,x)={
+    let name=x.name
+    let provided=surnames.at(i,default:"")
+    let family=if has(provided) and name.contains(provided){provided}else{name.split(regex("\\s+")).last()}
+    if has(family){
+      let pieces=name.split(family)
+      if pieces.len()>1{[#pieces.slice(0,pieces.len() - 1).join(family)#underline(family)#pieces.last()]}else{name}
+    }else{name}
+  }
   let author-front()={
     if has(meta.title){block(width:100%,below:10pt,text(weight:"bold",size:16pt,meta.title))}
     if a.len()>0{
       let degrees=g("author_degrees").split(";")
-      block(width:100%,below:8pt,a.enumerate().map(((i,x))=>[#x.name#if has(degrees.at(i,default:"")){[, #degrees.at(i)]}#if has(marks(x)){super(marks(x))}#if x.at("corresponding",default:false){super("*")}#if x.at("equal_contribution",default:false){super("†")}]).join(", "))
+      block(width:100%,below:8pt,a.enumerate().map(((i,x))=>[#marked-name(i,x)#if has(degrees.at(i,default:"")){[, #degrees.at(i)]}#if has(marks(x)){super(marks(x))}#if x.at("corresponding",default:false){super("*")}#if x.at("equal_contribution",default:false){super("†")}]).join(", "))
       for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(numbering("1",i+1)) #u.name]))}
       if a.any(x=>x.at("equal_contribution",default:false)){block([#text("†") These authors contributed equally to this work.])}
       for x in a{if has(x.at("note",default:"")){block([#x.name: #x.note])};if has(x.at("present_address",default:"")){block([#x.name — Present address: #x.present_address])}}
@@ -184,7 +194,7 @@
   }
   let decl(k,label,required:false)=if required or has(s(k)){
     heading(numbering:none,label)
-    if has(s(k)){s(k)}else{[Not applicable.]}
+    if has(s(k)){s(k)}
     parbreak()
   }
   let main-body()={
@@ -197,9 +207,9 @@
     if required-method{
       if at==none{heading(numbering:none)[Materials and methods]}
       heading(numbering:none,level:2)[Institutional Review Board Approval]
-      if has(s("ethics-statement")){s("ethics-statement")}else{[Not applicable.]}
+      if has(s("ethics-statement")){s("ethics-statement")}
       heading(numbering:none,level:2)[Ethical Compliance with Human/Animal Study]
-      if has(s("ethics-compliance")){s("ethics-compliance")}else{[Not applicable.]}
+      if has(s("ethics-compliance")){s("ethics-compliance")}
     }
     pieces.slice(cut).join()
   }
@@ -226,6 +236,7 @@
     if part=="captions"{s("figure-legends")};return
   }
   if part=="supplement"{sec("supplementary",[Supplementary material]);bib([References],12pt,15.6pt);return}
+  set par.line(numbering:if part=="main" and g("line_numbers",d:true){"1"}else{none},numbering-scope:"document")
   title-page()
   abs()
   if part=="main"{source-art(main-body(),main:true);source-art(s("tables"),main:true);source-art(s("figures"),main:true);source-art(render-appendix(),main:true,appendix:true)}

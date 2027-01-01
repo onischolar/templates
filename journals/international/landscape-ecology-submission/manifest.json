@@ -1,0 +1,220 @@
+{
+  "id": "landscape-ecology-submission",
+  "name": {
+    "en": "Landscape Ecology Manuscript",
+    "zh": "《景观生态学》投稿稿"
+  },
+  "description": {
+    "en": "Landscape Ecology research, reviews, brief communications, perspectives, letters and book reviews; separate graphical abstract.",
+    "zh": "适用于《景观生态学》原著、综述、短讯、观点、来信及书评，支持独立图形摘要。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/landscape-ecology-submission/citation.csl",
+  "reference": {
+    "label": "Landscape Ecology submission guidelines",
+    "url": "https://link.springer.com/journal/10980/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "graphical"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical": {
+          "en": "Mandatory graphical abstract",
+          "zh": "必交图形摘要"
+        }
+      },
+      "description": {
+        "en": "Cover letter and graphical abstract required. Graphical image ≥531 × 1328 pixels (height × width); 5 × 13 cm readable; no animal images.",
+        "zh": "必须投稿信与图形摘要；图形至少531×1328像素（高×宽），5×13cm可读，不用动物图片。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "perspective",
+        "book",
+        "letter",
+        "editorial"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research (≤8500 words)",
+          "zh": "原著（≤8500词）"
+        },
+        "review": {
+          "en": "Review (≤9000 words; propose first)",
+          "zh": "综述（≤9000词，先提案）"
+        },
+        "brief": {
+          "en": "Brief Communication (≤3500 words)",
+          "zh": "短讯（≤3500词）"
+        },
+        "perspective": {
+          "en": "Perspective (≤4500 words, ≤200-word abstract, ≤3 displays)",
+          "zh": "观点（≤4500词、摘要≤200词、≤3图表）"
+        },
+        "book": {
+          "en": "Book Review (≤1500 words; consult editor)",
+          "zh": "书评（≤1500词，联系编辑）"
+        },
+        "letter": {
+          "en": "Letter (≤2000 words)",
+          "zh": "来信（≤2000词）"
+        },
+        "editorial": {
+          "en": "Editorial (editor-approved)",
+          "zh": "社论（编辑同意）"
+        }
+      },
+      "description": {
+        "en": "Word limits include caption/table text, exclude abstract/references. Structured abstract ≤250 words; Perspective ≤200. Keywords 4–6.",
+        "zh": "字数含图表题注，不含摘要与文献；结构摘要≤250词（观点≤200词）；关键词4–6。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Keep enabled for submission; turn off for a review copy if needed.",
+        "zh": "投稿保持行号；核对稿可关闭。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Trial registration",
+        "zh": "试验注册"
+      },
+      "description": {
+        "en": "Registry number and date, with retrospective status where applicable.",
+        "zh": "注册编号、日期及适用时回顾性注册说明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "abbreviations",
+    "plant-specimen",
+    "plant-permissions",
+    "plant-permissions-blind",
+    "suggested-reviewers",
+    "abstract-context",
+    "graphical-abstract",
+    "editor-suggestions",
+    "data-reuse"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "suggested-reviewers",
+      "plant-permissions",
+      "editor-suggestions",
+      "data-reuse"
+    ]
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "id": "molecular-informatics-full-paper-submission",
+  "name": {
+    "en": "Molecular Informatics Full Paper",
+    "zh": "《分子信息学》完整研究论文投稿"
+  },
+  "description": {
+    "en": "Full Paper submissions to Molecular Informatics with inline graphics, Angewandte Chemie reference format, and a separate graphical table-of-contents entry.",
+    "zh": "适用于《分子信息学》完整研究论文，图表原位、Angewandte Chemie 引文与独立图文目录条目。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/molecular-informatics-full-paper-submission/citation.csl",
+  "reference": {
+    "label": "Molecular Informatics Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/18681751/homepage/2022_authors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "figures",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplemental information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "en": "Figure files proof",
+          "zh": "图件核对稿"
+        },
+        "graphical-abstract": {
+          "en": "Graphical table-of-contents entry",
+          "zh": "图文目录条目"
+        }
+      },
+      "description": {
+        "en": "Full Paper: abstract 600–1000 characters; up to five alphabetical keywords; TOC graphic ≤5 cm and ≤80 words/3 sentences.",
+        "zh": "完整论文摘要600–1000字符，最多5关键词按字母序；目录图≤5 cm，文字≤80词/3句。"
+      },
+      "setup": true
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No competing interests",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only when there are no competing interests; a written statement takes precedence.",
+        "zh": "确认无利益冲突时选择，填写声明优先。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select only if the research received no external funding.",
+        "zh": "仅在研究无外部基金支持时选择。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": {
+        "en": "Optional manuscript information.",
+        "zh": "可选稿件信息。"
+      }
+    },
+    "contact_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯电话"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Manuscript word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Optional manuscript information.",
+        "zh": "可选稿件信息。"
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "tables",
+    "figures",
+    "author-note",
+    "contact-details",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "supplementary-note",
+    "supplementary-information",
+    "supporting-information",
+    "supplementary",
+    "cover-letter",
+    "consent-participate",
+    "consent-participate-blind",
+    "figure-legends",
+    "ai-writing",
+    "ai-writing-blind",
+    "funding-blind",
+    "author-contributions-blind",
+    "author-credentials",
+    "series-note",
+    "dedication",
+    "glossary",
+    "experimental-details",
+    "graphical-abstract",
+    "graphical-abstract-text"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateFields": [
+      "contact_phone"
+    ],
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "ai-declaration",
+      "ethics-approval",
+      "consent",
+      "data-availability",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "acknowledgements",
+      "cover-letter",
+      "trial-registration",
+      "consent-participate",
+      "ai-writing",
+      "author-credentials",
+      "series-note",
+      "dedication"
+    ]
+  }
+}

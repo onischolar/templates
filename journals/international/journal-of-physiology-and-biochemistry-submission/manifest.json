@@ -1,0 +1,181 @@
+{
+  "id": "journal-of-physiology-and-biochemistry-submission",
+  "name": {
+    "en": "Journal of Physiology and Biochemistry Manuscript",
+    "zh": "《生理学与生物化学杂志》投稿稿"
+  },
+  "description": {
+    "en": "Original research and review manuscripts for the Journal of Physiology and Biochemistry.",
+    "zh": "适用于《生理学与生物化学杂志》原著和综述稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-physiology-and-biochemistry-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Physiology and Biochemistry submission guidelines",
+    "url": "https://link.springer.com/journal/13105/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "graphical",
+        "immunoblots"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        },
+        "immunoblots": {
+          "en": "Review-only immunoblot data",
+          "zh": "仅审稿免疫印迹数据"
+        }
+      },
+      "description": {
+        "en": "Cover letter required; graphical abstract and review-only full-length immunoblots have separate exports.",
+        "zh": "必须投稿信；图形摘要、仅审稿的全长免疫印迹独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Institutional email required; abstract 150–250 words, 4–6 keywords; 2–4 key points ≤85 characters; review ≤8000 words and 150 references.",
+        "zh": "通讯作者须机构邮箱；摘要150–250词、关键词4–6、要点2–4条每条≤85字符；综述≤8000词、150篇文献。"
+      }
+    },
+    "inhouse_confirmed": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "All data generated in-house; no paper mill",
+        "zh": "数据均自行生成且无论文工厂"
+      },
+      "description": {
+        "en": "Confirm only if all data were generated in-house and no paper mill was used; adds the journal-required author contribution statement.",
+        "zh": "确认属实才勾选；在作者贡献处生成期刊要求的声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "human-animal-compliance",
+    "human-animal-compliance-blind",
+    "key-points",
+    "graphical-abstract",
+    "immunoblot-data"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "human-animal-compliance"
+    ]
+  }
+}

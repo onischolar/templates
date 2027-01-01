@@ -197,7 +197,7 @@
     }
     if kind==image and not display{section("figure-legends",[Additional figure legends])}
   }
-  let title-disclosures()=none
+  let title-disclosures()=if named{section("acknowledgements",[Acknowledgments]);declarations()}
   if mode=="title"{set page(numbering:none);title();ident();title-disclosures()}
   
   else if mode=="cover"{title(t:[Cover letter]);title();ident();if named{s("cover-letter")}}
@@ -224,10 +224,8 @@
     section("abbreviations",[Abbreviations])
     {set heading(numbering:"1.1");collect(main-content(),images:true,tables:true,move:true,tail:false)}
     section("implications",[Implications])
-    if named{declarations()}
     if not named{section("conflicts-blind",[Disclosure of interest]);section("funding-blind",[Funding]);}
     section(safe("ai-declaration"),[Declaration of generative AI and AI-assisted technologies in the writing process])
-    if named{section("acknowledgements",[Acknowledgments])}
     refs()
     appendix()
     section("reporting-checklist",[Reporting checklist])

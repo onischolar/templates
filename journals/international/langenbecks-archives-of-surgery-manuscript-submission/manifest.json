@@ -1,0 +1,247 @@
+{
+  "id": "langenbecks-archives-of-surgery-manuscript-submission",
+  "name": {
+    "zh": "《朗根贝克外科档案》投稿稿",
+    "en": "Langenbeck’s Archives of Surgery Manuscript"
+  },
+  "description": {
+    "zh": "适用于朗根贝克外科档案原著、临床试验、系统综述、简报、手术技术及学术通信。",
+    "en": "Langenbeck’s Archives of Surgery research, trials, reviews, brief reports, surgical highlights and correspondence."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/langenbecks-archives-of-surgery-manuscript-submission/references.csl",
+  "reference": {
+    "label": "Langenbeck’s Archives of Surgery Instructions for Authors",
+    "url": "https://link.springer.com/journal/423/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "en": "The main includes appendix, legends, tables and figures. Separate title, cover and supplement available.",
+        "zh": "主稿文末附录、图例、表、图。可分别导出题页、投稿信、补材。"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "en": "Generally ≤15 manuscript pages including refs/displays; brief≤3000w/4 displays; structured abstract150–250. No ordinary case reports.",
+        "zh": "通常≤15稿页含文献与图表；简报≤3000词/4图表；结构摘要150–250。普通病例不收。"
+      },
+      "default": "Original research",
+      "options": [
+        "Original research",
+        "Controlled clinical trial",
+        "Brief report",
+        "Systematic review / meta-analysis",
+        "Review article",
+        "Research highlight",
+        "State-of-the-Art Clinical Surgery",
+        "Matters arising"
+      ],
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": {
+        "en": "Corresponding author fax number, if available.",
+        "zh": "通讯作者传真号。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整通信地址及邮编。",
+        "en": "Corresponding author’s full postal address and postal code."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author’s telephone."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No conflicts of interest",
+        "zh": "无利益冲突"
+      },
+      "description": {
+        "en": "Select only if all authors declare no conflicts.",
+        "zh": "仅在确认没有时勾选。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No funding",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Select if no financial support was received.",
+        "zh": "仅在确认没有时勾选。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "author-contributions-blind",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "funding-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "contact-details",
+    "supplement",
+    "supplement-legends",
+    "cover-letter",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-study-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "conception-design",
+    "acquisition-data",
+    "analysis-interpretation",
+    "drafting-manuscript",
+    "critical-revision",
+    "conception-design-blind",
+    "acquisition-data-blind",
+    "analysis-interpretation-blind",
+    "drafting-manuscript-blind",
+    "critical-revision-blind",
+    "quick-reference",
+    "overview",
+    "differential-diagnosis",
+    "indications-surgery",
+    "materials-instruments",
+    "surgical-techniques",
+    "pitfalls-complications",
+    "further-reading",
+    "permissions",
+    "permissions-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "trial-registration",
+      "conception-design",
+      "acquisition-data",
+      "analysis-interpretation",
+      "drafting-manuscript",
+      "critical-revision",
+      "permissions"
+    ],
+    "privateFields": [
+      "correspondence_fax",
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  }
+}

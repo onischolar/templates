@@ -202,7 +202,7 @@
     if mode=="tables"{deferred(table);section("Table notes","table-legends")}
     else if mode=="captions"{captions();if not meta.is_blind{section("Permissions","permissions")}}
     else{deferred(image,artwork:true);section("Additional illustration captions","figure-legends")}
-  }else if mode=="title"{title-block();identity();if named{section("Acknowledgements","acknowledgements");section("Funding","funding");coi();section("Author biography","biography")}}
+  }else if mode=="reference-check"{title();refs()}else if mode=="title"{title-block();identity();if named{section("Acknowledgements","acknowledgements");section("Funding","funding");coi();section("Author biography","biography")}}
   else if mode=="supplement"{title(t:[Supplementary material]);s("supplement");s("supplementary")}
   else if mode=="cover"{if named{title();identity();section("Cover letter","cover-letter");section("Acknowledgements","acknowledgements");coi();section("Related manuscripts and explanation of differences","related-works");section("AI disclosure","ai-use")}}
   else if mode=="response"{if named{section("Response to reviewers","reviewer-response")}}
@@ -214,7 +214,7 @@
     if named{section("Acknowledgements","acknowledgements");section("Funding","funding");coi();section("AI disclosure","ai-use")}
     else{section("Acknowledgements","acknowledgements-blind");section("Funding","funding-blind");coi();section("AI disclosure","ai-use-blind")}
     section("Abbreviations","abbreviations")
-    if mode=="complete"{refs()}else if present("bib_manual"){section("References supplied by author","bib_manual")};section("Endnotes supplied by author","endnotes")
+    section("Manually entered references","bib_manual");section("Endnotes supplied by author","endnotes")
 
     section("Table notes","table-legends");section("Figure captions","figure-legends")
     if named and mode=="complete"{section("Author positions","author-positions");if has(g("running_title")){block([Running head: #g("running_title")])};section("Author biography","biography");section("Related manuscripts and explanation of differences","related-works")}

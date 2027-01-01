@@ -1,0 +1,181 @@
+{
+  "id": "mycopathologia-submission",
+  "name": {
+    "en": "Mycopathologia Manuscript",
+    "zh": "《真菌病理学》投稿稿"
+  },
+  "description": {
+    "en": "Mycopathologia originals, reviews, opinions, short communications, IMAGE, GENOMES and PROFILE manuscripts.",
+    "zh": "适用于《真菌病理学》原著、综述、观点、短讯及IMAGE、GENOMES、PROFILE稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mycopathologia-submission/citation.csl",
+  "reference": {
+    "label": "Mycopathologia submission guidelines",
+    "url": "https://link.springer.com/journal/11046/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Complete copy retains content not accepted by IMAGE or GENOMES. Separate supplement and cover letter available.",
+        "zh": "完整稿保留IMAGE或GENOMES不接收的内容；补材及投稿信可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "opinion",
+        "short",
+        "image",
+        "genomes",
+        "profile"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Paper",
+          "zh": "原著"
+        },
+        "review": {
+          "en": "Review (≤15 printed pp, ≤4 displays)",
+          "zh": "综述（≤15刊页、≤4图表）"
+        },
+        "opinion": {
+          "en": "Opinion (≤4 printed pp, abstract ≤150 words)",
+          "zh": "观点（≤4刊页、摘要≤150词）"
+        },
+        "short": {
+          "en": "Short Communication (≤4 printed pp, abstract ≤150 words)",
+          "zh": "短讯（≤4刊页、摘要≤150词）"
+        },
+        "image": {
+          "en": "MycopathologiaIMAGE (≤500 words, ≤4 images, no citations)",
+          "zh": "IMAGE（≤500词、≤4图、无引文）"
+        },
+        "genomes": {
+          "en": "MycopathologiaGENOMES (≈500 words, ≤10 refs, no artwork)",
+          "zh": "GENOMES（约500词、≤10文献、无图表）"
+        },
+        "profile": {
+          "en": "MycopathologiaPROFILE (≤500 words, one major image)",
+          "zh": "PROFILE（≤500词、1幅主图）"
+        }
+      },
+      "description": {
+        "en": "Standard abstract 150–250 words; IMAGE no abstract or citations; GENOMES abstract ≈50 words and continuous write-up; 4–6 keywords.",
+        "zh": "常规摘要150–250词；IMAGE不设摘要或引文；GENOMES摘要约50词，连续正文；关键词4–6。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "sequence-accession",
+    "strain-collection",
+    "genome-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "id": "mathematical-geosciences-submission",
+  "name": {
+    "en": "Mathematical Geosciences Manuscript",
+    "zh": "《数学地球科学》投稿稿"
+  },
+  "description": {
+    "en": "Mathematical Geosciences manuscript in the journal’s supplied single-column Springer layout.",
+    "zh": "适用于《数学地球科学》投稿，采用期刊提供的单栏Springer版式。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mathematical-geosciences-submission/citation.csl",
+  "reference": {
+    "label": "Mathematical Geosciences submission guidelines and LaTeX template",
+    "url": "https://link.springer.com/journal/11004/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Abstract 250–300 words; main follows the supplied single-column format. Body footnotes are integrated into text.",
+        "zh": "摘要250–300词；主稿按官方单栏版式，正文脚注内容并入正文。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Short running title for the header on odd pages; optional.",
+        "zh": "可选奇数页页眉短标题。"
+      }
+    },
+    "irrelevant_declarations": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Mark unused declarations Not applicable",
+        "zh": "未填声明均不适用"
+      },
+      "description": {
+        "en": "Select only if all unused declarations truly do not apply. Required declaration headings remain visible when not selected.",
+        "zh": "仅在所有未填声明确实不适用时勾选；未勾仍显示必需声明标题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "msc-codes",
+    "pacs-codes",
+    "symbols",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  }
+}

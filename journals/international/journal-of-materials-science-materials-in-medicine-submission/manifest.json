@@ -1,0 +1,224 @@
+{
+  "id": "journal-of-materials-science-materials-in-medicine-submission",
+  "name": {
+    "en": "Journal of Materials Science: Materials in Medicine",
+    "zh": "《材料科学杂志：医用材料》投稿稿"
+  },
+  "description": {
+    "en": "Original research, rapid communications, clinical investigations and reviews for Journal of Materials Science: Materials in Medicine.",
+    "zh": "适用于《材料科学杂志：医用材料》的原创研究、快速通讯、临床研究及综述投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-materials-science-materials-in-medicine-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Materials Science: Materials in Medicine Submission Guidelines",
+    "url": "https://link.springer.com/journal/10856/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "graphical",
+        "inquiry",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "graphical": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        },
+        "inquiry": {
+          "en": "Review presubmission inquiry",
+          "zh": "综述预询"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Graphical abstract required, not numbered. Export it, title page, review inquiry or supplementary material separately.",
+        "zh": "图文摘要必需，不占正文图号；可独立导出图文摘要、题页、综述预询及补材。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "en": "No conflict of interest",
+        "zh": "无利益冲突"
+      },
+      "default": false,
+      "description": {
+        "en": "Select if authors declare no conflict of interest.",
+        "zh": "作者声明无利益冲突时选择。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "rapid",
+        "case",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original (typical 3000 words/35 refs/5 items)",
+          "zh": "原创（通常3000词/35文献/5图表）"
+        },
+        "rapid": {
+          "en": "Rapid (≤2000 words; 15 refs; 2 items)",
+          "zh": "快速通讯（≤2000词；15文献；2图表）"
+        },
+        "case": {
+          "en": "Clinical case (about 1500 words; 3 items)",
+          "zh": "临床病例（约1500词；3图表）"
+        },
+        "review": {
+          "en": "Review (prior inquiry)",
+          "zh": "综述（先预询）"
+        }
+      },
+      "description": {
+        "en": "Abstract ≤250; case ≤75 words; rapid and case title ≤50 nonspace characters. Five keywords. Review requires advance inquiry.",
+        "zh": "摘要≤250词、病例≤75词；快速通讯及病例题名≤50非空格字符；5关键词。综述先预询。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding telephone",
+        "zh": "通讯作者电话"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Corresponding fax",
+        "zh": "通讯作者传真"
+      }
+    },
+    "review_completion": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Expected completion date",
+        "zh": "预计完成日期"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "graphical-abstract",
+    "review-outline",
+    "review-contributors",
+    "cover-letter",
+    "consent-publication"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "review-outline",
+      "review-contributors",
+      "cover-letter",
+      "consent-publication"
+    ]
+  }
+}

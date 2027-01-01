@@ -1,0 +1,309 @@
+{
+  "id": "maternal-fetal-medicine-cma-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《母胎医学杂志》投稿稿",
+    "en": "Maternal-Fetal Medicine Submission"
+  },
+  "description": {
+    "zh": "适用于中华医学会 Maternal-Fetal Medicine 研究、综述、指南、病例等投稿。",
+    "en": "Original research, reviews, protocols, guidelines, cases and other manuscript types for Maternal-Fetal Medicine (CMA)."
+  },
+  "reference": {
+    "title": "Maternal-Fetal Medicine Instructions for Authors",
+    "url": "https://edmgr.ovid.com/mfm/accounts/ifauth.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/maternal-fetal-medicine-cma-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含末尾表格和图例；可另导题名页、图件、补材。",
+        "en": "Main includes end tables and figure legends. Title page, figures and supplemental digital content export separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "图例",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplemental digital content"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原创、荟萃、综述5000词；方案约4000词；病例1500词；其余按稿型。",
+        "en": "Research/meta/review 5,000 words; protocols about 4,000; case reports 1,500. Other limits vary by article type."
+      },
+      "options": [
+        "original",
+        "meta",
+        "review",
+        "protocol",
+        "guideline",
+        "perspective",
+        "observation",
+        "case",
+        "correspondence",
+        "opinion",
+        "comment",
+        "editorial"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original Article"
+        },
+        "meta": {
+          "zh": "荟萃分析",
+          "en": "Meta Analysis"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "protocol": {
+          "zh": "研究方案",
+          "en": "Study Protocol"
+        },
+        "guideline": {
+          "zh": "指南",
+          "en": "Guideline Article"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "observation": {
+          "zh": "临床观察",
+          "en": "Clinical Observation"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case Report"
+        },
+        "correspondence": {
+          "zh": "来信",
+          "en": "Correspondence"
+        },
+        "opinion": {
+          "zh": "意见",
+          "en": "Opinion"
+        },
+        "comment": {
+          "zh": "评论",
+          "en": "Comment"
+        },
+        "editorial": {
+          "zh": "受邀社论",
+          "en": "Invited Editorial"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "review_abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "综述摘要格式",
+        "en": "Review abstract format"
+      },
+      "description": {
+        "zh": "综述摘要按投稿清单可用结构式；稿型细则亦允许非结构式。",
+        "en": "Checklist asks for structured review abstracts, while article-type instructions allow an unstructured abstract."
+      },
+      "options": [
+        "structured",
+        "unstructured"
+      ],
+      "optionLabels": {
+        "structured": {
+          "zh": "结构式",
+          "en": "Structured"
+        },
+        "unstructured": {
+          "zh": "非结构式",
+          "en": "Unstructured"
+        }
+      },
+      "default": "structured",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及电子邮箱。",
+        "en": "Full mailing address and email address of corresponding author(s)."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": {
+        "zh": "不含文献、表格、图例及摘要。",
+        "en": "Main text word count excluding references, tables, legends and abstract."
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "摘要词数。",
+        "en": "Abstract word count."
+      }
+    },
+    "total_pages": {
+      "type": "string",
+      "label": {
+        "zh": "总页数",
+        "en": "Number of pages"
+      },
+      "description": {
+        "zh": "主稿的总页数。",
+        "en": "Total page count of the main manuscript."
+      }
+    },
+    "photo_count": {
+      "type": "string",
+      "label": {
+        "zh": "照片数",
+        "en": "Number of photographs"
+      },
+      "description": {
+        "zh": "照片总数。",
+        "en": "Total number of photographs."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "注册机构和注册号。",
+        "en": "Name of the trial registry and registration identifier."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-discussion",
+    "abstract-data-sources",
+    "abstract-study-selection",
+    "abstract-registration",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-methods",
+    "ai-methods-blind",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "consent-participate",
+      "consent-publication",
+      "competing-interests",
+      "author-contributions",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "ai-methods",
+      "acknowledgements",
+      "contact-details",
+      "cover-letter"
+    ]
+  }
+}

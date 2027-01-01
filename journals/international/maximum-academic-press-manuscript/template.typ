@@ -9,6 +9,7 @@
   let has(k) = filled(slot(k))
   let mode = get("document_mode", default: "manuscript")
   let jzser=get("format_profile",default:"standard")=="jzser"
+  let bpr=get("format_profile",default:"standard")=="bpr"
   let revision=mode=="revision"
   let initial=mode=="manuscript"
   let named = not meta.is_blind
@@ -209,7 +210,7 @@
       slot("tables")
       slot("figures")
     }
-    if has("supplement-description"){heading[Supplementary Materials];slot("supplement-description")}
+    if not bpr and has("supplement-description"){heading[Supplementary Materials];slot("supplement-description")}
     if named{
       if has("author-contributions"){heading[Author contributions];slot("author-contributions")}
       heading[Acknowledgments]
@@ -234,6 +235,7 @@
     if has("ai-disclosure"){heading[AI disclosure];slot("ai-disclosure")}
     heading[Data availability]
     slot("data-availability")
+    if bpr and has("supplement-description"){heading(numbering:none)[Supplementary Information];slot("supplement-description")}
     if (has("appendix") or has("supporting-information")) and not has("supplement-description"){heading(numbering:none)[Supplementary Information];if revision{[Supplementary materials are provided separately.]}else{[Supplementary materials follow the references.]}}
     refs-list()
     part("figure-legends","Figure legends")

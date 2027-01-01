@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" demote-non-dropping-particle="sort-only" page-range-format="expanded">
+  <info>
+    <title>Mycotoxin Research</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mycotoxin-research-submission/references.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mycotoxin-research-submission/references.csl" rel="self"/>
+    <link href="https://link.springer.com/journal/12550/submission-guidelines" rel="documentation"/>
+    <category citation-format="author-date"/>
+    <category field="medicine"/>
+    <issn>0178-7888</issn>
+    <eissn>1867-1632</eissn>
+    <summary>Springer Basic author-year references, complete authors through 12, first three if more than 12, full pages and DOI.</summary>
+    <updated>2026-12-31T00:00:00+00:00</updated>
+  </info>
+  <locale xml:lang="en">
+    <terms><term name="et-al">et al</term></terms>
+  </locale>
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", " delimiter-precedes-et-al="never"/>
+      <substitute><names variable="editor"/><text variable="title"/></substitute>
+    </names>
+  </macro>
+  <macro name="editor">
+    <names variable="editor">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", "/>
+      <label form="short" prefix=" (" suffix=")"/>
+    </names>
+  </macro>
+  <macro name="year">
+    <choose><if variable="issued"><date variable="issued"><date-part name="year"/></date></if><else><text term="no date" form="short"/></else></choose>
+  </macro>
+  <macro name="edition">
+    <choose><if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group></if><else><text variable="edition"/></else></choose>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/></group>
+  </macro>
+  <macro name="pages">
+    <group delimiter=" "><text term="page" form="short" plural="always" strip-periods="true"/><text variable="page"/></group>
+  </macro>
+  <macro name="access">
+    <choose>
+      <if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if>
+      <else-if variable="URL">
+        <group delimiter=". "><text variable="URL"/><date variable="accessed" prefix="Accessed "><date-part name="day" suffix=" "/><date-part name="month" form="short" suffix=" "/><date-part name="year"/></date></group>
+      </else-if>
+    </choose>
+  </macro>
+  <macro name="author-short">
+    <names variable="author"><name form="short" and="text" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names>
+  </macro>
+  <citation et-al-min="3" et-al-use-first="1" collapse="year" disambiguate-add-year-suffix="true">
+    <sort><key macro="author-short"/><key macro="year"/></sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=" "><text macro="author-short"/><text macro="year"/></group>
+      <group prefix=", " delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group>
+    </layout>
+  </citation>
+  <bibliography et-al-min="13" et-al-use-first="3">
+    <sort><key macro="author"/><key macro="year"/><key variable="title"/></sort>
+    <layout>
+      <group delimiter=". ">
+        <group delimiter=" ">
+          <text macro="author"/>
+          <text macro="year" prefix="(" suffix=")"/>
+          <text variable="title"/>
+        </group>
+        <choose>
+          <if type="chapter paper-conference" match="any">
+            <group delimiter=", ">
+              <group prefix="In: " delimiter=" "><text macro="editor"/><text variable="container-title"/></group>
+              <text macro="publisher"/>
+              <choose><if variable="page"><text macro="pages"/></if></choose>
+            </group>
+          </if>
+          <else-if type="book report thesis" match="any">
+            <group delimiter=", "><text macro="edition"/><text variable="genre"/><text macro="publisher"/></group>
+          </else-if>
+          <else-if type="webpage post-weblog post software dataset" match="any">
+            <group delimiter=", "><text variable="container-title"/><text variable="publisher"/><text variable="version" prefix="Version "/></group>
+          </else-if>
+          <else>
+            <group delimiter=" "><text variable="container-title" form="short" strip-periods="true"/><group delimiter=":"><group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><text variable="page"/></group></group>
+          </else>
+        </choose>
+        <text macro="access"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

@@ -1,0 +1,244 @@
+{
+  "id": "journal-of-urban-health-submission",
+  "name": {
+    "en": "Journal of Urban Health",
+    "zh": "《城市健康学报》投稿稿"
+  },
+  "description": {
+    "en": "Journal of Urban Health research, review, brief report, perspective and letter manuscripts; separate Roman-numbered tables.",
+    "zh": "适用于城市健康学报研究、综述、简报、观点及来信，文末独立罗马数字表格。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-urban-health-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Urban Health submission guidelines",
+    "url": "https://link.springer.com/journal/11524/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "response"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "response": {
+          "en": "Response to reviewers",
+          "zh": "审稿回复"
+        }
+      },
+      "description": {
+        "en": "Main and complete automatically include separate unnumbered pages for numbered tables at the end.",
+        "zh": "主稿及完整稿文末自动排编号表格，各表独立无页码页。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "perspective",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "brief": {
+          "en": "Brief Report",
+          "zh": "简报"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        },
+        "letter": {
+          "en": "Letter to the editor",
+          "zh": "读者来信"
+        }
+      },
+      "description": {
+        "en": "Original ≤4000 words/50 refs/4 displays, Review ≤5000/4, Brief/Perspective ≤1500/25/2, Letter ≤750/15.",
+        "zh": "研究≤4000词/50文献/4图表；综述≤5000/4；简报与观点≤1500/25/2；来信≤750/15。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
+      },
+      "description": {
+        "en": "Required in the submission manuscript; turn off only if needed for working-copy accessibility.",
+        "zh": "投稿稿必须编号；若制作无障碍工作副本，可关闭。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文字数"
+      },
+      "description": {
+        "en": "Enter the count for the required submission cover page.",
+        "zh": "填写投稿题名页所需的数量。"
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要字数"
+      },
+      "description": {
+        "en": "Enter the count for the required submission cover page.",
+        "zh": "填写投稿题名页所需的数量。"
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of tables",
+        "zh": "表格数量"
+      },
+      "description": {
+        "en": "Enter the count for the required submission cover page.",
+        "zh": "填写投稿题名页所需的数量。"
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Number of figures",
+        "zh": "图片数量"
+      },
+      "description": {
+        "en": "Enter the count for the required submission cover page.",
+        "zh": "填写投稿题名页所需的数量。"
+      }
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "en": "Reference count",
+        "zh": "参考文献数量"
+      },
+      "description": {
+        "en": "Enter the count for the required submission cover page.",
+        "zh": "填写投稿题名页所需的数量。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "consent-publication",
+    "consent-publication-blind",
+    "review-response",
+    "review-response-blind",
+    "translated-manuscript"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "consent-publication",
+      "review-response"
+    ]
+  }
+}

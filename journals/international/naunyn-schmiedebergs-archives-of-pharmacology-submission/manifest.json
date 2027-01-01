@@ -1,0 +1,203 @@
+{
+  "id": "naunyn-schmiedebergs-archives-of-pharmacology-submission",
+  "name": {
+    "en": "Naunyn-Schmiedeberg’s Archives of Pharmacology",
+    "zh": "《瑙宁-施密德贝格药理学档案》投稿稿"
+  },
+  "description": {
+    "en": "Original research, reviews and brief reports for Naunyn-Schmiedeberg’s Archives of Pharmacology.",
+    "zh": "适用于《瑙宁-施密德贝格药理学档案》的原创研究、综述及简报投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/naunyn-schmiedebergs-archives-of-pharmacology-submission/citation.csl",
+  "reference": {
+    "label": "Naunyn-Schmiedeberg’s Archives of Pharmacology Submission Guidelines",
+    "url": "https://link.springer.com/journal/210/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "description": {
+        "en": "Main includes declarations after references. Separate title page, cover letter and supplement available.",
+        "zh": "主稿文献后排声明；题页、投稿信和补材可独立导出。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "brief"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research (15–20 printed pages; 5–15 items)",
+          "zh": "研究（15–20刊页；5–15图表）"
+        },
+        "review": {
+          "en": "Review (3000 words; ≥5 items)",
+          "zh": "综述（3000词；≥5图表）"
+        },
+        "brief": {
+          "en": "Brief report (1500 text words; up to 4 items)",
+          "zh": "简报（正文1500词；至多4图表）"
+        }
+      },
+      "description": {
+        "en": "Research/review abstract ≤350 words; brief ≤200; 4–6 keywords. Review cover: relevance, originality, expertise, 3 publications.",
+        "zh": "研究、综述摘要≤350词，简报≤200词，4–6关键词。综述投稿信须含相关性、原创性、作者专长及3篇代表作。"
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "en": "Trial registration number and date",
+        "zh": "临床试验注册号及日期"
+      },
+      "description": {
+        "en": "Registration number and date; add retrospectively registered when applicable. Last line of abstract.",
+        "zh": "注册号及日期，回顾性注册时注明；摘要末行。"
+      }
+    },
+    "special_issue": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Special issue title",
+        "zh": "专刊题名"
+      },
+      "description": {
+        "en": "Title of the special issue, if the manuscript is part of one.",
+        "zh": "属于专刊的论文填写该专刊题名。"
+      }
+    },
+    "research_integrity_confirmed": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Research integrity declaration",
+        "zh": "研究诚信声明"
+      },
+      "description": {
+        "en": "Select only if data were generated in-house, no paper mill was used and no AI generated text or figures.",
+        "zh": "仅在数据均自主生成、未使用论文工厂、没有AI生成文字或图时选中。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "symbols",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter",
+    "abstract-introduction",
+    "abstract-aim",
+    "consent-publication",
+    "review-relevance",
+    "review-originality",
+    "review-expertise",
+    "review-publications"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter",
+      "review-relevance",
+      "review-originality",
+      "review-expertise",
+      "review-publications",
+      "consent-publication"
+    ]
+  }
+}

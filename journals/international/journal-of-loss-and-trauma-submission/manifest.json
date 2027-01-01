@@ -1,0 +1,202 @@
+{
+  "id": "journal-of-loss-and-trauma-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Journal of Loss and Trauma Submission",
+    "zh": "《丧失与创伤杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research and literature review manuscripts for Journal of Loss and Trauma, with double-spaced text, separate artwork and APA references.",
+    "zh": "适用于《丧失与创伤杂志》研究论文和文献综述投稿稿；双倍行距，图件另交，APA引文。"
+  },
+  "reference": {
+    "label": "Journal of Loss and Trauma Guideline Update",
+    "url": "https://www.tandfonline.com/doi/full/10.1080/15325024.2025.2588078"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "en": "Main has end tables and figure captions; artwork separate. Complete proof retains all content.",
+        "zh": "主稿含文末表格和图说明，图件另交；完整核对稿保留全部内容。"
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "supplement",
+        "figures",
+        "tables",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "en": "Corresponding author’s full contact address and details, including social handles if available.",
+        "zh": "通讯作者的完整地址、联系方式及社交账号。"
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "en": "Select none only when confirmed; otherwise provide all authors’ disclosure statement.",
+        "zh": "确认无竞争利益时选无，否则填写所有作者的声明。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "No specific funding",
+        "zh": "无专项资助"
+      },
+      "description": {
+        "en": "Select only when the authors confirm no specific funding was received.",
+        "zh": "作者确认未获专项经费时勾选。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "en": "Research 6000 words/20 text pages; multi-study, mixed and meta-analysis 9000/35; archive: abstract 100 words, ≤5 keywords.",
+        "zh": "原著6000词/正文20页；多研究、混合、荟萃9000词/35页；归档摘要100词，关键词≤5。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "review-registration",
+    "review-registration-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "author-note",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-biography",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "methods-ai",
+    "methods-ai-blind",
+    "consent-publication",
+    "consent-publication-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "contact-details",
+      "cover-letter",
+      "author-note",
+      "consent-participate",
+      "data-availability",
+      "code-availability",
+      "methods-ai",
+      "consent-publication",
+      "review-registration",
+      "author-biography"
+    ]
+  }
+}

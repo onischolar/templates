@@ -1,0 +1,202 @@
+{
+  "id": "journal-of-psychedelic-studies-submission",
+  "name": {
+    "en": "Journal of Psychedelic Studies",
+    "zh": "《迷幻剂研究杂志》投稿稿"
+  },
+  "description": {
+    "en": "Research, review and case manuscripts for the Journal of Psychedelic Studies.",
+    "zh": "适用于《迷幻剂研究杂志》的研究、综述及病例投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Psychedelic Studies Instructions for Authors",
+    "url": "https://submit.akademiai.com/jps/index.php/jps/about/submissions"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figure-proof",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "figure-proof": {
+          "en": "Collected figures",
+          "zh": "集中图件"
+        },
+        "tables": {
+          "en": "Collected tables",
+          "zh": "集中表格"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        }
+      },
+      "description": {
+        "en": "Figures and tables are collected automatically after references; original photographs should also accompany the submission.",
+        "zh": "图表自动集中排在文献后；照片原图另交。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "options": [
+        "research",
+        "review",
+        "meta-analysis",
+        "case"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Original Research",
+          "zh": "原创研究"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "meta-analysis": {
+          "en": "Meta-analysis",
+          "zh": "Meta分析"
+        },
+        "case": {
+          "en": "Case Report",
+          "zh": "病例报告"
+        }
+      },
+      "description": {
+        "en": "Structured abstract ≤250 words; background and aims, methods, results and conclusions; 3–6 keywords.",
+        "zh": "结构摘要不超250词：背景与目的、方法、结果、结论；关键词3–6个。"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Short running title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Shortened article title.",
+        "zh": "页眉短题名。"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Submission date",
+        "zh": "投稿日期"
+      },
+      "description": {
+        "en": "Date when the manuscript is submitted, e.g. 31 December 2026.",
+        "zh": "稿件提交日期，例如2026年12月31日。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full postal address with postal code and country.",
+        "zh": "通讯作者完整地址、邮编和国家。"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "en": "Telephone",
+        "zh": "通讯电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone, including country code.",
+        "zh": "通讯作者电话含国际区号。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "ethics",
+    "consent",
+    "ai-declaration",
+    "data-availability",
+    "contact-details",
+    "author-note",
+    "source-note",
+    "notes",
+    "figure-legends",
+    "table-legends",
+    "supplement",
+    "supplementary-caption",
+    "ethics-blind",
+    "consent-blind",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "source-note-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "data-availability",
+      "contact-details",
+      "author-note",
+      "source-note"
+    ]
+  }
+}
