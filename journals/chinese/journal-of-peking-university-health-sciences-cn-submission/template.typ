@@ -14,13 +14,13 @@
   let s(k)=slots.at(k,default:none)
   let ok(x)=x not in (none,[],[ ],"",())
   let authors=if meta.is_blind{()}else{meta.authors}
-  let all=authors.map(a=>a.affiliation_list).flatten()
+  let all=authors.map(a=>a.at("affiliation_list",default:())).flatten()
   let units=all.map(u=>u.name).filter(ok).dedup()
   let translated(u)=all.find(x=>x.name==u and ok(x.at("name_en",default:none)))
   let num(u)=str(units.position(x=>x==u)+1)
   let names(en:false)=authors.map(a=>{
     let name=a.at(if en{"name_en"}else{"name"},default:"")
-    let ids=a.affiliation_list.map(u=>u.name).filter(u=>u in units and (not en or translated(u)!=none)).dedup().map(num)
+    let ids=a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u in units and (not en or translated(u)!=none)).dedup().map(num)
     if ok(name){[#name#if units.len()>1 and ids.len()>0{super(ids.join(","))}]}
   }).filter(ok).join(if en{", "}else{"，"})
   let addresses(en:false)={
@@ -29,34 +29,51 @@
     ])
     if items.len()>0{[(#items.join(if en{[; ]}else{[；]}))]}
   }
-  let row(c,size:12pt,font:zh-serif,weight:"regular",pos:left,above:0pt,below:0pt,sticky:false)=if ok(c){
+  let row(c,size:14pt,font:zh-serif,weight:"regular",pos:left,above:14pt,below:14pt,sticky:false)=if ok(c){
     block(width:100%,above:above,below:below,sticky:sticky,{
       set text(font:font,size:size,weight:weight,top-edge:size,bottom-edge:0pt)
-      set par(first-line-indent:0pt,leading:24pt-size,spacing:12pt,justify:pos==left)
+      set par(first-line-indent:0pt,leading:28pt-size,spacing:14pt,justify:pos==left)
       align(pos,c)
     })
   }
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:center+bottom)
-  set text(font:zh-serif,size:12pt,lang:"zh",top-edge:12pt,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:12pt,spacing:12pt,justify:true)
-  let cats=(research:"论著",review:"综述",case:"病例报告",method:"技术方法",short:"短篇论著",other:"")
+  set text(font:zh-serif,size:14pt,lang:"zh",top-edge:14pt,bottom-edge:0pt)
+  set par(first-line-indent:(amount:2em,all:true),leading:14pt,spacing:14pt,justify:true)
+  let cats=(research:"论著",review:"综述",case:"病例报告",method:"技术方法",short:"研究简报",difficult_case:"疑难病例分析",other:"")
+  let kind=meta.at("article_type",default:"research")
+  let late-english=kind in ("review","case")
+  let structured=kind in ("research","method","short")
   if ok(cats.at(g("article_type"),default:"")){row(cats.at(g("article_type")),font:zh-strong,pos:right,sticky:true)}
   row(meta.title,size:18pt,font:zh-strong,weight:"bold",below:8pt,sticky:true)
   row(names(),sticky:true)
   row(addresses(),below:8pt)
-  if ok(s("abstract")){row([#strong[\[摘　要\]] #s("abstract")])}
-  if meta.keywords_list.len()>0{row([#strong[\[关键词\]] #meta.keywords_list.join("；")])}
+  let abstract(en:false)={
+    let raw=s(if en{"abstract-en"}else{"abstract"})
+    let labs=if en{([Objective],[Methods],[Results],[Conclusion])}else{([目的],[方法],[结果],[结论])}
+    let keys=("objective","methods","results","conclusions")
+    let pieces=keys.enumerate().map(((i,k))=>{let v=s((if en{"abstract-en-"}else{"abstract-"})+k);if ok(v){if structured{[#strong(labs.at(i)) #v]}else{v}}}).filter(ok)
+    if ok(raw) or pieces.len()>0{
+      row({strong(if en{[ABSTRACT ]}else{[\[摘　要\] ]});raw;if pieces.len()>0{if ok(raw){parbreak()};pieces.join(if structured{parbreak()}else{[ ]})}},font:if en{latin-serif}else{zh-serif})
+    }
+    let kw=if en{meta.keywords_en_list}else{meta.keywords_list}
+    if kw.len()>0{row([#strong(if en{[KEY WORDS ]}else{[\[关键词\] ]}) #kw.join(if en{"; "}else{"；"})],font:if en{latin-serif}else{zh-serif})}
+  }
+  let english-front()={
+    row(g("title_en"),size:14pt,font:latin-serif,weight:"bold",above:10pt,sticky:true)
+    row(names(en:true),font:latin-serif,sticky:true)
+    row(addresses(en:true),font:latin-serif,below:8pt)
+    abstract(en:true)
+  }
+  abstract()
   if ok(g("clc")){row([#strong[\[中图分类号\]] #g("clc")])}
-  row(g("title_en"),size:14pt,font:latin-serif,weight:"bold",above:10pt,sticky:true)
-  row(names(en:true),font:latin-serif,sticky:true)
-  row(addresses(en:true),font:latin-serif,below:8pt)
-  if ok(s("abstract-en")){row([#strong[ABSTRACT] #s("abstract-en")],font:latin-serif)}
-  if meta.keywords_en_list.len()>0{row([#strong[KEY WORDS] #meta.keywords_en_list.join("; ")],font:latin-serif)}
+  if not late-english{english-front()}
   if not meta.is_blind{
     if ok(g("funding")){row([#strong[基金项目：]#g("funding")])}
     if ok(g("funding_en")){row([Supported by #g("funding_en")],font:latin-serif)}
-    let emails=authors.map(a=>a.at("email",default:"")).filter(ok).dedup().join("；")
+    let corr=authors.filter(a=>a.at("corresponding",default:false))
+    if corr.len()==0{let first=authors.find(a=>ok(a.at("email",default:"")));if first!=none{corr=(first,)}}
+    let emails=corr.map(a=>[#a.name#if ok(a.at("email",default:"")){[，E-mail: #a.email]}]).join([；])
     let contact=if ok(g("corresponding")){g("corresponding")}else{emails}
     if ok(contact){row([#strong[通信作者：]#contact])}
   }
@@ -79,6 +96,9 @@
   show table:set text(size:12pt)
   show table:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
   if ok(s("body")){s("body")}
+  if late-english{english-front()}
+  if ok(s("figures")){s("figures")}
+  if ok(s("tables")){s("tables")}
   if ok(s("appendix")){
     let appendix-content = s("appendix")
     context {
@@ -122,10 +142,11 @@
     }
   }
   if not meta.is_blind and ok(s("acknowledgements")){row([（志谢：#s("acknowledgements")）],above:12pt)}
-  if ok(g("conflicts")){row([#strong[利益冲突]　#g("conflicts")],above:6pt)}
-  if not meta.is_blind and ok(g("contribution")){row([#strong[作者贡献声明]　#g("contribution")],above:6pt)}
-  if ok(s("bibliography")) or slots.at("bib_entries",default:()).len()>0{
+  if ok(g("conflicts")) or (not meta.is_blind and ok(s("body"))){row([#strong[利益冲突]　#g("conflicts")],above:6pt)}
+  let contrib=if meta.is_blind{g("contribution_blind")}else{g("contribution")}
+  if ok(contrib) or (not meta.is_blind and ok(s("body"))){row([#strong[作者贡献声明]　#contrib],above:6pt)}
+  if ok(s("bibliography")) or ok(s("bib_manual")) or slots.at("bib_entries",default:()).len()>0{
     row([参考文献],font:zh-strong,weight:"bold",above:12pt,sticky:true)
-    render-bib(s("bibliography"),size:12pt,leading:12pt,hanging-indent:2em)
+    if ok(s("bibliography")){render-bib(s("bibliography"),size:14pt,leading:14pt,hanging-indent:2em)}else{s("bib_manual")}
   }
 }

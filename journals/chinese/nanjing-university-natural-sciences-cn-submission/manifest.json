@@ -11,10 +11,10 @@
   "class": "article",
   "category": "journal",
   "lang": "zh-CN",
-  "citationStyle": "gb-t-7714-2015-numeric",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/nanjing-university-natural-sciences-cn-submission/citation.csl",
   "reference": {
-    "label": "《南京大学学报（自然科学版）》编辑部论文写作模板",
-    "url": "https://jns.nju.edu.cn/CN/item/downloadFile.do?id=80"
+    "label": "《南京大学学报（自然科学版）》投稿须知及写作模板",
+    "url": "https://jns.nju.edu.cn/Journalx_njdxxb/basicinfo/viewHtmlFile.action?id=8"
   },
   "slotOrder": [
     "abstract",
@@ -22,7 +22,10 @@
     "body",
     "appendix",
     "acknowledgements",
-    "bibliography"
+    "declaration",
+    "bibliography",
+    "figures",
+    "tables"
   ],
   "params": {
     "title_en": {
@@ -30,48 +33,68 @@
       "label": {
         "zh": "英文题名",
         "en": "English title"
+      },
+      "description": {
+        "zh": "英文题名，一般不超过10个实词。",
+        "en": "Corresponding English title, normally up to 10 content words."
       }
     },
     "funding": {
       "type": "string",
       "label": {
-        "zh": "基金项目名称及编号",
-        "en": "funding project titles and numbers"
+        "zh": "基金项目",
+        "en": "Funding"
       }
     },
     "corresponding_email": {
       "type": "string",
       "label": {
-        "zh": "通信联系人的邮箱",
-        "en": "corresponding contact’s email"
+        "zh": "通讯作者邮箱",
+        "en": "Corresponding author email"
       },
-      "description": "无则留空"
+      "description": {
+        "zh": "通讯作者邮箱，如 name@example.com。",
+        "en": "Corresponding author email, e.g. name@example.com."
+      }
     },
     "classification": {
       "type": "string",
       "label": {
-        "zh": "作者确认的中图分类号",
-        "en": "Chinese Library Classification confirmed by the author"
+        "zh": "中图分类号",
+        "en": "CLC code"
       }
     },
     "document_code": {
       "type": "string",
       "label": {
-        "zh": "有依据的文献标识码",
-        "en": "Confirmed document code"
+        "zh": "文献标识码",
+        "en": "Document code"
       },
       "description": "未确认留空"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": {
+        "zh": "编辑部提供的日期，如 2026-09-15。",
+        "en": "Date supplied by the editorial office, e.g. 2026-09-15."
+      }
     }
   },
   "review": {
     "privateFields": [
       "funding",
-      "corresponding_email"
+      "corresponding_email",
+      "received_date"
     ],
     "privateSlots": [
       "biography",
       "acknowledgements",
       "declaration"
     ]
-  }
+  },
+  "requires": "0.19.0"
 }

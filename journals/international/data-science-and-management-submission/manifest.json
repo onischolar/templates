@@ -1,0 +1,138 @@
+{
+  "id": "data-science-and-management-submission",
+  "name": {
+    "zh": "《数据科学与管理》（Data Science and Management）投稿稿",
+    "en": "Data Science and Management submission manuscript"
+  },
+  "description": {
+    "zh": "适用于 Data Science and Management 的普通论文、综述和短文投稿版式核对，支持双匿名题名页与主稿。投稿时按须知提供可编辑源文件、原图及声明表。",
+    "en": "Submission-format preview for Data Science and Management research articles, reviews and short communications, with separate title page and double-anonymous main manuscript. Supply editable source, original artwork and the declaration form as required."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/data-science-and-management-submission/citation.csl",
+  "reference": {
+    "label": "Data Science and Management Guide for Authors and stylesheet",
+    "url": "https://www.keaipublishing.com/en/journals/data-science-and-management/guide-for-authors/"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplement"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图",
+          "en": "Figures preview"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表",
+          "en": "Tables preview"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "双匿名选具名题页与匿名主稿；另交编辑源、原图及官方声明表。",
+        "en": "Export named title page and blind main. Submit editable source, original figures and official declaration form separately."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及邮编。",
+        "en": "Full correspondence postal address and postcode."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "conflicts",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "acknowledgements",
+      "ai-declaration"
+    ]
+  }
+}

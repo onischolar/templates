@@ -1,0 +1,151 @@
+{
+  "id": "cleaner-waste-systems-submission",
+  "name": {
+    "zh": "《清洁废物系统》投稿稿",
+    "en": "Cleaner Waste Systems submission manuscript"
+  },
+  "description": {
+    "zh": "适用于 Cleaner Waste Systems 原著及简报投稿核对，正文表格、图件、亮点及图文摘要可按要求分件预览。正式投稿另交可编辑源文件与原图。",
+    "en": "For Cleaner Waste Systems research articles and short communications, with inline editable tables, separate figure, highlight and graphical abstract previews."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "elsevier-harvard",
+  "reference": {
+    "label": "Cleaner Waste Systems Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/cleaner-waste-systems/publish/guide-for-authors"
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "graphical-abstract",
+    "abbreviations",
+    "body",
+    "appendix",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplement"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图",
+          "en": "Figures preview"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表",
+          "en": "Tables preview"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "原著6000–8000词，简报1000–2000词，摘要≤250词，关键词1–7。图件另交。",
+        "en": "Research 6000–8000 words, short communications 1000–2000; abstract ≤250, 1–7 keywords. Submit original figures separately."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及邮编。",
+        "en": "Full correspondence postal address and postcode."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "conflicts",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "acknowledgements",
+      "ai-declaration"
+    ]
+  }
+}

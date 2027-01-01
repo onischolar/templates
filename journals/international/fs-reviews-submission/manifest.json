@@ -1,0 +1,256 @@
+{
+  "id": "fs-reviews-submission",
+  "name": {
+    "zh": "《F&S Reviews》综述投稿稿",
+    "en": "F&S Reviews Review Submission"
+  },
+  "description": {
+    "zh": "适用于 F&S Reviews 叙述综述、含或不含荟萃分析的系统综述投稿稿。",
+    "en": "Narrative and systematic review manuscript layouts for F&S Reviews, with or without meta-analysis."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/fs-reviews-submission/citation.csl",
+  "reference": {
+    "label": "F&S Reviews Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/f-and-s-reviews/publish/guide-for-authors"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "叙述综述摘要≤250词，系统综述≤350词。",
+        "en": "Narrative abstract ≤250 words; systematic review abstract ≤350 words."
+      },
+      "default": "narrative",
+      "options": [
+        "narrative",
+        "systematic-meta",
+        "systematic-no-meta"
+      ],
+      "optionLabels": {
+        "narrative": {
+          "zh": "叙述综述",
+          "en": "Narrative review"
+        },
+        "systematic-meta": {
+          "zh": "系统综述（含荟萃分析）",
+          "en": "Systematic review with meta-analysis"
+        },
+        "systematic-no-meta": {
+          "zh": "系统综述（无荟萃分析）",
+          "en": "Systematic review without meta-analysis"
+        }
+      },
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "默认完整核对稿；正式投稿选主稿并独立导出题名页、图表、图题及补充材料。",
+        "en": "Complete preview by default. For submission choose main and export title, figures, tables, captions and supplement separately."
+      },
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete preview"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过40个字符。",
+        "en": "Up to 40 characters."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": {
+        "zh": "正文词数，不含前置页及参考文献。",
+        "en": "Text word count excluding front matter and references."
+      },
+      "default": ""
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "摘要的实际英文词数。",
+        "en": "Actual abstract word count."
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序填写学位和职务。",
+        "en": "Degrees and positions in author order."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者地址、电话和邮箱。",
+        "en": "Corresponding author’s address, phone and email."
+      },
+      "default": ""
+    },
+    "prisma_attestation": {
+      "type": "string",
+      "label": {
+        "zh": "报告核对声明",
+        "en": "Reporting checklist statement"
+      },
+      "description": {
+        "zh": "作者自行填入已确认的报告规范声明。",
+        "en": "Author-provided reporting-checklist statement, when applicable."
+      },
+      "default": ""
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "生成式AI声明",
+        "en": "Generative AI declaration"
+      },
+      "description": {
+        "zh": "按实际情况选择，无使用须由作者确认。",
+        "en": "Select no use only if applicable; otherwise supply the declaration."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "disclosed"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "No use"
+        },
+        "disclosed": {
+          "zh": "另填声明",
+          "en": "Declaration supplied"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-importance",
+    "abstract-objective",
+    "abstract-data-sources",
+    "abstract-study-selection",
+    "abstract-main-outcomes",
+    "abstract-results",
+    "abstract-evidence-review",
+    "abstract-findings",
+    "abstract-conclusion",
+    "essential-points",
+    "body",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address",
+      "prisma_attestation"
+    ],
+    "privateSlots": [
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "acknowledgements",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  }
+}

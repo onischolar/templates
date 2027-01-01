@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="expanded" initialize-with=". " initialize-with-hyphen="true">
+  <info>
+    <title>Chronic Diseases and Translational Medicine - numbered Chicago references</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chronic-diseases-and-translational-medicine-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chronic-diseases-and-translational-medicine-submission/citation.csl" rel="self"/>
+    <link href="https://onlinelibrary.wiley.com/page/journal/25890514/homepage/author-guidelines" rel="documentation"/>
+    <category citation-format="numeric"/>
+    <summary>Numbered citation order and Chicago-style references specified by the journal.</summary>
+    <author><name>OniScholar community</name></author>
+    <updated>2027-01-01T00:00:00+00:00</updated>
+  </info>
+  <locale xml:lang="it"><terms><term name="and">and</term><term name="et-al">et al.</term><term name="open-quote">“</term><term name="close-quote">”</term><term name="open-inner-quote">‘</term><term name="close-inner-quote">’</term></terms></locale><locale xml:lang="ru"><terms><term name="and">and</term><term name="et-al">et al.</term><term name="open-quote">“</term><term name="close-quote">”</term><term name="open-inner-quote">‘</term><term name="close-inner-quote">’</term></terms></locale><locale xml:lang="pt"><terms><term name="and">and</term><term name="et-al">et al.</term><term name="open-quote">“</term><term name="close-quote">”</term><term name="open-inner-quote">‘</term><term name="close-inner-quote">’</term></terms></locale><locale xml:lang="es"><terms><term name="and">and</term><term name="et-al">et al.</term><term name="open-quote">“</term><term name="close-quote">”</term><term name="open-inner-quote">‘</term><term name="close-inner-quote">’</term></terms></locale><locale xml:lang="fr"><terms><term name="and">and</term><term name="et-al">et al.</term><term name="open-quote">“</term><term name="close-quote">”</term><term name="open-inner-quote">‘</term><term name="close-inner-quote">’</term></terms></locale><locale xml:lang="de"><terms><term name="and">and</term><term name="et-al">et al.</term><term name="open-quote">“</term><term name="close-quote">”</term><term name="open-inner-quote">‘</term><term name="close-inner-quote">’</term></terms></locale><locale xml:lang="ko"><terms><term name="and">and</term><term name="et-al">et al.</term><term name="open-quote">“</term><term name="close-quote">”</term><term name="open-inner-quote">‘</term><term name="close-inner-quote">’</term></terms></locale><locale xml:lang="zh"><terms><term name="and">and</term><term name="et-al">et al.</term><term name="open-quote">“</term><term name="close-quote">”</term><term name="open-inner-quote">‘</term><term name="close-inner-quote">’</term></terms></locale><locale xml:lang="ja"><terms><term name="and">and</term><term name="et-al">et al.</term><term name="open-quote">“</term><term name="close-quote">”</term><term name="open-inner-quote">‘</term><term name="close-inner-quote">’</term></terms></locale><macro name="author">
+    <names variable="author">
+      <name and="text" delimiter=", " delimiter-precedes-last="contextual" delimiter-precedes-et-al="always"/>
+      <substitute><names variable="editor"><name and="text"/><label form="short" prefix=", "/></names></substitute>
+    </names>
+  </macro>
+  <macro name="quoted-title"><text variable="title" quotes="true"/></macro>
+  <macro name="book-title"><text variable="title" font-style="italic"/></macro>
+  <macro name="editor"><choose><if variable="editor"><group delimiter=" "><text value="ed."/><names variable="editor"><name and="text" delimiter=", "/></names></group></if></choose></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="long-date"><date variable="issued" form="text"/></macro>
+  <macro name="publisher-year"><group delimiter=", " prefix="(" suffix=")"><text variable="publisher"/><text macro="year"/></group></macro>
+  <macro name="journal-location">
+    <group delimiter=": ">
+      <group delimiter=" ">
+        <text variable="container-title" font-style="italic"/>
+        <group delimiter=", "><text variable="volume"/><text variable="issue" prefix="no. "/></group>
+        <choose><if variable="volume issue page" match="any"><text macro="year" prefix="(" suffix=")"/></if><else-if variable="status"><text variable="status" prefix="(" suffix=")"/></else-if><else><text macro="year" prefix="(" suffix=")"/></else></choose>
+      </group>
+      <text variable="page"/>
+    </group>
+  </macro>
+  <macro name="access">
+    <choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><text variable="URL"/></else-if></choose>
+  </macro>
+  <macro name="entry">
+    <group delimiter=", ">
+      <text macro="author"/>
+      <choose>
+        <if type="article-journal article-magazine" match="any"><text macro="quoted-title"/><text macro="journal-location"/></if>
+        <else-if type="article-newspaper"><text macro="quoted-title"/><text variable="container-title" font-style="italic"/><text macro="long-date"/><text variable="page"/></else-if>
+        <else-if type="book"><group delimiter=" "><text macro="book-title"/><text variable="edition"/><text macro="publisher-year"/></group></else-if>
+        <else-if type="chapter paper-conference" variable="container-title" match="all"><text macro="quoted-title"/><group delimiter=" "><group delimiter=", "><text variable="container-title" font-style="italic" prefix="in "/><text macro="editor"/></group><text macro="publisher-year"/></group><text variable="page"/></else-if>
+        <else-if type="paper-conference speech" match="any"><text macro="quoted-title"/><group delimiter=" "><text variable="genre"/><text variable="event-title" prefix="presented at "/></group><text variable="event-place"/><text macro="long-date"/></else-if>
+        <else-if type="thesis"><group delimiter=" "><text macro="quoted-title"/><group delimiter=", " prefix="(" suffix=")"><text variable="genre"/><text variable="publisher"/><text macro="year"/></group></group></else-if>
+        <else-if type="article"><text macro="quoted-title"/><text value="preprint"/><text variable="archive"/><text macro="long-date"/></else-if>
+        <else-if type="webpage post-weblog post" match="any"><text macro="quoted-title"/><text variable="container-title"/><choose><if variable="issued"><text macro="long-date" prefix="published "/></if><else-if variable="accessed"><date variable="accessed" form="text" prefix="accessed "/></else-if></choose></else-if>
+        <else><text macro="quoted-title"/><text variable="container-title"/><text variable="publisher"/><text macro="year"/></else>
+      </choose>
+      <text macro="access"/>
+    </group>
+  </macro>
+  <macro name="entry-it">
+    <choose><if type="article-journal article-magazine" match="any"><group delimiter=", "><text macro="author"/><group delimiter=" "><text macro="quoted-title"/><text value="[in Italian]"/></group><text macro="journal-location"/><text macro="access"/></group></if><else><text macro="entry"/></else></choose></macro>
+  <macro name="entry-ru">
+    <choose><if type="article-journal article-magazine" match="any"><group delimiter=", "><text macro="author"/><group delimiter=" "><text macro="quoted-title"/><text value="[in Russian]"/></group><text macro="journal-location"/><text macro="access"/></group></if><else><text macro="entry"/></else></choose></macro>
+  <macro name="entry-pt">
+    <choose><if type="article-journal article-magazine" match="any"><group delimiter=", "><text macro="author"/><group delimiter=" "><text macro="quoted-title"/><text value="[in Portuguese]"/></group><text macro="journal-location"/><text macro="access"/></group></if><else><text macro="entry"/></else></choose></macro>
+  <macro name="entry-es">
+    <choose><if type="article-journal article-magazine" match="any"><group delimiter=", "><text macro="author"/><group delimiter=" "><text macro="quoted-title"/><text value="[in Spanish]"/></group><text macro="journal-location"/><text macro="access"/></group></if><else><text macro="entry"/></else></choose></macro>
+  <macro name="entry-fr">
+    <choose><if type="article-journal article-magazine" match="any"><group delimiter=", "><text macro="author"/><group delimiter=" "><text macro="quoted-title"/><text value="[in French]"/></group><text macro="journal-location"/><text macro="access"/></group></if><else><text macro="entry"/></else></choose></macro>
+  <macro name="entry-de">
+    <choose><if type="article-journal article-magazine" match="any"><group delimiter=", "><text macro="author"/><group delimiter=" "><text macro="quoted-title"/><text value="[in German]"/></group><text macro="journal-location"/><text macro="access"/></group></if><else><text macro="entry"/></else></choose></macro>
+  <macro name="entry-ko">
+    <choose><if type="article-journal article-magazine" match="any"><group delimiter=", "><text macro="author"/><group delimiter=" "><text macro="quoted-title"/><text value="[in Korean]"/></group><text macro="journal-location"/><text macro="access"/></group></if><else><text macro="entry"/></else></choose></macro>
+  <macro name="entry-zh">
+    <choose><if type="article-journal article-magazine" match="any"><group delimiter=", "><text macro="author"/><group delimiter=" "><text macro="quoted-title"/><text value="[in Chinese]"/></group><text macro="journal-location"/><text macro="access"/></group></if><else><text macro="entry"/></else></choose></macro>
+  <macro name="entry-ja">
+    <choose><if type="article-journal article-magazine" match="any"><group delimiter=", "><text macro="author"/><group delimiter=" "><text macro="quoted-title"/><text value="[in Japanese]"/></group><text macro="journal-location"/><text macro="access"/></group></if><else><text macro="entry"/></else></choose></macro>
+  <citation collapse="citation-number" after-collapse-delimiter=", ">
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="[" suffix="]" delimiter=", "><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout>
+  </citation>
+  <bibliography et-al-min="7" et-al-use-first="3" second-field-align="flush" entry-spacing="0">
+    <layout suffix="." locale="ja"><text variable="citation-number" prefix="[" suffix="]"/><text macro="entry-ja"/></layout>
+  <layout suffix="." locale="zh"><text variable="citation-number" prefix="[" suffix="]"/><text macro="entry-zh"/></layout>
+  <layout suffix="." locale="ko"><text variable="citation-number" prefix="[" suffix="]"/><text macro="entry-ko"/></layout>
+  <layout suffix="." locale="de"><text variable="citation-number" prefix="[" suffix="]"/><text macro="entry-de"/></layout>
+  <layout suffix="." locale="fr"><text variable="citation-number" prefix="[" suffix="]"/><text macro="entry-fr"/></layout>
+  <layout suffix="." locale="es"><text variable="citation-number" prefix="[" suffix="]"/><text macro="entry-es"/></layout>
+  <layout suffix="." locale="pt"><text variable="citation-number" prefix="[" suffix="]"/><text macro="entry-pt"/></layout>
+  <layout suffix="." locale="ru"><text variable="citation-number" prefix="[" suffix="]"/><text macro="entry-ru"/></layout>
+  <layout suffix="." locale="it"><text variable="citation-number" prefix="[" suffix="]"/><text macro="entry-it"/></layout>
+  <layout suffix="."><text variable="citation-number" prefix="[" suffix="]"/><text macro="entry"/></layout>
+  </bibliography>
+</style>

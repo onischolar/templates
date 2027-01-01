@@ -5,13 +5,13 @@
     "en": "Academia Economic Papers Submission"
   },
   "description": {
-    "zh": "適用於中央研究院經濟研究所《經濟論文》中英文研究稿件的匿名初投與具名錄用定稿。",
-    "en": "For anonymous submissions and signed accepted manuscripts in Chinese or English to Academia Economic Papers."
+    "zh": "適用於中央研究院經濟研究所《經濟論文》中英文研究稿件，圖表依編輯體例集中附於文末，匿名初投和具名定稿。",
+    "en": "For anonymous initial and signed accepted Chinese or English Academia Economic Papers manuscripts, with figure and table pages at the end."
   },
   "lang": "zh-TW",
   "category": "journal",
   "class": "article",
-  "requires": "0.18.4",
+  "requires": "0.19.0",
   "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/academia-economic-papers-submission/references.csl",
   "reference": {
     "label": "經濟論文投稿及編輯體例",
@@ -40,7 +40,10 @@
         "zh": "研究經費",
         "en": "Funding"
       },
-      "description": "錄用定稿填寫真實資助項目及編號。"
+      "description": {
+        "zh": "錄用稿填寫資助項目及編號。",
+        "en": "Funding source and grant identifier for the accepted manuscript."
+      }
     },
     "chinese_title": {
       "type": "string",
@@ -65,6 +68,17 @@
         "en": "Chinese keywords"
       },
       "description": "英文稿件填寫中文關鍵詞。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "中文稿件填寫對照英文題名。",
+        "en": "English title for a Chinese manuscript."
+      }
     }
   },
   "review": {
@@ -80,6 +94,8 @@
     "abstract",
     "body",
     "appendix",
+    "figures",
+    "tables",
     "bibliography",
     "abstract-en",
     "acknowledgements"

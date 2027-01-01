@@ -123,6 +123,7 @@
       part((pre+nodes.slice(start+1,stop)).join(),numbering("A",i+1))
     }}
   }
+  let has-native-line(c)=c.func()==linebreak or c.fields().at("children",default:()).any(has-native-line)
   let refs()=if has(s("bib_manual")) or has(s("bibliography")) or slots.bib_entries.len()>0{
     heading(numbering:none)[参考文献]
     let tr=(:)
@@ -134,7 +135,7 @@
       render-bib(s("bib_manual"),size:10.5pt,leading:5.25pt,hanging-indent:2em)
       let entries=slots.bib_entries.map(e=>{
         let v=tr.at(e.key,default:none)
-        if has(v){e.insert("body",[#e.body#linebreak()#text(font:latin-serif,v)])}
+        if has(v) and e.lang=="zh" and not has-native-line(e.body){e.insert("body",[#e.body#linebreak()#text(font:latin-serif,v)])}
         e
       })
       render-bib(oni-bib-default(mode:"hanging",entries:entries),size:10.5pt,leading:5.25pt,hanging-indent:2em)

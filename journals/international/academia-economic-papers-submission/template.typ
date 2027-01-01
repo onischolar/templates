@@ -93,6 +93,34 @@
   show table.cell:set text(size:11pt)
   show table.cell:set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
   set math.equation(numbering:"(1)",supplement:if english{[Equation]}else{[式]})
+  let record(f)=context {
+    let p=oni-parts(f)
+    if p==none{p=(body:f.body,title:if f.caption==none{none}else{f.caption.body},note:none,translated:none,footnotes:())}
+    let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+    pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes))<aep-art>])
+    block(width:100%,align(center,[#if english{[Insert ]}#f.supplement#if n!=none{[ #n]}#if english{[ here.]}else{[ 置於此處。]}]))
+  }
+  let table-content(body)=context {
+    let start=here()
+    counter("aep-table-note").update(0)
+    {
+      show footnote:f=>{
+        counter("aep-table-note").step()
+        context{let mark=numbering("a",counter("aep-table-note").get().first());[#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<aep-table-note>]}
+      }
+      body
+    }
+    context{
+      for m in query(selector(<aep-table-note>).after(start).before(here())){block(width:100%,above:4pt,align(left,[#super(m.value.mark) #m.value.body]))}
+    }
+  }
+  show footnote.entry:e=>context{if not query(<aep-table-note>).any(m=>m.value.loc==e.note.location()){e}}
+  {
+    show figure.where(kind:image).or(figure.where(kind:table)):record
+    show table:t=>{
+      pdf.artifact([#metadata((kind:table,n:none,supplement:if english{[Table]}else{[表]},body:t,title:none,note:none,translated:none,footnotes:()))<aep-art>])
+      block(width:100%,align(center,if english{[Insert table here.]}else{[表置於此處。]}))
+    }
   if has(s("body")){s("body")}
   if has(s("notes")){s("notes")}
   if has(s("appendix")){
@@ -117,6 +145,9 @@
       show figure.where(kind:table):set figure(supplement:if english{[Table]}else{[附表]},numbering:if english{n=>"A"+str(n)}else{"1"})
       s("appendix")
     }
+  }
+    if has(s("figures")){s("figures")}
+    if has(s("tables")){s("tables")}
   }
   let manual=s("bib_manual")
   let all=slots.at("bib_entries",default:())
@@ -144,4 +175,26 @@
       else{abstract-page(tail-abstract,en:true)}
     }
   }
+  context {
+    let items=query(<aep-art>).map(x=>x.value)
+    if items.len()>0{
+      pagebreak(weak:true)
+      set page(numbering:none)
+      for (i,x) in items.enumerate(){
+        if i>0{pagebreak(weak:true)}
+        let caption=if x.n!=none or x.title!=none{[#x.supplement#if x.n!=none{[ #x.n]}#if x.title!=none{[ #x.title]}]}else{none}
+        if x.kind==table{
+          if caption!=none{row(caption,size:11pt,pos:center,above:3pt,below:5pt,sticky:true)}
+          table-content(x.body)
+        }else{
+          align(center,x.body)
+          if caption!=none{row(caption,size:11pt,pos:center,above:5pt,below:3pt)}
+        }
+        if x.translated!=none{row(x.translated,size:11pt,pos:center)}
+        if x.note!=none{row(x.note,size:11pt,pos:left)}
+        x.footnotes
+      }
+    }
+  }
+
 }

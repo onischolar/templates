@@ -5,15 +5,15 @@
     "en": "SETAC Journals Anonymous Research Submission"
   },
   "description": {
-    "zh": "适用于《Environmental Toxicology and Chemistry》《Integrated Environmental Assessment and Management》研究稿的匿名正文与题名页。",
-    "en": "For Environmental Toxicology and Chemistry and Integrated Environmental Assessment and Management anonymous research manuscripts."
+    "zh": "适用于 Environmental Toxicology and Chemistry 与 Integrated Environmental Assessment and Management 的双匿名研究投稿，支持题名页、文末表格、图题与替代文字。正式投稿另交原图、可编辑表和投稿信。",
+    "en": "Original articles for Environmental Toxicology and Chemistry and Integrated Environmental Assessment and Management, with double-anonymous title page/main, end tables and figure captions with alt text. Submit original figure files, editable tables and cover letter separately."
   },
   "class": "article",
   "lang": "en-US",
   "category": "journal",
   "citationStyle": "apa",
   "reference": {
-    "label": "SETAC journals ET&C and IEAM current Oxford Academic General Instructions (2026)",
+    "label": "SETAC journals — Environmental Toxicology and Chemistry / Integrated Environmental Assessment and Management author instructions",
     "url": "https://academic.oup.com/etc/pages/general-instructions"
   },
   "params": {
@@ -39,7 +39,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "description": {
+        "zh": "双匿名需具名题页、匿名主稿；另交原图、可编辑表和投稿信。",
+        "en": "Export a named title page and blind main. Submit original figures, editable tables and cover letter separately."
+      },
       "setup": true,
       "default": "anonymous-main",
       "options": [
@@ -49,7 +52,8 @@
         "supplement",
         "figures-file",
         "tables-file",
-        "legends-file"
+        "legends-file",
+        "cover-letter"
       ],
       "optionLabels": {
         "review-copy": {
@@ -79,7 +83,90 @@
         "title-page": {
           "zh": "独立题名页",
           "en": "Separate title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
         }
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "zh": "投稿期刊",
+        "en": "Journal"
+      },
+      "default": "etc",
+      "setup": true,
+      "options": [
+        "etc",
+        "ieam"
+      ],
+      "optionLabels": {
+        "etc": {
+          "zh": "Environmental Toxicology and Chemistry",
+          "en": "Environmental Toxicology and Chemistry"
+        },
+        "ieam": {
+          "zh": "Integrated Environmental Assessment and Management",
+          "en": "Integrated Environmental Assessment and Management"
+        }
+      },
+      "description": {
+        "zh": "IEAM 的 Key Points 至多4条，每条不超过300字符。",
+        "en": "IEAM requires up to four key points, each one sentence and at most 300 characters."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "基金声明",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "使用所填声明",
+          "en": "Use supplied statement"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirm none declared"
+        }
+      },
+      "description": {
+        "zh": "仅在确认没有相应事项时选择“无”。",
+        "en": "Select none only if you have confirmed that there is nothing to declare."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "使用所填声明",
+          "en": "Use supplied statement"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirm none declared"
+        }
+      },
+      "description": {
+        "zh": "仅在确认没有相应事项时选择“无”。",
+        "en": "Select none only if you have confirmed that there is nothing to declare."
       }
     }
   },
@@ -106,13 +193,17 @@
     "figures",
     "figure-legends",
     "appendix",
-    "supporting-information"
+    "supporting-information",
+    "ai-disclosure",
+    "cover-letter"
   ],
-  "requires": "0.18.4",
+  "requires": "0.19.0",
   "review": {
     "privateFields": [
       "correspondence_address",
-      "orcid_list"
+      "orcid_list",
+      "funding_status",
+      "conflict_status"
     ],
     "privateSlots": [
       "correspondence",
@@ -122,7 +213,8 @@
       "competing-interests",
       "ai-disclosure",
       "data-availability",
-      "ethics"
+      "ethics",
+      "cover-letter"
     ]
   }
 }

@@ -28,18 +28,28 @@
     align(at,c)
   })
   line(meta.title,size:18pt,font:zh-strong,weight:"bold",at:center,pitch:24pt,after:8pt)
-  if au.len()>0{
+  if named {
     let notes=()
-    if has(p("corresponding_info")){notes.push([\*通信作者 E-mail：#p("corresponding_info")])}
+    let correspondents=au.filter(a=>a.at("corresponding",default:false))
+    if correspondents.len()==0 {
+      let first=au.find(a=>has(a.at("email",default:"")))
+      if first!=none{correspondents=(first,)}
+    }
+    let emails=correspondents.map(a=>a.at("email",default:"")).filter(has).dedup()
+    let contact=if has(p("corresponding_info")){p("corresponding_info")}else{emails.join("；")}
+    if has(contact){notes.push([\*通信作者 E-mail：#contact])}
     if has(p("funding")){notes.push([基金项目：#p("funding")])}
-    line([#au.map(a=>author-label(a)).join("，")#if notes.len()>0{footnote(numbering:_=>[],notes.join(linebreak()))}],size:12pt,at:center,pitch:20.7pt,after:6pt)
+    if au.len()>0 or notes.len()>0{
+      line([#au.map(a=>author-label(a)).join("，")#if notes.len()>0{footnote(numbering:_=>[],notes.join(linebreak()))}],size:12pt,at:center,pitch:20.7pt,after:6pt)
+      if notes.len()>0{counter(footnote).update(0)}
+    }
   }
   for (i,u) in units.enumerate(){line([#if units.len()>1{[#(i+1). ]}#u],size:10.5pt,at:center,pitch:15pt)}
   v(6pt)
   if has(s("abstract")){line([#strong[摘要：]#s("abstract")],pitch:20.7pt)}
   if meta.keywords_list.len()>0{line([#strong[关键词：]#meta.keywords_list.join("；")])}
   
-  if has(p("title_en")){v(8pt);line(p("title_en"),size:14pt,font:latin-sans,at:left,pitch:19pt,after:4pt)}
+  if has(p("title_en")){v(8pt);line(p("title_en"),size:14pt,font:latin-serif,at:left,pitch:19pt,after:4pt)}
   let en-au=au.filter(a=>has(a.at("name_en",default:"")))
   if en-au.len()>0{line(en-au.map(a=>author-label(a,en:true)).join(", "),font:latin-serif,at:left)}
   for (i,u) in units.enumerate(){if has(unit-en(u)){line([#if units.len()>1{[#(i+1). ]}#unit-en(u)],size:10.5pt,font:latin-serif,at:left,pitch:15pt)}}
@@ -70,7 +80,7 @@
   show figure.caption:set text(font:latin-serif,size:10.5pt)
   show figure.caption:set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
   show figure.caption:c=>block(width:100%,sticky:c.kind==table,align(center,c))
-  show table.cell:set text(size:10pt)
+  show table.cell:set text(font:latin-serif,size:10pt)
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   set math.equation(numbering:"(1)",number-align:end)
   show footnote.entry:set text(size:9pt)

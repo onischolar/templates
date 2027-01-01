@@ -1,0 +1,151 @@
+{
+  "id": "composites-part-c-open-access-submission",
+  "name": {
+    "zh": "《复合材料 C 辑：开放获取》投稿稿",
+    "en": "Composites Part C: Open Access submission manuscript"
+  },
+  "description": {
+    "zh": "适用于 Composites Part C: Open Access 研究论文及综述投稿版式核对，支持正文表格、独立原图、亮点和图文摘要。正式投稿另交可编辑源文件、原图及利益声明表。",
+    "en": "For Composites Part C: Open Access research articles and reviews, with inline tables and separate figure, highlight and graphical-abstract previews. Submit editable source, original artworks and the official disclosure form."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/composites-part-c-open-access-submission/citation.csl",
+  "reference": {
+    "label": "Composites Part C: Open Access Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/composites-part-c-open-access/publish/guide-for-authors"
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "graphical-abstract",
+    "abbreviations",
+    "body",
+    "appendix",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplement"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图",
+          "en": "Figures preview"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表",
+          "en": "Tables preview"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "摘要不超过250词，英文关键词1至7个；图件另交，表格可在正文或文末。",
+        "en": "Abstract up to 250 words; 1–7 English keywords. Submit original figures separately; editable tables can be inline or at the end."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及邮编。",
+        "en": "Full correspondence postal address and postcode."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "conflicts",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "acknowledgements",
+      "ai-declaration"
+    ]
+  }
+}

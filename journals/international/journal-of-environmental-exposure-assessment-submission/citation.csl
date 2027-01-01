@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" page-range-format="expanded" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
+  <info>
+    <title>Journal of Environmental Exposure Assessment</title>
+    <title-short>JEEA</title-short>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-environmental-exposure-assessment-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-environmental-exposure-assessment-submission/citation.csl" rel="self"/>
+    <link href="http://www.zotero.org/styles/elsevier-vancouver" rel="template"/>
+    <link href="https://www.oaepublish.com/jeea/author_instructions" rel="documentation"/>
+    <author>
+      <name>Richard Karnesky</name>
+      <email>karnesky+zotero@gmail.com</email>
+      <uri>http://arc.nucapt.northwestern.edu/Richard_Karnesky</uri>
+    </author>
+    <category citation-format="numeric"/>
+    <eissn>2771-5949</eissn>
+    
+    
+    <summary>JEEA author instructions: baseline brackets, five authors then et al. for six or more, full pages, initials after surname, journal title italic.</summary>
+    <updated>2019-10-15T22:06:38+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name initialize-with=". " delimiter="; " delimiter-precedes-last="always" name-as-sort-order="all" sort-separator=", "/>
+      <label form="long" prefix=", "/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="editor">
+    <names variable="editor">
+      <name initialize-with=". " delimiter="; " delimiter-precedes-last="always" name-as-sort-order="all" sort-separator=", "/>
+      <label form="short" prefix=" (" suffix=".)" text-case="capitalize-first" strip-periods="true"/>
+    </names>
+  </macro>
+  <macro name="year-date">
+    <choose>
+      <if variable="issued">
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </if>
+      <else>
+        <text term="no date" form="short"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=", ">
+      <text variable="publisher"/>
+      <text macro="year-date"/>
+    </group>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition" form="short"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="web-access">
+    <group delimiter=" ">
+      <text variable="URL"/>
+      <group prefix="(" suffix=")" delimiter=" ">
+        <text term="accessed"/>
+        <date variable="accessed" delimiter="-">
+          <date-part name="year"/>
+          <date-part name="month" form="numeric-leading-zeros"/>
+          <date-part name="day" form="numeric-leading-zeros"/>
+        </date>
+      </group>
+    </group>
+  </macro>
+  <macro name="access"><text variable="DOI" prefix="DOI: "/></macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=",">
+      <group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group>
+    </layout>
+  </citation>
+  <macro name="entry">
+    <group>
+      <text macro="author" suffix=". "/>
+      <choose>
+        <if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+          <group delimiter="; ">
+            <group delimiter=", ">
+              <text variable="title"/>
+              <text macro="edition"/>
+            </group>
+            <text macro="publisher"/>
+          </group>
+        </if>
+        <else-if type="chapter paper-conference" match="any">
+          <group delimiter=". ">
+            <text variable="title"/>
+            <group delimiter="; ">
+              <group delimiter=", ">
+                <text variable="container-title" prefix="In "/>
+                <text macro="edition"/>
+              </group>
+              <group delimiter=", ">
+                <text variable="collection-title"/>
+                <text variable="volume" prefix="Vol. "/>
+              </group>
+              <text macro="editor"/>
+              <text macro="publisher"/>
+              <text variable="page" prefix="pp "/>
+            </group>
+          </group>
+        </else-if>
+        <else-if type="patent">
+          <group delimiter=", ">
+            <group delimiter=". ">
+              <text variable="title"/>
+              <text variable="number"/>
+            </group>
+            <text macro="year-date"/>
+          </group>
+        </else-if>
+        <else-if type="thesis">
+          <group delimiter=". ">
+            <text variable="title"/>
+            <group delimiter=", ">
+              <text variable="genre"/>
+              <text variable="publisher"/>
+              <text variable="publisher-place"/>
+              <text macro="year-date"/>
+            </group>
+            <text macro="web-access"/>
+          </group>
+        </else-if>
+        <else-if type="webpage post-weblog" match="any">
+          <group delimiter=". ">
+            <text variable="title"/>
+            <text macro="web-access"/>
+          </group>
+        </else-if>
+        <else-if type="article-newspaper">
+          <group delimiter=". ">
+            <text variable="title"/>
+            <group delimiter=", ">
+              <group delimiter=" "><text variable="container-title"/><text variable="publisher-place" prefix="(" suffix=")"/></group>
+              <date variable="issued" form="text"/>
+            </group>
+            <text macro="web-access"/>
+          </group>
+        </else-if>
+        <else-if type="dataset software" match="any">
+          <group delimiter="; ">
+            <group delimiter=", ">
+              <group delimiter=" ">
+                <text variable="title"/>
+                <choose>
+                  <if type="dataset"><text value="[dataset]"/></if>
+                  <else><text value="[software]"/></else>
+                </choose>
+              </group>
+              <text variable="publisher"/>
+              <text variable="version" prefix="v"/>
+            </group>
+            <text macro="year-date"/>
+          </group>
+        </else-if>
+        <else>
+          <group delimiter=" ">
+            <group delimiter=". ">
+              <text variable="title"/>
+              <text variable="container-title" form="short" font-style="italic" suffix="."/>
+            </group>
+            <group delimiter=", ">
+              <text macro="year-date"/>
+              <text variable="volume"/>
+              <choose><if variable="page"><text variable="page"/></if><else><text variable="number"/></else></choose>
+            </group>
+          </group>
+        </else>
+      </choose>
+      <text macro="access" prefix=". "/>
+    </group>
+  </macro>
+  <bibliography entry-spacing="0" second-field-align="flush" et-al-min="6" et-al-use-first="5">
+    <layout locale="zh" suffix=".">
+      <text variable="citation-number" suffix="."/>
+      <text macro="entry"/>
+      <text value="(in Chinese)" prefix=" "/>
+    </layout>
+    <layout suffix=".">
+      <text variable="citation-number" suffix="."/>
+      <text macro="entry"/>
+    </layout>
+  </bibliography>
+</style>

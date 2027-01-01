@@ -4,6 +4,7 @@
   show: oni-academic-defaults
   let s(k) = slots.at(if meta.is_blind and k in ("data-availability","ethics-statement","funding","consent","consent-publication","trial-registration","ai-declaration","competing-interests") {k+"-blind"} else {k}, default: [])
   let g(k, d: "") = meta.at(k, default: d)
+  let open = g("journal_profile",d:"techniques")=="open"
   let has(x) = x not in (none, "", [], (), [ ])
   let a = if meta.is_blind { () } else { meta.authors }
   set document(title: if has(meta.title) { meta.title } else { "Manuscript" }, author: a.map(x => x.name))
@@ -46,6 +47,7 @@
     contact()
     if not meta.is_blind{sec("author-degrees",[Academic degrees])}
     if has(g("word_count")){block([#strong[Word count:] #g("word_count")])}
+    if open and has(g("abstract_word_count")){block([#strong[Abstract word count:] #g("abstract_word_count")])}
     sec("trial-registration",[Clinical trial registration])
     heading(numbering:none)[Disclosure Statement]
     if has(s("competing-interests")){s("competing-interests")}else if g("conflict_status")=="none"{[The authors declare no conflicts of interest.]}
@@ -55,7 +57,7 @@
     sec("consent-publication",[Informed consent])
   }
   set page(paper:"a4",margin:1in,numbering:"1",number-align:center)
-  set text(font:("Times New Roman",)+latin-serif,hyphenate:false,size:12pt,top-edge:.85em,bottom-edge:-.15em)
+  set text(font:("Times New Roman",)+latin-serif,hyphenate:false,size:12pt,top-edge:if open{12pt}else{.85em},bottom-edge:if open{0pt}else{-.15em})
   set par(leading:15.6pt,spacing:15.6pt,justify:false,first-line-indent:0pt)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
@@ -143,14 +145,16 @@
         }
       }
   }
-  let ga-figure()=if has(s("graphical-abstract")){
+  let part=g("document_part",d:"main")
+  let ga-figure()=if open and part!="preview"{
+    if part=="main" and (has(s("graphical-abstract")) or has(s("graphical-abstract-legend"))){block([The graphical abstract is supplied separately.])}
+  }else if has(s("graphical-abstract")){
     let artwork={
       show figure:f=>if oni-parts(f)==none{f.body}else{oni-parts(f).body}
       s("graphical-abstract")
     }
-    figure(artwork,kind:image,alt:"Graphical abstract",caption:if has(s("graphical-abstract-legend")){s("graphical-abstract-legend")}else{[Graphical abstract]})
-  }
-  let part=g("document_part",d:"main")
+    figure(artwork,kind:image,numbering:if open{none}else{"1"},alt:"Graphical abstract",caption:if has(s("graphical-abstract-legend")){s("graphical-abstract-legend")}else{[Graphical abstract]})
+  }else if open and has(s("graphical-abstract-legend")){sec("graphical-abstract-legend",[Graphical Abstract Legend])}
   if part in ("figures","tables","captions"){
     set page(numbering:none)
     set footnote.entry(separator:none)
@@ -158,6 +162,7 @@
     source-art(s("tables"))
     source-art(s("figures"))
     source-art(ga-figure())
+    if open{source-art(render-appendix())}
     if part=="captions"{sec("figure-legends",[Figure captions]);sec("video-legends",[Video legends])}
     separate-art(if part=="tables"{table}else{image},legends:part=="captions")
     return
@@ -223,8 +228,9 @@
     heading(numbering:none)[Data availability statement]
     s("data-availability")
     if part=="main"{source-art({s("tables");s("figures");ga-figure()},main:true)}
+    if open and part=="main"{source-art(render-appendix(),main:true)}
     if has(s("supplement-summary")){sec("supplement-summary",[Supplementary information])}
-    if part=="main" and (has(s("appendix")) or has(s("supplementary"))){block([Supplementary information is supplied separately.])}
+    if part=="main" and ((not open and has(s("appendix"))) or has(s("supplementary"))){block([Supplementary information is supplied separately.])}
     if not meta.is_blind{
       sec("acknowledgements",[Acknowledgements])
       heading(numbering:none)[Author Contributions]
@@ -236,12 +242,13 @@
       context if query(<export-art>).any(x=>x.value.kind==image) or has(s("figure-legends")) or has(s("video-legends")){pagebreak(weak:true);heading(numbering:none)[Legends];separate-art(image,legends:true);s("figure-legends");sec("video-legends",[Video legends])}
     }else{
       sec("tables",[Tables]);sec("figures",[Figures]);ga-figure()
+      if open{render-appendix()}
       sec("figure-legends",[Figure legends]);sec("video-legends",[Video legends])
     }
   }
-  if part=="supplement" or (part=="preview" and (has(s("appendix")) or has(s("supplementary")))){
+  if part=="supplement" or (part=="preview" and ((not open and has(s("appendix"))) or has(s("supplementary")))){
     if part=="preview"{pagebreak(weak:true)}
-    render-appendix()
+    if not open{render-appendix()}
     sec("supplementary",[Supplementary information])
     if part=="supplement"{bib([References],12pt,15.6pt)}
   }

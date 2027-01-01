@@ -1,0 +1,143 @@
+{
+  "id": "radiation-medicine-and-protection-submission",
+  "name": {
+    "zh": "《放射医学与防护》投稿稿",
+    "en": "Radiation Medicine and Protection submission manuscript"
+  },
+  "description": {
+    "zh": "适用于 Radiation Medicine and Protection 研究论文、综述及简报，默认完整核对稿，支持双匿名独立题名页、主稿、图件及亮点。正式投稿另交可编辑文件及原图。",
+    "en": "For Radiation Medicine and Protection research articles, reviews and brief reports. Default complete review copy, separate named title page, blind submission manuscript and figure previews."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/radiation-medicine-and-protection-submission/citation.csl",
+  "reference": {
+    "label": "Radiation Medicine and Protection Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/radiation-medicine-and-protection/publish/guide-for-authors"
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "abbreviations",
+    "body",
+    "appendix",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "conflicts",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplement"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "highlights"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "figures": {
+          "zh": "图",
+          "en": "Figures preview"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表",
+          "en": "Tables preview"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        }
+      },
+      "description": {
+        "zh": "默认完整核对稿；双匿名投稿另导具名题页、匿名主稿。摘要≤250词，关键词1至6个。",
+        "en": "Default complete preview. Submit named title page and blind main separately. Abstract ≤250 words; 1–6 keywords."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及邮编。",
+        "en": "Full correspondence postal address and postcode."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "conflicts",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "acknowledgements",
+      "ai-declaration"
+    ]
+  }
+}

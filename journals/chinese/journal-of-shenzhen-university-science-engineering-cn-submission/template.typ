@@ -1,5 +1,5 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": render-bib
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   show:oni-figures.with(translated:(image:[Fig.],table:[Table]),layout:p=>{
@@ -146,9 +146,23 @@
     if has(contact){row([#strong[通信作者：]#contact],size:9pt)}
     if has(f("author_contribution")){row([#strong[作者贡献：]#f("author_contribution")],size:9pt)}
   }
-  if has(s("bibliography")){
+  let has-native-line(c)=c.func()==linebreak or c.fields().at("children",default:()).any(has-native-line)
+  if has(s("bibliography")) or has(s("bib_manual")) or slots.bib_entries.len()>0{
     v(8pt)
     row([参考文献 / References：],font:zh-sans,bold:true,size:10.5pt,sticky:true)
-    render-bib(s("bibliography"),size:8.8pt,leading:6pt,hanging-indent:2em)
+    let tr=(:)
+    for ln in f("translated_refs").split("\n"){
+      let v=ln.split("=")
+      if v.len()>1 and v.first()!=""{tr.insert(v.first(),v.slice(1).join("="))}
+    }
+    if slots.bib_entries.len()>0 and tr.len()>0{
+      render-bib(s("bib_manual"),size:8.8pt,leading:6pt,hanging-indent:2em)
+      let entries=slots.bib_entries.map(e=>{
+        let v=tr.at(e.key,default:none)
+        if has(v) and e.lang!="en" and not has-native-line(e.body){e.insert("body",[#e.body#linebreak()#text(font:latin-serif,v)])}
+        e
+      })
+      render-bib(oni-bib-default(mode:"hanging",entries:entries),size:8.8pt,leading:6pt,hanging-indent:2em)
+    }else{render-bib(s("bibliography"),size:8.8pt,leading:6pt,hanging-indent:2em)}
   }
 }

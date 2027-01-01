@@ -1417,9 +1417,11 @@
       <text variable="citation-number" prefix="[" suffix="]&#9;"/>
       <text macro="entry-layout" suffix="."/>
       <choose>
-        <if variable="original-title">
-          <text macro="entry-layout-translated" suffix="." display="block"/>
-        </if>
+        <if type="article-journal article-magazine article-newspaper" match="any"><choose><if variable="original-author original-title original-container-title" match="all"><text macro="entry-layout-translated" suffix="." display="block"/></if><else-if variable="author editor" match="none"><choose><if variable="original-title original-container-title" match="all"><text macro="entry-layout-translated" suffix="." display="block"/></if></choose></else-if></choose></if>
+        <else-if type="book thesis report" match="any"><choose><if variable="original-author original-title original-publisher-place original-publisher" match="all"><text macro="entry-layout-translated" suffix="." display="block"/></if><else-if variable="author editor" match="none"><choose><if variable="original-title original-publisher-place original-publisher" match="all"><text macro="entry-layout-translated" suffix="." display="block"/></if></choose></else-if></choose></else-if>
+        <else-if type="chapter entry-dictionary entry-encyclopedia paper-conference" match="any"><choose><if variable="original-author original-title original-container-title original-publisher-place original-publisher" match="all"><text macro="entry-layout-translated" suffix="." display="block"/></if><else-if variable="author editor" match="none"><choose><if variable="original-title original-container-title original-publisher-place original-publisher" match="all"><text macro="entry-layout-translated" suffix="." display="block"/></if></choose></else-if></choose></else-if>
+        <else-if type="dataset post post-weblog software webpage" match="any"><choose><if variable="original-author original-title" match="all"><text macro="entry-layout-translated" suffix="." display="block"/></if><else-if variable="author editor" match="none"><choose><if variable="original-title" match="all"><text macro="entry-layout-translated" suffix="." display="block"/></if></choose></else-if></choose></else-if>
+        <else><choose><if variable="original-author original-title original-container-title" match="all"><text macro="entry-layout-translated" suffix="." display="block"/></if><else-if variable="author editor" match="none"><choose><if variable="original-title original-container-title" match="all"><text macro="entry-layout-translated" suffix="." display="block"/></if></choose></else-if></choose></else>
       </choose>
     </layout>
     <layout>

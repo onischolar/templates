@@ -1,0 +1,88 @@
+{
+  "id": "journal-of-henan-university-of-economics-and-law-cn-submission",
+  "name": {
+    "zh": "《河南财经政法大学学报》投稿稿",
+    "en": "Journal of Henan University of Economics and Law Submission"
+  },
+  "description": {
+    "zh": "适用于《河南财经政法大学学报》学术论文，按编辑部公开稿约排版，正式投稿使用 Word。",
+    "en": "Research manuscript layout for Journal of Henan University of Economics and Law, following the publicly posted editorial instructions. Word is required for submission."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.17",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-henan-university-of-economics-and-law-cn-submission/citation.csl",
+  "reference": {
+    "label": "《河南财经政法大学学报》编辑部投稿须知（网页未标日期）",
+    "url": "https://szfg.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "与中文题名对应。",
+        "en": "English title corresponding to the Chinese title."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "基金类别、名称和批准号。",
+        "en": "Funding category, name and grant number."
+      },
+      "default": ""
+    },
+    "author_profile": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": {
+        "zh": "逐位填写出生年、性别、籍贯、职称、学位、研究方向。",
+        "en": "Birth year, gender, hometown, position, degree and research area for each author."
+      },
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact information"
+      },
+      "description": {
+        "zh": "各作者单位、省市、邮编、电话和邮箱。",
+        "en": "Each author’s institution, location, postcode, phone and email."
+      },
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_profile",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

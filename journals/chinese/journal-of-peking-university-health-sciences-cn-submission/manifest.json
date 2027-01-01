@@ -5,22 +5,32 @@
     "en": "Journal of Peking University (Health Sciences) Submission"
   },
   "description": {
-    "zh": "适用于《北京大学学报（医学版）》中文论著及医学论文投稿，A4隔行打印稿。",
-    "en": "For original research and medical manuscripts submitted to the Journal of Peking University (Health Sciences), in A4 double-spaced manuscript format."
+    "zh": "适用于《北京大学学报（医学版）》论著、技术方法、研究简报、病例报告及受邀综述投稿版式。",
+    "en": "Submission-format preview for Journal of Peking University (Health Sciences) research, methods, briefs, cases, and invited reviews."
   },
   "class": "article",
   "category": "journal",
   "lang": "zh-CN",
   "citationStyle": "gb-t-7714-2015-numeric",
   "reference": {
-    "label": "《北京大学学报（医学版）》2026年第1期稿约（刊内原文转载）",
-    "url": "https://eshukan.com/sci/scidisplayj.aspx?jid=451&jtype=0"
+    "label": "《北京大学学报（医学版）》作者须知",
+    "url": "https://ccj.pku.edu.cn/journal/Richtext?jid=93760&type=TGXZ"
   },
   "slotOrder": [
     "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
     "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
     "body",
     "appendix",
+    "figures",
+    "tables",
     "acknowledgements",
     "bibliography"
   ],
@@ -87,7 +97,10 @@
         "zh": "稿件栏目",
         "en": "Article category"
       },
-      "description": "选择稿件栏目。",
+      "description": {
+        "zh": "论著、方法、简报四段双语摘要；病例报告与受邀综述英文摘要文后；关键词3–5个。",
+        "en": "Research/methods/briefs: structured bilingual abstracts. Case report/invited review: English abstract after body; 3–5 keywords."
+      },
       "default": "research",
       "options": [
         "research",
@@ -95,7 +108,8 @@
         "case",
         "method",
         "short",
-        "other"
+        "other",
+        "difficult_case"
       ],
       "optionLabels": {
         "research": {
@@ -103,8 +117,8 @@
           "en": "Original research"
         },
         "review": {
-          "zh": "综述",
-          "en": "Review"
+          "zh": "受邀综述",
+          "en": "Invited review"
         },
         "case": {
           "zh": "病例报告",
@@ -121,6 +135,10 @@
         "other": {
           "zh": "其他",
           "en": "Other"
+        },
+        "difficult_case": {
+          "zh": "疑难病例分析",
+          "en": "Difficult case analysis"
         }
       }
     },
@@ -135,6 +153,17 @@
         "en": "Competing interests without author-identifying details."
       },
       "default": ""
+    },
+    "contribution_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名作者贡献",
+        "en": "Anonymous author contributions"
+      },
+      "description": {
+        "zh": "匿名稿可公开、不识别身份的作者贡献。",
+        "en": "Non-identifying contribution statement suitable for anonymous review."
+      }
     }
   },
   "review": {
@@ -149,5 +178,5 @@
       "acknowledgements"
     ]
   },
-  "requires": "0.18.4"
+  "requires": "0.19.0"
 }

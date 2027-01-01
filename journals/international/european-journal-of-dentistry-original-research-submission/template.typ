@@ -50,7 +50,7 @@
     let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
   }
-  let destination(kind)=if kind==table{[here — see Tables after the figure captions.]}else{[here — see Figure captions after References and the separate figure file.]}
+  let destination(kind)=if kind==table{[appears after the figure captions.]}else if mode=="complete"{[appears with the figure captions.]}else{[is submitted as a separate figure file.]}
   let capture(content,source-only:false,notices:true)={
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
       art-data(f)
@@ -94,14 +94,19 @@
       p.footnotes
     }
   }
-  let supplement()={
+  let appendices()={
     let doc=s("appendix")
     if has(doc){
       set heading(numbering:(..ns)=>if ns.pos().len()==1{[ #[Appendix] #numbering("A",ns.pos().first()).]}else{numbering("A.1",..ns.pos())},supplement:[Appendix])
       counter(heading).update(0)
       let nodes=doc.at("children",default:(doc,))
       let part=0
-      if not nodes.any(e=>e.func()==heading and e.at("depth",default:e.at("level",default:1))==1){heading[#[Appendix]]}
+      if not nodes.any(e=>e.func()==heading and e.at("depth",default:e.at("level",default:1))==1){
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        heading[ ]
+      }
       for e in nodes{
         if e.func()==heading and e.at("depth",default:e.at("level",default:1))==1{
           part+=1
@@ -118,8 +123,8 @@
         }
       }
     }
-    field([Supplementary material],s("supplementary"))
   }
+  let supplement()=field([Supplementary material],s("supplementary"))
 
   let title-page()={
     title()
@@ -189,7 +194,7 @@
     if active!=none{extra(active)}
     for j in range(keys.len()){if j not in done{emit(j)}}
   }
-  let combined()={sections();s("tables");s("figures")}
+  let combined()={sections();s("tables");s("figures");appendices()}
   let meaningful=("body","introduction","methods","results","discussion","conclusion").any(k=>has(s(k)))
   let declarations()={
 
@@ -218,7 +223,7 @@
 
   else{
     if mode=="complete" and named and (authors.len()>0 or has(g("author_degrees"))){title-page();pagebreak(weak:true)}
-    title()
+    if mode=="main" and named{title-page()}else{title()}
     abstract-page()
     capture(combined())
     declarations()
@@ -236,8 +241,8 @@
     }
     if mode=="complete"{supplement();if named{field([Cover letter],s("cover-letter"))}}
     else{
-      if ("appendix","supplementary").any(k=>has(s(k))){[Appendices are supplied separately. Choose Supplementary material.];parbreak()}
-      if named and (authors.len()>0 or ("author-contacts","cover-letter").any(k=>has(s(k)))){[Author details are supplied in Title page; the cover letter is a separate export.];parbreak()}
+      if has(s("supplementary")){[Supplementary material is submitted separately.];parbreak()}
+      if named and has(s("cover-letter")){[The cover letter is submitted separately.];parbreak()}
     }
   }
 }

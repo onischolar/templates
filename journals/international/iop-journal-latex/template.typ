@@ -8,10 +8,13 @@
   let rule(w:100%,s:.5pt)=line(length:w,stroke:s+rgb("#808080"))
   let safe(k)=slots.at(if named{k}else{k+"-blind"},default:none)
   let has(v)=v not in (none,[],[ ],"")
+  let sec(title,b,masked:false)=if not masked or named {
+    heading(numbering:none,title)
+    b
+  }
   let emit-references(size,lead,space)=if slots.at("bibliography",default:none)!=none or slots.at("bib_manual",default:none)!=none {
-    heading(numbering:none)[References]
-    if slots.at("bibliography",default:none)!=none {render-bib(slots.bibliography,size:size,leading:lead,entry-spacing:space)}
-    else{slots.at("bib_manual")}
+    let bib=if slots.at("bibliography",default:none)!=none{render-bib(slots.bibliography,size:size,leading:lead,entry-spacing:space)}else{slots.at("bib_manual")}
+    sec([References],bib)
   }
   let aff(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(t=>t!="").dedup()
   let places=aa.map(aff).flatten().dedup()
@@ -19,6 +22,7 @@
   let mails=aa.filter(a=>a.at("email",default:"")!="")
   let jbr=meta.at("journal_profile",default:"standard")=="jbr"
   let journal=if jbr and meta.at("journal",default:"")==""{"Journal of Breath Research"}else{meta.at("journal",default:"")}
+  let erc=lower(journal) in ("environmental research: climate","environmental research climate")
   let type-name=meta.at("article_type",default:"")
   let vol=meta.at("volume_label",default:"")
   let year=meta.at("volume_year",default:"")
@@ -30,20 +34,21 @@
   let mode=meta.at("document_mode",default:"main")
   let cover=slots.at("cover-letter",default:none)
   let justification=slots.at("justification-statement",default:none)
-  if mode=="cover-letter" {
+  if mode in ("cover-letter","justification") {
     set page(paper:"a4",margin:25mm)
     set text(font:serif,size:12pt,lang:meta.lang_code)
     set par(first-line-indent:0pt,leading:4pt,spacing:8pt)
-    heading(numbering:none)[Cover letter]
+    heading(numbering:none,if mode=="justification"{[Justification statement]}else{[Cover letter]})
     if journal!="" {block(journal)}
     if meta.title!="" {block(text(weight:"bold",meta.title))}
     if named and aa.len()>0 {block(aa.map(a=>a.name).join(", ",last:" and "))}
-    if cover not in (none,[],[ ],"") {cover}
-    if jbr and named and has(safe("competing-interests")){heading(numbering:none)[Conflict of interest];safe("competing-interests")}
-    if justification not in (none,[],[ ],"") {
-      heading(numbering:none)[Justification statement]
-      justification
+    if mode=="justification" {
+      if has(justification){justification}
+      return
     }
+    if has(cover){cover}
+    if jbr and named and has(safe("competing-interests")){heading(numbering:none)[Conflict of interest];safe("competing-interests")}
+    if not erc and has(justification){sec([Justification statement],justification)}
     return
   }
   let main-size=if mode=="main"{12pt}else{10pt}
@@ -54,11 +59,9 @@
     set page(paper:"a4",margin:25mm,numbering:"1")
     set text(font:serif,size:11pt,lang:meta.lang_code)
     set par(leading:4pt,spacing:5pt,first-line-indent:0pt)
-    let st=meta.at("supplement_title",default:"")
-    let sd=meta.at("supplement_description",default:"")
     if has-supplement {
-      heading(numbering:none)[#if st!=""{st}else{[Supplementary material]}]
-      if sd!="" {block(below:8pt,sd)}
+      heading(numbering:none)[#if meta.at("supplement_title",default:"")!=""{meta.supplement_title}else{[Supplementary material]}]
+      if meta.at("supplement_description",default:"")!="" {block(below:8pt,meta.supplement_description)}
       supplementary
       emit-references(9pt,3.6pt,3pt)
     }
@@ -216,10 +219,6 @@
     let end=if start==none or next==none{nodes.len()}else{start+1+next}
     flow(nodes.slice(0,end).join());research();flow(nodes.slice(end).join())
   }else if "body" in slots {flow(slots.body)}
-  let sec(title,b,masked:false)=if not masked or named {
-    heading(numbering:none,title)
-    b
-  }
   for (k,t) in (("acknowledgements",[Acknowledgments]),("funding",[Funding])) {
     if k in slots {sec(t,slots.at(k),masked:true)}
   }
@@ -229,7 +228,8 @@
   for (k,t) in (("code-availability",[Code availability]),("competing-interests",[Conflict of interest]),("ai-declaration",[AI use disclosure])){
     if (if named{k}else{k+"-blind"}) in slots {sec(t,safe(k))}
   }
-  if cover not in (none,[],[ ],"") or justification not in (none,[],[ ],"") {block(width:100%,above:6pt,below:6pt,text(style:"italic",[Cover letter supplied separately.]))}
+  if has(cover) or (not erc and has(justification)){block(width:100%,above:6pt,below:6pt,text(style:"italic",[Cover letter supplied separately.]))}
+  if erc and has(justification){block(width:100%,above:6pt,below:6pt,text(style:"italic",[Justification statement supplied separately.]))}
   if has-supplement and mode=="main" {
     block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supplementary material is supplied separately.]))
   }else if has-supplement {sec([Supplementary data],supplementary)}

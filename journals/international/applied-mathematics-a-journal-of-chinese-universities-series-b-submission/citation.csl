@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" page-range-format="expanded">
+  <info>
+    <title>Applied Mathematics-A Journal of Chinese Universities, Series B</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/applied-mathematics-a-journal-of-chinese-universities-series-b-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/applied-mathematics-a-journal-of-chinese-universities-series-b-submission/citation.csl" rel="self"/>
+    <link href="https://link.springer.com/journal/11766/submission-guidelines" rel="documentation"/>
+    <category citation-format="numeric"/>
+    <updated>2027-01-01T00:00:00+00:00</updated>
+    <rights license="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</rights>
+  </info>
+  <macro name="author"><names variable="author"><name initialize-with=" " delimiter=", "/><substitute><names variable="editor"><name initialize-with=" " delimiter=", "/><label form="short" prefix=" (" suffix=")"/></names><text variable="title" form="short"/></substitute></names></macro>
+  <macro name="author-sort"><names variable="author"><name name-as-sort-order="all" sort-separator=" " initialize-with=" " delimiter=", "/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="editor"><names variable="editor"><name initialize-with=" " delimiter=", "/><label form="short" prefix=" (" suffix=")"/></names></macro>
+  <macro name="source"><choose>
+    <if type="article-journal article-magazine article-newspaper" match="any"><group delimiter=", "><text variable="container-title" form="short"/><text macro="year"/><group delimiter=": "><group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><choose><if variable="page"><text variable="page"/></if><else><text variable="number"/></else></choose></group></group></if>
+    <else-if type="chapter paper-conference" match="any"><group delimiter=", "><text variable="container-title"/><text macro="editor"/><text variable="publisher"/><text variable="publisher-place"/><text macro="year"/><text variable="page"/></group></else-if>
+    <else-if type="book report thesis" match="any"><group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/><text macro="year"/></group></else-if>
+    <else><group delimiter=", "><text variable="container-title"/><text variable="publisher"/><text variable="publisher-place"/><text macro="year"/><text variable="page"/></group></else>
+  </choose></macro>
+  <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=", "><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+  <bibliography second-field-align="flush"><sort><key macro="author-sort"/><key variable="issued"/><key variable="title"/></sort><layout><text variable="citation-number" prefix="[" suffix="] "/><group delimiter=". " suffix="."><text macro="author"/><group delimiter=", "><text variable="title"/><text macro="source"/></group></group><choose><if variable="DOI"><text prefix=" https://doi.org/" variable="DOI"/></if><else-if variable="URL"><text prefix=" " variable="URL"/></else-if></choose></layout></bibliography>
+</style>

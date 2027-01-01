@@ -1,0 +1,201 @@
+{
+  "id": "journal-of-extracellular-biology-submission",
+  "name": {
+    "zh": "《细胞外生物学杂志》投稿稿",
+    "en": "Journal of Extracellular Biology Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Extracellular Biology 普通稿件的初稿、修回稿和独立目录图文；投稿需另传可编辑稿件。",
+    "en": "Initial and revised manuscripts for Journal of Extracellular Biology, with separate TOC material and cover letter. Submit editable files as required."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Journal of Extracellular Biology Author Guidelines",
+    "url": "https://isevjournals.onlinelibrary.wiley.com/hub/journal/27682811/homepage/author-guidelines"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "toc-text",
+    "toc-figure",
+    "cover-letter",
+    "supplement"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "default": "initial",
+      "setup": true,
+      "options": [
+        "initial",
+        "revision",
+        "title-page",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "toc",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "revision": {
+          "zh": "修回稿（文末图表）",
+          "en": "Revised manuscript (end artwork)"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "figures": {
+          "zh": "图片",
+          "en": "Figures"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "toc": {
+          "zh": "目录图文",
+          "en": "TOC material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        }
+      },
+      "description": {
+        "zh": "初稿图表原位，修回图表移到文末。目录文字最多80词或3句，配50×60毫米图件。",
+        "en": "Initial artwork inline; revision at end. TOC: ≤80 words or 3 sentences, image 50 × 60 mm. Cover letter separate."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及邮编。",
+        "en": "Full correspondence postal address and postcode."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "稿件总词数，例如 3500。",
+        "en": "Total word count of the manuscript, e.g. 3500."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Provide a statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirmed no conflicts"
+        }
+      },
+      "description": {
+        "zh": "全部作者确认无利益冲突时选择「确认无利益冲突」。",
+        "en": "Choose confirmed no conflicts only if all authors confirm. A filled disclosure takes precedence."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "conflict_status"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "permission",
+      "trial-registration",
+      "cover-letter"
+    ]
+  }
+}

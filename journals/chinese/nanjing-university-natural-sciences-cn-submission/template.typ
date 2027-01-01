@@ -1,6 +1,5 @@
 #import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
  let named=not meta.is_blind
  let authors=if named {meta.authors}else{()}
@@ -11,10 +10,11 @@
  let txt(c,s:10.5pt,f:zh-serif,w:"regular")=text(font:f,size:s,top-edge:s,bottom-edge:0pt,weight:w,c)
  let row(k,v)=if has(v) {block(width:100%,above:0pt,below:0pt,{set par(first-line-indent:(amount:21pt,all:true),leading:5.25pt,spacing:5.25pt);set text(size:10.5pt,top-edge:10.5pt,bottom-edge:0pt);[#k#v]})}
  show:oni-academic-defaults
+ show:oni-figures.with(translated:(image:[Fig.],table:[Table]))
  set document(title:meta.title,author:authors.map(a=>a.name))
  set page(paper:"a4",margin:(left:59.55pt,right:59.55pt,top:70.9pt,bottom:42.55pt),header:none,footer-descent:40%,footer:context {align(center,text(font:latin-serif,size:9pt,counter(page).display("1")))},numbering:none)
- set text(font:zh-serif,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt,lang:"zh",hyphenate:false)
- set par(first-line-indent:(amount:21pt,all:true),leading:5.25pt,spacing:5.25pt,justify:true)
+ set text(font:zh-serif,size:12pt,top-edge:12pt,bottom-edge:0pt,lang:"zh",hyphenate:false)
+ set par(first-line-indent:(amount:24pt,all:true),leading:8.7pt,spacing:8.7pt,justify:true)
  let units=authors.map(a=>a.at("affiliation_list",default:())).flatten()
  let unit-names=units.map(u=>get(u,"name")).filter(has).dedup()
  let indices(a)=a.at("affiliation_list",default:()).map(u=>get(u,"name")).filter(k=>k in unit-names).dedup().map(k=>unit-names.position(x=>x==k)+1)
@@ -28,8 +28,9 @@
  }).filter(has)
  let notes=if not named {()}else{
    let f=val("funding")
+   let receive=val("received_date")
    let e=val("corresponding_email")
-   (if has(f) {[基金项目：#f]}else{none},if has(e) {[\*通信联系人，E-mail：#e]}else{none}).filter(has)
+   (if has(f) {[基金项目：#f]}else{none},if has(receive) {[收稿日期：#receive]}else{none},if has(e) {[\*通信联系人，E-mail：#e]}else{none}).filter(has)
  }
  let pn(n)=n.numbering!=none and numbering(n.numbering,1)==[]
  show footnote.entry:set text(font:zh-serif,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
@@ -42,27 +43,20 @@
    let intro=d==1 and counter(heading).get().at(0,default:0)==1 and hd.body==[引言]
    if intro {counter(heading).update(0)}
    else {
-     let t=txt([#if hd.numbering!=none {counter(heading).display(hd.numbering);h(.55em)}#hd.body],s:if d==1 {12pt}else{10.5pt})
-     block(sticky:true,above:if d==1 {10pt}else{6pt},below:4.5pt,t)
+     let t=txt([#if hd.numbering!=none {counter(heading).display(hd.numbering);h(.55em)}#hd.body],s:if d==1 {12pt}else if d==2 {11pt}else{10.5pt},f:if d==1 {zh-sans}else{zh-serif},w:if d<=2 {"bold"}else{"regular"})
+     block(sticky:true,above:if d==1 {12pt}else{10pt},below:6pt,t)
    }
  }
  set math.equation(numbering:"(1)",number-align:right)
- set table(stroke:none,inset:(x:4pt,y:2.5pt))
+ set table(inset:(x:4pt,y:2.5pt))
  show table:set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
- set table(stroke: (_,y)=>if y==0{(top:.8pt,bottom:.4pt)})
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
- show figure.where(kind:table): f => {
-   if f.caption != none { block(width:100%,sticky:true,below:f.gap,align(center,f.caption)) }
-   set align(center)
-   show block:set block(breakable:true)
-   f.body
- }
  set figure.caption(separator:h(.5em))
  show figure.caption:set par(first-line-indent:0pt,justify:false)
  show figure.caption:set align(center)
- show figure.caption:set text(size:9pt,font:zh-serif,top-edge:9pt,bottom-edge:0pt)
+ show figure.caption:set text(size:8pt,font:zh-serif,top-edge:8pt,bottom-edge:0pt)
  show table:set text(size:9pt,font:zh-serif,top-edge:9pt,bottom-edge:0pt)
  {
    set par(first-line-indent:0pt,justify:false)
@@ -89,6 +83,8 @@
  }
  v(9pt)
  slots.body
+ if has(slots.at("figures",default:none)) {slots.figures}
+ if has(slots.at("tables",default:none)) {slots.tables}
  let render-appendix(doc, lab: "附录", formula-label: [式], flow: x => x, heading-style: none) = {
    counter(heading).update(0)
    set heading(supplement: lab, numbering: (..args) => {
@@ -130,10 +126,15 @@
    line(txt([致  谢],w:"bold"),above:9pt,below:4pt,sticky:true)
    slots.acknowledgements
  }
- if (slots.bibliography not in (none,[])) {
+ if named and has(slots.at("declaration",default:none)) {
+   line(txt([声明],w:"bold"),above:9pt,below:4pt,sticky:true)
+   slots.declaration
+ }
+ if has(slots.at("bibliography",default:none)) or has(slots.at("bib_manual",default:none)) {
    set par(first-line-indent:0pt,justify:false,leading:5.25pt,spacing:5.25pt)
    set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
    line(txt([参考文献],s:10.5pt,w:"bold"),above:11pt,below:6pt,sticky:true)
-   render-bib(slots.at("bib_manual",default:none));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
+   if has(slots.at("bibliography",default:none)) {render-bib(slots.bibliography,size:9pt,leading:6.5pt,entry-spacing:6.5pt)}
+   else{slots.bib_manual}
  }
 }

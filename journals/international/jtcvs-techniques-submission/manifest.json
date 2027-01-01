@@ -8,8 +8,8 @@
     "zh": "JTCVS Techniques 原创论文投稿稿"
   },
   "description": {
-    "en": "Original research manuscripts for JTCVS Techniques, including central and graphical pictures and separate figure outputs.",
-    "zh": "适用于 JTCVS Techniques 原创研究投稿，支持核心图片、图形摘要与图表分件。"
+    "en": "Original research manuscripts for JTCVS Techniques and JTCVS Open, including central and graphical pictures and separate figure outputs.",
+    "zh": "适用于 JTCVS Techniques 和 JTCVS Open 原创稿件，支持核心图片、图形摘要与图表分件。"
   },
   "reference": {
     "label": "JTCVS Techniques Information for Authors",
@@ -167,6 +167,45 @@
       "description": {
         "en": "Word count including all parts of the manuscript.",
         "zh": "包含稿件所有部分的总词数。"
+      },
+      "default": ""
+    },
+    "journal_profile": {
+      "type": "string",
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "description": {
+        "zh": "选择 JTCVS Techniques 或 JTCVS Open；Open 题名页另填摘要词数。",
+        "en": "Choose the journal; JTCVS Open requires the abstract word count."
+      },
+      "default": "techniques",
+      "options": [
+        "techniques",
+        "open"
+      ],
+      "optionLabels": {
+        "techniques": {
+          "zh": "JTCVS Techniques",
+          "en": "JTCVS Techniques"
+        },
+        "open": {
+          "zh": "JTCVS Open",
+          "en": "JTCVS Open"
+        }
+      },
+      "setup": true
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "JTCVS Open 摘要实际词数，不超过250词。",
+        "en": "Actual abstract word count for JTCVS Open (up to 250)."
       },
       "default": ""
     }

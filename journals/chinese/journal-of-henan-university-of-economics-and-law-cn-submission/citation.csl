@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="zh-CN" name-as-sort-order="all" sort-separator=" " initialize-with=" " page-range-format="expanded">
+  <info>
+    <title>河南财经政法大学学报</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-henan-university-of-economics-and-law-cn-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-henan-university-of-economics-and-law-cn-submission/citation.csl" rel="self"/>
+    <link href="https://szfg.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&amp;t=v" rel="documentation"/>
+    <author><name>OniScholar</name></author>
+    <category citation-format="numeric"/>
+    <updated>2027-01-01T00:00:00+00:00</updated>
+    <rights license="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</rights>
+  </info>
+  <macro name="author"><names variable="author"><name delimiter="，"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+  <macro name="translator"><names variable="translator" suffix="，译"><name delimiter="，"/></names></macro>
+  <macro name="editor"><names variable="editor" suffix="，编"><name delimiter="，"/></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="date"><date variable="issued" delimiter="-"><date-part name="year"/><date-part name="month" form="numeric-leading-zeros"/><date-part name="day" form="numeric-leading-zeros"/></date></macro>
+  <macro name="access-date"><choose><if variable="accessed"><date variable="accessed" delimiter="-"><date-part name="year"/><date-part name="month" form="numeric-leading-zeros"/><date-part name="day" form="numeric-leading-zeros"/></date></if><else><text macro="date"/></else></choose></macro>
+  <macro name="type">
+    <choose>
+      <if type="article-journal article-magazine" match="any"><text value="J"/></if>
+      <else-if type="article-newspaper"><text value="N"/></else-if>
+      <else-if type="thesis"><text value="D"/></else-if>
+      <else-if type="chapter entry-dictionary entry-encyclopedia paper-conference" match="any"><text value="A"/></else-if>
+      <else-if type="report"><text value="R"/></else-if>
+      <else-if type="standard"><text value="S"/></else-if>
+      <else-if type="patent"><text value="P"/></else-if>
+      <else-if type="webpage post post-weblog" match="any"><text value="EB/OL"/></else-if>
+      <else><text value="M"/></else>
+    </choose>
+  </macro>
+  <macro name="title"><group><text variable="title"/><text macro="type" prefix="[" suffix="]"/></group></macro>
+  <macro name="publication"><group delimiter="，"><group delimiter="："><text variable="publisher-place"/><text variable="publisher"/></group><text macro="year"/></group></macro>
+  <macro name="reference">
+    <group delimiter="．">
+      <text macro="author"/>
+      <text macro="title"/>
+      <choose>
+        <if type="article-journal article-magazine" match="any">
+          <group delimiter="，"><text variable="container-title"/><text macro="year"/><group><text variable="volume"/><text variable="issue" prefix="（" suffix="）"/></group></group>
+          <text variable="page"/>
+        </if>
+        <else-if type="article-newspaper"><group delimiter="，"><text variable="container-title"/><text macro="date"/></group><text variable="page"/></else-if>
+        <else-if type="chapter entry-dictionary entry-encyclopedia paper-conference" match="any">
+          <group><text macro="editor"/><text variable="container-title"/><text value="[C]"/></group>
+          <text macro="publication"/><text variable="page"/>
+        </else-if>
+        <else-if type="webpage post post-weblog" match="any"><text variable="URL"/><text macro="access-date"/></else-if>
+        <else><text macro="translator"/><text macro="publication"/><text variable="page"/></else>
+      </choose>
+      <text variable="DOI" prefix="https://doi.org/"/>
+    </group>
+  </macro>
+  <citation collapse="citation-number" after-collapse-delimiter=",">
+    <sort><key variable="citation-number"/></sort>
+    <layout delimiter="," prefix="[" suffix="]"><group delimiter=":"><text variable="citation-number"/><text variable="locator"/></group></layout>
+  </citation>
+  <bibliography entry-spacing="0" second-field-align="flush">
+    <layout><text variable="citation-number" prefix="[" suffix="]&#9;"/><text macro="reference" suffix="．"/></layout>
+  </bibliography>
+</style>

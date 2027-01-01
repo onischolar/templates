@@ -1,0 +1,194 @@
+{
+  "id": "antibody-therapeutics-submission",
+  "name": {
+    "zh": "Antibody Therapeutics 投稿稿",
+    "en": "Antibody Therapeutics Submission"
+  },
+  "description": {
+    "zh": "适用于 Antibody Therapeutics 原著、简报、综述与小综述，含初投及修回版式。",
+    "en": "Research, Brief Communication, Review and Mini Review layouts for Antibody Therapeutics, including initial and revised submissions."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/antibody-therapeutics-submission/citation.csl",
+  "reference": {
+    "label": "Antibody Therapeutics General Instructions",
+    "url": "https://academic.oup.com/abt/pages/General_Instructions"
+  },
+  "slotOrder": [
+    "significance",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "animal-statement",
+    "animal-statement-blind",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplement",
+    "cover-letter"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "default": "initial",
+      "setup": true,
+      "options": [
+        "initial",
+        "revision",
+        "complete",
+        "title-page",
+        "figures",
+        "captions",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图",
+          "en": "Figures preview"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表",
+          "en": "Tables preview"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "initial": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "revision": {
+          "zh": "修回稿",
+          "en": "Revised manuscript"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "初投图文可原位，修回原图另交；图题下需替代文字。",
+        "en": "Initial file may include artwork; revised submission requires separate original images and Alt text under captions."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及邮编。",
+        "en": "Full correspondence postal address and postcode."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著摘要≤250词，简报/小综述≤150词，综述≤250词；关键词3–5。",
+        "en": "Research/Review abstract ≤250, Brief/Mini Review ≤150; 3–5 keywords."
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "brief",
+        "review",
+        "mini"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Research Article"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief Communication"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "mini": {
+          "zh": "小综述",
+          "en": "Mini Review"
+        }
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "conflicts",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "acknowledgements",
+      "ai-declaration",
+      "animal-statement",
+      "cover-letter"
+    ]
+  }
+}
