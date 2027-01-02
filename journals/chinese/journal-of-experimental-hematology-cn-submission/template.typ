@@ -97,19 +97,25 @@
       })
     }
   }
+  let complete=g("document_part")!="submission"
   show: oni-figures.with(layout:p=>{
-    let en-title=if p.translated!=none{p.translated}else{p.title}
+    let en-title=if has(p.translated){p.translated}else{p.title}
     let en-number={
       show regex("图"): _=>[Fig.]
       show regex("表"): _=>[Table]
       p.number
     }
-    let cap=if en-title!=none{
-      block(width:100%,sticky:p.above,below:if p.above{5pt}else{0pt},align(center,text(font:latin-serif,lang:"en",size:9pt)[#en-number　#en-title]))
-    }
+    let cap=block(width:100%,sticky:p.above,below:if p.above{5pt}else{0pt},{
+      if complete and has(p.translated) and has(p.title){
+        block(width:100%,sticky:true,align(center,text(font:zh-serif,size:9pt)[#p.number　#p.title]))
+      }
+      if has(en-title){
+        block(width:100%,sticky:p.above,align(center,text(font:latin-serif,lang:"en",size:9pt)[#en-number　#en-title]))
+      }else if p.caption!=none{p.caption}
+    })
     if p.above {p.words;cap}
     p.body
-    if not p.above {v(4pt);cap}
+    if not p.above {v(4pt);p.words;cap}
     if p.note!=none{block(width:100%,above:4pt,align(left,text(font:latin-serif,lang:"en",size:9pt,p.note)))}
     p.footnotes
   })

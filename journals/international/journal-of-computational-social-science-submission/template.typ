@@ -16,7 +16,7 @@
   set page(paper:"a4",columns:2,margin:(inside:66.9pt,outside:74.8pt,top:26mm,bottom:55mm),numbering:"1",number-align:bottom+center,footer-descent:20pt)
   set columns(gutter:8mm)
   set text(font:latin-serif,size:10pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:15pt,all:false),leading:2pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:15pt,all:false),leading:2pt,spacing:2pt,justify:true)
   set heading(numbering:"1.1")
   show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set par(first-line-indent:0pt,justify:false)
   show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set block(width:100%,above:12pt,below:6pt,sticky:true)

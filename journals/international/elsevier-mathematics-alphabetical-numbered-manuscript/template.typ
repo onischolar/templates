@@ -2,9 +2,10 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
-  let s(k) = slots.at(if (meta.is_blind) and k in ("data-availability",) {k+"-blind"} else {k}, default: [])
+  let s(k) = slots.at(if (meta.is_blind) and (k in ("data-availability",) or (meta.at("target_journal",default:"generic")=="laa" and k in ("competing-interests","funding","author-contributions"))) {k+"-blind"} else {k}, default: [])
   let g(k, d: "") = meta.at(k, default: d)
   let has(x) = x not in (none, "", [], (), [ ])
+  let laa=g("target_journal",d:"generic")=="laa"
   let a = if meta.is_blind { () } else { meta.authors }
   let title = if has(meta.title) { meta.title } else { "Manuscript" }
   set document(title: title, author: a.map(x => x.name))
@@ -63,6 +64,7 @@
   set math.equation(numbering:"(1)")
   set figure(gap:6pt)
   show figure.where(kind:table): set figure.caption(position:top)
+  show figure.where(kind:image):set figure(supplement:[Fig.]) if laa
   show figure.caption: set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
   show figure.caption: set text(size:9pt)
   show figure.caption.where(position:top): set block(sticky:true)
@@ -71,11 +73,9 @@
   set table(inset: (x:3pt,y:3pt))
   show footnote.entry: set text(size:8pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:2pt)
-
   set table(stroke:(x:none,y:.45pt),inset:(x:4pt,y:4pt))
   // Collect original numbered figures and raw tables only in the separate export.
   let source-art(content) = {
-
     show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context {
       let p=oni-parts(f)
       if p!=none {
@@ -169,6 +169,7 @@
   }
   let cover()=if not meta.is_blind {
     author-front()
+    if laa and has(g("msc_cover")){block([MSC classification: #g("msc_cover")])}
     sec("cover-letter",[Cover letter])
     sec("cover-related-work",[Relevant prior publications])
   }
@@ -182,13 +183,23 @@
       sec("competing-interests",[Declaration of competing interest])
     }
   }
-  if part in ("preview","main"){
+  if part in ("preview","main","main-inline"){
+    show figure.where(kind:image):f=>context{
+      if laa and part=="main"{
+        let p=oni-parts(f)
+        block(width:100%,breakable:true,{
+          if p!=none{block(width:100%,sticky:true,p.captions);if p.note!=none{p.note};p.footnotes}
+          else if f.caption!=none{block(width:100%,sticky:true,f.caption)}
+          text(style:"italic",[Figure supplied as a separate artwork file.])
+        })
+      }else{f}
+    }
     author-front()
     let clinical=g("abstract_format",d:"standard")=="clinical-four-part" or has(s("abstract-background-aims")) or has(s("abstract-results"))
     let structured-abstract=if clinical {
       ((("abstract-background-aims","abstract-background","abstract-aim"),[Background and Aims]),(("abstract-methods",),[Methods]),(("abstract-results","abstract-key-results"),[Results]),(("abstract-conclusions",),[Conclusions]))
     }else{((("abstract-background",),[Background]),(("abstract-aim",),[Aim]),(("abstract-methods",),[Methods]),(("abstract-key-results",),[Key Results]),(("abstract-conclusions",),[Conclusions]))}
-    if (g("abstract_format",d:"standard")!="standard" and has(s("abstract"))) or structured-abstract.any(x=>x.first().any(k=>has(s(k)))) {
+    if laa{if has(s("abstract")) or structured-abstract.any(x=>x.first().any(k=>has(s(k)))){heading(numbering:none)[Abstract];s("abstract");for (keys,label) in structured-abstract{for k in keys{if has(s(k)){[ #s(k)]}}}}}else if (g("abstract_format",d:"standard")!="standard" and has(s("abstract"))) or structured-abstract.any(x=>x.first().any(k=>has(s(k)))) {
       heading(numbering:none,outlined:false,level:1,[Abstract])
       for (keys,label) in structured-abstract {
         if keys.any(k=>has(s(k))){block(width:100%,below:4pt,[#strong(label): #keys.filter(k=>has(s(k))).map(s).join([ ])])}
@@ -199,7 +210,7 @@
     if has(g("word_count")) and not has(g("figure_table_count")){block(width:100%,text(size:10pt,[Word count: #g("word_count")]))}
     sec("notation",[Nomenclature])
     s("body")
-    if not meta.is_blind {sec("funding",[Funding]);sec("author-contributions",[CRediT authorship contribution statement])}
+    if not meta.is_blind or laa{sec("funding",[Funding]);sec("author-contributions",[CRediT authorship contribution statement])}
     sec("competing-interests",[Declaration of competing interest])
     sec("data-availability",[Data availability])
     sec("tables",[Tables])
@@ -208,26 +219,18 @@
     sec(if meta.is_blind or not has(s("ai-declaration")){"ai-declaration-blind"}else{"ai-declaration"},[Declaration of generative AI and AI-assisted technologies])
     if not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
     bib([References],11pt,if g("double_spacing",d:false){14.3pt}else if g("review_spacing",d:false){7.98pt}else{4pt})
-    if part == "main" {
-      if not meta.is_blind and (has(s("cover-letter")) or has(s("cover-related-work"))){block(width:100%,[The cover letter is submitted separately.])}
-      if has(s("highlights")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Highlights: Not included in this submission.]))
-      }
-      if has(s("graphical-abstract")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Graphical abstract: Not included in this submission.]))
-      }
-      if has(s("supplementary")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary material: Not included in this submission.]))
-      }
-      if has(s("figure-legends")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Figure captions: Not included in this submission.]))
-      }
-      if not meta.is_blind and has(s("author-biographies")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Author biographies: Not included in this submission.]))
-      }
+    if laa and part in ("main","main-inline"){sec("figure-legends",[Figure captions])}
+    if part in ("main","main-inline") {
+      if not meta.is_blind and (has(s("cover-letter")) or has(s("cover-related-work")) or (laa and has(g("msc_cover")))){block(width:100%,[The cover letter is submitted separately.])}
+      let notices=(
+        ("highlights",if laa{[Highlights are supplied separately.]}else{[Highlights: Not included in this submission.]}),("graphical-abstract",if laa{[Graphical abstract is supplied separately.]}else{[Graphical abstract: Not included in this submission.]}),
+        ("supplementary",if laa{[Supplementary material is supplied separately.]}else{[Supplementary material: Not included in this submission.]}),("figure-legends",[Figure captions: Not included in this submission.]),
+        ("author-biographies",if laa{[Author biographies are supplied separately.]}else{[Author biographies: Not included in this submission.]}),
+      )
+      for (key,note) in notices{if has(s(key)) and (key!="author-biographies" or not meta.is_blind) and (not laa or key!="figure-legends"){block(width:100%,above:6pt,below:6pt,text(style:"italic",note))}}
     }
   }
-  if part=="preview" and not meta.is_blind and (has(s("cover-letter")) or has(s("cover-related-work"))){pagebreak(weak:true);cover()}
+  if part=="preview" and not meta.is_blind and (has(s("cover-letter")) or has(s("cover-related-work")) or (laa and has(g("msc_cover")))){pagebreak(weak:true);cover()}
   if part=="highlights" or (part=="preview" and has(s("highlights"))) {
     if part=="preview"{pagebreak(weak:true)}
     sec("highlights",[Highlights])

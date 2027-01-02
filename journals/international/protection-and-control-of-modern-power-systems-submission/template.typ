@@ -47,7 +47,7 @@
   set page(width:if word{210mm}else{8.5in},height:if word{285mm}else{11in},margin:if word{(x:20mm,top:25mm,bottom:20mm)}else{(x:49pt,y:55pt)},columns:2,numbering:none,header:context {set text(font:latin-serif,size:7.5pt);let n=counter(page).get().first();let running=if has(g("running_title")){g("running_title")}else{"Protection and Control of Modern Power Systems"};if calc.rem(n,2)==0{[#counter(page).display("1")#h(1fr)#upper(running)]}else{[#upper(running)#h(1fr)#counter(page).display("1")]}})
   set columns(gutter:if word{14.4pt}else{12pt})
   set text(font:latin-serif,size:body-size,top-edge:.85em,bottom-edge:-.15em)
-  set par(leading:body-leading,spacing:0pt,justify:true,first-line-indent:(amount:10.2pt,all:true))
+  set par(leading:body-leading,spacing:body-leading,justify:true,first-line-indent:(amount:10.2pt,all:true))
   set heading(numbering:nums)
   show heading:set text(size:body-size,weight:"regular")
   show heading:set block(width:100%,above:12pt,below:4pt,sticky:true)

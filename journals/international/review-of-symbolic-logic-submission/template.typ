@@ -19,7 +19,7 @@
     else{grid(columns:(1fr,auto),align:(center,right),text(size:8pt,upper(run)),text(size:11pt,str(n)))}
   },footer:context{if counter(page).get().first()==1{align(center,text(size:11pt)[1])}})
   set text(font:latin-serif,size:10pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
-  set par(leading:2pt,spacing:0pt,first-line-indent:(amount:10pt,all:true),justify:true)
+  set par(leading:2pt,spacing:2pt,first-line-indent:(amount:10pt,all:true),justify:true)
   let hnum(..n)=if n.pos().len()==1{[§#numbering("1.",..n.pos())]}else if n.pos().len()<=5{numbering("1.1.",..n.pos())}else{none}
   set heading(numbering:hnum)
   let htext(h)=context{

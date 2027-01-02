@@ -10,7 +10,7 @@
   set page(paper: "us-letter", margin: (top: .75in, bottom: .625in, inside: .75in, outside: .625in), columns: 2)
   set columns(gutter: .17in)
   set text(font: latin-serif, size: 9pt, lang: "en", top-edge: 9pt, bottom-edge: 0pt)
-  set par(first-line-indent: (amount: 1em, all: false), justify: true, leading: 1pt, spacing: 0pt)
+  set par(first-line-indent: (amount: 1em, all: false), justify: true, leading: 1pt, spacing:1pt)
   show figure.where(kind: "algorithm"): set par(spacing: 4pt)
   show figure.where(kind: "algorithm"): set block(above: 4pt, below: 4pt)
   set heading(numbering: "1.1.1")

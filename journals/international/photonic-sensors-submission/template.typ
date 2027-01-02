@@ -58,7 +58,7 @@
   set page(paper:"a4",margin:(top:30mm,bottom:35mm,left:19mm,right:19mm),columns:2,numbering:"1",number-align:top+left)
   set columns(gutter:7.5mm)
   set text(font:latin-serif,size:11pt,top-edge:1em,bottom-edge:0pt)
-  set par(leading:4.6pt,spacing:0pt,justify:true,first-line-indent:(amount:7.5pt,all:true))
+  set par(leading:4.6pt,spacing:4.6pt,justify:true,first-line-indent:(amount:7.5pt,all:true))
   set heading(numbering:(..n)=>if n.pos().len()==1{numbering("1.",..n)}else{numbering("1.1",..n)})
   show heading:set text(size:11pt,weight:"bold")
   show heading:set block(width:100%,above:8pt,below:4pt,sticky:true)

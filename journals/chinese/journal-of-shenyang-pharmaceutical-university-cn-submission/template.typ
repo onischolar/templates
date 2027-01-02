@@ -26,7 +26,7 @@
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:(top:30mm,bottom:25mm,left:25mm,right:25mm),numbering:"1",number-align:center+bottom)
   set text(font:zh-serif,size:10.5pt,lang:"zh",tracking:.3pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:5.1pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:5.1pt,spacing:5.1pt,justify:true)
   let row(c,font:zh-serif,size:10.5pt,bold:false,centered:false,ital:false,space:4pt,sticky:false)=if has(c){
     block(width:100%,above:space,below:space,sticky:sticky,{
       set text(font:font,size:size,weight:if bold{"bold"}else{"regular"},style:if ital{"italic"}else{"normal"},tracking:0pt,top-edge:1em,bottom-edge:0pt)

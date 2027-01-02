@@ -50,7 +50,7 @@
   }
   set page(paper:"a4",margin:1in,numbering:"1",number-align:center)
   set text(font:latin-serif,size:12pt,top-edge:.85em,bottom-edge:-.15em,hyphenate:false)
-  set par(leading:15.6pt,spacing:0pt,justify:true,first-line-indent:.5in)
+  set par(leading:15.6pt,spacing:15.6pt,justify:true,first-line-indent:.5in)
   set heading(numbering:none)
   show heading.where(level:1):set align(left)
   show heading.where(level:1):set align(left)

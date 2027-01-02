@@ -14,7 +14,7 @@
   set document(title:meta.title,author:authors.map(a=>a.name),keywords:meta.keywords_list)
   set page(paper:"a4",margin:1in,numbering:(..ns)=>if ns.pos().first()==0{[]}else{str(ns.pos().first())},number-align:bottom+center)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt,hyphenate:false)
-  set par(first-line-indent:(amount:12pt,all:true),leading:8.7pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:12pt,all:true),leading:8.7pt,spacing:8.7pt,justify:true)
   set block(spacing:8.7pt)
   set heading(numbering:"1.1.")
   show heading:set text(size:12pt,weight:"bold")

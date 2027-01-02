@@ -30,7 +30,9 @@
         "main",
         "complete",
         "title",
-        "supplement"
+        "supplement",
+        "cover-letter",
+        "declarations"
       ],
       "optionLabels": {
         "main": {
@@ -48,6 +50,14 @@
         "supplement": {
           "en": "Supplementary material",
           "zh": "补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "declarations": {
+          "en": "Submission declarations",
+          "zh": "投稿系统声明"
         }
       },
       "description": {
@@ -71,11 +81,13 @@
         "Revista Matemática Complutense",
         "Rendiconti del Circolo Matematico di Palermo Series 2",
         "Mathematische Zeitschrift",
-        "Afrika Matematika"
+        "Afrika Matematika",
+        "Stochastics and Partial Differential Equations: Analysis and Computations",
+        "Data Science and Engineering"
       ],
       "description": {
-        "en": "Choose the target journal. MSC classification is required for all targets except Collectanea Mathematica.",
-        "zh": "选择目标期刊；除 Collectanea Mathematica 外均须MSC。"
+        "en": "Choose the target journal. MSC required except Collectanea Mathematica and Data Science and Engineering.",
+        "zh": "选择目标期刊；Collectanea 和数据科学与工程刊不要求MSC。"
       }
     },
     "msc_codes": {
@@ -85,10 +97,21 @@
         "zh": "MSC分类号"
       },
       "description": {
-        "en": "Enter the appropriate MSC codes. Required for all targets except Collectanea Mathematica.",
-        "zh": "填写数学主题分类MSC；除 Collectanea Mathematica 外均须填。"
+        "en": "Enter the appropriate MSC codes; optional for Collectanea Mathematica and Data Science and Engineering.",
+        "zh": "填写适用的MSC分类号，例如 00-00；不要求MSC的期刊可留空。"
       },
       "default": ""
+    },
+    "preprint_link": {
+      "type": "string",
+      "label": {
+        "zh": "预印本链接",
+        "en": "Preprint DOI or link"
+      },
+      "description": {
+        "zh": "如有，填写预印本DOI或arXiv链接，供投稿信使用。",
+        "en": "If available, supply the preprint DOI or arXiv link for the cover letter."
+      }
     }
   },
   "slotOrder": [
@@ -125,7 +148,8 @@
     "code-availability",
     "materials-availability-blind",
     "code-availability-blind",
-    "supplementary-caption"
+    "supplementary-caption",
+    "cover-letter"
   ],
   "review": {
     "privateSlots": [
@@ -141,8 +165,11 @@
       "author-contributions",
       "consent",
       "materials-availability",
-      "code-availability"
+      "code-availability",
+      "cover-letter"
     ],
-    "privateFields": []
+    "privateFields": [
+      "preprint_link"
+    ]
   }
 }

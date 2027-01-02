@@ -192,6 +192,21 @@
             </group>
           </group>
         </else-if>
+        <else-if type="dataset software" match="any">
+          <group delimiter=" ">
+            <group delimiter=", " suffix=".">
+              <text variable="title"/>
+              <text variable="publisher"/>
+              <text variable="version" prefix="Version "/>
+              <text macro="issued"/>
+            </group>
+            <group delimiter=": ">
+              <choose><if variable="DOI URL" match="any"><text value="Available online"/></if></choose>
+              <choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else><text variable="URL"/></else></choose>
+            </group>
+            <choose><if variable="accessed"><group delimiter=" " prefix="(" suffix=")"><text value="accessed on"/><date delimiter=" " variable="accessed"><date-part name="day"/><date-part name="month"/><date-part name="year"/></date></group></if></choose>
+          </group>
+        </else-if>
         <else-if type="webpage">
           <group delimiter=" ">
             <text variable="title" text-case="title"/>

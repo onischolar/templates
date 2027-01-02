@@ -25,7 +25,7 @@
   set document(title:meta.title,author:a.map(u=>u.name))
   set page(paper:"us-letter",margin:(x:132.7pt,top:118pt,bottom:100pt),header:header,header-ascent:10%)
   set text(font:roman,size:if bsl{11pt}else{10pt},lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
-  set par(justify:true,leading:2pt,spacing:0pt,first-line-indent:(amount:1em,all:false))
+  set par(justify:true,leading:2pt,spacing:2pt,first-line-indent:(amount:1em,all:false))
   set heading(numbering:"1.1")
   show heading:set text(weight:"bold")
   show heading.where(level:3):set text(weight:"regular",style:"italic")

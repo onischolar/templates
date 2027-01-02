@@ -1,0 +1,157 @@
+{
+  "id": "journal-of-geographical-systems-submission",
+  "name": {
+    "zh": "《地理系统杂志》投稿稿",
+    "en": "Journal of Geographical Systems Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Geographical Systems 普通研究论文投稿稿，含独立题页、JEL 分类及投稿声明。",
+    "en": "For Journal of Geographical Systems research manuscripts, with a separate title page, JEL codes and submission declarations."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of Geographical Systems Submission Guidelines",
+    "url": "https://link.springer.com/journal/10109/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-geographical-systems-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "description": {
+        "zh": "正文图表原位；具名题页、致谢与声明可单独导出供投稿系统填写。",
+        "en": "Artwork is inline; named title details, acknowledgments and declarations can be exported for the submission system."
+      },
+      "options": [
+        "initial",
+        "large-figures",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "supplement",
+        "title",
+        "cover",
+        "declarations"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "正文图表主稿",
+          "en": "Main manuscript with inline art"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "题注",
+          "en": "Legends"
+        },
+        "appendix": {
+          "zh": "附录",
+          "en": "Appendices"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "large-figures": {
+          "zh": "大图另交主稿",
+          "en": "Main manuscript, separate large artwork"
+        },
+        "declarations": {
+          "zh": "投稿系统声明",
+          "en": "Submission declarations"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL codes"
+      },
+      "description": {
+        "zh": "填写适用的 JEL 分类号，如 R12。",
+        "en": "Enter the applicable JEL classification codes, for example R12."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "bibliography",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "author-note",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "author-contributions",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "permission",
+      "cover-letter",
+      "author-note",
+      "ai-declaration",
+      "materials-availability",
+      "code-availability",
+      "author-contributions"
+    ]
+  }
+}

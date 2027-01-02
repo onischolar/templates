@@ -19,7 +19,7 @@
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:(top:2cm,bottom:2.5cm,x:1.5cm),numbering:"1",number-align:center+bottom)
   set text(font:latin-serif,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
-  set par(leading:15.6pt,spacing:0pt,first-line-indent:1.25cm,justify:true)
+  set par(leading:15.6pt,spacing:15.6pt,first-line-indent:1.25cm,justify:true)
   set heading(numbering:"1.1")
   show heading:set text(weight:"bold",size:12pt)
   show heading.where(level:1):set text(size:16pt)

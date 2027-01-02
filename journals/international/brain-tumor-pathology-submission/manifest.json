@@ -1,0 +1,152 @@
+{
+  "id": "brain-tumor-pathology-submission",
+  "name": {
+    "zh": "《脑肿瘤病理学》投稿稿",
+    "en": "Brain Tumor Pathology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Brain Tumor Pathology 普通投稿稿的版式预览，参考文献姓氏排序编号、文末表和图题；按须知提交 Word。",
+    "en": "For Brain Tumor Pathology manuscript-format preview, with alphabetically numbered references, end tables and figure legends; submit Word as required."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Brain Tumor Pathology Submission Guidelines",
+    "url": "https://link.springer.com/journal/10014/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/brain-tumor-pathology-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "description": {
+        "zh": "主稿自动将表和图题移到文末，原图另件；完整稿保留图表。",
+        "en": "Main manuscript places tables and figure legends at the end; separate figure files retain original artwork."
+      },
+      "options": [
+        "initial",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "supplement",
+        "title",
+        "cover",
+        "declarations"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "投稿主稿（图件另交，表及题注文末）",
+          "en": "Main manuscript (separate figures, end tables and captions)"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "题注",
+          "en": "Legends"
+        },
+        "appendix": {
+          "zh": "附录",
+          "en": "Appendices"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "declarations": {
+          "zh": "投稿系统声明",
+          "en": "Submission declarations"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "填写含全部内容的总字数，原著不超过6400词。",
+        "en": "Enter the total word count including all manuscript components (original articles: up to 6,400 words)."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "bibliography",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "author-note",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "author-contributions",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "permission",
+      "cover-letter",
+      "author-note",
+      "ai-declaration",
+      "materials-availability",
+      "code-availability",
+      "author-contributions"
+    ]
+  }
+}

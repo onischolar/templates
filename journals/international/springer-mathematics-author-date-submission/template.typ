@@ -9,6 +9,8 @@
   let people=if named{meta.authors}else{()}
   let mode=meta.at("document_part",default:"main")
   let venue=meta.at("journal",default:"Collectanea Mathematica")
+  let dse=venue=="Data Science and Engineering"
+  let spde=venue=="Stochastics and Partial Differential Equations: Analysis and Computations"
   let acm=venue=="Advances in Computational Mathematics"
   let extremes=venue=="Extremes"
   let palermo=venue=="Rendiconti del Circolo Matematico di Palermo Series 2"
@@ -19,7 +21,7 @@
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+right)
   set text(font:latin-serif,size:10pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
   set par(leading:3.8pt,spacing:6pt,justify:false)
-  set heading(numbering:(..nums)=>if nums.pos().len()<=3{numbering("1.1",..nums.pos())}else{""})
+  set heading(numbering:if spde{none}else{(..nums)=>if nums.pos().len()<=3{numbering("1.1",..nums.pos())}else{""}})
   show heading:set text(size:10pt,weight:"bold")
   show heading:set block(width:100%,above:11pt,below:6pt,sticky:true)
   show heading.where(level:1):set text(size:12pt)
@@ -79,15 +81,24 @@
     heading(numbering:none)[References]
     if present("bibliography"){render-bib(slots.bibliography,size:10pt,leading:3.8pt,entry-spacing:6pt,hanging-indent:14pt)}else{s("bib_manual")}
   }
+  let decl-pairs=(("Competing interests","conflicts"),("Author contributions","author-contributions"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"))
+  let dse-declarations(blind:false)={
+    let key(k)=if blind{k+"-blind"}else{k}
+    if ("funding",..decl-pairs.map(x=>x.last())).any(k=>present(key(k))){
+      heading(numbering:none)[Statements and Declarations]
+      if present(key("funding")){heading(level:2,numbering:none)[Funding];s(key("funding"));parbreak()}
+      for (label,k) in decl-pairs{if present(key(k)){heading(level:2,numbering:none,label);s(key(k));parbreak()}}
+    }
+  }
   let title-page()={
     title();identity()
     title-note(if named{"source-note"}else{"source-note-blind"})
-    if named{section("Acknowledgements","acknowledgements");section("Author note","author-note")}
+    if named{section("Acknowledgements","acknowledgements");section("Author note","author-note");if dse{dse-declarations()}}
   }
   let front()={
     section("Abstract","abstract")
     if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(" · ")])}
-    if has(msc) or acm or extremes or spain or palermo or mz or venue=="Afrika Matematika"{block(width:100%,[*MSC Classification* #msc])}
+    if has(msc) or spde or acm or extremes or spain or palermo or mz or venue=="Afrika Matematika"{block(width:100%,[*MSC Classification* #msc])}
   }
   let supplement()={
     title();block(venue);identity();heading(numbering:none)[Supplementary material]
@@ -95,25 +106,38 @@
     counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
     s("supplement");section("Supplementary material captions","supplementary-caption")
   }
-  if mode=="title"{title-page();front();return}
+  let cover()={title();identity();if named{if has(meta.at("preprint_link",default:"")){block([Preprint: #meta.preprint_link])};section("Cover letter","cover-letter")}}
+  let portal()={title();identity();section("Competing interests",if named{"conflicts"}else{"conflicts-blind"});section("Author contributions",if named{"author-contributions"}else{"author-contributions-blind"})}
+  if mode=="cover-letter"{cover();return}
+  if mode=="declarations"{portal();return}
+  if mode=="title"{title-page();if not dse{front()};if spde and named{section("Funding","funding");section("Author contributions","author-contributions")};return}
   if mode=="supplement"{supplement();references();return}
-  title-page();front();counter(footnote).update(0)
+  title-page()
+  if named and ((spde and people.len()>0) or (dse and (people.len()>0 or ("acknowledgements","author-note","source-note","funding",..decl-pairs.map(x=>x.last())).any(present)))){if spde{section("Author contributions","author-contributions")};pagebreak(weak:true);title()}
+  front();counter(footnote).update(0)
   let b=s("body")
   let items=if has(b){b.at("children",default:(b,))}else{()}
   let mi=items.position(x=>x.func()==heading and x.at("depth",default:1)==1 and x.body in ([Methods],[Method],[METHODS],[Materials and Methods],[Materials and methods]))
   let stop=if mi==none{none}else{range(mi+1,items.len()).find(i=>items.at(i).func()==heading and items.at(i).at("depth",default:1)==1)}
-  for (i,x) in items.enumerate(){if stop!=none and i==stop{section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"})};x}
-  if stop==none{section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"})}
+  if spde or dse{
+    if stop!=none{oni-run-in-headings(items.slice(0,stop).join());section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"});oni-run-in-headings(items.slice(stop).join())}else{oni-run-in-headings(b);section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"})}
+  }else{
+    for (i,x) in items.enumerate(){if stop!=none and i==stop{section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"})};x}
+    if stop==none{section("AI use declaration",if named{"ai-declaration"}else{"ai-declaration-blind"})}
+  }
   s("figures");s("tables")
-  if present("appendix"){{set heading(supplement:[Appendix],numbering:"A.1");counter(heading).update(0);s("appendix")}}
-  heading(numbering:none)[Statements and Declarations]
-  section("Funding",if named{"funding"}else{"funding-blind"})
-  for (label,k) in (("Competing interests","conflicts"),("Author contributions","author-contributions"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability")){
-    let key=if named{k}else{k+"-blind"}
-    if k=="conflicts" or (extremes and k=="data-availability"){heading(numbering:none,label);s(key);parbreak()}else{section(label,key)}
+  if present("appendix"){{set heading(supplement:[Appendix],numbering:"A.1");counter(heading).update(0);if spde or dse{oni-run-in-headings(s("appendix"))}else{s("appendix")}}}
+  if dse{if not named{dse-declarations(blind:true)}}else{
+    heading(numbering:none)[Statements and Declarations]
+    section("Funding",if named{"funding"}else{"funding-blind"})
+    for (label,k) in decl-pairs{
+      let key=if named{k}else{k+"-blind"}
+      if k=="conflicts" or ((extremes or spde) and k=="data-availability"){heading(numbering:none,label);s(key);parbreak()}else if not (spde and named and people.len()>0 and k=="author-contributions"){section(label,key)}
+    }
   }
   section("Additional notes","notes")
   references()
+  if named and (present("cover-letter") or has(meta.at("preprint_link",default:""))){if mode=="complete"{pagebreak(weak:true);cover()}else{block([Cover letter and preprint information are supplied separately.])}}
   section("Additional figure legends","figure-legends");section("Table legends","table-legends")
   if mode!="complete" or not present("supplement"){section("Supplementary material captions","supplementary-caption")}
   if present("supplement"){if mode=="complete"{pagebreak(weak:true);supplement()}else{block([Supplementary material is supplied separately.])}}

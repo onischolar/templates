@@ -131,6 +131,17 @@
             </date>
           </group>
         </else-if>
+        <else-if type="dataset software" match="any">
+          <group delimiter=". ">
+            <text macro="title"/>
+            <group delimiter=", ">
+              <choose><if variable="publisher"><text variable="publisher"/></if><else><text variable="container-title"/></else></choose>
+              <text variable="version" prefix="v. "/>
+              <choose><if variable="DOI" match="none"><text variable="URL"/></if></choose>
+              <date variable="issued" prefix="(" suffix=")"><date-part name="year"/></date>
+            </group>
+          </group>
+        </else-if>
         <else-if type="webpage">
           <group delimiter=". ">
             <text macro="title" />

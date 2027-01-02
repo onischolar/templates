@@ -5,8 +5,8 @@
     "en": "Journal of Experimental Hematology Submission"
   },
   "description": {
-    "zh": "适用于《中国实验血液学杂志》中文论著及综述稿件投稿。",
-    "en": "For research articles and reviews submitted to Journal of Experimental Hematology."
+    "zh": "适用于《中国实验血液学杂志》中文论著及综述；完整稿保留双语图表题，投稿稿按须知使用英文图表题。",
+    "en": "For Chinese research articles and reviews; complete export keeps bilingual captions, and submission export uses English captions."
   },
   "category": "journal",
   "class": "article",
@@ -157,6 +157,33 @@
       "description": "填写联系电话。",
       "default": "",
       "setup": false
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出稿件",
+        "en": "Export manuscript"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "submission"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整稿（保留双语图表题）",
+          "en": "Complete manuscript (both captions)"
+        },
+        "submission": {
+          "zh": "投稿稿（英文图表题）",
+          "en": "Submission manuscript (English captions)"
+        }
+      },
+      "description": {
+        "zh": "完整稿保留原题和译题；投稿稿按本刊要求只排英文图表题。未提供译题时保留原题。",
+        "en": "Complete export keeps both captions. Submission uses the English caption when supplied; the original is kept when no translation exists."
+      }
     }
   },
   "slotOrder": [

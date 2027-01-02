@@ -19,7 +19,7 @@
   set document(title:meta.title,author:authors.map(a=>a.name),keywords:meta.keywords_list)
   set page(paper:"a4",margin:(x:20mm,top:22mm,bottom:25mm))
   set text(font:latin-serif,size:10pt,top-edge:.85em,bottom-edge:-.15em,lang:meta.lang_code)
-  set par(leading:19.5pt,spacing:0pt,first-line-indent:(amount:10pt,all:false),justify:true)
+  set par(leading:19.5pt,spacing:19.5pt,first-line-indent:(amount:10pt,all:false),justify:true)
   set heading(numbering:"1.1")
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(above:9pt,below:7pt,sticky:true)

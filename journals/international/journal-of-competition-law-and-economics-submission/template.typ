@@ -11,7 +11,7 @@
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:bottom+right,header:if has(g("short_title")){align(right,text(size:9pt,g("short_title")))}else{none})
   set text(font:("Times New Roman",)+latin-serif,size:10pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:18pt,all:false),leading:1.55pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:18pt,all:false),leading:1.55pt,spacing:1.55pt,justify:true)
   set heading(numbering:(..n)=>{let a=n.pos();if a.len()<=3{numbering(("I.","A.","1.").at(a.len()-1),a.last())}else{none}})
   show heading:set block(width:100%,above:11.55pt,below:11.55pt,sticky:true)
   show heading:set text(size:10pt,weight:"regular")

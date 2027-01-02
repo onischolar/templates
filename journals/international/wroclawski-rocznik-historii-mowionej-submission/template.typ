@@ -15,7 +15,7 @@
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+right)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt,hyphenate:false)
   let lead=8.7pt
-  set par(first-line-indent:1.25cm,leading:lead,spacing:0pt,justify:true)
+  set par(first-line-indent:1.25cm,leading:lead,spacing:lead,justify:true)
   show selector(figure).or(table,raw,footnote.entry):set par.line(numbering:none)
   set heading(numbering:none)
   show heading.where(level:4):set heading(numbering:none)

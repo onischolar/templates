@@ -31,6 +31,7 @@
       "options": [
         "preview",
         "main",
+        "main-inline",
         "highlights",
         "graphical-abstract",
         "supplement",
@@ -85,6 +86,10 @@
         "cover-letter": {
           "zh": "独立投稿信",
           "en": "Cover letter"
+        },
+        "main-inline": {
+          "zh": "随文图件主稿",
+          "en": "Main manuscript with inline artwork"
         }
       },
       "default": "main",
@@ -191,6 +196,39 @@
         "en": "Enter the combined figure/table count under journal rules, e.g. 8. Fill Word count as well for a cover-page summary."
       },
       "default": ""
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "zh": "期刊",
+        "en": "Target journal"
+      },
+      "options": [
+        "generic",
+        "laa"
+      ],
+      "default": "generic",
+      "optionLabels": {
+        "generic": {
+          "zh": "通用格式",
+          "en": "Generic format"
+        },
+        "laa": {
+          "zh": "Linear Algebra and its Applications",
+          "en": "Linear Algebra and its Applications"
+        }
+      }
+    },
+    "msc_cover": {
+      "type": "string",
+      "label": {
+        "zh": "MSC分类号",
+        "en": "MSC in cover letter"
+      },
+      "description": {
+        "zh": "Linear Algebra and its Applications 投稿信至少填写一个MSC分类号。",
+        "en": "For Linear Algebra and its Applications, enter at least one MSC code for the cover letter."
+      }
     }
   },
   "slotOrder": [
@@ -223,7 +261,10 @@
     "tables",
     "figures",
     "cover-letter",
-    "cover-related-work"
+    "cover-related-work",
+    "funding-blind",
+    "author-contributions-blind",
+    "competing-interests-blind"
   ],
   "review": {
     "privateFields": [

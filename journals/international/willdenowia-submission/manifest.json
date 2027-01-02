@@ -1,0 +1,146 @@
+{
+  "id": "willdenowia-submission",
+  "name": {
+    "zh": "《Willdenowia》投稿稿",
+    "en": "Willdenowia Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Willdenowia 普通英文研究论文的版式预览，图表文末；按编辑部规定另提交DOCX/RTF。",
+    "en": "For ordinary Willdenowia research manuscripts, with end figures and tables; preview only, DOCX/RTF submission required."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Willdenowia Instructions for Authors (November 2026)",
+    "url": "https://bgbm.org/sites/default/files/2026-11/Willdenowia_instructions_for_authors_November_2026.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/willdenowia-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "description": {
+        "zh": "主稿图表文末；可选原图另交；脚注原文保留为括注。须另交编辑部投稿声明。",
+        "en": "Artwork at end or separate figures; footnote text remains in prose. The publisher’s submission statement is a separate file."
+      },
+      "options": [
+        "initial",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "supplement",
+        "title",
+        "cover",
+        "declarations",
+        "separate-figures"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "图表文末主稿",
+          "en": "Main manuscript with artwork at end"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "题注",
+          "en": "Legends"
+        },
+        "appendix": {
+          "zh": "附录",
+          "en": "Appendices"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "declarations": {
+          "zh": "投稿系统声明",
+          "en": "Submission declarations"
+        },
+        "separate-figures": {
+          "zh": "图件另交主稿",
+          "en": "Main manuscript, separate figures"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "bibliography",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "author-note",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "permission",
+      "cover-letter",
+      "author-note",
+      "ai-declaration",
+      "materials-availability",
+      "code-availability",
+      "author-contributions"
+    ]
+  }
+}

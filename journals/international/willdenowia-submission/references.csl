@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-GB" demote-non-dropping-particle="never">
+  <info>
+    <title>Willdenowia (November 2026)</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/willdenowia-submission/references.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/willdenowia-submission/references.csl" rel="self"/>
+    <link href="http://www.zotero.org/styles/apa" rel="template"/>
+    <link href="https://bgbm.org/sites/default/files/2026-11/Willdenowia_instructions_for_authors_November_2026.pdf" rel="documentation"/>
+    <author>
+      <name>Patrick O'Brien, PhD</name>
+      <email>obrienpat86@gmail.com</email>
+    </author>
+    <contributor>
+      <name>Mark A. Garland</name>
+      <email>magarland@gmail.com</email>
+    </contributor>
+    <category citation-format="author-date"/>
+    <category field="botany"/>
+    <issn>0511-9618</issn>
+    <eissn>1868-6397</eissn>
+    <updated>2020-08-24T15:01:01+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <locale xml:lang="en"><terms><term name="et-al">&amp; al.</term></terms></locale>
+  <macro name="author-short"><names variable="author"><name form="short" and="symbol" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
+  <macro name="author-long"><names variable="author"><name name-as-sort-order="all" sort-separator=" " initialize-with=". " and="symbol" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="loc"><group delimiter=" "><choose><if locator="page" match="none"><label variable="locator" form="short"/></if></choose><text variable="locator"/></group></macro>
+  <macro name="pub"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+  <macro name="editor"><group delimiter=" "><names variable="editor"><name name-as-sort-order="all" sort-separator=" " initialize-with=". " and="symbol" delimiter=", " delimiter-precedes-last="never"/></names><text value="(ed.)"/></group></macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year" cite-group-delimiter=", ">
+    <sort><key macro="author-short"/><key macro="year"/></sort>
+    <layout prefix="(" suffix=")" delimiter="; "><group delimiter=": "><group delimiter=" "><text macro="author-short"/><text macro="year"/></group><text macro="loc"/></group></layout>
+  </citation>
+  <bibliography hanging-indent="true">
+    <sort><key macro="author-long"/><key macro="year"/><key variable="title"/></sort>
+    <layout suffix=".">
+      <group delimiter=": "><group delimiter=" "><text macro="author-long"/><text macro="year"/></group><text variable="title"/></group>
+      <choose>
+        <if type="article-journal">
+          <group prefix=". – " delimiter=" "><text variable="container-title" form="short"/>
+            <group delimiter=": "><text variable="volume" font-weight="bold"/><text variable="page"/></group>
+          </group>
+        </if>
+        <else-if type="chapter paper-conference" match="any"><group prefix=". – " delimiter=". – "><group delimiter=", "><group delimiter=" "><text variable="page" prefix="Pp. "/><text macro="editor" prefix="in: "/></group><group delimiter=" "><text variable="container-title"/><text variable="volume"/></group></group><text macro="pub"/></group></else-if>
+        <else-if type="webpage post-weblog" match="any"><group prefix=". – " delimiter=" "><text variable="URL" prefix="Published at "/><date variable="accessed" prefix="[accessed " suffix="]" delimiter=" "><date-part name="day"/><date-part name="month" form="short" strip-periods="true"/><date-part name="year"/></date></group></else-if>
+        <else><group prefix=". – " delimiter=" "><text macro="pub"/><text variable="version" prefix="v. "/><text variable="URL" prefix="Published at "/></group></else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>

@@ -22,7 +22,7 @@
     })}
   })
   set text(font:latin-serif,size:10pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
-  set par(leading:lead,spacing:0pt,first-line-indent:(amount:15pt,all:false),justify:true)
+  set par(leading:lead,spacing:lead,first-line-indent:(amount:15pt,all:false),justify:true)
   set heading(numbering:"1.1")
   show heading:set text(size:10pt,weight:"bold")
   show heading:set block(width:100%,above:12pt,below:8pt,sticky:true)

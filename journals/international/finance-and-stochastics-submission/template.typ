@@ -31,7 +31,7 @@
       }
     },header-ascent:10pt)
   set text(font:latin-serif,size:10pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:15pt,leading:2pt,spacing:0pt,justify:true)
+  set par(first-line-indent:15pt,leading:2pt,spacing:2pt,justify:true)
   set heading(numbering:"1.1")
   show heading:set text(size:10pt,weight:"bold")
   show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set block(width:100%,above:12pt,below:6pt,sticky:true)

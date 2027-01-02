@@ -94,15 +94,60 @@
     </sort>
     <layout suffix=".">
       <text variable="citation-number" prefix="[" suffix="]"/>
+      <choose><if type="dataset"><text value="[dataset] "/></if></choose>
       <text macro="author" suffix=", "/>
       <choose>
-        <if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+        <if type="dataset software" match="any">
+          <group delimiter=", ">
+            <group delimiter=" ">
+              <text variable="title" />
+              <choose>
+                <if type="software">
+                  <text variable="version" prefix="v" />
+                  <text value="[software]" />
+                </if>
+              </choose>
+            </group>
+            <text variable="publisher" />
+            <choose>
+              <if type="dataset">
+                <text variable="version" prefix="v" />
+              </if>
+            </choose>
+            <choose>
+              <if type="software">
+                <date variable="issued" form="text" />
+              </if>
+              <else>
+                <text macro="year-date" />
+              </else>
+            </choose>
+          </group>
+        </if>
+        <else-if type="webpage post-weblog" match="any">
+          <group delimiter=", ">
+            <text variable="title" />
+            <text variable="URL" />
+            <group delimiter=" ">
+              <text macro="year-date" />
+              <choose><if variable="accessed"><group prefix="(" suffix=")" delimiter=" ">
+                <text value="accessed" />
+                <date variable="accessed">
+                  <date-part name="day" suffix=" " />
+                  <date-part name="month" suffix=" " />
+                  <date-part name="year" />
+                </date>
+              </group></if></choose>
+            </group>
+          </group>
+        </else-if>
+        <else-if type="bill book graphic legal_case legislation motion_picture report song" match="any">
           <group delimiter=", ">
             <text variable="title"/>
             <text macro="edition"/>
             <text macro="publisher"/>
           </group>
-        </if>
+        </else-if>
         <else-if type="chapter paper-conference" match="any">
           <text variable="title" suffix=", "/>
           <text term="in" suffix=": "/>
@@ -144,9 +189,9 @@
         <if variable="DOI">
           <text variable="DOI" prefix=". https://doi.org/"/>
         </if>
-        <else>
+        <else-if type="webpage post-weblog" match="none">
           <text macro="access" prefix=". "/>
-        </else>
+        </else-if>
       </choose>
     </layout>
   </bibliography>

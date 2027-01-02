@@ -13,7 +13,7 @@
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:2.5cm,numbering:"1",number-align:bottom+right)
   set text(font:("Times New Roman",)+latin-serif,size:11pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt,hyphenate:false)
-  set par(leading:lead,spacing:0pt,first-line-indent:0pt,justify:true)
+  set par(leading:lead,spacing:lead,first-line-indent:0pt,justify:true)
   set heading(numbering:none)
   show table:set par.line(numbering:none)
   show heading:set text(weight:"bold",size:11pt)
