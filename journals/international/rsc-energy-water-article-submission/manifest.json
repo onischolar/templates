@@ -8,8 +8,8 @@
     "en": "RSC Energy Advances / Water Research & Technology / Mechanochemistry"
   },
   "description": {
-    "zh": "适用于 Energy Advances、Environmental Science: Water Research & Technology 与 RSC Mechanochemistry 的投稿稿和分件核对。",
-    "en": "Manuscript layout for Energy Advances, Environmental Science: Water Research & Technology and RSC Mechanochemistry, with separate submission components."
+    "zh": "适用于 Energy Advances、Environmental Science: Water Research & Technology 与 RSC Mechanochemistry 的投稿稿和分件核对。 亦适用于 Soft Matter。",
+    "en": "Manuscript layout for Energy Advances, Environmental Science: Water Research & Technology and RSC Mechanochemistry, with separate submission components. Also for Soft Matter."
   },
   "reference": {
     "label": "Energy Advances author guidelines",
@@ -35,7 +35,8 @@
         "toc-graphic",
         "toc-text",
         "cover",
-        "revision-response"
+        "revision-response",
+        "justification"
       ],
       "optionLabels": {
         "preview": {
@@ -65,6 +66,10 @@
         "revision-response": {
           "zh": "修回说明",
           "en": "Response to reviewers"
+        },
+        "justification": {
+          "zh": "独立投稿理由",
+          "en": "Submission justification"
         }
       },
       "default": "main",
@@ -101,14 +106,16 @@
         "en": "Article type"
       },
       "description": {
-        "zh": "按所投期刊选择稿型。摘要单段约50–250词。",
-        "en": "Select an accepted article type for the target journal. Abstract: one paragraph, about 50–250 words."
+        "zh": "选择所投期刊稿型。摘要单段约50–250词；Soft Matter、PCCP 通讯正文不分节，PCCP 建议≤4印刷页。",
+        "en": "Choose manuscript type. Abstract 50–250 words; Soft Matter/PCCP communications omit body section headings. PCCP: ≤4 printed pages advised."
       },
       "options": [
         "Full paper",
         "Communication",
         "Review",
-        "Perspective"
+        "Perspective",
+        "Tutorial Review",
+        "Comment"
       ],
       "optionLabels": {
         "Full paper": {
@@ -126,6 +133,14 @@
         "Perspective": {
           "zh": "观点",
           "en": "Perspective"
+        },
+        "Tutorial Review": {
+          "zh": "教程综述",
+          "en": "Tutorial Review"
+        },
+        "Comment": {
+          "zh": "评论",
+          "en": "Comment"
         }
       },
       "default": "Full paper",
@@ -138,15 +153,20 @@
         "en": "Journal name"
       },
       "description": {
-        "zh": "水资源刊图表随主稿提交，须写 Water Impact Statement（≤60词）。",
-        "en": "Water Research & Technology requires a Water Impact Statement (≤60 words) in the manuscript."
+        "zh": "水资源刊影响说明≤60词；Soft Matter 论文及通讯、PCCP 通讯另交理由。",
+        "en": "Water Research & Technology impact statement ≤60 words. Soft Matter full/communications; PCCP communications: separate justification."
       },
       "setup": true,
       "default": "Energy Advances",
       "options": [
         "Energy Advances",
         "Environmental Science: Water Research & Technology",
-        "RSC Mechanochemistry"
+        "RSC Mechanochemistry",
+        "Polymer Chemistry",
+        "Catalysis Science & Technology",
+        "Analytical Methods",
+        "Soft Matter",
+        "Physical Chemistry Chemical Physics"
       ]
     }
   },
@@ -173,7 +193,8 @@
     "toc-text",
     "cover-letter",
     "revision-response",
-    "revision-response-blind"
+    "revision-response-blind",
+    "justification-statement"
   ],
   "review": {
     "privateSlots": [
@@ -181,7 +202,8 @@
       "funding",
       "acknowledgements",
       "competing-interests",
-      "data-availability"
+      "data-availability",
+      "justification-statement"
     ]
   }
 }

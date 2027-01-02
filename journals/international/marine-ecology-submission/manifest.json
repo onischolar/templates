@@ -1,0 +1,212 @@
+{
+  "id": "marine-ecology-submission",
+  "name": {
+    "zh": "Marine Ecology 投稿稿",
+    "en": "Marine Ecology Submission"
+  },
+  "description": {
+    "zh": "适用于 Marine Ecology 初投稿和修回稿，APA 6 引文，修回的图表另件，完整稿保留全部填写内容。",
+    "en": "Marine Ecology initial and revision manuscripts with APA 6 references, separate revision artwork and tables, and a complete checking copy."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Marine Ecology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14390485/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/marine-ecology-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "revision-main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table checking copy"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "revision-main": {
+          "zh": "修回主稿",
+          "en": "Revision manuscript"
+        }
+      },
+      "description": {
+        "zh": "初投图表可嵌入，修回图表另交、主稿保留图题清单。补材另件。",
+        "en": "Initial artwork inline; revision figures and tables separate, caption list retained. Supplement separately."
+      }
+    },
+    "supplement_title": {
+      "type": "string",
+      "label": {
+        "zh": "补材题名",
+        "en": "Supplement title"
+      },
+      "description": {
+        "zh": "独立补材的题名。",
+        "en": "Title of the separate supplement."
+      }
+    },
+    "supplement_description": {
+      "type": "string",
+      "label": {
+        "zh": "补材说明",
+        "en": "Supplement description"
+      },
+      "description": {
+        "zh": "独立补材的说明。",
+        "en": "Description of the separate supplement."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "concept",
+        "perspective",
+        "thinking",
+        "short",
+        "book"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "concept": {
+          "zh": "概念分析",
+          "en": "Concept Analysis"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "thinking": {
+          "zh": "Thinking Beyond the Data",
+          "en": "Thinking Beyond the Data"
+        },
+        "short": {
+          "zh": "短篇通讯",
+          "en": "Short Communication"
+        },
+        "book": {
+          "zh": "书评",
+          "en": "Book Review"
+        }
+      },
+      "description": {
+        "zh": "摘要不超过20行（可结构化），关键词6个，可选实践要点≤3条。综述、书评先联系编辑。",
+        "en": "Abstract ≤20 lines, structured or unstructured; six keywords. Optional ≤3 practitioner points. Consult editor for reviews and book reviews."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "figure-legends",
+    "supplementary",
+    "cover-letter",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "permissions",
+    "permissions-blind",
+    "funding-blind",
+    "practitioner-points",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "code-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "cover-letter",
+      "permissions",
+      "consent",
+      "trial-registration"
+    ]
+  }
+}

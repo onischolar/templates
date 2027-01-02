@@ -1,0 +1,165 @@
+{
+  "id": "sugar-tech-submission",
+  "name": {
+    "zh": "Sugar Tech 期刊投稿稿",
+    "en": "Sugar Tech Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Sugar Tech 原创论文及短篇通讯投稿，支持独立补材与题名页。",
+    "en": "Original papers and short communications for Sugar Tech, with separate supporting material and title page."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sugar-tech-submission/citation.csl",
+  "reference": {
+    "label": "Sugar Tech Submission Guidelines",
+    "url": "https://link.springer.com/journal/12355/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover-letter",
+        "declarations"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "declarations": {
+          "en": "Submission declarations",
+          "zh": "投稿系统声明"
+        }
+      },
+      "description": {
+        "zh": "摘要150–250词、关键词4–6个；正文双倍，题页致谢/资金，竞争利益与贡献在正文声明。",
+        "en": "Abstract 150–250 words; 4–6 keywords. Double space, title-page acknowledgments/funding, and conflict/contribution statements."
+      }
+    },
+    "preprint_link": {
+      "type": "string",
+      "label": {
+        "zh": "预印本链接",
+        "en": "Preprint DOI or link"
+      },
+      "description": {
+        "zh": "如有，填写预印本DOI或arXiv链接，供投稿信使用。",
+        "en": "If available, supply the preprint DOI or arXiv link for the cover letter."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "original",
+        "short"
+      ],
+      "default": "original",
+      "setup": true,
+      "optionLabels": {
+        "original": {
+          "zh": "原创论文",
+          "en": "Original paper"
+        },
+        "short": {
+          "zh": "短篇通讯",
+          "en": "Short communication"
+        }
+      },
+      "description": {
+        "zh": "原创≤25页，短通讯≤10页（含图表）；一名作者应为学会会员。综述需提前获邀。",
+        "en": "Original ≤25 pages, short ≤10, including art. One author must be a society member. Reviews require prior invitation."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "code-availability",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "preprint_link"
+    ]
+  }
+}

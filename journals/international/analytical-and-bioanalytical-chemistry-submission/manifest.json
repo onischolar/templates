@@ -1,0 +1,197 @@
+{
+  "id": "analytical-and-bioanalytical-chemistry-submission",
+  "name": {
+    "zh": "Analytical and Bioanalytical Chemistry 投稿稿",
+    "en": "Analytical and Bioanalytical Chemistry Submission"
+  },
+  "description": {
+    "zh": "适用于 Analytical and Bioanalytical Chemistry 研究论文、前沿论文、通讯、批判性综述、趋势与读者来信投稿。",
+    "en": "Manuscripts for Analytical and Bioanalytical Chemistry: research papers, papers in forefront, communications, critical reviews, trends and letters to the editor."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Analytical and Bioanalytical Chemistry Submission Guidelines",
+    "url": "https://link.springer.com/journal/216/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/analytical-and-bioanalytical-chemistry-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "forefront",
+        "communication",
+        "review",
+        "trends",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research Paper"
+        },
+        "forefront": {
+          "zh": "前沿论文",
+          "en": "Paper in Forefront"
+        },
+        "communication": {
+          "zh": "通讯",
+          "en": "Communication"
+        },
+        "review": {
+          "zh": "批判性综述",
+          "en": "Critical Review"
+        },
+        "trends": {
+          "zh": "趋势",
+          "en": "Trends"
+        },
+        "letter": {
+          "zh": "读者来信",
+          "en": "Letter to the Editor"
+        }
+      },
+      "description": {
+        "zh": "摘要150–250词，关键词4–6；原创需数据声明。投稿信400–600词，写重要性、新颖性及贡献。",
+        "en": "Abstract 150–250 words; 4–6 keywords. Original papers require data availability. Cover 400–600 words: significance, novelty, contribution."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Original artwork",
+          "zh": "独立原图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "独立图题"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "独立补材"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "主稿图表原位；投稿信、可选图形摘要与补材另交。完整稿全部保留。",
+        "en": "Main retains inline artwork and tables. Separate cover letter, optional graphical abstract and supplements; complete retains all."
+      }
+    },
+    "title_note": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "题名注",
+        "en": "Title note"
+      },
+      "description": {
+        "zh": "题名或作者附注，不加注号。",
+        "en": "Unnumbered note to the title or authors."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "ethics-statement",
+    "consent",
+    "data-availability",
+    "author-contributions",
+    "ai-declaration",
+    "figure-legends",
+    "bibliography",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "funding-blind",
+    "competing-interests-blind",
+    "ethics-statement-blind",
+    "consent-blind",
+    "data-availability-blind",
+    "author-contributions-blind",
+    "ai-declaration-blind",
+    "graphical-abstract",
+    "cover-significance",
+    "cover-novelty",
+    "cover-contribution",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "title_note"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "cover-significance",
+      "cover-novelty",
+      "cover-contribution",
+      "reviewer-suggestions"
+    ]
+  }
+}

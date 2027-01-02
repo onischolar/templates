@@ -1,0 +1,147 @@
+{
+  "id": "journal-of-financial-markets-submission",
+  "name": {
+    "zh": "《金融市场杂志》投稿稿",
+    "en": "Journal of Financial Markets Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Financial Markets 双匿名投稿，按须知采用作者年份引文、独立题名页、图件与亮点。",
+    "en": "For Journal of Financial Markets double-anonymized submissions, with author-date references, separate title page, artwork and highlights."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of Financial Markets Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-financial-markets/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-financial-markets-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "highlights",
+        "supplement",
+        "cover-letter",
+        "declaration"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table checking copy"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Competing interests"
+        }
+      },
+      "description": {
+        "zh": "摘要≤100词、关键词1–7；亮点另件3–5条、每条≤85字符。双匿名稿单独导出具名题名页和匿名主稿。",
+        "en": "Abstract ≤100 words, 1–7 keywords; separate 3–5 highlights ≤85 chars each. Export named title page and anonymous main file separately."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "指定一位通讯作者，填写完整邮寄地址。",
+        "en": "Designate one corresponding author and give the full postal address."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "group-members",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "bibliography",
+    "figure-legends",
+    "highlights",
+    "supplementary",
+    "cover-letter",
+    "contact-details",
+    "group-authorship",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "group-members",
+      "data-availability",
+      "ethics-statement",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter",
+      "contact-details",
+      "group-authorship"
+    ]
+  }
+}

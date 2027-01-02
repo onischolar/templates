@@ -1,0 +1,174 @@
+{
+  "id": "nonlinear-analysis-real-world-applications-submission",
+  "name": {
+    "zh": "《非线性分析：实际应用》投稿稿",
+    "en": "Nonlinear Analysis: Real World Applications Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Nonlinear Analysis: Real World Applications 普通研究论文与综述，数字引文及独立原图、图题和补材。",
+    "en": "Regular research and survey submissions to Nonlinear Analysis: Real World Applications, with numbered references and separate artwork, captions and supplements."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Nonlinear Analysis: Real World Applications Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/nonlinear-analysis-real-world-applications/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nonlinear-analysis-real-world-applications-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        }
+      },
+      "description": {
+        "zh": "摘要≤250词、关键词1–7。每位作者12个月内最多投稿2篇（含合著）。",
+        "en": "Abstract up to 250 words; 1–7 keywords. Each author may submit at most two papers within 12 months, including co-authored submissions."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "highlights",
+        "supplement",
+        "cover-letter",
+        "declaration"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table checking copy"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Competing interests"
+        }
+      },
+      "description": {
+        "zh": "原图另交、表原位或文末。亮点建议3–5条，每条≤85字符；致谢紧接参考文献前。",
+        "en": "Original artwork separate; tables inline or at end. Optional highlights: 3–5, ≤85 chars each. ACK immediately before references."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "指定一位通讯作者，填写完整邮寄地址。",
+        "en": "Designate one corresponding author and give the full postal address."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "group-members",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "bibliography",
+    "figure-legends",
+    "highlights",
+    "supplementary",
+    "cover-letter",
+    "contact-details",
+    "group-authorship",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "group-members",
+      "data-availability",
+      "ethics-statement",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter",
+      "contact-details",
+      "group-authorship"
+    ]
+  }
+}

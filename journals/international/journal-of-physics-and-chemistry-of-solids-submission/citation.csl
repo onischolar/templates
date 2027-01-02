@@ -96,6 +96,7 @@
           <group delimiter=", ">
             <text variable="title"/>
             <text macro="edition"/>
+            <choose><if variable="author editor" match="all"><text macro="editor"/></if></choose>
             <text macro="publisher"/>
           </group>
         </if>
@@ -118,6 +119,14 @@
             <text macro="year-date"/>
           </group>
         </else-if>
+        <else-if type="dataset software" match="any">
+          <group delimiter=", ">
+            <text variable="title"/>
+            <text variable="version" prefix="Version "/>
+            <choose><if variable="publisher"><text variable="publisher"/></if><else><text variable="container-title"/></else></choose>
+            <text macro="year-date" prefix="(" suffix=")"/>
+          </group>
+        </else-if>
         <else-if type="thesis">
           <group delimiter=", ">
             <text variable="title"/>
@@ -132,7 +141,7 @@
             <text variable="container-title" form="short" text-case="title"/>
             <text variable="volume"/>
             <text macro="year-date" prefix="(" suffix=")"/>
-            <text variable="page" form="short"/>
+            <choose><if variable="page"><text variable="page" form="short"/></if><else><text variable="number"/></else></choose>
           </group>
         </else>
       </choose>

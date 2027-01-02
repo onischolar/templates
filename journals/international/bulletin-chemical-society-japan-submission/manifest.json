@@ -1,0 +1,145 @@
+{
+  "id": "bulletin-chemical-society-japan-submission",
+  "name": {
+    "zh": "日本化学会会刊投稿稿",
+    "en": "Bulletin of the Chemical Society of Japan Submission"
+  },
+  "description": {
+    "zh": "适用于日本化学会会刊 BCSJ 初投稿，支持主稿、投稿信、图文摘要、补充材料及作者简介分件。正式源文件须另交。",
+    "en": "Initial submission layout for the Bulletin of the Chemical Society of Japan, with separate cover letter, graphical abstract, supplements and author biography. Submit editable source separately."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bulletin-chemical-society-japan-submission/citation.csl",
+  "reference": {
+    "label": "Bulletin of the Chemical Society of Japan Author Guidelines",
+    "url": "https://academic.oup.com/bcsj/pages/author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "cover",
+        "graphical",
+        "biography",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "graphical": {
+          "zh": "独立图文摘要",
+          "en": "Graphical abstract"
+        },
+        "biography": {
+          "zh": "作者照片和简介",
+          "en": "Author biography and photo"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立原图核对稿",
+          "en": "Separate artwork check"
+        }
+      },
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "摘要约200词，关键词≤6。投稿信及图摘要另交，作者原图终录时另交。",
+        "en": "Abstract ~200 words, up to six keywords. Cover letter and graphical abstract separately; original figures on acceptance."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "Article",
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "填写投稿系统中的稿型，显示于投稿信。",
+        "en": "Article type as selected in the submission system, printed on the cover letter."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写主要通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the primary corresponding author."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "cover-letter",
+      "biography",
+      "author-photo",
+      "contact-details",
+      "ai-declaration",
+      "competing-interests",
+      "data-availability"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "supporting-information",
+    "supplement-description",
+    "graphical-abstract",
+    "cover-letter",
+    "author-photo",
+    "biography",
+    "contact-details"
+  ]
+}

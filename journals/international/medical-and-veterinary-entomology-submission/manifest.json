@@ -1,0 +1,200 @@
+{
+  "id": "medical-and-veterinary-entomology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Medical and Veterinary Entomology 投稿稿",
+    "en": "Medical and Veterinary Entomology manuscript"
+  },
+  "description": {
+    "zh": "适用于 Medical and Veterinary Entomology 投稿稿，支持独立图形摘要、可选第二语言及补材。",
+    "en": "For Medical and Veterinary Entomology manuscripts, with separate graphical abstract, optional second-language summary and supporting files."
+  },
+  "reference": {
+    "label": "Medical and Veterinary Entomology Author Guidelines",
+    "url": "https://resjournals.onlinelibrary.wiley.com/hub/journal/13652915/homepage/forauthors.html"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "legends",
+        "tables",
+        "appendix",
+        "supplement",
+        "cover-letter",
+        "graphical-abstract",
+        "graphical-abstract-text"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendices"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supporting information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "graphical-abstract-text": {
+          "zh": "图形摘要文字",
+          "en": "Graphical abstract text"
+        }
+      },
+      "description": {
+        "zh": "修回图形摘要文字3条每条≤30词；独立图片TIF/EPS/PDF≤1MB、不带图题。",
+        "en": "Revision GA text: three bullets ≤30 words each; standalone GA image TIF/EPS/PDF ≤1MB, without a legend."
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "姓名、邮箱及地址。",
+        "en": "Name, email and address."
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "zh": "图件编排",
+        "en": "Artwork layout"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "图表随文",
+          "en": "Inline artwork"
+        },
+        "separate": {
+          "zh": "原图另交",
+          "en": "Separate figures"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Article type"
+      },
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Short Communication"
+      ],
+      "description": {
+        "zh": "研究论文≤6000词；短文≤3000词、图表合计≤2。",
+        "en": "Research Article ≤6,000 words; Short Communication ≤3,000 words and maximum two displays."
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "第二语言题名",
+        "en": "Second-language title"
+      },
+      "description": {
+        "zh": "另一语言题名（选填）。",
+        "en": "Optional title in another language."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "translated-abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "graphical-abstract",
+    "cover-letter",
+    "contact-details",
+    "graphical-abstract-text"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "competing-interests",
+      "ethics-statement",
+      "consent",
+      "cover-letter",
+      "contact-details",
+      "trial-registration",
+      "ai-declaration"
+    ]
+  }
+}

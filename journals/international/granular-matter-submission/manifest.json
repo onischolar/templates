@@ -1,0 +1,179 @@
+{
+  "id": "granular-matter-submission",
+  "name": {
+    "zh": "《Granular Matter》投稿稿",
+    "en": "Granular Matter Submission"
+  },
+  "description": {
+    "zh": "适用于 Granular Matter 普通论文与短文，支持 iicol 双栏、独立图摘及补材。",
+    "en": "Granular Matter regular paper and brief communication manuscript layout with iicol columns and separate graphical abstract and supplementary exports."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/granular-matter-submission/citation.csl",
+  "reference": {
+    "label": "Granular Matter Submission Guidelines",
+    "url": "https://link.springer.com/journal/10035/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "declarations",
+        "graphical-abstract"
+      ],
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "摘要150–250词、4–6关键词。图摘约8×4厘米，独立提供且不写图题。",
+        "en": "Abstract 150–250 words, 4–6 keywords. Supply graphical abstract separately, about 8 × 4 cm, without a caption."
+      },
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "declarations": {
+          "zh": "投稿声明",
+          "en": "Submission declarations"
+        },
+        "graphical-abstract": {
+          "zh": "独立图摘",
+          "en": "Graphical abstract"
+        }
+      }
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Page layout"
+      },
+      "options": [
+        "iicol",
+        "single"
+      ],
+      "default": "iicol",
+      "setup": true,
+      "description": {
+        "zh": "官网推荐 iicol 双栏，也接受 Word 单栏稿；PDF 核对不替代需提交的可编辑源。",
+        "en": "Recommended iicol double column; single column for editable manuscript. PDF proof does not replace required editable source."
+      },
+      "optionLabels": {
+        "iicol": {
+          "zh": "双栏 iicol",
+          "en": "iicol double column"
+        },
+        "single": {
+          "zh": "单栏",
+          "en": "Single column"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "regular",
+      "setup": true,
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "regular",
+        "brief"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "普通论文",
+          "en": "Regular paper"
+        },
+        "brief": {
+          "zh": "短文",
+          "en": "Brief communication"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "source-note",
+    "source-note-blind",
+    "contact-details",
+    "author-note",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "notes",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "source-note",
+      "contact-details",
+      "author-note",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "id": "springer-structured-basic-environment-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Springer 土壤与海岸科学结构摘要投稿稿",
+    "en": "Springer Soil and Coastal Science Structured Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Soil Science and Plant Nutrition 与 Journal of Coastal Conservation 投稿稿，采用10pt正文、四段结构式摘要及 Springer Basic 著者年份文献。",
+    "en": "For Journal of Soil Science and Plant Nutrition and Journal of Coastal Conservation manuscripts with 10 pt body, structured abstracts and Springer Basic author-date references."
+  },
+  "reference": {
+    "label": "Journal of Soil Science and Plant Nutrition Submission Guidelines",
+    "url": "https://link.springer.com/journal/42729/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/springer-structured-basic-environment-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "declarations",
+        "supplement",
+        "cover",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "声明页",
+          "en": "Statements and Declarations"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical Abstract"
+        }
+      },
+      "description": {
+        "zh": "10pt；四段摘要150–250词、关键词4–6。Coastal匿名主稿，具名资料另导。",
+        "en": "10 pt; structured abstract 150–250 words, 4–6 keywords. Coastal: enable anonymity; named title/declarations may be exported separately."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "土壤科学文章类型",
+        "en": "Soil journal article type"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "short",
+        "review",
+        "technical",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原创论文",
+          "en": "Original Article"
+        },
+        "short": {
+          "zh": "短文",
+          "en": "Short Communication"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "technical": {
+          "zh": "技术简报",
+          "en": "Technical Note"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter to the Editor"
+        }
+      },
+      "description": {
+        "zh": "仅Soil：原创≤4000词，短稿≤2500词，技术简报从简；鼓励图摘和综述目录。",
+        "en": "Soil only: original ≤4,000 words, short ≤2,500; technical notes brief; graphical abstract and review contents encouraged."
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "default": "soil-nutrition",
+      "setup": true,
+      "options": [
+        "soil-nutrition",
+        "coastal"
+      ],
+      "optionLabels": {
+        "soil-nutrition": {
+          "zh": "Journal of Soil Science and Plant Nutrition",
+          "en": "Journal of Soil Science and Plant Nutrition"
+        },
+        "coastal": {
+          "zh": "Journal of Coastal Conservation",
+          "en": "Journal of Coastal Conservation"
+        }
+      },
+      "description": {
+        "zh": "Coastal门户录作者及部分声明；完整稿和题页保留具名输入。",
+        "en": "Coastal: enter author details and declarations in its portal; named information is retained in complete and title-page copies."
+      }
+    },
+    "review_toc": {
+      "type": "boolean",
+      "label": {
+        "zh": "土壤科学综述目录",
+        "en": "Soil review contents"
+      },
+      "description": {
+        "zh": "仅该刊综述稿建议显示目录。",
+        "en": "Recommended for Soil journal reviews only."
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "graphical-abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "cover-letter",
+      "contact-details"
+    ]
+  }
+}

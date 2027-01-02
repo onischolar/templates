@@ -16,6 +16,10 @@
   let title = meta.at("title",default:"")
   let journal = meta.at("journal_name",default:"Energy Advances")
   let water = journal == "Environmental Science: Water Research & Technology"
+  let soft = journal == "Soft Matter"
+  let pccp = journal == "Physical Chemistry Chemical Physics"
+  let communication = (soft or pccp) and meta.at("article_type",default:"Full paper") == "Communication"
+  let justification = if (soft or (pccp and communication)) and not meta.is_blind {s("justification-statement")}else{[]}
   let part = meta.at("document_part",default:"main")
   let single = meta.at("column_layout",default:"article")=="review"
   let authors = if meta.is_blind {()} else {meta.authors}
@@ -80,6 +84,7 @@
   set footnote(numbering:n=>symbols.at(calc.rem(n - 1,symbols.len())) * (calc.floor((n - 1)/symbols.len()) + 1))
   show footnote.entry: set text(size:if single{9pt}else{7pt})
   show footnote.entry: set par(first-line-indent:0pt,leading:3pt)
+  show footnote.entry:e=>context{if not query(<rsc-abstract-inline-note>).any(m=>m.value==e.note.location()){e}}
   set math.equation(numbering:"(1)")
 
   let front = block(width:100%,{
@@ -97,7 +102,7 @@
         ]).join([, ],last:[ and ]))
       }
       if has(s("abstract")) {
-        show footnote: f => [(#f.body)]
+        show footnote: f => context{pdf.artifact([#metadata(f.location())<rsc-abstract-inline-note>]);[(#f.body)]}
         v(14pt)
         s("abstract")
       }
@@ -126,7 +131,14 @@
     }
     if water {heading(level:1,numbering:none,outlined:false)[Water Impact Statement];s("water-impact-statement")}
     else if has(s("water-impact-statement")){section("water-impact-statement",[Additional statement])}
-    s("body")
+    if communication {
+      set heading(numbering:none)
+      show heading: h=>text(font:latin-serif,size:if single{12pt}else{9pt},weight:"regular")[#h.body. ]
+      oni-run-in-headings(s("body"),levels:(1,2,3,4,5,6))
+    }else if soft or pccp {
+      set heading(numbering:none)
+      s("body")
+    }else{s("body")}
     s("tables");s("figures")
     if has(s("appendix")) {
       counter(heading).update(0)
@@ -170,6 +182,7 @@
   if part=="main" {
     if has(cover){[The cover letter is supplied separately.];parbreak()}
     if has(reply){[The response to reviewers is supplied separately.];parbreak()}
+    if has(justification){[The submission justification is supplied separately.];parbreak()}
   }
   if part=="supplement" or (part=="preview" and has(s("supplementary-information"))) {
     if part=="preview" {pagebreak(weak:true)}
@@ -214,6 +227,11 @@
     if part=="preview"{pagebreak(weak:true)}
     set page(columns:1);set text(size:12pt);set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
     if has(cover){heading(numbering:none)[Cover letter];cover}
+  }
+  if part=="justification" or (part=="preview" and has(justification)){
+    if part=="preview"{pagebreak(weak:true)}
+    set page(columns:1);set text(size:12pt);set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
+    if has(justification){heading(numbering:none)[Submission justification];justification}
   }
   if part=="revision-response" or (part=="preview" and has(reply)){
     if part=="preview"{pagebreak(weak:true)}

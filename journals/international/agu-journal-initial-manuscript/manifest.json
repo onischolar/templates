@@ -144,6 +144,90 @@
       "description": "Keep line numbers for review; turn off for an accessible reading copy.",
       "default": true,
       "setup": true
+    },
+    "journal_profile": {
+      "type": "string",
+      "default": "generic",
+      "options": [
+        "generic",
+        "ess"
+      ],
+      "optionLabels": {
+        "generic": {
+          "zh": "AGU通用（自填刊名）",
+          "en": "General AGU (enter journal name)"
+        },
+        "ess": {
+          "zh": "Earth and Space Science",
+          "en": "Earth and Space Science"
+        }
+      },
+      "label": {
+        "zh": "期刊规范",
+        "en": "Journal profile"
+      },
+      "description": {
+        "zh": "ESS须填真实CRediT作者贡献；非专业摘要可选；1–3条要点，每条≤140字符。",
+        "en": "ESS requires actual CRediT contributions. Plain-language summary optional; 1–3 key points, each ≤140 characters."
+      }
+    },
+    "ess_article_type": {
+      "type": "string",
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Research Letter"
+      ],
+      "optionLabels": {
+        "Research Article": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "Research Letter": {
+          "zh": "研究短文（≤12出版单元）",
+          "en": "Research Letter (≤12 publication units)"
+        }
+      },
+      "label": {
+        "zh": "ESS稿型",
+        "en": "ESS article type"
+      },
+      "description": {
+        "zh": "仅ESS：研究短文不超过12出版单元。",
+        "en": "For Earth and Space Science only. Research Letters must not exceed 12 publication units."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supporting information"
+        }
+      },
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿保留正文、图表和参考文献；补充材料单独PDF，所引文献统一进主稿。",
+        "en": "Main retains text, figures, tables and references. Supporting information is a separate PDF; cited references belong in the main manuscript."
+      }
     }
   },
   "review": {
@@ -162,7 +246,8 @@
       "author-note",
       "author-contact",
       "declaration",
-      "publications"
+      "publications",
+      "author-contributions"
     ]
   },
   "slotOrder": [
@@ -170,6 +255,12 @@
     "body",
     "appendix",
     "acknowledgements",
-    "bibliography"
+    "bibliography",
+    "author-contributions",
+    "author-contributions-blind",
+    "tables",
+    "figures",
+    "supplement-description",
+    "supplement"
   ]
 }

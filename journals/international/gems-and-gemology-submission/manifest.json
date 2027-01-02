@@ -1,0 +1,135 @@
+{
+  "id": "gems-and-gemology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Gems & Gemology 投稿稿",
+    "en": "Gems & Gemology manuscript"
+  },
+  "description": {
+    "zh": "适用于 Gems & Gemology 的投稿稿，采用 Letter 纸、12pt 正文及1.5倍行距。",
+    "en": "For Gems & Gemology submissions on US Letter with 12 pt Times and 1.5 spacing."
+  },
+  "reference": {
+    "label": "Gems & Gemology Author Guidelines",
+    "url": "https://my.gia.edu/gems-gemology-author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/gems-and-gemology-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "declarations",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "声明页",
+          "en": "Statements and Declarations"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "Letter纸，边距1英寸，12pt、1.5倍。作者简介每人一句，含职称、现职和所在地。",
+        "en": "US English, Letter, 1-inch margins, Times 12 pt, 1.5 spacing. About the Authors: one sentence each, title/role/location."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Article type"
+      },
+      "default": "article",
+      "setup": true,
+      "options": [
+        "article",
+        "news",
+        "micro"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "原创论文",
+          "en": "Original article"
+        },
+        "news": {
+          "zh": "珠宝新闻",
+          "en": "Gem News International"
+        },
+        "micro": {
+          "zh": "微观专栏",
+          "en": "Micro-World"
+        }
+      },
+      "description": {
+        "zh": "Gem News 1000词以内、最多4图；Micro-World 600词以内、最多2图。",
+        "en": "Gem News: up to 1,000 words and four figures; Micro-World: up to 600 words and one or two figures."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "author-biographies",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "supplement",
+    "supplementary-caption",
+    "contact-details",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-biographies",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "contact-details",
+      "cover-letter"
+    ]
+  }
+}

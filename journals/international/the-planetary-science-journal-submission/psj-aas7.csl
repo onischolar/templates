@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" initialize-with=". " page-range-format="expanded">
+  <info><title>The Planetary Science Journal (AAS 7, titles)</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/the-planetary-science-journal-submission/psj-aas7.csl</id><link href="https://journals.aas.org/references/" rel="documentation"/><category citation-format="author-date"/><updated>2027-01-02T00:00:00+00:00</updated></info>
+  <macro name="cite-author"><names variable="author"><name form="long" and="symbol" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
+  <macro name="author"><names variable="author"><name name-as-sort-order="all" sort-separator=", " and="symbol" delimiter=", " delimiter-precedes-last="always" delimiter-precedes-et-al="always"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="editors"><names variable="editor" prefix="ed. "><name and="symbol" delimiter=", " delimiter-precedes-last="always"/></names></macro>
+  <macro name="source"><choose>
+      <if type="article-journal article-magazine article-newspaper" match="any"><group delimiter=", "><text variable="title"/><text variable="container-title" form="short"/><text variable="volume"/><text variable="page"/></group></if>
+      <else-if type="chapter paper-conference" match="any"><group delimiter=", "><text variable="collection-title"/><text variable="volume"/><group delimiter=" "><text term="in"/><text variable="container-title"/></group><group delimiter=" "><text macro="editors"/><text variable="publisher" prefix="(" suffix=")"/></group><text variable="page"/></group></else-if>
+      <else-if type="book"><group delimiter=" "><text variable="title"/><choose><if variable="author"><text macro="editors"/></if></choose><text variable="publisher" prefix="(" suffix=")"/></group></else-if>
+      <else><group delimiter=", "><text variable="title"/><text variable="version"/><text variable="publisher"/><text variable="container-title"/><text variable="number"/><text variable="page"/></group></else>
+  </choose></macro>
+  <macro name="access"><choose><if variable="DOI"><text variable="DOI" prefix="doi:"/></if><else><text variable="URL"/></else></choose></macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true"><sort><key macro="author"/><key macro="year"/></sort><layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><group delimiter=" "><text macro="cite-author"/><text macro="year"/></group><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+  <bibliography et-al-min="6" et-al-use-first="3" hanging-indent="true"><sort><key macro="author" names-min="6" names-use-first="3"/><key variable="issued"/></sort><layout><group delimiter=", "><group delimiter=" "><text macro="author"/><text macro="year"/></group><text macro="source"/><text macro="access"/></group></layout></bibliography>
+</style>

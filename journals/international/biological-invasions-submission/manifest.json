@@ -1,0 +1,167 @@
+{
+  "id": "biological-invasions-submission",
+  "name": {
+    "zh": "《生物入侵》投稿稿",
+    "en": "Biological Invasions Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Biological Invasions 普通原创论文，按须知编排投稿信、题名页、可选母语摘要及文末声明。",
+    "en": "For Biological Invasions regular original articles, with the required cover letter, optional native-language abstract, and declarations after the references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/biological-invasions-submission/citation.csl",
+  "reference": {
+    "label": "Biological Invasions Submission Guidelines",
+    "url": "https://link.springer.com/journal/10530/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "declarations",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "声明核对稿",
+          "en": "Declarations checking copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "普通原创约8000词；稿首投稿信、4名推荐审稿人及邮箱；Funding、COI必填。",
+        "en": "Originals ~8,000 words; cover letter first, four independent reviewers with emails. Funding and Competing Interests required."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者机构及邮寄地址。",
+        "en": "Corresponding author’s institutional and postal address."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "待确认／另填声明",
+          "en": "Not confirmed / enter statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflict"
+        }
+      },
+      "description": {
+        "zh": "仅确认无利益冲突时选择无，否则填声明。",
+        "en": "Confirm none only when applicable; otherwise enter the disclosure."
+      }
+    }
+  },
+  "slotOrder": [
+    "recommended-reviewers",
+    "excluded-reviewers",
+    "handling-editor",
+    "abstract",
+    "abstract-native",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "title-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "ethics-statement",
+    "consent",
+    "data-availability",
+    "materials-availability",
+    "code-availability",
+    "ai-declaration",
+    "funding-blind",
+    "competing-interests-blind",
+    "author-contributions-blind",
+    "ethics-statement-blind",
+    "consent-blind",
+    "data-availability-blind",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "ai-declaration-blind",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "conflict_status"
+    ],
+    "privateSlots": [
+      "title-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration",
+      "cover-letter",
+      "recommended-reviewers",
+      "excluded-reviewers",
+      "handling-editor"
+    ]
+  }
+}

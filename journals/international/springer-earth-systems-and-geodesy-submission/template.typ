@@ -10,6 +10,10 @@
   let mode=meta.at("document_part",default:"main")
   let typ=meta.at("article_type",default:"research")
   let target=meta.at("target_journal",default:"earth")
+  let agg=target=="agg"
+  let ctw=target=="ctw"
+  let portal-target=agg or ctw
+  let jo=target=="jo"
   let geo=target=="geodesy"
   let beeg=target=="beeg"
   let ggger=target=="ggger"
@@ -17,7 +21,7 @@
   let anthro=target=="anthro"
   let red=target=="red"
   let wood=target=="wood"
-  let journal=if geo{"Journal of Geodesy"}else if beeg{"Bulletin of Engineering Geology and the Environment"}else if ggger{"Geomechanics and Geophysics for Geo-Energy and Geo-Resources"}else if bee{"Bulletin of Earthquake Engineering"}else if anthro{"Anthropocene Coasts"}else if red{"Research in Engineering Design"}else if wood{"Wood Science and Technology"}else{"Earth Systems and Environment"}
+  let journal=if agg{"Acta Geodaetica et Geophysica"}else if ctw{"Cognition, Technology & Work"}else if jo{"Journal of Oceanography"}else if geo{"Journal of Geodesy"}else if beeg{"Bulletin of Engineering Geology and the Environment"}else if ggger{"Geomechanics and Geophysics for Geo-Energy and Geo-Resources"}else if bee{"Bulletin of Earthquake Engineering"}else if anthro{"Anthropocene Coasts"}else if red{"Research in Engineering Design"}else if wood{"Wood Science and Technology"}else{"Earth Systems and Environment"}
   let lead=3.8pt
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+right)
@@ -68,7 +72,7 @@
     p.footnotes
   })
   let section(title,k)=if present(k){heading(numbering:none,title);s(k);parbreak()}
-  let title()=if has(meta.title){if mode in ("main","complete","title"){let labels=(research:"Research Article",review:"Review Article",technical:"Technical Note",case:"Case Study",discussion:"Discussion Contribution",topical:"Topical Communication","book-review":"Book Review",letter:"Letter");block(width:100%,below:4pt,text(style:"italic",labels.at(typ,default:"Review Article")))};block(width:100%,below:9pt,text(size:10pt,weight:"bold",meta.title))}
+  let title()=if has(meta.title){if mode in ("main","complete","title"){let labels=(research:"Research Article",review:"Review Article",short:"Short Contribution",technical:"Technical Note",case:"Case Study",discussion:"Discussion Contribution",topical:"Topical Communication","book-review":"Book Review",letter:"Letter");block(width:100%,below:4pt,text(style:"italic",labels.at(typ,default:"Review Article")))};block(width:100%,below:9pt,text(size:10pt,weight:"bold",meta.title))}
   let identity()=if named{
     let corresponding=people.filter(a=>a.at("corresponding",default:false))
     let fallback=people.find(a=>has(a.at("email",default:"")))
@@ -88,12 +92,26 @@
   let declarations()={
     heading(numbering:none)[Statements and Declarations]
     for (label,k) in (("Funding","funding"),("Competing interests","conflicts"),("Ethics approval","ethics"),("Human and animal research compliance","human-animal-compliance"),("Consent to participate","consent"),("Consent for publication","consent-publication"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"),("Author contributions","author-contributions")){
-      if k in ("conflicts","funding") or (((geo or ggger or bee or red or wood) and typ=="research" or anthro and typ in ("research","letter")) and k=="data-availability"){heading(numbering:none,label);s(key(k));parbreak()}else{section(label,key(k))}
+      if not (portal-target and k in ("author-contributions","conflicts")){
+        if k in ("conflicts","funding") or (((agg or ctw or geo or ggger or bee or red or wood) and typ=="research" or anthro and typ in ("research","letter")) and k=="data-availability"){heading(numbering:none,label);s(key(k));parbreak()}else{section(label,key(k))}
+      }
     }
+  }
+  let portal()={
+    heading(numbering:none)[Submission declaration information]
+    section("Author contributions",key("author-contributions"))
+    section("Competing interests",key("conflicts"))
+  }
+  let highlights=(1,2,3).map(i=>meta.at("article_highlight_"+str(i),default:"")).filter(has)
+  let highlight-list()={
+    heading(numbering:none)[Article Highlights]
+    if highlights.len()>0{list(..highlights.map(v=>[ #v ]))}
+    parbreak()
   }
   let abstract()={
     let parts=("abstract","abstract-objective","abstract-methods","abstract-results","abstract-conclusions")
     if parts.any(present){heading(numbering:none)[Abstract];parts.filter(present).map(s).join([ ]);parbreak()}
+    if agg and (parts.any(present) or highlights.len()>0){highlight-list()}
     if present("trial-registration"){block([*Trial registration:* #s("trial-registration")])}
     if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(" · ")])}
   }
@@ -105,12 +123,12 @@
   let cover-fields=("cover-letter","reviewer-suggestions","reviewer-exclusions","reuse-material")
   let cover()=if named{heading(numbering:none)[Cover letter];s("cover-letter");section("Suggested reviewers","reviewer-suggestions");section("Excluded reviewers","reviewer-exclusions");section("Re-use of material","reuse-material")}
   if mode=="cover"{title-page();cover();return}
+  if mode=="declarations"{title();identity();portal();return}
   if mode=="title"{title-page();abstract();return}
   let supplement()={heading(numbering:none)[Supplementary material];set figure(numbering:"S1");set math.equation(numbering:"(S1)");counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);s("supplement");section("Supplementary material captions","supplementary-caption")}
   if mode=="supplement"{title();block(journal);identity();supplement();references();return}
   title-page();abstract()
-  let highlights=(1,2,3).map(i=>meta.at("article_highlight_"+str(i),default:"")).filter(has)
-  if ggger or highlights.len()>0{heading(numbering:none)[Article Highlights];if highlights.len()>0{list(..highlights.map(v=>[ #v ]))};parbreak()}
+  if not agg and (ggger or highlights.len()>0){highlight-list()}
   
   counter(footnote).update(0)
   oni-run-in-headings({
@@ -153,9 +171,12 @@
     }else{s("appendix")}
   }}
   section("Additional notes","notes")
-  if (geo or beeg or ggger or anthro or red or wood) and (present("body") or present("abstract")){declarations()}
+  if (portal-target or jo or geo or beeg or ggger or anthro or red or wood) and (present("body") or present("abstract")){declarations()}
   references()
-  if not geo and not beeg and not ggger and not anthro and not red and not wood and (present("body") or present("abstract")){declarations()}
+  if not portal-target and not jo and not geo and not beeg and not ggger and not anthro and not red and not wood and (present("body") or present("abstract")){declarations()}
+  if portal-target and ("author-contributions","conflicts").any(k=>present(key(k))){
+    if mode=="complete"{portal()}else{block([Author contributions and competing interests are supplied through the submission system.])}
+  }
   section("Additional figure legends","figure-legends");section("Table legends","table-legends");if mode!="complete"{section("Supplementary material captions","supplementary-caption")}
   if named and cover-fields.any(present){if mode=="complete"{cover()}else{block([The cover letter accompanies the submission separately.])}}
   if ("supplement","supplementary-caption").any(present){if mode=="complete"{supplement()}else{if present("supplement"){block([Supplementary material is supplied separately.])}}}

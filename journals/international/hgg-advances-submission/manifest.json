@@ -1,0 +1,190 @@
+{
+  "id": "hgg-advances-submission",
+  "name": {
+    "zh": "《人类遗传学与基因组学进展》投稿稿",
+    "en": "HGG Advances manuscript"
+  },
+  "description": {
+    "zh": "适用于 HGG Advances 的 Article、Report 和 Brief Communication，双倍行距、行号、AMA 顺序编码参考文献及独立图件与补充材料。",
+    "en": "For HGG Advances Articles, Reports and Brief Communications, with double spacing, line numbers, AMA references, separate figure files and supplementary material."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "HGG Advances Author Guidelines",
+    "url": "https://academic.oup.com/hggadv/pages/author-guidelines"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "title-page",
+        "figures-file",
+        "graphical-abstract",
+        "cover-letter",
+        "response",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "revision": {
+          "zh": "修订稿",
+          "en": "Revised manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures-file": {
+          "zh": "独立原图核对稿",
+          "en": "Separate figure checking copy"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "逐条回复",
+          "en": "Response to reviewers"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "初稿图原位、表文末；修订稿图另交，主稿保留图题；补材及投稿信独件。",
+        "en": "Initial figures inline, tables at end. Revision figures separate, captions retained. Supplement and cover/response files separate."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "article",
+      "setup": true,
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "report",
+        "brief"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "Article",
+          "en": "Article"
+        },
+        "report": {
+          "zh": "Report",
+          "en": "Report"
+        },
+        "brief": {
+          "zh": "Brief Communication",
+          "en": "Brief Communication"
+        }
+      },
+      "description": {
+        "zh": "Article 摘要≤250词；Report/Brief≤200词，正文≤4000/2500词，Report 不分节。",
+        "en": "Article abstract ≤250 words; Report/Brief ≤200. Report ≤4000 words without headings; Brief ≤2500 words; teaser ≤50 for all."
+      }
+    },
+    "no_conflicts": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "description": {
+        "zh": "仅在确认无该项声明时勾选。",
+        "en": "Select only if the authors have no conflicts to disclose."
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无基金资助",
+        "en": "No funding"
+      },
+      "description": {
+        "zh": "仅在确认无该项声明时勾选。",
+        "en": "Select only if there was no funding."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "teaser",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "figures",
+    "tables",
+    "appendix",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplementary-notes",
+    "supporting-information",
+    "supplementary-figures",
+    "supplementary-tables",
+    "supplementary-methods",
+    "graphical-abstract",
+    "cover-letter",
+    "reviewer-response",
+    "reviewer-response-blind",
+    "author-note",
+    "shared-authorship"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "author-contributions",
+      "acknowledgements",
+      "ai-declaration",
+      "cover-letter",
+      "reviewer-response",
+      "author-note",
+      "shared-authorship"
+    ]
+  }
+}

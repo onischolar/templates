@@ -84,6 +84,8 @@
         <if type="bill book graphic legal_case legislation motion_picture report song" match="any">
           <group delimiter=" ">
             <text macro="title" suffix="." />
+            <choose><if variable="author editor" match="all"><text macro="editor" suffix="." /></if></choose>
+            <choose><if is-numeric="edition"><group delimiter=" " suffix="."><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group></if><else><text variable="edition" suffix="."/></else></choose>
             <text macro="publisher" />
             <date variable="issued">
               <date-part name="year" prefix="(" suffix=")" />
@@ -96,7 +98,7 @@
             <text variable="container-title" form="short" suffix="." font-style="italic" />
             <group delimiter=", ">
               <text variable="volume" font-weight="bold" />
-              <text variable="page" />
+              <choose><if variable="page"><text variable="page" /></if><else><text variable="number" /></else></choose>
             </group>
             <date variable="issued">
               <date-part name="year" prefix="(" suffix=")" />

@@ -1,0 +1,147 @@
+{
+  "id": "journal-of-agricultural-engineering-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Journal of Agricultural Engineering 投稿稿",
+    "en": "Journal of Agricultural Engineering manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Agricultural Engineering 投稿稿，依据官方 A4 双倍行距连续行号版式、前置声明及文末图表。",
+    "en": "For Journal of Agricultural Engineering manuscripts, following the official A4 double-spaced numbered-line layout, front declarations and end artwork."
+  },
+  "reference": {
+    "label": "Journal of Agricultural Engineering – Author Guidelines",
+    "url": "https://www.agroengineering.org/jae/guide"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-agricultural-engineering-submission/jae-author-year.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "legends",
+        "tables",
+        "appendix",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendices"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supporting information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿含真实文末图表。期刊要求可编辑源文件；录用后提交原图。",
+        "en": "Main manuscript includes end tables and figures. Submit an editable word-processor file; supply original figures upon acceptance."
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "姓名、邮箱及地址。",
+        "en": "Name, email and address."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Article type"
+      },
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Review Article"
+      ],
+      "description": {
+        "zh": "原创摘要≤400词，综述≤250词；关键词3–6个，按字母排序。",
+        "en": "Original abstract ≤400 words; review ≤250 words; 3–6 keywords in alphabetical order."
+      }
+    }
+  },
+  "slotOrder": [
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "ai-statement",
+    "ai-statement-blind",
+    "funding",
+    "abstract",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "acknowledgements",
+      "ai-statement",
+      "funding",
+      "cover-letter",
+      "contact-details"
+    ]
+  }
+}

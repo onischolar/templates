@@ -1,0 +1,110 @@
+{
+  "id": "archaeometry-submission",
+  "name": {
+    "zh": "Archaeometry 投稿稿",
+    "en": "Archaeometry Submission"
+  },
+  "description": {
+    "zh": "适用于 Archaeometry 普通论文投稿，附独立图件与投稿信。提交时另需可编辑 Word 或指定 LaTeX 源。",
+    "en": "Submission layout for Archaeometry articles, with artwork and cover-letter exports. Submit editable Word or the specified LaTeX source."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Archaeometry Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14754754/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Combined manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Artwork"
+        },
+        "supplement": {
+          "zh": "在线补材",
+          "en": "Online supplement"
+        }
+      },
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "总≤8000词；摘要≤100、关键词≤10；印刷图或小表≤6，投稿信注明在线材料。",
+        "en": "≤8,000 words incl. title/captions/refs; abstract ≤100, keywords ≤10. Print ≤6 figures/small tables; cover letter lists online items."
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "data-availability",
+      "cover-letter",
+      "reviewer-suggestions",
+      "contact-details",
+      "ai-declaration",
+      "display-selection"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement-description",
+    "supplement",
+    "cover-letter",
+    "reviewer-suggestions",
+    "display-selection",
+    "contact-details"
+  ]
+}

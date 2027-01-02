@@ -1,0 +1,262 @@
+{
+  "id": "aquatic-botany-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Aquatic Botany 投稿稿",
+    "en": "Aquatic Botany Submission"
+  },
+  "description": {
+    "zh": "适用于 Aquatic Botany 研究论文、综述、短篇通讯及致编辑信投稿，含连续行号。",
+    "en": "Aquatic Botany regular papers, reviews, short communications and letters to the editor, with continuous line numbering."
+  },
+  "reference": {
+    "label": "Aquatic Botany Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/aquatic-botany/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/aquatic-botany-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "摘要≤250词、关键词1–7；连续行号、必须亮点3–5条各≤85字符、投稿信另交。图摘可选，原图另交。",
+        "en": "Abstract ≤250 words, 1–7 keywords; continuous line numbers. Required highlights (3–5 ×85 characters) and cover letter separate. Optional GA."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "cover-letter",
+        "submission-information",
+        "declaration",
+        "highlights",
+        "graphical-abstract",
+        "figures",
+        "tables",
+        "captions",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "submission-information": {
+          "zh": "投稿信息",
+          "en": "Submission information"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Competing interests"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "仅勾选一位通讯作者，填写通信地址与邮箱，保留其他作者信息。",
+        "en": "Select one corresponding author. Provide postal and email address; retain all other authors’ details."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "稿件字数。",
+        "en": "Manuscript word count."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "可选双倍行距，普通投稿须知未规定。",
+        "en": "Optional double spacing; the ordinary submission guide does not specify spacing."
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "short",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Regular paper"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "short": {
+          "zh": "短篇通讯",
+          "en": "Short communication"
+        },
+        "letter": {
+          "zh": "致编辑信",
+          "en": "Letter to the editor"
+        }
+      },
+      "description": {
+        "zh": "全文≤50条参考文献、6–8图表；短篇≤3500词（含参考文献）、≤25文献、≤2图表。",
+        "en": "Regular papers ≤50 references and 6–8 items; short communications ≤3500 words incl. references, ≤25 references and ≤2 items."
+      }
+    },
+    "funding_status": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无专项资助",
+        "en": "No specific funding"
+      },
+      "description": {
+        "zh": "确认未获得专项资助时勾选。",
+        "en": "Check only if no specific grant funding was received."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "cover-related-work",
+    "group-authorship",
+    "group-members",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "funding-blind",
+    "author-contributions-blind",
+    "supplementary-main",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "cover-related-work",
+      "group-authorship",
+      "group-members",
+      "ethics-statement",
+      "consent",
+      "reviewer-suggestions"
+    ]
+  }
+}

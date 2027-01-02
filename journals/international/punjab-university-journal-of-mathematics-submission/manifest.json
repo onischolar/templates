@@ -1,0 +1,133 @@
+{
+  "id": "punjab-university-journal-of-mathematics-submission",
+  "name": {
+    "zh": "《旁遮普大学数学学报》投稿稿",
+    "en": "Punjab University Journal of Mathematics Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Punjab University Journal of Mathematics 普通论文初投稿，采用须知要求的数字方括号引文和 APA 第七版参考文献著录。",
+    "en": "Initial manuscripts for Punjab University Journal of Mathematics, with numbered bracketed citations and APA seventh-edition reference entries."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Punjab University Journal of Mathematics Submission Preparation Checklist",
+    "url": "https://pujm.pu.edu.pk/index.php/pujm/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/punjab-university-journal-of-mathematics-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "初投不限篇幅；数字方括引用，APA7书目。接受后提交AMS LaTeX源码。",
+        "en": "Initial submissions have no length limit. Numbered bracket citations, APA7 bibliography; AMS LaTeX source required after acceptance."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "指定一位通讯作者，填写完整邮寄地址。",
+        "en": "Designate one corresponding author and give the full postal address."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话（含区号）。",
+        "en": "Corresponding author telephone including country/area code."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "group-members",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "bibliography",
+    "figure-legends",
+    "supplementary",
+    "cover-letter",
+    "contact-details",
+    "group-authorship",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "group-members",
+      "data-availability",
+      "ethics-statement",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter",
+      "contact-details",
+      "group-authorship"
+    ]
+  }
+}

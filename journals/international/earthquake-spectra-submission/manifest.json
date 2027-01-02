@@ -1,0 +1,211 @@
+{
+  "id": "earthquake-spectra-submission",
+  "name": {
+    "zh": "Earthquake Spectra 投稿稿",
+    "en": "Earthquake Spectra Submission"
+  },
+  "description": {
+    "zh": "适用于 Earthquake Spectra 普通投稿稿件，含题名页声明、连续行号、原位图表与分件。采用允许的自由格式及 APA 7 引文。",
+    "en": "Earthquake Spectra initial manuscripts with title-page statements, continuous line numbers, inline artwork and separate files. APA 7 is a permitted free-format choice."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Earthquake Spectra Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/19448201/homepage/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/earthquake-spectra-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table checking copy"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "初投稿有页码、行号、原位图表；题名页包含真实声明。补材另交。",
+        "en": "Initial manuscript: page and line numbers, inline figures/tables, actual title-page statements; supplement separate."
+      }
+    },
+    "supplement_title": {
+      "type": "string",
+      "label": {
+        "zh": "补材题名",
+        "en": "Supplement title"
+      },
+      "description": {
+        "zh": "独立补材的题名。",
+        "en": "Title of the separate supplement."
+      }
+    },
+    "supplement_description": {
+      "type": "string",
+      "label": {
+        "zh": "补材说明",
+        "en": "Supplement description"
+      },
+      "description": {
+        "zh": "独立补材的说明。",
+        "en": "Description of the separate supplement."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "opinion",
+        "data",
+        "practice",
+        "software",
+        "review",
+        "discussion"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research paper"
+        },
+        "opinion": {
+          "zh": "观点",
+          "en": "Opinion"
+        },
+        "data": {
+          "zh": "数据论文",
+          "en": "Data paper"
+        },
+        "practice": {
+          "zh": "工程实践论文",
+          "en": "Engineering practice paper"
+        },
+        "software": {
+          "zh": "软件论文",
+          "en": "Software paper"
+        },
+        "review": {
+          "zh": "书评",
+          "en": "Book review"
+        },
+        "discussion": {
+          "zh": "讨论与回应",
+          "en": "Discussion and response"
+        }
+      },
+      "description": {
+        "zh": "研究稿须结构化摘要；摘要≤300词，关键词≤5。",
+        "en": "Research papers require a structured abstract; abstract ≤300 words, up to 5 keywords."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "题名页短标题少于40字符。",
+        "en": "Running title, fewer than 40 characters."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "figure-legends",
+    "supplementary",
+    "cover-letter",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "permissions",
+    "permissions-blind",
+    "funding-blind"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "code-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "cover-letter",
+      "permissions"
+    ]
+  }
+}

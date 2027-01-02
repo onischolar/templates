@@ -65,11 +65,53 @@
       "setup": true,
       "options": [
         "Journal of Archaeological Method and Theory",
-        "Journal of Paleolithic Archaeology"
+        "Journal of Paleolithic Archaeology",
+        "Palaeobiodiversity and Palaeoenvironments"
       ],
       "description": {
         "en": "JAMT permits footnotes; JPA requires notes in the text and acknowledgments before references.",
         "zh": "JAMT允许脚注；JPA正文注文并入文字，致谢在文献前。"
+      }
+    },
+    "paleo_article_type": {
+      "type": "string",
+      "default": "Original Paper",
+      "options": [
+        "Original Paper",
+        "Brief Report",
+        "Review",
+        "Announcements",
+        "Commentary"
+      ],
+      "optionLabels": {
+        "Original Paper": {
+          "en": "Original Paper",
+          "zh": "原著"
+        },
+        "Brief Report": {
+          "en": "Brief Report",
+          "zh": "简报"
+        },
+        "Review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "Announcements": {
+          "en": "Announcements",
+          "zh": "公告"
+        },
+        "Commentary": {
+          "en": "Commentary",
+          "zh": "评论"
+        }
+      },
+      "label": {
+        "zh": "Palaeo稿型",
+        "en": "Palaeo article type"
+      },
+      "description": {
+        "zh": "仅Palaeo：原著须填数据可用性声明；摘要150–250词、4–6关键词，最多三级标题；须交Word或LaTeX源。",
+        "en": "Palaeo only: data statement required for original papers; abstract 150–250, 4–6 keywords, ≤3 heading levels. Editable Word/LaTeX required."
       }
     }
   },
@@ -102,7 +144,12 @@
     "ai-declaration-blind",
     "source-note-blind",
     "author-contributions-blind",
-    "consent-blind"
+    "consent-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "supplementary-caption"
   ],
   "review": {
     "privateSlots": [
@@ -116,7 +163,9 @@
       "ai-declaration",
       "source-note",
       "author-contributions",
-      "consent"
+      "consent",
+      "materials-availability",
+      "code-availability"
     ]
   }
 }

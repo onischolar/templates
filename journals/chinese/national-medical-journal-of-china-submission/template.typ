@@ -4,6 +4,8 @@
   show:oni-academic-defaults
   let cn=zh-serif+latin-serif
   let get(k)=meta.at(k,default:"")
+  let s(k)=slots.at(k,default:none)
+  let has(v)=v not in (none,[],[ ],"")
   let authors=if meta.is_blind{()}else{meta.authors}
   let r=meta.at("affiliations",default:()).filter(v=>not repr(v).starts-with("\""))
   let keys=r.map(v=>v.name)
@@ -30,7 +32,9 @@
         let name=if en{emph(a.name_en)}else{a.name}
         let ids=memberships(a).dedup().map(u=>str(units.position(x=>x==u)+1))
         let degree=a.at("degree",default:"")
-        [#name#if not en and degree!=""{[（#degree）]}#if ids.len()>0{super(ids.join(","))}]
+        let entry=[#name#if not en and degree!=""{[（#degree）]}#if ids.len()>0{super(ids.join(","))}]
+        let length=if en{a.name_en.len()}else{a.name.len()+degree.len()}
+        if length < 55 {box(entry)} else {entry}
       }).join(if en{[, ]}else{[，]}),font:if en{latin-serif}else{cn})
       v(4pt)
       for (i,u) in units.enumerate(){
@@ -66,8 +70,16 @@
     let keys=if en{meta.keywords_en_list}else{meta.keywords_list}
     let fund=if meta.is_blind{""}else{get(if en{"funding_en"}else{"funding"})}
     let face=if en{latin-serif}else{cn}
-    if k in slots{
-      v(8pt);field([#strong(heading-text)#slots.at(k)],font:face,leading:12.5pt)
+    let names=("objective","methods","results","conclusions")
+    let labels=if en{("Objective","Methods","Results","Conclusions")}else{("目的","方法","结果","结论")}
+    let parts=names.zip(labels).map(((name,lab))=>{
+      let v=s("abstract-"+(if en{"en"}else{"zh"})+"-"+name)
+      if has(v){[#strong(lab) #v]}
+    }).filter(v=>v!=none)
+    let raw=s(k)
+    let data=if parts.len()>0{if has(raw){[#raw#parbreak()#parts.join(parbreak())]}else{parts.join(parbreak())}}else{raw}
+    if has(data){
+      v(8pt);field([#strong(heading-text)#data],font:face,leading:12.5pt)
     }
     if keys.len()>0{v(3pt);field([#strong(label)#keys.join(if en{"; "}else{"；"})],font:face)}
     if fund!=""{v(3pt);field([#strong(if en{[Fund program: ]}else{[基金项目：]})#fund],font:face)}
@@ -79,7 +91,8 @@
   show regex("[!-~]{50,}"):it=>it.text.clusters().chunks(10).map(a=>a.join("")).join(sym.zws)
   field(meta.title,size:16pt,font:cn,weight:"bold",sticky:true)
   people();abstract()
-  if get("title_en")!="" or "abstract-en" in slots or meta.keywords_en_list.len()>0{
+  let english-abstract=("objective","methods","results","conclusions").any(k=>has(s("abstract-en-"+k)))
+  if get("title_en")!="" or has(s("abstract-en")) or english-abstract or meta.keywords_en_list.len()>0 or (not meta.is_blind and (get("funding_en")!="" or authors.any(a=>a.at("name_en",default:"")!=""))){
     if get("title_en")!=""{
       v(10pt);field(get("title_en"),size:16pt,font:latin-serif,weight:"bold",sticky:true)
     }
@@ -120,12 +133,18 @@
     }else{f})
   }
   slots.body
-  if not meta.is_blind and "conflict" in slots{v(5pt);field([#strong[利益冲突]#h(.65em)#slots.conflict])}
-  if not meta.is_blind and "author-contributions" in slots{v(5pt);field([#strong[作者贡献声明]#h(.65em)#slots.at("author-contributions")])}
-  if not meta.is_blind and "acknowledgements" in slots{v(5pt);field([#strong[致谢]#h(.65em)#slots.acknowledgements])}
-  if slots.bibliography!=none{
+  if not meta.is_blind and has(s("ethics")){v(5pt);field([#strong[伦理审批]#h(.65em)#s("ethics")])}
+  if not meta.is_blind and has(s("conflict")){v(5pt);field([#strong[利益冲突]#h(.65em)#s("conflict")])}
+  if not meta.is_blind and (has(s("author-contributions")) or has(s("contributions"))){
+    let contributions=(s("author-contributions"),s("contributions")).filter(has)
+    v(5pt);field([#strong[作者贡献声明]#h(.65em)#contributions.join(parbreak())])
+  }
+  if not meta.is_blind and has(s("collective-members")){v(5pt);field([#strong[整理者及协作组成员]#h(.65em)#s("collective-members")])}
+  if not meta.is_blind and has(s("acknowledgements")){v(5pt);field([#strong[志谢]#h(.65em)#s("acknowledgements")])}
+  if has(s("bibliography")) or has(s("bib_manual")){
     v(8pt);field([参考文献],size:12pt,weight:"bold",sticky:true,align-with:center)
-    render-bib(slots.bibliography,size:10.5pt,leading:12.5pt)
+    if has(s("bibliography")){render-bib(s("bibliography"),size:10.5pt,leading:12.5pt)}
+    else{s("bib_manual")}
   }
   if "appendix" in slots{
     v(6pt);set heading(numbering:"A.1");counter(heading).update(0);slots.appendix

@@ -1,8 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
-  let review-anonymous = meta.is_blind
-  let slots = if review-anonymous {
+  let slots = if meta.is_blind {
     let result = slots
     for (original, safe) in (("competing-interests", "competing-interests-blind"), ("data-availability", "data-availability-blind"),) {
       if original in result { let _ = result.remove(original) }
@@ -52,12 +51,17 @@
   let ajm=target=="ajm"
   let jnmp=target=="jnmp"
   let jgo=target=="jgo"
-  let next=jgo or jnmp or ajm or annali or cms or jac or pot or cvpde or ma or jee or jga or bjma or aam or jjiam or jgeo or rnt or coap or nalg or amo or ms or jpdoa or amp or rmsci or bmms or optl or sva or ramanujan or afa or agag or rdm or bsmm or bbms or rim or jdde
-  let portal-target=ajm or ptrf or pot or jga or jgeo or jpdoa or amp or sva or ramanujan or agag or bbms or jdde
+  let pdea=target=="pdea"
+  let sema=target=="sema"
+  let bit=target=="bit"
+  let acm=target=="acm"
+  let caot=target=="caot"
+  let next=target in ("metron","jacs-ceramic","mpag","camc","deds","mics","vjm","dcc") or target=="lmp" or caot or acm or sema or bit or pdea or jgo or jnmp or ajm or annali or cms or jac or pot or cvpde or ma or jee or jga or bjma or aam or jjiam or jgeo or rnt or coap or nalg or amo or ms or jpdoa or amp or rmsci or bmms or optl or sva or ramanujan or afa or agag or rdm or bsmm or bbms or rim or jdde
+  let portal-target=target in ("deds","mics","dcc") or bit or ajm or ptrf or pot or jga or jgeo or jpdoa or amp or sva or ramanujan or agag or bbms or jdde
   let extra=mp or nm or ptrf or next
-  let required-msc=jnmp or annali or cms or jac or mp or nm or ptrf or pot or cvpde or ma or jee or aam or jjiam or jgeo or rnt or amo or ms or jpdoa or amp or rmsci or bmms or sva or ramanujan or agag or rdm or bsmm or bbms or rim or jdde
+  let required-msc=target in ("lmp","mpag","camc","mics") or caot or sema or bit or pdea or jnmp or annali or cms or jac or mp or nm or ptrf or pot or cvpde or ma or jee or aam or jjiam or jgeo or rnt or amo or ms or jpdoa or amp or rmsci or bmms or sva or ramanujan or agag or rdm or bsmm or bbms or rim or jdde
   let mode=meta.at("document_part",default:"main")
-  let venue=if next{("jgo":"Journal of Global Optimization","jnmp":"Journal of Nonlinear Mathematical Physics","ajm":"Arabian Journal of Mathematics","annali":"Annali di Matematica Pura ed Applicata","cms":"Communications in Mathematics and Statistics","jac":"Journal of Algebraic Combinatorics","pot":"Potential Analysis","cvpde":"Calculus of Variations and Partial Differential Equations","ma":"Mathematische Annalen","jee":"Journal of Evolution Equations","jga":"Journal of Geometric Analysis","bjma":"Banach Journal of Mathematical Analysis","aam":"Acta Applicandae Mathematicae","jjiam":"Japan Journal of Industrial and Applied Mathematics","jgeo":"Journal of Geometry","rnt":"Research in Number Theory","coap":"Computational Optimization and Applications","nalg":"Numerical Algorithms","amo":"Applied Mathematics & Optimization","ms":"Mathematical Sciences","jpdoa":"Journal of Pseudo-Differential Operators and Applications","amp":"Analysis and Mathematical Physics","rmsci":"Research in the Mathematical Sciences","bmms":"Bulletin of the Malaysian Mathematical Sciences Society","optl":"Optimization Letters","sva":"Set-Valued and Variational Analysis","ramanujan":"The Ramanujan Journal","afa":"Annals of Functional Analysis","agag":"Annals of Global Analysis and Geometry","rdm":"Ricerche di Matematica","bsmm":"Boletín de la Sociedad Matemática Mexicana","bbms":"Bulletin of the Brazilian Mathematical Society, New Series","rim":"Results in Mathematics","jdde":"Journal of Dynamics and Differential Equations").at(target)}else if mp{"Mathematical Programming"}else if nm{"Numerische Mathematik"}else if ptrf{"Probability Theory and Related Fields"}else if archive{"Archive for Rational Mechanics and Analysis"}else if im{"Inventiones Mathematicae"}else{"Communications in Mathematical Physics"}
+  let venue=if next{("dcc":"Designs, Codes and Cryptography","vjm":"Vietnam Journal of Mathematics","mics":"Mathematics in Computer Science","camc":"Communications on Applied Mathematics and Computation","deds":"Differential Equations and Dynamical Systems","mpag":"Mathematical Physics, Analysis and Geometry","metron":"METRON","jacs-ceramic":"Journal of the Australian Ceramic Society","lmp":"Letters in Mathematical Physics","caot":"Complex Analysis and Operator Theory","acm":"Applied Composite Materials","sema":"SeMA Journal","bit":"BIT Numerical Mathematics","pdea":"Partial Differential Equations and Applications","jgo":"Journal of Global Optimization","jnmp":"Journal of Nonlinear Mathematical Physics","ajm":"Arabian Journal of Mathematics","annali":"Annali di Matematica Pura ed Applicata","cms":"Communications in Mathematics and Statistics","jac":"Journal of Algebraic Combinatorics","pot":"Potential Analysis","cvpde":"Calculus of Variations and Partial Differential Equations","ma":"Mathematische Annalen","jee":"Journal of Evolution Equations","jga":"Journal of Geometric Analysis","bjma":"Banach Journal of Mathematical Analysis","aam":"Acta Applicandae Mathematicae","jjiam":"Japan Journal of Industrial and Applied Mathematics","jgeo":"Journal of Geometry","rnt":"Research in Number Theory","coap":"Computational Optimization and Applications","nalg":"Numerical Algorithms","amo":"Applied Mathematics & Optimization","ms":"Mathematical Sciences","jpdoa":"Journal of Pseudo-Differential Operators and Applications","amp":"Analysis and Mathematical Physics","rmsci":"Research in the Mathematical Sciences","bmms":"Bulletin of the Malaysian Mathematical Sciences Society","optl":"Optimization Letters","sva":"Set-Valued and Variational Analysis","ramanujan":"The Ramanujan Journal","afa":"Annals of Functional Analysis","agag":"Annals of Global Analysis and Geometry","rdm":"Ricerche di Matematica","bsmm":"Boletín de la Sociedad Matemática Mexicana","bbms":"Bulletin of the Brazilian Mathematical Society, New Series","rim":"Results in Mathematics","jdde":"Journal of Dynamics and Differential Equations").at(target)}else if mp{"Mathematical Programming"}else if nm{"Numerische Mathematik"}else if ptrf{"Probability Theory and Related Fields"}else if archive{"Archive for Rational Mechanics and Analysis"}else if im{"Inventiones Mathematicae"}else{"Communications in Mathematical Physics"}
   let authors=if named{meta.authors}else{()}
   let s(key)=slots.at(key,default:none)
   let has(v)=v not in (none,"",[],[ ])
@@ -120,9 +124,8 @@
     if p.note!=none{block(p.note)}
     p.footnotes
   })
-  let fig-size=9pt
-  show figure.caption:set text(size:fig-size)
-  show table:set text(size:fig-size)
+  show figure.caption:set text(size:9pt)
+  show table:set text(size:9pt)
   show table.cell:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   show footnote.entry:set text(size:8pt)
   let lead=if meta.at("review_spacing",default:false){9pt}else{4pt}
@@ -139,6 +142,7 @@
   show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)):set heading(numbering:none)
   show heading.where(level:4):h=>strong([#h.body. ])
   show heading.where(level:5):h=>strong(emph([#h.body. ]))
+  show heading.where(level:6):h=>if target in ("mics","dcc"){strong(emph([#h.body. ]))}else{h}
   show heading.where(level:1):it=>{
     if it.numbering!=none {counter(math.equation).update(0)}
     it
@@ -151,6 +155,7 @@
     name-line()
   }
     if named{if has(s("source-note")){footnote(numbering:n=>"")[#s("source-note")]};if mp and has(meta.at("prior_publication",default:"")){footnote(numbering:n=>"")[#meta.prior_publication]};if im or archive or (extra and not jee){part("acknowledgements",[Acknowledgements])};if archive or (jnmp and mode!="declarations"){part("author-contributions",[Author contributions])}}else{if has(s("source-note-blind")){footnote(numbering:n=>"")[#s("source-note-blind")]}}
+    if target in ("metron","camc","deds") and named and mode!="declarations"{part("funding",[Funding])}
   }
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){heading(numbering:none)[References];if has(s("bibliography")){render-bib(s("bibliography"),size:10pt,leading:4pt,entry-spacing:5pt,hanging-indent:16pt)}else{s("bib_manual")}}
   let arxiv()=if mp and named and has(meta.at("arxiv_link",default:"")){block([*arXiv:* #meta.arxiv_link])}else if rnt and named and has(meta.at("preprint_link",default:"")){block([*Preprint DOI or link:* #meta.preprint_link])}
@@ -158,12 +163,19 @@
   let portal()={
     heading(numbering:none)[Submission declaration information]
     let ks=(("Author contributions","author-contributions"),("Competing interests","competing-interests"))
-    for (label,k) in ks{let key=if named or k=="competing-interests"{k}else{k+"-blind"};part(key,label)}
+    for (label,k) in ks{let key=if named or (k=="competing-interests" and target not in ("mics","dcc")){k}else{k+"-blind"};part(key,label)}
   }
   if mode=="cover"{title-info();arxiv();if named{part("cover-letter",[Cover letter])};return}
   if mode=="additional"{title-info();block(venue);part(add-key,[Additional review material]);return}
-  if mode=="declarations"{title-info();portal();return}
-  if mode=="title"{title-info();return}
+  if mode=="declarations"{
+    title-info()
+    if pdea or sema or acm or caot or target in ("lmp","metron","jacs-ceramic","mpag","camc","deds","vjm"){
+      heading(numbering:none)[Statements and Declarations]
+      for (label,k) in (([Funding],"funding"),([Ethics approval],"ethics"),([Consent],"consent"),([Data availability],"data-availability"),([Materials availability],"materials-availability"),([Code availability],"code-availability"),([Author contributions],"author-contributions"),([Competing interests],"competing-interests")){part(if named or k in ("competing-interests","data-availability"){k}else{k+"-blind"},label)}
+    }else{portal()}
+    return
+  }
+  if mode=="title"{title-info();if target=="mpag" and named{part("author-contributions",[Author contributions])};return}
   if mode=="supplement"{if extra{block(width:100%,text(size:16pt,weight:"bold",meta.title));name-line()}else{title-info()};block(venue);heading(numbering:none)[Supplementary information];set figure(numbering:"S1");set math.equation(numbering:"(S1)");s("supplement");part("supplementary-caption",[Supplementary material captions]);refs();return}
   title-info()
   if jnmp and named and authors.len()>0{pagebreak(weak:true);block(width:100%,below:12pt,strong(meta.title))}
@@ -176,7 +188,7 @@
       for (k,l) in sections{block(width:100%,[#strong(l): #s(k)])}
     }
   }else{part("abstract",[Abstract])}
-  if has(meta.at("msc",default:"")) or required-msc{block(below:8pt,[*Mathematics Subject Classification:* #meta.at("msc",default:"")])}
+  if has(meta.at("msc",default:"")) or (required-msc and not pdea and not sema and not bit and not caot and target!="lmp"){block(below:8pt,[*Mathematics Subject Classification:* #meta.at("msc",default:"")])}
   if meta.keywords_list.len()>0{block(below:8pt,[*Keywords:* #meta.keywords_list.join("; ")])}
   if extra{counter(footnote).update(0)}
   let render-body()=oni-run-in-headings({
@@ -187,7 +199,7 @@
     let ai()={let k=if named{"ai-declaration"}else{"ai-declaration-blind"};if has(s(k)){heading(level:2,numbering:none)[AI use declaration];s(k);parbreak()}}
     for (i,x) in items.enumerate(){if stop!=none and i==stop{ai()};x}
     if stop==none{ai()}
-  },levels:(4,5))
+  },levels:if target in ("jacs-ceramic","mics","dcc"){(4,5,6)}else{(4,5)})
   render-body()
   s("figures");s("tables")
   if named and not im and not archive and not extra{part("acknowledgements",[Acknowledgements])}
@@ -196,21 +208,40 @@
     heading(numbering:none)[Statements and Declarations]
     let decls=if amo{(("Funding","funding"),("Competing Interests","competing-interests"),("Author Contributions","author-contributions"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"))}else{(("Funding","funding"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("Materials availability","materials-availability"),("Code availability","code-availability"),("Author contributions","author-contributions"),("Competing interests","competing-interests"))}
     for (title,k) in decls{
-      let key=if named or k in ("competing-interests","data-availability"){k}else{k+"-blind"}
-      if (not ((archive or jnmp) and named and k=="author-contributions")) and (not portal-target or k not in ("author-contributions","competing-interests")) and (has(s(key)) or k=="competing-interests" or (not annali and not cms and not im and not nm and not bjma and not amo and not ms and not bmms and not afa and not rdm and not bsmm and k=="data-availability") or (mp and k=="materials-availability") or ((amo or sva) and k=="funding")){heading(level:2,numbering:none,title);s(key);parbreak()}
+      let key=if named or (k in ("competing-interests","data-availability") and target not in ("mics","dcc")){k}else{k+"-blind"}
+      if (not (target in ("metron","camc","deds") and named and k=="funding")) and (not ((archive or jnmp) and named and k=="author-contributions")) and (not portal-target or k not in ("author-contributions","competing-interests")) and (has(s(key)) or k=="competing-interests" or (target not in ("metron","jacs-ceramic","camc","vjm") and not caot and not acm and not sema and not bit and not pdea and not annali and not cms and not im and not nm and not bjma and not amo and not ms and not bmms and not afa and not rdm and not bsmm and k=="data-availability") or (mp and k=="materials-availability") or ((amo or sva) and k=="funding")){heading(level:2,numbering:none,title);s(key);parbreak()}
     }
   }
   if not amo and not ajm{declarations()}
   if has(s("appendix")){
-    counter(heading).update(0)
-    set heading(numbering:"A.1",supplement:[Appendix])
-    set math.equation(numbering:n=>numbering("(A.1)",calc.max(1,counter(heading).get().first(default:0)),n))
-    oni-run-in-headings(s("appendix"),levels:(4,5))
+    if pdea or acm or caot or target in ("lmp","metron","jacs-ceramic","mpag","camc","deds","mics","vjm","dcc"){
+      let a=s("appendix")
+      let nodes=a.at("children",default:(a,))
+      let cuts=range(nodes.len()).filter(i=>nodes.at(i).func()==heading and nodes.at(i).depth==1)
+      for i in range(calc.max(1,cuts.len())){
+        let letter=numbering("A",i+1)
+        let first=if i==0{0}else{cuts.at(i)}
+        counter(heading).update(0)
+        counter(math.equation).update(0)
+        {
+          set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")})
+          show heading.where(level:1):h=>block(width:100%,above:14pt,below:7pt,sticky:true,strong([Appendix #letter. #if h.body!=[Appendix]{h.body}]))
+          set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
+          if cuts.len()==0{heading(level:1)[Appendix]}
+          oni-run-in-headings(nodes.slice(first,cuts.at(i+1,default:nodes.len())).join(),levels:if target in ("jacs-ceramic","mics","dcc"){(4,5,6)}else{(4,5)})
+        }
+      }
+    }else{
+      counter(heading).update(0)
+      set heading(numbering:"A.1",supplement:[Appendix])
+      set math.equation(numbering:n=>numbering("(A.1)",calc.max(1,counter(heading).get().first(default:0)),n))
+      oni-run-in-headings(s("appendix"),levels:if target in ("jacs-ceramic","mics","dcc"){(4,5,6)}else{(4,5)})
+    }
   }
   if jee and named{part("acknowledgements",[Acknowledgements])}
   refs()
   if amo or ajm{declarations()}
-  if portal-target and (has(s("competing-interests")) or has(s(if named{"author-contributions"}else{"author-contributions-blind"}))){
+  if portal-target and (has(s(if named or target not in ("mics","dcc"){"competing-interests"}else{"competing-interests-blind"})) or has(s(if named{"author-contributions"}else{"author-contributions-blind"}))){
     if mode=="complete"{portal()}else if not sva{block([Author contributions and competing interests are supplied through the submission system.])}
   }
   if (mp or rnt) and named and ((mp and has(meta.at("arxiv_link",default:""))) or (rnt and has(meta.at("preprint_link",default:""))) or has(s("cover-letter"))){

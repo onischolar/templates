@@ -1,0 +1,152 @@
+{
+  "id": "quarterly-journal-royal-meteorological-society-submission",
+  "name": {
+    "zh": "Quarterly Journal of the Royal Meteorological Society 投稿稿",
+    "en": "Quarterly Journal of the Royal Meteorological Society Submission"
+  },
+  "description": {
+    "zh": "适用于 Quarterly Journal of the Royal Meteorological Society 研究、综述和专刊投稿，包含投稿合成稿、独立图摘和补充材料。",
+    "en": "Submission layout for Quarterly Journal of the Royal Meteorological Society research, reviews and special-issue articles, with combined manuscript and separate graphical abstract and supplements."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/quarterly-journal-royal-meteorological-society-submission/citation.csl",
+  "reference": {
+    "label": "Quarterly Journal of the Royal Meteorological Society Author Guidelines",
+    "url": "https://rmets.onlinelibrary.wiley.com/hub/journal/1477870x/about/author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "graphical"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Combined manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary information"
+        },
+        "graphical": {
+          "zh": "独立图摘",
+          "en": "Graphical abstract"
+        }
+      },
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "题名<70字符、摘要≤300词、关键词3–8、≤6表12图；图摘50×60mm、≤80词或3句，补材另交。",
+        "en": "Title <70 chars; abstract ≤300 words, 3–8 keywords; ≤6 tables/12 figures. GA: 50×60 mm, ≤80 words or 3 sentences."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "article",
+      "options": [
+        "article",
+        "review",
+        "special"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "special": {
+          "zh": "专刊论文",
+          "en": "Special Issue Article"
+        }
+      },
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "cover-letter",
+      "reviewer-suggestions",
+      "contact-details",
+      "ai-declaration",
+      "permissions",
+      "author-contributions"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "permissions",
+    "permissions-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplement-description",
+    "supplement",
+    "graphical-abstract",
+    "graphical-summary",
+    "cover-letter",
+    "reviewer-suggestions",
+    "contact-details"
+  ]
+}

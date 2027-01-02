@@ -5,8 +5,8 @@
     "en": "AMS Journal Submission Manuscript"
   },
   "description": {
-    "zh": "适用于 Journal of Climate（JCLI、J. Climate）、Journal of the Atmospheric Sciences、Monthly Weather Review、BAMS 等美国气象学会期刊投稿。",
-    "en": "For manuscript submissions to Journal of Climate (JCLI, J. Climate), Journal of the Atmospheric Sciences, Monthly Weather Review, BAMS and other American Meteorological Society journals."
+    "zh": "适用于美国气象学会期刊投稿稿，包括 Artificial Intelligence for the Earth Systems。该刊普通研究文章限7500词，Lessons Learned限3000词及3幅图表。",
+    "en": "For American Meteorological Society journal submissions, including Artificial Intelligence for the Earth Systems. Its research articles are limited to 7,500 words; Lessons Learned to 3,000 words and three figures/tables."
   },
   "class": "article",
   "category": "journal",
@@ -70,7 +70,10 @@
         "zh": "研究意义说明",
         "en": "Significance statement"
       },
-      "description": "Up to 120 words."
+      "description": {
+        "zh": "可选，120词以内。",
+        "en": "Optional, up to 120 words."
+      }
     },
     "author_affiliation_note": {
       "type": "string",
@@ -103,6 +106,38 @@
       "description": "Keep continuous line numbering for review; switch off only for an accessible reading copy.",
       "default": true,
       "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿保留正文和参考文献；补充材料另交。关键词填投稿系统。",
+        "en": "Main retains the text and references; supplemental material is submitted separately. Enter keywords in the submission portal."
+      },
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplemental material"
+        }
+      }
     }
   },
   "review": {
@@ -128,6 +163,10 @@
     "body",
     "appendix",
     "acknowledgements",
-    "bibliography"
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement-description",
+    "supplement"
   ]
 }

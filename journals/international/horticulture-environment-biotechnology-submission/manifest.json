@@ -1,0 +1,188 @@
+{
+  "id": "horticulture-environment-biotechnology-submission",
+  "name": {
+    "zh": "Horticulture, Environment, and Biotechnology 投稿稿",
+    "en": "Horticulture, Environment, and Biotechnology Submission"
+  },
+  "description": {
+    "zh": "适用于 Horticulture, Environment, and Biotechnology 普通研究论文及综述投稿，附独立图件、表格、图题和投稿信。正式 Word 文件须另交。",
+    "en": "Submission layout for Horticulture, Environment, and Biotechnology research reports and reviews, with separate artwork, tables, legends and cover letter. Submit the editable Word source separately."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/horticulture-environment-biotechnology-submission/citation.csl",
+  "reference": {
+    "label": "Horticulture, Environment, and Biotechnology Submission Guidelines",
+    "url": "https://link.springer.com/journal/13580/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "tables",
+        "figures",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary data"
+        }
+      },
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿图表在参考文献后逐页排。正文≤5000词，图表≤7；摘要通常150–250词、5–6关键词。",
+        "en": "Tables/figures on separate pages after references. ≤5,000 words; ≤7 displays. Abstract usually 150–250 words; 5–6 keywords."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究报告",
+          "en": "Research report"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "含题名和摘要，不含参考文献。",
+        "en": "Include title and abstract; exclude references."
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数",
+        "en": "Number of figures"
+      },
+      "description": {
+        "zh": "填写稿件中图的总数。",
+        "en": "Number of figures in manuscript."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表数",
+        "en": "Number of tables"
+      },
+      "description": {
+        "zh": "填写稿件中表的总数。",
+        "en": "Number of tables in manuscript."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者传真",
+        "en": "Corresponding author fax"
+      },
+      "description": {
+        "zh": "填写通讯作者传真号码（如适用）。",
+        "en": "Corresponding author fax number, if applicable."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "equal-contribution",
+      "conflicts",
+      "ethics",
+      "consent",
+      "data-availability",
+      "cover-letter",
+      "contact-details"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "supplement-description",
+    "author-contributions",
+    "author-contributions-blind",
+    "equal-contribution",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplement",
+    "cover-letter",
+    "contact-details"
+  ]
+}

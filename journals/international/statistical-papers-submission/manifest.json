@@ -1,0 +1,199 @@
+{
+  "id": "statistical-papers-submission",
+  "name": {
+    "zh": "《统计论文》投稿稿",
+    "en": "Statistical Papers Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Statistical Papers 与 TEST 的投稿稿，按 Springer Basic 著者年份格式著录。",
+    "en": "For Statistical Papers and TEST submissions using Springer Basic author–year referencing."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/statistical-papers-submission/citation.csl",
+  "reference": {
+    "label": "Statistical Papers Submission Guidelines",
+    "url": "https://link.springer.com/journal/362/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "declarations",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "系统声明核对稿",
+          "en": "Portal declarations copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "en": "Abstract 150–250 words; 4–6 keywords and MSC codes. Select the export file independently of anonymity.",
+        "zh": "摘要150–250词、关键词4–6个及MSC分类号。导出文件与匿名开关独立。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者机构及邮寄地址。",
+        "en": "Corresponding author’s institutional and postal address."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "待确认／另填声明",
+          "en": "Not confirmed / enter statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflict"
+        }
+      },
+      "description": {
+        "zh": "仅确认无利益冲突时选择无，否则填声明。",
+        "en": "Confirm none only when applicable; otherwise enter the disclosure."
+      }
+    },
+    "journal": {
+      "type": "string",
+      "default": "statistical-papers",
+      "setup": true,
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "options": [
+        "statistical-papers",
+        "test"
+      ],
+      "optionLabels": {
+        "statistical-papers": {
+          "en": "Statistical Papers",
+          "zh": "Statistical Papers"
+        },
+        "test": {
+          "en": "TEST",
+          "zh": "TEST"
+        }
+      },
+      "description": {
+        "en": "Statistical Papers: LaTeX source and PDF or Word. TEST: up to 20 journal-style pages; initial single PDF may include figures and tables.",
+        "zh": "Statistical Papers：LaTeX源+PDF或Word；TEST≤20页，首投可用含图表PDF。"
+      }
+    },
+    "msc_codes": {
+      "type": "string",
+      "label": {
+        "en": "MSC classification",
+        "zh": "MSC 分类号"
+      },
+      "default": "",
+      "description": {
+        "en": "Required Mathematics Subject Classification codes, e.g. 00A00.",
+        "zh": "必填数学主题分类号，如 00A00。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "title-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "ethics-statement",
+    "consent",
+    "data-availability",
+    "materials-availability",
+    "code-availability",
+    "ai-declaration",
+    "funding-blind",
+    "competing-interests-blind",
+    "author-contributions-blind",
+    "ethics-statement-blind",
+    "consent-blind",
+    "data-availability-blind",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "ai-declaration-blind",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "conflict_status"
+    ],
+    "privateSlots": [
+      "title-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

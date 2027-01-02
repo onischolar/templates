@@ -1,0 +1,152 @@
+{
+  "id": "kyoto-journal-of-mathematics-submission",
+  "name": {
+    "zh": "Kyoto Journal of Mathematics 投稿稿",
+    "en": "Kyoto Journal of Mathematics manuscript"
+  },
+  "description": {
+    "zh": "适用于 Kyoto Journal of Mathematics 的 amsart 风格初投稿，支持 MSC 2010 分类。",
+    "en": "AMSart-style initial submissions to Kyoto Journal of Mathematics with MSC 2010 classifications."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/kyoto-journal-of-mathematics-submission/references.csl",
+  "reference": {
+    "label": "Kyoto Journal of Mathematics Author Guidelines",
+    "url": "https://www.dukeupress.edu/kyoto-journal-of-mathematics"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "cover-letter"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "英文初投稿可用amsart；摘要≤300词、关键词3–5。",
+        "en": "English submissions may use amsart. Abstract ≤300 words and 3–5 keywords."
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "主要 MSC",
+        "en": "Primary MSC"
+      },
+      "description": {
+        "zh": "主要 MSC 2010 分类号，例如 00A00。",
+        "en": "Primary 2010 Mathematical Subject Classification code, e.g. 00A00."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "次要 MSC",
+        "en": "Secondary MSC"
+      },
+      "description": {
+        "zh": "次要 MSC 2010 分类号。",
+        "en": "Secondary 2010 Mathematical Subject Classification code(s)."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "不超过50字符的短题名。",
+        "en": "Running title, no more than 50 characters."
+      }
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者短名",
+        "en": "Short authors"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "稿件日期",
+        "en": "Manuscript date"
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "题献",
+        "en": "Dedication"
+      }
+    },
+    "translator": {
+      "type": "string",
+      "label": {
+        "zh": "译者",
+        "en": "Translator"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "author-note",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "short_authors",
+      "dedication",
+      "translator"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "author-note",
+      "cover-letter",
+      "ai-declaration"
+    ]
+  },
+  "requires": "0.19.0"
+}

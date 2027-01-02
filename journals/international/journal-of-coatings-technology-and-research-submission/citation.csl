@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="expanded">
+ <info>
+  <title>Journal of Coatings Technology and Research</title>
+  <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-coatings-technology-and-research-submission/citation.csl</id>
+  <link rel="documentation" href="https://link.springer.com/journal/11998/submission-guidelines"/>
+  <category citation-format="numeric"/>
+  <updated>2027-01-02T00:00:00+00:00</updated>
+ </info>
+ <macro name="author"><names variable="author"><name name-as-sort-order="all" sort-separator=", " initialize-with="" delimiter=", "/><substitute><names variable="editor"><name name-as-sort-order="all" sort-separator=", " initialize-with="" delimiter=", "/><label form="short" prefix=" (" suffix=")"/></names></substitute></names></macro>
+ <macro name="editor"><names variable="editor"><name name-as-sort-order="all" sort-separator=", " initialize-with="" delimiter=", "/><label form="short" prefix=" (" suffix=")"/></names></macro>
+ <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+ <macro name="publisher"><group delimiter=" "><group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/></group><text macro="year" prefix="(" suffix=")"/></group></macro>
+ <macro name="pages"><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></macro>
+ <macro name="title"><text variable="title" quotes="true" suffix="."/></macro>
+ <macro name="source">
+  <choose>
+   <if type="article-journal article-magazine article-newspaper" match="any">
+    <group delimiter=" "><text macro="title"/><group delimiter=", "><text variable="container-title" form="short"/><group delimiter=" "><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/><text variable="page"/></group></group><text macro="year" prefix="(" suffix=")"/></group>
+   </if>
+   <else-if type="book">
+    <group delimiter=" "><group delimiter=", " suffix="."><text variable="title"/><choose><if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group></if><else><text variable="edition"/></else></choose><choose><if variable="author editor" match="all"><text macro="editor"/></if></choose></group><text macro="publisher"/></group>
+   </else-if>
+   <else-if type="chapter">
+    <group delimiter=" "><text macro="title"/><group prefix="In: " delimiter=" "><text macro="editor"/><group delimiter=", "><text variable="container-title"/><text macro="pages" suffix="."/></group></group><text macro="publisher"/></group>
+   </else-if>
+   <else-if type="paper-conference">
+    <group delimiter=" "><text macro="title"/><group delimiter=", "><choose><if variable="container-title"><text variable="container-title"/></if><else><text variable="event-title"/></else></choose><text variable="event-place"/><text macro="editor"/><text macro="pages"/><text variable="publisher"/><date variable="issued" delimiter=" "><date-part name="month"/><date-part name="year"/></date></group></group>
+   </else-if>
+   <else-if type="patent">
+    <group delimiter=" "><text macro="title"/><group delimiter=", "><group delimiter=" "><text variable="authority"/><text value="Patent"/><text variable="number"/></group><text macro="year"/></group></group>
+   </else-if>
+   <else>
+    <group delimiter=". "><text variable="title"/><group delimiter=", "><text variable="container-title"/><text variable="number"/><text variable="publisher"/><text macro="year"/></group></group>
+   </else>
+  </choose>
+ </macro>
+ <macro name="link"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else><text variable="URL"/></else></choose></macro>
+ <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout vertical-align="sup" delimiter=","><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+ <bibliography entry-spacing="0" second-field-align="flush"><layout><text variable="citation-number" suffix=". "/><group delimiter=". "><group delimiter=", "><text macro="author"/><text macro="source"/></group><text macro="link"/></group></layout></bibliography>
+</style>

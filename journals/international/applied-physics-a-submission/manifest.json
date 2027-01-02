@@ -1,0 +1,153 @@
+{
+  "id": "applied-physics-a-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Applied Physics A 投稿稿",
+    "en": "Applied Physics A manuscript"
+  },
+  "description": {
+    "zh": "适用于 Applied Physics A 的常规、快速通讯、评论及受邀综述，采用 Springer iicol 双栏稿式和数字引用。",
+    "en": "For Applied Physics A regular papers, rapid communications, comments or replies, and invited reviews in Springer iicol two-column layout with numbered references."
+  },
+  "reference": {
+    "label": "Applied Physics A Submission Guidelines",
+    "url": "https://link.springer.com/journal/339/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/applied-physics-a-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "declarations",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "声明页",
+          "en": "Statements and Declarations"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿和完整稿按 iicol 双栏，题页及摘要通栏；另交可编辑源及原图。",
+        "en": "Main and complete manuscripts use iicol double columns with a full-width title and abstract. Provide editable sources and original figures."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "rapid",
+        "comment",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "常规研究论文",
+          "en": "Regular Paper"
+        },
+        "rapid": {
+          "zh": "快速通讯",
+          "en": "Rapid Communication"
+        },
+        "comment": {
+          "zh": "评论或回复",
+          "en": "Comment or Reply"
+        },
+        "review": {
+          "zh": "受邀综述",
+          "en": "Invited Review"
+        }
+      },
+      "description": {
+        "zh": "快速通讯不超过4个成刊页；评论或回复不超过2页且无摘要；综述经邀请。其它摘要150–250词，关键词4–6。",
+        "en": "Rapid papers ≤4 printed pages; comments/replies ≤2 with no abstract; reviews by invitation. Others: abstract 150–250, 4–6 keywords."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "cover-letter",
+      "contact-details"
+    ]
+  }
+}

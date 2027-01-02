@@ -9,10 +9,11 @@
   let mode=g("document_part",d:"manuscript")
   let summary_on_title=g("title_summary",d:"no")=="yes"
   let mind=g("manuscript_profile",d:"standard")=="mind-language"
+  let maps=g("manuscript_profile",d:"standard")=="maps"
   let revised=mind or g("submission_stage",d:"initial")=="revision"
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
-  let lead=15.6pt
+  let lead=if maps{1.8pt}else{15.6pt}
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:1in,numbering:"1",number-align:top+right)
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
@@ -26,6 +27,7 @@
   set math.equation(numbering:"(1)")
   set figure(gap:6pt)
   show figure.where(kind:image):set figure.caption(position:bottom)
+  show figure.where(kind:image):set figure(supplement:[Fig.]) if maps
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set par(first-line-indent:0pt,leading:lead,spacing:lead)
   set table(align:left+top,inset:4pt)
@@ -63,13 +65,14 @@
       parbreak()
     }
     section("ethics",[Ethics approval statement])
-    if has(s("data-availability")) or mode=="title"{heading(numbering:none)[Data availability statement];s("data-availability");parbreak()}
+    if not maps and (has(s("data-availability")) or mode=="title"){heading(numbering:none)[Data availability statement];s("data-availability");parbreak()}
     section("permission",[Permission to reproduce material])
     if mode in ("title","complete"){
       section("consent",[Patient consent statement])
       section("trial-registration",[Clinical trial registration])
     }else if has(s("consent")) or has(s("trial-registration")){block(width:100%,[Patient consent and clinical trial statements belong on the separate title page.])}
   }
+  let maps-data()=if maps{heading(numbering:none)[Data availability statement];s(if named{"data-availability"}else{"data-availability-blind"});parbreak()}
   let abstract()={
     section("abstract",[Abstract])
     if meta.keywords_list.len()>0{block(width:100%,above:8pt,below:lead,[*Keywords:* #meta.keywords_list.join("; ")])}
@@ -119,12 +122,15 @@
       let descriptions=if mind and source-only{graphic-alt(if p==none{f.body}else{p.body}).filter(has).dedup()}else{()}
       let actual-alt=if mind and source-only{if descriptions.len()>0{descriptions.join("; ")}else if p!=none and p.title!=none{number-text(p.title)}else if f.caption!=none{number-text(f.caption.body)}else{none}}else{f.at("alt",default:none)}
       pdf.artifact([#metadata((n:n,body:if p==none{f.body}else{p.body},caption:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},alt:actual-alt))<ijcs-art>])
-      if not source-only{block(width:100%,above:6pt,below:6pt,align(center,[Figure#if n!=none{[ #n]} supplied separately.]))}
+      if not source-only{
+        if maps{align(center,if p==none{f.body}else{p.body})}
+        else{block(width:100%,above:6pt,below:6pt,align(center,[Figure#if n!=none{[ #n]} supplied separately.]))}
+      }
     }
     if source-only{
       show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect,table):none
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<ijcs-source-note>])}
-      if mind{set heading(bookmarked:false);show image:none;show pagebreak:none;pdf.artifact(content)}else{pdf.artifact(content)}
+      if mind or maps{set heading(bookmarked:false);show image:none;show pagebreak:none;pdf.artifact(content)}else{pdf.artifact(content)}
     }else{content}
   }
   let art(images:false)=context{
@@ -133,16 +139,18 @@
     for (i,x) in items.enumerate(){
       if images{
         if i>0{pagebreak(weak:true)}
-        figure(x.body,kind:image,caption:x.caption,numbering:if x.n==none{none}else{_=>x.n},alt:x.alt)
-      }else if x.caption!=none{block(width:100%,below:lead,[#strong[Figure#if x.n!=none{[ #x.n]}.] #x.caption])}
-      if x.translated!=none{block(x.translated)}
-      if x.note!=none{block(x.note)}
-      if x.footnotes!=none{x.footnotes}
+        if maps{align(center,x.body)}else{figure(x.body,kind:image,caption:x.caption,numbering:if x.n==none{none}else{_=>x.n},alt:x.alt)}
+      }else if x.caption!=none{block(width:100%,below:lead,[#strong[#if maps{[Fig.]}else{[Figure]}#if x.n!=none{[ #x.n]}.] #x.caption])}
+      if not maps or not images{
+        if x.translated!=none{block(x.translated)}
+        if x.note!=none{block(x.note)}
+        if x.footnotes!=none{x.footnotes}
+      }
     }
-    section("figure-legends",[Additional figure legends])
+    if not maps or not images{section("figure-legends",[Additional figure legends])}
   }
   if mode=="title"{
-    title();ident()
+    title();ident();maps-data()
     if summary_on_title{abstract();classification()}
     if has(g("word_count")){block([*Word count:* #g("word_count")])}
     private()
@@ -152,7 +160,7 @@
     set footnote.entry(separator:none)
     show footnote.entry:f=>context if not query(<ijcs-source-note>).any(m=>m.value==f.note.location()){f}
     if mode=="figures"{title(t:[Figures])}
-    collect(main-content(),source-only:true)
+    collect({main-content();if maps{appendix()}},source-only:true)
     art(images:mode=="figures")
   }
   else if mode=="supplement"{title(t:[Supporting information]);title();s("supplement");appendix();refs()}
@@ -160,19 +168,22 @@
     title()
     ident()
     abstract()
+    maps-data()
     if mind and has(g("word_count")){block([*Word count:* #g("word_count")])}
     classification()
-    if revised and mode!="complete"{collect(main-content())}else{main-content()}
-    if not revised or mode=="complete"{appendix()}
-    else if has(s("appendix")){block(width:100%,above:6pt,[Appendices are submitted as supporting information.])}
+    if maps{collect({main-content();appendix()})}else{
+      if revised and mode!="complete"{collect(main-content())}else{main-content()}
+      if not revised or mode=="complete"{appendix()}
+      else if has(s("appendix")){block(width:100%,above:6pt,[Appendices are submitted as supporting information.])}
+    }
     if named{private()}else{
       section("conflicts-blind",[Conflicts of interest])
       section("ethics-blind",[Ethics approval statement])
-      section("data-availability-blind",[Data availability statement])
+      if not maps{section("data-availability-blind",[Data availability statement])}
       if mind{if has(s("ai-declaration-blind")){heading(numbering:none)[Notes];s("ai-declaration-blind")}}else{section("ai-declaration-blind",[AI use declaration])}
     }
     refs()
-    if revised and mode!="complete"{art()}else{section("figure-legends",[Additional figure legends])}
+    if maps or (revised and mode!="complete"){art()}else{section("figure-legends",[Additional figure legends])}
     if mode=="complete"{section("supplement",[Supporting information])}
     else if has(s("supplement")){block(width:100%,above:6pt,[Supporting information is submitted separately.])}
   }

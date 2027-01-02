@@ -2,71 +2,117 @@
   "id": "uibe-international-business-cn-submission",
   "name": {
     "zh": "《国际商务——对外经济贸易大学学报》投稿稿",
-    "en": "International Business (UIBE) Chinese Submission"
+    "en": "International Business (Journal of University of International Business and Economics) manuscript"
   },
   "description": {
-    "zh": "适用于《国际商务——对外经济贸易大学学报》的中文论文投稿。",
-    "en": "For Chinese-language submissions to International Business, the journal of UIBE."
+    "zh": "适用于《国际商务——对外经济贸易大学学报》投稿，作者年份引文、编号参考文献及单独作者信息页。",
+    "en": "For International Business (Journal of University of International Business and Economics) submissions, with author-date citations, numbered references and a separate author information page."
   },
-  "category": "journal",
   "class": "article",
+  "category": "journal",
   "lang": "zh-CN",
-  "citationStyle": "gb-t-7714-2015-author-date",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/uibe-international-business-cn-submission/references.csl",
   "reference": {
-    "label": "《国际商务——对外经济贸易大学学报》写作规范及示例",
-    "url": "https://dwmy.cbpt.cnki.net/portal/journal/portal/client/index"
+    "label": "《国际商务——对外经济贸易大学学报》投稿指南",
+    "url": "https://dwmy.cbpt.cnki.net/portal/journal/portal/client/news/DWMY_0a96be87-490b-49ff-90aa-bee7b5d1b2cc"
   },
-  "slotOrder": [
-    "abstract",
-    "body",
-    "bibliography",
-    "abstract-en",
-    "appendix"
-  ],
+  "requires": "0.19.0",
   "params": {
-    "subtitle": {
-      "type": "string",
-      "label": {
-        "zh": "中文副篇名",
-        "en": "Chinese subtitle without leading dash"
-      },
-      "description": "不含前导连接号"
-    },
     "title_en": {
       "type": "string",
       "label": {
-        "zh": "英文篇名",
+        "zh": "英文题名",
         "en": "English title"
+      },
+      "description": {
+        "zh": "中文题名不超过20字，英文题名与之对应；中英文摘要各不超过300字，关键词各3–8个。",
+        "en": "Chinese title ≤20 characters, corresponding English title, both abstracts ≤300 words/characters and 3–8 keywords each."
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "填写基金项目名称及编号。",
+        "en": "Funding project name and grant number."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "author-info"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "author-info": {
+          "zh": "作者信息页",
+          "en": "Author information page"
+        }
+      },
+      "description": {
+        "zh": "投稿主稿不署名；具名完整稿另附作者信息页。个人资料在作者信息栏目填写。",
+        "en": "Main submission omits names; the named complete copy includes a separate author information page. Enter personal details in that section."
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": {
+        "zh": "填写中文副题名。",
+        "en": "Chinese subtitle."
       }
     },
     "clc": {
       "type": "string",
       "label": {
         "zh": "中图分类号",
-        "en": "Chinese Library Classification code"
+        "en": "CLC number"
+      },
+      "description": {
+        "zh": "填写中图分类号。",
+        "en": "Chinese Library Classification number."
       }
     },
     "article_number": {
       "type": "string",
       "label": {
-        "zh": "编辑部填写的文章编号",
-        "en": "article number assigned by the editorial office"
+        "zh": "文章编号",
+        "en": "Article number"
       },
-      "description": "编辑部填写的文章编号，未分配留空"
+      "description": {
+        "zh": "填写文章编号。",
+        "en": "Article number, if assigned."
+      }
     },
     "received_date": {
       "type": "string",
       "label": {
-        "zh": "投稿系统显示的收稿日期",
-        "en": "date received shown by the submission system"
+        "zh": "收稿日期",
+        "en": "Received date"
       },
-      "description": "投稿系统显示的收稿日期（年-月-日）"
-    },
-    "funding": {
-      "type": "string",
-      "label": {
-        "zh": "基金类型、项目名称及编号",
-        "en": "funding types, project titles and grant numbers"
+      "description": {
+        "zh": "已知收稿日期时填写。",
+        "en": "Received date, if assigned."
       }
     },
     "author_biography": {
@@ -75,20 +121,38 @@
         "zh": "作者简介",
         "en": "Author biography"
       },
-      "description": "作者简介，包括姓名、出生年、性别、籍贯、职称、学位和研究方向，多作者以分号分隔"
+      "description": {
+        "zh": "作者简介，排在独立作者信息页。",
+        "en": "Author biography for the separate author information page."
+      }
     }
   },
+  "slotOrder": [
+    "author-information",
+    "abstract",
+    "abstract-en",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-note",
+    "endnotes",
+    "bibliography",
+    "supplement"
+  ],
   "review": {
     "privateFields": [
-      "received_date",
+      "author_biography",
       "funding",
-      "author_biography"
+      "received_date"
     ],
     "privateSlots": [
       "acknowledgements",
-      "biography",
-      "declaration"
+      "funding",
+      "author-note",
+      "author-information"
     ]
-  },
-  "requires": "0.18.17"
+  }
 }

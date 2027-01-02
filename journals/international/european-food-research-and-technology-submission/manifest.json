@@ -1,0 +1,220 @@
+{
+  "id": "european-food-research-and-technology-submission",
+  "name": {
+    "zh": "《欧洲食品研究与技术》投稿稿",
+    "en": "European Food Research and Technology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 European Food Research and Technology、Polymer Bulletin、Plasmonics 原著与综述投稿，10pt单栏、Basic数字引文与图表原位；须提供可编辑Word或适用LaTeX源。",
+    "en": "For European Food Research and Technology, Polymer Bulletin and Plasmonics research/review submissions, 10-point single column, Basic numeric references and inline figures and tables. Submit editable Word or eligible LaTeX source."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-food-research-and-technology-submission/citation.csl",
+  "reference": {
+    "label": "European Food Research and Technology Submission Guidelines",
+    "url": "https://link.springer.com/journal/217/submission-guidelines"
+  },
+  "params": {
+    "target_journal": {
+      "type": "string",
+      "default": "efrt",
+      "setup": true,
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "options": [
+        "efrt",
+        "polymer",
+        "plasmonics"
+      ],
+      "optionLabels": {
+        "efrt": {
+          "zh": "European Food Research and Technology；4–6关键词，贡献及利益冲突按系统填写",
+          "en": "European Food Research and Technology; 4–6 keywords, portal contributions/COI as instructed"
+        },
+        "polymer": {
+          "zh": "Polymer Bulletin（摘要150–250词）；关键词无规定数量，贡献和利益冲突按系统填写",
+          "en": "Polymer Bulletin (150–250-word abstract); no specified keyword count; contributions/COI in portal as instructed"
+        },
+        "plasmonics": {
+          "zh": "Plasmonics（摘要150–250词、关键词4–6、文献后声明）；4–6关键词，原著数据声明必填，贡献及利益冲突按系统填写",
+          "en": "Plasmonics (150–250-word abstract, 4–6 keywords, declarations after References); 4–6 keywords, research data statement required, portal contributions/COI"
+        }
+      },
+      "description": {
+        "zh": "三刊摘要150–250词。关键词、数据声明及系统填写要求见各选项。",
+        "en": "All: abstract 150–250 words. See individual options for keywords, data statements and portal declarations."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "declarations",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "系统声明核对稿",
+          "en": "Portal declarations copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿默认具名，匿名由软件开关控制；题名页、声明、补材可分别导出。资助还须填投稿系统。",
+        "en": "Choose anonymity independently. Export title, declarations and supplement separately; enter funding in the submission portal."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        }
+      },
+      "description": {
+        "zh": "摘要150–250词，EFRT与Plasmonics关键词4–6；Polymer未规定数量。",
+        "en": "Abstract 150–250 words; 4–6 keywords for EFRT and Plasmonics, no specified count for Polymer Bulletin."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者机构及邮寄地址。",
+        "en": "Corresponding author’s institutional and postal address."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "待确认／另填声明",
+          "en": "Not confirmed / enter statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflict"
+        }
+      },
+      "description": {
+        "zh": "仅确认无利益冲突时选择无，否则填声明。",
+        "en": "Confirm none only when applicable; otherwise enter the disclosure."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "title-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "ethics-statement",
+    "consent",
+    "data-availability",
+    "materials-availability",
+    "code-availability",
+    "ai-declaration",
+    "funding-blind",
+    "competing-interests-blind",
+    "author-contributions-blind",
+    "ethics-statement-blind",
+    "consent-blind",
+    "data-availability-blind",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "ai-declaration-blind",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "conflict_status"
+    ],
+    "privateSlots": [
+      "title-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

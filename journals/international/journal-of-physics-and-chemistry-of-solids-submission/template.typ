@@ -6,9 +6,10 @@
   let g(k, d: "") = meta.at(k, default: d)
   let has(x) = x not in (none, "", [], (), [ ])
   let target = g("target_journal", d: "jpcs")
-  let journal-name = (jpcs: "Journal of Physics and Chemistry of Solids", carbon: "Carbon Trends", flatchem: "FlatChem", cpi: "Chemical Physics Impact", jms: "Journal of Molecular Structure", mtc: "Materials Today Communications", talanta-open: "Talanta Open", next-materials: "Next Materials", vacuum: "Vacuum").at(target, default: "Journal of Physics and Chemistry of Solids")
+  let journal-name = (jpcs: "Journal of Physics and Chemistry of Solids", carbon: "Carbon Trends", flatchem: "FlatChem", cpi: "Chemical Physics Impact", jms: "Journal of Molecular Structure", mtc: "Materials Today Communications", talanta-open: "Talanta Open", next-materials: "Next Materials", vacuum: "Vacuum", ae: "Atmospheric Environment", aex: "Atmospheric Environment: X", luminescence: "Journal of Luminescence", ijmf: "International Journal of Multiphase Flow", jgp: "Journal of Geometry and Physics", csda: "Computational Statistics & Data Analysis", physica-a: "Physica A: Statistical Mechanics and its Applications").at(target, default: "Journal of Physics and Chemistry of Solids")
   let a = if meta.is_blind { () } else { meta.authors }
   let selected=a.filter(x=>x.at("corresponding",default:false))
+  let selected=if target in ("ae","aex","luminescence","ijmf","jgp","csda","physica-a") and selected.len()>1{selected.slice(0,1)}else{selected}
   let fallback=a.find(x=>has(x.at("email",default:"")))
   let corresponding(x)=x in selected or (selected.len()==0 and x==fallback)
   set document(title: meta.title, author: a.map(x => x.name))
@@ -73,6 +74,7 @@
   show footnote.entry: set text(size:8pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:2pt)
   set table(stroke:(x:none,y:.45pt),inset:(x:4pt,y:4pt))
+  set table(fill:none) if target in ("ae","aex","luminescence","ijmf","jgp","csda","physica-a")
   let source-art(content) = {
     show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context {
       let p=oni-parts(f)
@@ -130,8 +132,7 @@
   }
   let render-appendix() = {
       if has(s("appendix")) {
-        let ap=s("appendix")
-        let pieces=if ap.has("children"){ap.children}else{(ap,)}
+        let pieces=s("appendix").at("children",default:(s("appendix"),))
         let starts=range(pieces.len()).filter(i=>pieces.at(i).func()==heading and pieces.at(i).at("depth",default:1)==1)
         for i in range(calc.max(1,starts.len())) {
           let letter=numbering("A",i+1)
@@ -151,6 +152,7 @@
             pieces.slice(start,stop).join()
           }
         }
+        if target in ("csda","physica-a") and not meta.is_blind{sec("group-members",[Appendix #numbering("A",calc.max(1,starts.len())+1). Group members])}
       }
   }
   let part=g("document_part",d:"main")
@@ -189,8 +191,7 @@
     if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
     if has(g("word_count")){block(width:100%,text(size:10pt,[Word count: #g("word_count")]))}
     sec("notation",[Nomenclature])
-    let doc=s("body")
-    let nodes=if has(doc){doc.at("children",default:(doc,))}else{()}
+    let nodes=if has(s("body")){s("body").at("children",default:(s("body"),))}else{()}
     let method=nodes.position(e=>e.func()==heading and e.depth==1 and lower(number-text(e.body)) in ("methods","materials and methods","methodology","material and methods"))
     let ethics()={
       if has(s("ethics-statement")){heading(level:2,numbering:none,[Ethics approval]);s("ethics-statement")}
@@ -202,11 +203,13 @@
       nodes.slice(0,stop).join();ethics();nodes.slice(stop).join()
     }else{nodes.join();if has(s("ethics-statement")) or has(s("consent")){heading(numbering:none,[Ethical considerations]);ethics()}}
     if has(s("funding")){sec("funding",[Funding])}else if not meta.is_blind and g("funding_status",d:false){heading(numbering:none,[Funding]);[This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.]}
-    sec("author-contributions",[CRediT authorship contribution statement]);sec("competing-interests",[Declaration of competing interest]);
-    sec("data-availability",[Data availability])
+    sec("author-contributions",[CRediT authorship contribution statement])
+    if target in ("csda","physica-a") and part=="main" and has(s("competing-interests")){block([The declaration of competing interests is submitted separately.])}else{sec("competing-interests",[Declaration of competing interest])}
+    if target=="physica-a" and not has(s("data-availability")){heading(numbering:none,outlined:false)[Data availability]}else{sec("data-availability",[Data availability])}
     sec("supplementary-main",[Additional data])
     sec("tables",[Tables]);sec("figures",[Figures]);render-appendix()
-    if not meta.is_blind{sec("group-members",[Group members])}
+    if not meta.is_blind and (target not in ("csda","physica-a") or not has(s("appendix"))){sec("group-members",if target in ("csda","physica-a"){[Appendix A. Group members]}else{[Group members]})}
+    if target=="jgp" and not has(s("ai-declaration")){heading(numbering:none,outlined:false)[Declaration of generative AI and AI-assisted technologies in the manuscript preparation process]}
     sec("ai-declaration",[Declaration of generative AI and AI-assisted technologies in the manuscript preparation process])
     if not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
     bib([References],11pt,if g("double_spacing",d:false){14.3pt}else{4pt})

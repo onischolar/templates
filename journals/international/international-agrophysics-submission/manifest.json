@@ -1,0 +1,201 @@
+{
+  "id": "international-agrophysics-submission",
+  "name": {
+    "zh": "International Agrophysics 投稿",
+    "en": "International Agrophysics Submission"
+  },
+  "description": {
+    "zh": "适用于 International Agrophysics 的投稿稿式；原始图片及声明、投稿信依须知另交。",
+    "en": "Submission manuscript layout for International Agrophysics; upload original artwork, declaration and cover letter separately."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-agrophysics-submission/citation.csl",
+  "reference": {
+    "label": "International Agrophysics Instructions for Authors",
+    "url": "https://www.international-agrophysics.org/For-Authors,5374.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "highlights",
+        "graphical-abstract",
+        "declaration",
+        "cover",
+        "supplement"
+      ],
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Declaration of Interest"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "匿名审稿选匿名；主稿图表随文，原图另交。亮点必填；图文摘要可选。稿件另交编辑器文件。",
+        "en": "Select blind for review. Main has inline art and tables; upload original art separately. Highlights required; graphical abstract optional."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "short"
+      ],
+      "setup": true,
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "short": {
+          "zh": "短通讯",
+          "en": "Short communication"
+        }
+      },
+      "description": {
+        "zh": "摘要≤200词，关键词≤5；英国英语。",
+        "en": "Abstract ≤200 words; ≤5 keywords. British English."
+      }
+    },
+    "authors_approved": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "全体作者确认",
+        "en": "All authors approved"
+      },
+      "description": {
+        "zh": "仅当全体作者确实已阅读并同意正式发表稿时勾选。",
+        "en": "Check only if every author has read and agreed to the published version."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unset",
+      "options": [
+        "unset",
+        "none"
+      ],
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "optionLabels": {
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No conflicts"
+        },
+        "unset": {
+          "zh": "填写实际声明",
+          "en": "Provide declaration"
+        }
+      },
+      "description": {
+        "zh": "如实填写潜在利益，确无冲突时才选择无。",
+        "en": "Supply actual interests or select none only if accurate."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figures",
+    "tables",
+    "appendix",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "bibliography",
+    "figure-legends",
+    "table-legends",
+    "highlights",
+    "graphical-abstract",
+    "conflicts",
+    "conflicts-blind",
+    "cover-letter",
+    "reviewer-suggestions",
+    "supplement",
+    "supplementary-caption",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "cover-letter",
+      "reviewer-suggestions",
+      "contact-details"
+    ],
+    "privateFields": [
+      "authors_approved",
+      "conflict_status"
+    ]
+  }
+}

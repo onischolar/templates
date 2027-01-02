@@ -1,0 +1,197 @@
+{
+  "id": "springer-physics-numbered-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Springer Physics 数字引用投稿稿",
+    "en": "Springer Physics Numbered Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Porous Materials、Journal of Materials Science: Materials in Electronics 、Transactions on Electrical and Electronic Materials、International Journal of Thermophysics 和 Journal of Electroceramics 投稿稿，按各刊要求排列声明和数字文献。",
+    "en": "For Journal of Porous Materials, Journal of Materials Science: Materials in Electronics, Transactions on Electrical and Electronic Materials, International Journal of Thermophysics, and Journal of Electroceramics manuscripts, with journal-specific declarations and Springer Physics numbered references."
+  },
+  "reference": {
+    "label": "Journal of Porous Materials Submission Guidelines",
+    "url": "https://link.springer.com/journal/10934/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/springer-physics-numbered-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "default": "porous",
+      "setup": true,
+      "options": [
+        "porous",
+        "electronics",
+        "teem",
+        "thermo",
+        "electroceramics"
+      ],
+      "optionLabels": {
+        "porous": {
+          "zh": "Journal of Porous Materials",
+          "en": "Journal of Porous Materials"
+        },
+        "electronics": {
+          "zh": "Journal of Materials Science: Materials in Electronics",
+          "en": "Journal of Materials Science: Materials in Electronics"
+        },
+        "teem": {
+          "zh": "Transactions on Electrical and Electronic Materials",
+          "en": "Transactions on Electrical and Electronic Materials"
+        },
+        "thermo": {
+          "zh": "International Journal of Thermophysics",
+          "en": "International Journal of Thermophysics"
+        },
+        "electroceramics": {
+          "zh": "Journal of Electroceramics",
+          "en": "Journal of Electroceramics"
+        }
+      },
+      "description": {
+        "zh": "选择投稿期刊。Electronics声明参后，TEEM匿名，后两种需数据声明。",
+        "en": "Select your journal. Electronics: declarations after refs; TEEM: blind main; Thermophysics/Electroceramics: data statement."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "declarations",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "声明页",
+          "en": "Statements and Declarations"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "摘要150–250词、关键词4–6。正文10pt，标题最多三级展示。",
+        "en": "Abstract 150–250 words, 4–6 keywords. 10 pt body and up to three displayed heading levels."
+      }
+    },
+    "review_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "审稿宽行距",
+        "en": "Wider review spacing"
+      },
+      "default": false
+    },
+    "thermo_article_type": {
+      "type": "string",
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "letter"
+      ],
+      "label": {
+        "zh": "Thermophysics 稿型",
+        "en": "Thermophysics article type"
+      },
+      "optionLabels": {
+        "original": {
+          "zh": "原创论文",
+          "en": "Original Paper"
+        },
+        "review": {
+          "zh": "综述论文",
+          "en": "Review Paper"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter"
+        }
+      },
+      "description": {
+        "zh": "摘要150–250词、关键词4–6。原创稿须数据声明。",
+        "en": "Abstract 150–250 words, 4–6 keywords. Original papers require data availability."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "cover-letter",
+      "contact-details"
+    ]
+  }
+}

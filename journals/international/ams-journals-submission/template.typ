@@ -3,6 +3,14 @@
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
+  let has(k)=slots.at(k,default:none) not in (none,[])
+  let mode=meta.at("document_part",default:"main")
+  if mode=="" {mode="main"}
+  let supplement()={
+    heading(numbering:none)[Supplemental Material]
+    slots.at("supplement-description",default:[])
+    slots.at("supplement",default:[])
+  }
   let authors=if meta.is_blind{()}else{meta.authors}
   let au-units(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(x=>x!="").dedup()
   let units=authors.map(au-units).flatten().dedup()
@@ -25,6 +33,7 @@
     set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
     align(center,text(b,size:size,weight:if bold{"bold"}else{"regular"},style:if italic{"italic"}else{"normal"}))
   })
+  if mode=="supplement"{supplement();return}
   front(meta.title,14pt,0pt,bold:true)
   if authors.len()>0{
     let byline=if names.len()==1{names.first()}else{names.slice(0,-1).join([, ])+[ and ]+names.last()}
@@ -109,8 +118,15 @@
     }
     slots.appendix
   }
-  if slots.bibliography!=none and slots.bibliography!=[]{
+  if has("bibliography") or has("bib_manual"){
     front([REFERENCES],12pt,12pt,bold:true)
-    render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:6pt)
+    if has("bibliography"){render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:6pt)}
+    else{slots.bib_manual}
+  }
+  slots.at("tables",default:[])
+  slots.at("figures",default:[])
+  if has("supplement-description") or has("supplement"){
+    if mode=="complete"{pagebreak(weak:true);supplement()}
+    else{block([Supplemental material is submitted separately.])}
   }
 }

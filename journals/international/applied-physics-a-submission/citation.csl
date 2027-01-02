@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-GB" page-range-format="expanded">
+ <info>
+  <title>Applied Physics A (Springer Physics numeric)</title>
+  <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/applied-physics-a-submission/citation.csl</id>
+  <link rel="documentation" href="https://link.springer.com/journal/339/submission-guidelines"/>
+  <category citation-format="numeric"/>
+  <updated>2027-01-02T00:00:00+00:00</updated>
+ </info>
+ <macro name="authors">
+  <names variable="author">
+   <name initialize-with="." delimiter=", " delimiter-precedes-last="always"/>
+   <substitute><names variable="editor"><name initialize-with="." delimiter=", "/><label form="short" prefix=" (" suffix=")"/></names><text variable="title"/></substitute>
+  </names>
+ </macro>
+ <macro name="editors">
+  <names variable="editor" prefix="ed. by "><name initialize-with="." delimiter=", "/></names>
+ </macro>
+ <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+ <macro name="publisher"><group prefix="(" suffix=")" delimiter=", "><text variable="publisher"/><text variable="publisher-place"/><text macro="year"/></group></macro>
+ <macro name="edition"><choose><if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text value="edn."/></group></if><else><text variable="edition"/></else></choose></macro>
+ <macro name="pages"><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></macro>
+ <macro name="journal">
+  <group delimiter=" ">
+   <choose><if variable="container-title"><text variable="container-title" form="short"/></if><else><text variable="title"/></else></choose>
+   <group delimiter=", "><text variable="volume"/><text variable="page"/></group>
+   <text macro="year" prefix="(" suffix=")"/>
+  </group>
+ </macro>
+ <macro name="source">
+  <choose>
+   <if type="article-journal article-magazine article-newspaper" match="any"><text macro="journal"/></if>
+   <else-if type="book">
+    <group delimiter=", "><group delimiter=" "><group delimiter=", "><text variable="title"/><text macro="edition"/><choose><if variable="author editor" match="all"><text macro="editors"/></if></choose></group><text macro="publisher"/></group><text macro="pages"/></group>
+   </else-if>
+   <else-if type="chapter paper-conference" match="any">
+    <group delimiter=", "><group delimiter=" "><group delimiter=", "><choose><if variable="container-title"><text variable="container-title" prefix="in "/></if><else><text variable="title"/></else></choose><text macro="editors"/></group><text macro="publisher"/></group><text macro="pages"/></group>
+   </else-if>
+   <else-if type="webpage post-weblog" match="any">
+    <group delimiter=". "><group delimiter=" "><text variable="title"/><group prefix="(" suffix=")" delimiter=", "><text variable="publisher"/><text macro="year"/></group></group><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else><text variable="URL"/></else></choose><group delimiter=" "><text term="accessed" text-case="capitalize-first"/><date variable="accessed" delimiter=" "><date-part name="day"/><date-part name="month"/><date-part name="year"/></date></group></group>
+   </else-if>
+   <else><group delimiter=", "><text variable="title"/><text variable="container-title"/><text variable="version"/><text variable="number"/><text macro="publisher"/><text macro="pages"/></group></else>
+  </choose>
+ </macro>
+ <macro name="access"><choose><if type="webpage post-weblog" match="none"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><text variable="URL"/></else-if></choose></if></choose></macro>
+ <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=", "><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+ <bibliography entry-spacing="0" second-field-align="flush">
+  <layout><text variable="citation-number" suffix=". "/><group delimiter=". "><group delimiter=", "><text macro="authors"/><text macro="source"/></group><text macro="access"/></group></layout>
+ </bibliography>
+</style>

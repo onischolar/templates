@@ -1,0 +1,179 @@
+{
+  "id": "ionics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Ionics 期刊投稿稿",
+    "en": "Ionics Submission"
+  },
+  "description": {
+    "zh": "适用于 Ionics 的研究论文、简报、综述及评论；正式投稿提供可编辑 Word 或 LaTeX 源。",
+    "en": "Submission layout for Ionics Research, Brief Reports, Reviews and Comments. Editable Word or LaTeX source required."
+  },
+  "reference": {
+    "label": "Ionics Submission Guidelines",
+    "url": "https://link.springer.com/journal/11581/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ionics-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "declarations",
+        "supplement",
+        "cover",
+        "figures",
+        "tables",
+        "captions"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "声明页",
+          "en": "Statements and Declarations"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立原表",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        }
+      },
+      "description": {
+        "zh": "正文原位图表。门户填写资助、利益、贡献和可选审稿人，稿件亦保留实际输入。",
+        "en": "Inline figures/tables. Enter funding, competing interests, contributions and optional referees in portal."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "brief",
+        "review",
+        "comment"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief Report"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "comment": {
+          "zh": "评论",
+          "en": "Comment"
+        }
+      },
+      "description": {
+        "zh": "摘要150–250词、关键词4–6。研究稿按须知分节，Methods 中填写人和动物权利声明。",
+        "en": "Abstract 150–250 words; 4–6 keywords. Research sections as instructed; human and animal rights statement within Methods."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publish",
+    "consent-publish-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "contact-details",
+    "reviewer-suggestions",
+    "human-animal-rights",
+    "human-animal-rights-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "cover-letter",
+      "contact-details",
+      "consent-participate",
+      "consent-publish",
+      "reviewer-suggestions",
+      "human-animal-rights"
+    ]
+  }
+}

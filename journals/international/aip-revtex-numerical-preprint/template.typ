@@ -96,7 +96,7 @@
   let image-alt-values(c)=if c==none{()}else if c.func()==image{(c.at("alt",default:none),)}else{c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
   let alt-line(values:())=block(width:100%,above:3pt,text(size:10pt,[*Alt text:* #if values.len()==0{[Please add alternative text for readers who cannot see this element.]}else{values.join("; ")}]))
   let supplemental(content)={
-    if profile!="apm"{return content}
+    if profile not in ("apm","jor"){return content}
     show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context{
       let p=oni-parts(f)
       f

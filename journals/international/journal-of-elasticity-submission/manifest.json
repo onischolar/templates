@@ -1,0 +1,160 @@
+{
+  "id": "journal-of-elasticity-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Journal of Elasticity 投稿稿",
+    "en": "Journal of Elasticity Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Elasticity 英文论文投稿，含MSC及顺序编码MathPhys参考文献。",
+    "en": "English manuscript for Journal of Elasticity, including MSC and numbered MathPhys references."
+  },
+  "reference": {
+    "label": "Submission Guidelines",
+    "url": "https://link.springer.com/journal/10659/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-elasticity-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "declarations",
+        "supplement",
+        "cover",
+        "figures",
+        "tables",
+        "captions"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "声明页",
+          "en": "Statements and Declarations"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立原表",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        }
+      },
+      "description": {
+        "zh": "正文图表原位；大图可另交。补材独件；投稿门户填写贡献与利益声明。",
+        "en": "Figures and tables inline; large originals may be separate. Supplement separate. Enter contributions and competing interests in portal."
+      }
+    },
+    "original_research": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "原著",
+        "en": "Original research"
+      },
+      "description": {
+        "zh": "原著须填真实数据可用性声明；摘要150–250词，4–6关键词。",
+        "en": "Original research requires a data availability statement. Abstract 150–250 words; 4–6 keywords."
+      }
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "数学主题分类",
+        "en": "Mathematics Subject Classification"
+      },
+      "description": {
+        "zh": "填写适用于稿件的MSC代码。",
+        "en": "Enter applicable Mathematics Subject Classification (MSC) codes."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publish",
+    "consent-publish-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "cover-letter",
+      "contact-details",
+      "consent-participate",
+      "consent-publish"
+    ]
+  }
+}

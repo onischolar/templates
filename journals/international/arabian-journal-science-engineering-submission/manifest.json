@@ -1,0 +1,179 @@
+{
+  "id": "arabian-journal-science-engineering-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "阿拉伯科学与工程期刊投稿稿",
+    "en": "Arabian Journal for Science and Engineering Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Arabian Journal for Science and Engineering 的单栏 Word 稿式预览。正式投稿提供可编辑 Word 或推荐的 LaTeX iicol 源文件。",
+    "en": "Single-column Word manuscript layout for Arabian Journal for Science and Engineering. Submit editable Word or the recommended LaTeX iicol source."
+  },
+  "reference": {
+    "label": "Submission Guidelines",
+    "url": "https://link.springer.com/journal/13369/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/arabian-journal-science-engineering-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "declarations",
+        "supplement",
+        "cover",
+        "figures",
+        "tables",
+        "captions"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "声明页",
+          "en": "Statements and Declarations"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立原表",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        }
+      },
+      "description": {
+        "zh": "原创稿图题后排表，原图另交；完整稿含全部。另交4位国际审稿人资料。",
+        "en": "Research: captions then tables at end, original figures separate. Complete retains all. Four suggested international reviewers."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "technical-note",
+        "technical-report",
+        "invited-review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原创论文",
+          "en": "Research Article"
+        },
+        "technical-note": {
+          "zh": "技术短文",
+          "en": "Technical Note"
+        },
+        "technical-report": {
+          "zh": "技术报告（期刊文章）",
+          "en": "Technical Report"
+        },
+        "invited-review": {
+          "zh": "受邀综述",
+          "en": "Invited Review"
+        }
+      },
+      "description": {
+        "zh": "技术短文≤4刊页（含图表），综述邀稿；原创摘要说明目的、方法、结果、结论。",
+        "en": "Technical notes ≤4 printed pages incl. artwork. Reviews by invitation. Research abstract states purpose, methods, results, conclusions."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publish",
+    "consent-publish-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "contact-details",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "cover-letter",
+      "contact-details",
+      "reviewer-suggestions",
+      "consent-participate",
+      "consent-publish"
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "proceedings-geologists-association-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Proceedings of the Geologists’ Association 投稿",
+    "en": "Proceedings of the Geologists’ Association Submission"
+  },
+  "description": {
+    "zh": "适用于 Proceedings of the Geologists’ Association 研究、综述、观点、展望和短评等普通投稿稿式。正式源文件须另交 Word 或 LaTeX。",
+    "en": "Submission manuscript layout for regular articles of the Proceedings of the Geologists’ Association. Submit the editable Word or LaTeX source separately."
+  },
+  "reference": {
+    "label": "Proceedings of the Geologists’ Association Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/proceedings-of-the-geologists-association/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/proceedings-geologists-association-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "图表题",
+          "en": "Captions"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supporting information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "摘要≤250词，关键词1–6；主稿表原位、图题文末，原图分别另交。须选一位通讯作者。",
+        "en": "Abstract ≤250 words, 1–6 keywords; inline tables, figure legends at end, original images separately. Select one corresponding author."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "cover-letter",
+    "contact-details",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions-blind",
+    "consortium-name",
+    "consortium-members",
+    "supplement-description"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter",
+      "contact-details",
+      "author-contributions",
+      "ai-declaration",
+      "consortium-name",
+      "consortium-members"
+    ]
+  }
+}

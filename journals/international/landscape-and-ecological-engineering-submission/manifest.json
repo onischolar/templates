@@ -1,0 +1,206 @@
+{
+  "id": "landscape-and-ecological-engineering-submission",
+  "name": {
+    "zh": "Landscape and Ecological Engineering 投稿稿",
+    "en": "Landscape and Ecological Engineering Submission"
+  },
+  "description": {
+    "zh": "适用于 Landscape and Ecological Engineering 研究论文、短篇通讯、技术报告、政策报告、综述、书评和数据说明投稿。",
+    "en": "Manuscripts for Landscape and Ecological Engineering original papers, short communications, technical and policy reports, reviews, book reviews and data notes."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/landscape-and-ecological-engineering-submission/citation.csl",
+  "reference": {
+    "label": "Landscape and Ecological Engineering Submission Guidelines",
+    "url": "https://link.springer.com/journal/11355/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "tables",
+        "figures",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary data"
+        }
+      },
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "单栏12pt、1.5倍、连续行号；文献后逐表、图题清单、逐图。摘要≤250词、关键词≤6。",
+        "en": "Single-column 12pt, 1.5 spaced, line numbers. End tables, caption list and figures. Abstract ≤250 words, ≤6 keywords not in title."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "options": [
+        "research",
+        "short",
+        "technical",
+        "policy",
+        "review",
+        "book",
+        "data"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原创论文",
+          "en": "Original Paper"
+        },
+        "short": {
+          "zh": "短篇通讯",
+          "en": "Short Communication"
+        },
+        "technical": {
+          "zh": "技术报告",
+          "en": "Technical Report"
+        },
+        "policy": {
+          "zh": "政策报告",
+          "en": "Policy Report"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "book": {
+          "zh": "书评",
+          "en": "Book Review"
+        },
+        "data": {
+          "zh": "数据说明",
+          "en": "Data Note"
+        }
+      },
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原创≤9000词、短篇≤4000、技术/政策报告≤5000、综述≤12000、书评≤3000、数据说明≤6000。",
+        "en": "Original ≤9,000 words; short ≤4,000; technical/policy ≤5,000; review ≤12,000; book review ≤3,000; data note ≤6,000."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "稿件实际总词数：正文、参考文献、表格、图表说明，每张图或表另外计300词。",
+        "en": "Actual total: main text, references, tables and figure/table captions, plus 300 words for each figure or table."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者传真",
+        "en": "Corresponding author fax"
+      },
+      "description": {
+        "zh": "填写通讯作者传真号码。",
+        "en": "Fax number of the corresponding author."
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent",
+      "data-availability",
+      "cover-letter",
+      "contact-details",
+      "ai-declaration",
+      "materials-availability",
+      "code-availability",
+      "law-compliance"
+    ],
+    "privateFields": [
+      "correspondence_fax"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "supplement-description",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplement",
+    "cover-letter",
+    "contact-details",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "law-compliance",
+    "law-compliance-blind"
+  ]
+}

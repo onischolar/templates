@@ -9,6 +9,7 @@
   let people=if named{meta.authors}else{()}
   let mode=meta.at("document_part",default:"main")
   let venue=meta.at("journal",default:"Journal of Archaeological Method and Theory")
+  let paleo=venue=="Palaeobiodiversity and Palaeoenvironments"
   let jpa=venue=="Journal of Paleolithic Archaeology"
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+right)
@@ -42,7 +43,11 @@
       }
       body
     }
-    context{for m in query(selector(<phil-table-note>).after(start).before(here())){block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])}}
+    context{
+      let notes=query(selector(<phil-table-note>).after(start).before(here()))
+      for m in notes{block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])}
+      if paleo and notes.len()>0{counter(footnote).update(n=>n - notes.len())}
+    }
   }
   show footnote:f=>if jpa{[ (#f.body)]}else{f}
   show footnote.entry:e=>context{if not jpa and not query(<phil-table-note>).any(m=>m.value.loc==e.note.location()){e}}
@@ -55,12 +60,17 @@
     p.footnotes
   })
   let section(title,k)=if present(k){heading(numbering:none,title);s(k);parbreak()}
-  let title()=if has(meta.title){block(width:100%,below:9pt,text(size:14pt,weight:"bold",meta.title))}
+  let title()=if has(meta.title){
+    if paleo and mode in ("main","complete","title"){block(width:100%,text(style:"italic",meta.at("paleo_article_type",default:"Original Paper")))}
+    block(width:100%,below:9pt,text(size:14pt,weight:"bold",meta.title))
+  }
   let identity()=if named{
+    let marked=people.filter(a=>a.at("corresponding",default:false))
+    let fallback=people.find(a=>has(a.at("email",default:"")))
     for a in people{
       let units=a.at("affiliation_list",default:()).map(v=>if has(v.at("name_en",default:"")){v.name_en}else{v.at("name",default:"")}).filter(has).dedup()
       let details=units+("department","location","address","email","phone","orcid").map(k=>a.at(k,default:"")).filter(has)
-      if a.at("corresponding",default:false){details.push("Corresponding author")}
+      if a.at("corresponding",default:false) or (paleo and marked.len()==0 and a==fallback){details.push("Corresponding author")}
       block(width:100%,[#strong(a.name)#if details.len()>0{[: #details.join("; ")]}])
     }
     section("Contact details","contact-details")
@@ -70,24 +80,25 @@
     if present("bibliography"){render-bib(slots.bibliography,size:10pt,leading:3.8pt,entry-spacing:6pt)}else{s("bib_manual")}
   }
   let declarations()={
-    let pairs=(("Competing interests","conflicts"),("Author contributions","author-contributions"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("AI use declaration","ai-declaration"))
+    let pairs=(("Competing interests","conflicts"),("Author contributions","author-contributions"),("Ethics approval","ethics"),("Consent","consent"),("Data availability","data-availability"),("AI use declaration","ai-declaration"),("Materials availability","materials-availability"),("Code availability","code-availability"))
     if true{
       heading(numbering:none)[Statements and Declarations]
+      if paleo{section("Funding",if named{"funding"}else{"funding-blind"})}
       for (label,k) in pairs{
         if not (mode!="title" and k=="ai-declaration"){
           let key=if named{k}else{k+"-blind"}
-          if k=="conflicts" and named or k=="data-availability"{heading(numbering:none,label);s(key);parbreak()}
+          if k=="conflicts" and (paleo or named) or k=="data-availability" and (not paleo or meta.at("paleo_article_type",default:"Original Paper")=="Original Paper"){heading(numbering:none,label);s(key);parbreak()}
           else{section(label,key)}
         }
       }
     }
   }
-  if mode=="title"{title();identity();if named{section("Title note","source-note");if not jpa{section("Acknowledgements","acknowledgements");section("Funding","funding")};section("Author note","author-note")};section("Abstract","abstract");if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(" · ")])};declarations();return}
-  if mode=="supplement"{title();block(venue);identity();heading(numbering:none)[Supplementary material];set figure(numbering:"S1");set math.equation(numbering:"(S1)");s("supplement");references();return}
+  if mode=="title"{title();identity();if named{section("Title note","source-note");if not jpa{section("Acknowledgements","acknowledgements");if not paleo{section("Funding","funding")}};section("Author note","author-note")};section("Abstract","abstract");if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(" · ")])};declarations();return}
+  if mode=="supplement"{title();block(venue);identity();heading(numbering:none)[Supplementary material];set figure(numbering:"S1");set math.equation(numbering:"(S1)");s("supplement");section("Supplementary material captions","supplementary-caption");references();return}
   title()
   identity()
   section("Title note",if named{"source-note"}else{"source-note-blind"})
-  if named{if not jpa{section("Acknowledgements","acknowledgements");section("Funding","funding")};section("Author note","author-note")}
+  if named{if not jpa{section("Acknowledgements","acknowledgements");if not paleo{section("Funding","funding")}};section("Author note","author-note")}
   section("Abstract","abstract")
   if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(" · ")])}
   {
@@ -103,7 +114,7 @@
   }
   s("figures");s("tables")
   if present("appendix"){{set heading(supplement:[Appendix],numbering:"A.1");counter(heading).update(0);s("appendix")}}
-  if not named{section("Funding","funding-blind")}
+  if not named and not paleo{section("Funding","funding-blind")}
   declarations()
   if jpa and named{section("Acknowledgements","acknowledgements");section("Funding","funding")}
   section("Additional notes","notes")
@@ -111,4 +122,5 @@
   section("Additional figure legends","figure-legends")
   section("Table legends","table-legends")
   if present("supplement"){if mode=="complete"{section("Supplementary material","supplement")}else{block([Supplementary material is supplied separately.])}}
+  section("Supplementary material captions","supplementary-caption")
 }

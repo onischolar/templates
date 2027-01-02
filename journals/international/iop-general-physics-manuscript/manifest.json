@@ -1,0 +1,233 @@
+{
+  "id": "iop-general-physics-manuscript",
+  "name": {
+    "zh": "IOP 期刊投稿稿（Physica Scripta、Journal of Optics）",
+    "en": "IOP Manuscript — Physica Scripta and Journal of Optics"
+  },
+  "description": {
+    "zh": "适用于 Physica Scripta 和 Journal of Optics 的普通投稿稿，支持正文图表及独立原图、补材。",
+    "en": "Initial submission manuscripts for Physica Scripta and Journal of Optics, with inline displays and separate artwork and supplements."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Physica Scripta Author Guidelines",
+    "url": "https://publishingsupport.iopscience.iop.org/journals/physica-scripta/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/iop-general-physics-manuscript/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "justification",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table checking copy"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "justification": {
+          "zh": "快报理由",
+          "en": "Letter justification"
+        },
+        "graphical-abstract": {
+          "zh": "独立图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "摘要通常≤300词，图表原位、至少12pt、行号系统加；补材另件，Optics可选图摘要另交GA开头原图。",
+        "en": "Abstract usually ≤300; ≥12 pt, figures/tables inline, line numbers added by system; supplement separate. Optics optional GA separate."
+      }
+    },
+    "supplement_title": {
+      "type": "string",
+      "label": {
+        "zh": "补材题名",
+        "en": "Supplement title"
+      },
+      "description": {
+        "zh": "补材题名不超过30字符。",
+        "en": "Up to 30 characters."
+      }
+    },
+    "supplement_description": {
+      "type": "string",
+      "label": {
+        "zh": "补材说明",
+        "en": "Supplement description"
+      },
+      "description": {
+        "zh": "补材说明不超过30词。",
+        "en": "Up to 30 words."
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "scripta",
+      "setup": true,
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "options": [
+        "scripta",
+        "optics"
+      ],
+      "optionLabels": {
+        "scripta": {
+          "zh": "Physica Scripta",
+          "en": "Physica Scripta"
+        },
+        "optics": {
+          "zh": "Journal of Optics",
+          "en": "Journal of Optics"
+        }
+      },
+      "description": {
+        "zh": "Scripta论文/说明/评论，综述观点通常邀；Optics快报≤3500词另交理由，图摘可选。",
+        "en": "Scripta papers/notes/comments; reviews/perspectives usually invited. Optics letters ≤3500 words + justification; GA optional."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "paper",
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "options": [
+        "paper",
+        "letter",
+        "technical",
+        "review",
+        "perspective",
+        "tutorial",
+        "comment"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "普通论文",
+          "en": "Paper"
+        },
+        "letter": {
+          "zh": "快报（Optics）",
+          "en": "Letter (Optics)"
+        },
+        "technical": {
+          "zh": "技术说明（Scripta）",
+          "en": "Technical Note (Scripta)"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Topical Review"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "tutorial": {
+          "zh": "博士教程（Optics）",
+          "en": "PhD Tutorial (Optics)"
+        },
+        "comment": {
+          "zh": "评论（Scripta）",
+          "en": "Comment (Scripta)"
+        }
+      },
+      "description": {
+        "zh": "Scripta观点摘要<200词、≤3图表和20文献；Optics普通论文不限、快报/观点/教程。",
+        "en": "Scripta perspectives <200-word abstract, ≤3 displays, ≤20 refs. Optics papers unrestricted; letters/perspectives/tutorials."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "figure-legends",
+    "supplementary",
+    "cover-letter",
+    "justification-statement",
+    "cover-letter-blind",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "code-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "cover-letter",
+      "justification-statement"
+    ]
+  }
+}

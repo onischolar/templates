@@ -1,0 +1,182 @@
+{
+  "id": "marine-biodiversity-submission",
+  "name": {
+    "zh": "Marine Biodiversity 投稿稿",
+    "en": "Marine Biodiversity Submission"
+  },
+  "description": {
+    "zh": "适用于 Marine Biodiversity 普通论文、综述、短文、观点和 Oceanarium。正式投稿另需可编辑源文件。",
+    "en": "Submission layout for Marine Biodiversity articles, reviews, short communications, perspectives and Oceanarium. Editable source is required for submission."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/marine-biodiversity-submission/citation.csl",
+  "reference": {
+    "label": "Marine Biodiversity Submission Guidelines",
+    "url": "https://link.springer.com/journal/12526/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "在线补材",
+          "en": "Online supplementary information"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        }
+      },
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "图表原位；在线附录和补材可另交；Oceanarium需5位建议审稿人，观点稿投稿信写动机。",
+        "en": "Artwork inline; online appendices and supplements may be separate. Oceanarium: 5 reviewers; Perspective: cover-letter motivation."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "short",
+        "oceanarium",
+        "perspective"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "普通论文",
+          "en": "Original paper"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "short": {
+          "zh": "短文",
+          "en": "Short communication"
+        },
+        "oceanarium": {
+          "zh": "Oceanarium",
+          "en": "Oceanarium"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        }
+      },
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原创≤20页；短文2–6页；观点≤3000词/2图表。Oceanarium≤1000词/8文献/3作者，图≤145mm。",
+        "en": "Original ≤20 pp; short 2–6; perspective ≤3000 words/2 displays; Oceanarium ≤2 pp/1000 words/8 refs/3 authors, title ≤70 chars, fig ≤145mm."
+      }
+    },
+    "appendix_location": {
+      "type": "string",
+      "default": "inline",
+      "label": {
+        "zh": "附录位置",
+        "en": "Appendix placement"
+      },
+      "options": [
+        "inline",
+        "online"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "正文中",
+          "en": "In manuscript"
+        },
+        "online": {
+          "zh": "在线补材",
+          "en": "Online supplement"
+        }
+      },
+      "description": {
+        "zh": "官规允许附录作为在线补材；选择合适的输出位置。",
+        "en": "The journal permits appendices as online supplements. Choose the location for submitted material."
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "data-availability",
+      "cover-letter",
+      "reviewer-suggestions",
+      "contact-details",
+      "ai-declaration",
+      "sampling-statement"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "sampling-statement",
+    "sampling-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement-description",
+    "supplement",
+    "cover-letter",
+    "reviewer-suggestions",
+    "contact-details"
+  ]
+}

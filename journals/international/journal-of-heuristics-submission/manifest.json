@@ -1,0 +1,138 @@
+{
+  "id": "journal-of-heuristics-submission",
+  "name": {
+    "zh": "启发式算法期刊投稿稿",
+    "en": "Journal of Heuristics Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Heuristics 英文论文投稿，采用著者—年份引文及冒号著录格式。",
+    "en": "English manuscript for Journal of Heuristics, with author-date citations and colon-form references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-heuristics-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Heuristics Submission Guidelines",
+    "url": "https://link.springer.com/journal/10732/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover-letter",
+        "declarations"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整稿"
+        },
+        "title": {
+          "en": "Author title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补材"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "declarations": {
+          "en": "Submission declarations",
+          "zh": "投稿系统声明"
+        }
+      },
+      "description": {
+        "zh": "摘要150–250词、关键词4–6个。致谢及基金在题页，作者贡献及竞争利益另填投稿系统。",
+        "en": "Abstract 150–250 words, 4–6 keywords. Title-page acknowledgements and funding; submit contributions and competing interests in the portal."
+      }
+    },
+    "preprint_link": {
+      "type": "string",
+      "label": {
+        "zh": "预印本链接",
+        "en": "Preprint DOI or link"
+      },
+      "description": {
+        "zh": "如有，填写预印本DOI或arXiv链接，供投稿信使用。",
+        "en": "If available, supply the preprint DOI or arXiv link for the cover letter."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "contact-details",
+    "author-note",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "notes",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "source-note",
+    "author-contributions",
+    "consent",
+    "table-legends",
+    "funding-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-declaration-blind",
+    "source-note-blind",
+    "author-contributions-blind",
+    "consent-blind",
+    "materials-availability",
+    "code-availability",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "ai-declaration",
+      "source-note",
+      "author-contributions",
+      "consent",
+      "materials-availability",
+      "code-availability",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "preprint_link"
+    ]
+  }
+}

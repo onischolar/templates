@@ -1,0 +1,172 @@
+{
+  "id": "journal-of-glaciology-submission",
+  "name": {
+    "zh": "Journal of Glaciology 投稿稿",
+    "en": "Journal of Glaciology manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Glaciology 的 Article、Letter 与 Communication 及录用后分件稿。",
+    "en": "For Journal of Glaciology Articles, Letters and Communications, including final production files."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-glaciology-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Glaciology Author Instructions",
+    "url": "https://www.cambridge.org/core/journals/journal-of-glaciology/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "final",
+        "complete",
+        "title",
+        "cover",
+        "tables",
+        "figures",
+        "legends",
+        "supplement",
+        "abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary data"
+        },
+        "final": {
+          "zh": "录用后主文、附录、图题和表格",
+          "en": "Final production manuscript"
+        },
+        "abstract": {
+          "zh": "仅导出作者摘要（Communication 核对）",
+          "en": "Author abstract (Communication checking only)"
+        }
+      },
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "投稿图表原位，最终稿文献后附录、图题、表。Communication的摘要可单独或完整导出。",
+        "en": "Initial artwork inline. Final appendix, captions, tables after refs. Communication abstract available separately or in complete copy."
+      }
+    },
+    "section_numbering": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "标题编号",
+        "en": "Number sections"
+      },
+      "description": {
+        "zh": "需要编号时启用多级编号。",
+        "en": "Use hierarchical section numbering if necessary."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "article",
+      "setup": true,
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "letter",
+        "communication"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Article"
+        },
+        "letter": {
+          "zh": "短篇论文",
+          "en": "Letter"
+        },
+        "communication": {
+          "zh": "短评与交流",
+          "en": "Communication"
+        }
+      },
+      "description": {
+        "zh": "Article摘要≤200词；Letter≤150词、3–5印页；Communication≤2页无摘要、作者在致谢后。",
+        "en": "Article abstract ≤200 words; Letter ≤150 words, 3–5 print pages; Communication ≤2 pages, no abstract, authors after ACK."
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "contact-details"
+    ],
+    "privateFields": [
+      "correspondence_fax"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "supplement-description",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "cover-letter",
+    "contact-details"
+  ]
+}

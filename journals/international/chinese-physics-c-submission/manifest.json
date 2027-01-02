@@ -1,0 +1,115 @@
+{
+  "id": "chinese-physics-c-submission",
+  "name": {
+    "zh": "《Chinese Physics C》投稿稿",
+    "en": "Chinese Physics C Submission"
+  },
+  "description": {
+    "zh": "适用于 Chinese Physics C 普通初投稿，按官方允许的自由审稿版式组织。",
+    "en": "Chinese Physics C initial submission manuscript in the freely formatted review layout permitted by the author instructions."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chinese-physics-c-submission/citation.csl",
+  "reference": {
+    "label": "Chinese Physics C Instructions for Authors",
+    "url": "https://cpc.ihep.ac.cn/news/Author.htm"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "初稿可用自由版式，摘要后写3–8个关键词，正文至少三节。",
+        "en": "Free-format initial manuscript; use 3–8 keywords after the abstract and at least three main sections."
+      }
+    },
+    "native_author_names": {
+      "type": "string",
+      "label": {
+        "zh": "作者中文名",
+        "en": "Native Chinese author names"
+      },
+      "description": {
+        "zh": "每行填姓名对应关系，如 Anne Example=示例姓名；只填写适用的作者。",
+        "en": "One exact author-name mapping per line, e.g. Anne Example=示例姓名; supply only where applicable."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "notes",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "contact-details",
+    "author-note",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "competing-interests",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "native_author_names"
+    ]
+  }
+}

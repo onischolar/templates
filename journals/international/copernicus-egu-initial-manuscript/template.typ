@@ -5,11 +5,12 @@
   let get(k)=meta.at(k,default:"")
   let part=meta.at("document_part",default:"main")
   let jbji=get("journal_profile")=="jbji"
+  let aab=get("journal_profile")=="aab"
   let jm=get("journal_profile")=="jm"
   let npg=get("journal_profile")=="npg"
   let wcd=get("journal_profile")=="wcd"
   let three-line=jm or get("journal_profile") in ("geochronology","ejm")
-  let letter-notes=jbji or npg or wcd
+  let letter-notes=jbji or npg or wcd or aab
   show footnote.entry:f=>context {
     if not letter-notes or not query(<jbji-table-note>).any(m=>m.value.loc==f.note.location()){f}
   }
@@ -161,7 +162,7 @@
       ([Ethical statement],if meta.is_blind{"ethics-blind"}else{"ethics"}),
       ([Disclaimer],if meta.is_blind{"disclaimer-blind"}else{"disclaimer"})){
     let body=slots.at(key,default:none)
-    if (key in ("ethics","ethics-blind") and (jbji or meta.at("require_ethical_statement",default:false))) or (body!=none and body!=[]){note(title,body)}
+    if (key in ("ethics","ethics-blind") and (jbji or aab or meta.at("require_ethical_statement",default:false))) or (body!=none and body!=[]){note(title,body)}
   }
   if not meta.is_blind and ("acknowledgements" in slots or get("funding")!=""){
     note([Acknowledgements],{

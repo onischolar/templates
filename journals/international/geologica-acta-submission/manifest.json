@@ -1,0 +1,118 @@
+{
+  "id": "geologica-acta-submission",
+  "name": {
+    "zh": "Geologica Acta 投稿",
+    "en": "Geologica Acta Submission"
+  },
+  "description": {
+    "zh": "适用于 Geologica Acta 研究论文（摘要250词）、短文（摘要100词）及综述投稿。关键词4–5个。",
+    "en": "For Geologica Acta research papers (250-word abstract), short notes (100-word abstract) and reviews. Use four or five keywords."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/geologica-acta-submission/citation.csl",
+  "reference": {
+    "label": "Geologica Acta Manuscript Preparation Guidelines",
+    "url": "https://revistes.ub.edu/public/journals/13/Geologica-Acta-Guidelines.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "legends",
+        "appendix"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "legends": {
+          "zh": "独立图题清单",
+          "en": "Separate figure captions"
+        },
+        "appendix": {
+          "zh": "独立电子附录",
+          "en": "Electronic appendices"
+        }
+      },
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "正文后排图题、图；电子附录可单独导出。图题清单须另交。",
+        "en": "Figures and captions follow text. Export the required separate caption list and optional electronic appendices."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短标题少于50字符；完整题名建议100字符以内。",
+        "en": "Running title under 50 characters; recommended full title up to 100 characters."
+      }
+    },
+    "appendix_online": {
+      "type": "boolean",
+      "default": false,
+      "setup": true,
+      "label": {
+        "zh": "附录电子另交",
+        "en": "Separate electronic appendices"
+      },
+      "description": {
+        "zh": "在线附录另交；完整稿仍保留全部内容。",
+        "en": "Submit electronic appendices separately; the complete copy retains them."
+      }
+    },
+    "running_author": {
+      "type": "string",
+      "label": {
+        "zh": "页眉作者姓",
+        "en": "Running author"
+      },
+      "description": {
+        "zh": "页眉中的作者姓，例如 García。",
+        "en": "Author surname(s) in the running head, e.g. García."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "running_author"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "contact-details",
+      "author-note",
+      "author-contact",
+      "biography"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplement",
+    "contact-details"
+  ]
+}

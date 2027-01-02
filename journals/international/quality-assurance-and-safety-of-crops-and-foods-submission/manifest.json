@@ -1,0 +1,123 @@
+{
+  "id": "quality-assurance-and-safety-of-crops-and-foods-submission",
+  "name": {
+    "zh": "《Quality Assurance and Safety of Crops & Foods》投稿稿",
+    "en": "Quality Assurance and Safety of Crops & Foods Submission"
+  },
+  "description": {
+    "zh": "适用于 Quality Assurance and Safety of Crops & Foods 普通投稿稿，单倍正文及双倍书目，图表随文、图摘分件。按官方文字稿约编排。",
+    "en": "Quality Assurance and Safety of Crops & Foods submission layout following the written author instructions: single-spaced manuscript, double-spaced references, inline artwork and separate graphical abstract."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/quality-assurance-and-safety-of-crops-and-foods-submission/citation.csl",
+  "reference": {
+    "label": "Quality Assurance and Safety of Crops & Foods Guidelines",
+    "url": "https://mail.qascf.com/index.php/qas/guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "题名少于50字符（含空格），摘要≤100词、关键词至多6个。图摘需作者填写并另供原图或PDF。",
+        "en": "Title <50 characters incl. spaces; abstract ≤100 words, up to 6 keywords. Supply graphical abstract as author-provided image or PDF."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整通信地址。",
+        "en": "Full mailing address for the corresponding author."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "notes",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "contact-details",
+    "author-note",
+    "cover-letter",
+    "figure-legends",
+    "notation",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "competing-interests",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  }
+}

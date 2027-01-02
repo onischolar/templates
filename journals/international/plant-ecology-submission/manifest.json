@@ -1,0 +1,186 @@
+{
+  "id": "plant-ecology-submission",
+  "name": {
+    "zh": "Plant Ecology 投稿稿",
+    "en": "Plant Ecology Submission"
+  },
+  "description": {
+    "zh": "适用于 Plant Ecology 原创研究、短篇通讯、读者来信及受邀综述投稿。",
+    "en": "Manuscripts for Plant Ecology original research, short communications, letters and invited reviews."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/plant-ecology-submission/citation.csl",
+  "reference": {
+    "label": "Plant Ecology Submission Guidelines",
+    "url": "https://link.springer.com/journal/11258/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "tables",
+        "figures",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary data"
+        }
+      },
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿双倍及连续行号；文献后声明、逐页表、图题清单、逐页图。所有作者需ORCID。",
+        "en": "Double spaced with continuous line numbers. References, declarations, page-separated tables, captions, figures. ORCID for each author."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "options": [
+        "research",
+        "short",
+        "review",
+        "letter"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原创研究",
+          "en": "Original Research"
+        },
+        "short": {
+          "zh": "短篇通讯",
+          "en": "Short Communication"
+        },
+        "review": {
+          "zh": "受邀综述",
+          "en": "Invited Review Article"
+        },
+        "letter": {
+          "zh": "读者来信",
+          "en": "Letter to the Editor"
+        }
+      },
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "研究≤6000词；短篇≤2500词且图表合计≤4；来信≤2000词；综述需邀，通常≤6000词，事先同意可到9000。",
+        "en": "Research ≤6,000 words; short ≤2,500/4 figures+tables; letters ≤2,000; invited review usually ≤6,000 (up to 9,000 with prior agreement)."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "稿件实际总词数：题名、摘要、关键词、正文、图表；不含作者单位、参考文献和在线补材。",
+        "en": "Actual word count: title, abstract, keywords, text, figures and tables; exclude affiliations, references and online supplements."
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent",
+      "data-availability",
+      "cover-letter",
+      "contact-details",
+      "ai-declaration",
+      "materials-availability",
+      "code-availability",
+      "cover-conflicts",
+      "cover-approval",
+      "cover-originality",
+      "cover-preprint",
+      "cover-history",
+      "cover-response"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "supplement-description",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplement",
+    "cover-letter",
+    "contact-details",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "cover-conflicts",
+    "cover-approval",
+    "cover-originality",
+    "cover-preprint",
+    "cover-history",
+    "cover-response"
+  ]
+}

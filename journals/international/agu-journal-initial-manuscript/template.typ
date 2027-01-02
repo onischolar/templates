@@ -3,6 +3,11 @@
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
+  let ess=get("journal_profile")=="ess"
+  let mode=meta.at("document_part",default:"main")
+  let s(k)=slots.at(k,default:none)
+  let has(k)=s(k) not in (none,[],[ ],"")
+  let contribution-key=if meta.is_blind{"author-contributions-blind"}else{"author-contributions"}
   let authors=if meta.is_blind{()}else{meta.authors}
   let au-units(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(x=>x!="").dedup()
   let units=authors.map(au-units).flatten().dedup()
@@ -10,10 +15,10 @@
   if primary==none{primary=authors.find(a=>a.at("email",default:"")!="")}
   let names=authors.map(a=>{
     let marks=au-units(a).map(u=>str(units.position(x=>x==u)+1))
-    [#a.name#if marks.len()>0{super(marks.join(","))}]
+    [#a.name#if marks.len()>0{super(marks.join(","))}#if ess and a.at("present_address",default:"") not in (none,""){footnote([Present address: #a.present_address])}]
   })
   set document(title:meta.title,author:authors.map(a=>a.name))
-  let journal=get("journal_name")
+  let journal=if ess{"Earth and Space Science"}else{get("journal_name")}
   let source-font=latin-serif
   set page(paper:"a4",margin:(left:97.2pt,right:102pt,top:69pt,bottom:104pt),
      header-ascent:33pt,footer-descent:24pt,numbering:none,
@@ -30,7 +35,25 @@
     set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:false)
     align(alignment,text(b,size:size,weight:if bold{"bold"}else{"regular"}))
   })
+  let supplement()={
+    set par.line(numbering:none)
+    set heading(numbering:"S1")
+    set figure(numbering:"S1")
+    set math.equation(numbering:"(S1)")
+    counter(heading).update(0)
+    counter(figure.where(kind:image)).update(0)
+    counter(figure.where(kind:table)).update(0)
+    counter(math.equation).update(0)
+    front([Supporting Information],14.4pt,0pt,bold:true)
+    front(meta.title,12pt,10pt,bold:true)
+    if names.len()>0{front(names.join([, ]),10pt,10pt,bold:true)}
+    if units.len()>0{front(units.enumerate().map(((i,u))=>[#super(str(i+1))#u]).join(linebreak()),8pt,8pt)}
+    if has("supplement-description"){slots.at("supplement-description")}
+    slots.at("supplement",default:[])
+  }
+  if mode=="supplement"{supplement();return}
   front(meta.title,14.4pt,0pt,bold:true)
+  if ess and get("ess_article_type")!=""{front(get("ess_article_type"),10pt,4pt)}
   if names.len()>0{
     front(names.join([, ]),10pt,20pt,bold:true)
     if units.len()>0{
@@ -43,7 +66,7 @@
     pad(left:18.3pt,list(..keys))
   }
   if primary!=none{
-    let id=get("corresponding_orcid")
+    let id=if ess and get("corresponding_orcid")==""{primary.at("orcid",default:"")}else{get("corresponding_orcid")}
     set par.line(numbering:none)
     place(bottom,scope:"parent",float:true,clearance:8pt,
       block(width:100%,text(size:9pt,[Corresponding author: #primary.name#if primary.at("email",default:"")!=""{[, #link("mailto:"+primary.email,primary.email)]}#if id!=""{[, ORCID: #link("https://orcid.org/"+id,id)]}])))
@@ -102,6 +125,10 @@
     if "acknowledgements" in slots{slots.acknowledgements}
     if get("funding")!=""{parbreak();get("funding")}
   }
+  if has(contribution-key) or (ess and not meta.is_blind and (has("body") or has("abstract"))){
+    heading(numbering:none)[Author Contributions]
+    slots.at(contribution-key,default:[])
+  }
   let open-data=if meta.is_blind{get("anonymous_data_availability")}else{get("data_availability")}
   let open-code=if meta.is_blind{get("anonymous_software_availability")}else{get("software_availability")}
   if open-data!="" or open-code!=""{heading(numbering:none)[Open Research Section];open-data;if open-data!="" and open-code!=""{parbreak()};open-code}
@@ -109,9 +136,16 @@
   if global!=""{heading(numbering:none)[Inclusion in Global Research Statement];global}
   let disclosures=if meta.is_blind{get("anonymous_disclosures")}else{get("disclosures")}
   if disclosures!=""{heading(numbering:none)[Conflict of Interest Declaration];disclosures}
-  if slots.bibliography!=none and slots.bibliography!=[]{
+  if has("bibliography") or has("bib_manual"){
     heading(numbering:none)[References]
-    render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt)
+    if has("bibliography"){render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt)}
+    else{slots.bib_manual}
+  }
+  slots.at("tables",default:[])
+  slots.at("figures",default:[])
+  if has("supplement") or has("supplement-description"){
+    if mode=="complete"{pagebreak(weak:true);supplement()}
+    else{block([Supporting Information is supplied separately.])}
   }
 
 }

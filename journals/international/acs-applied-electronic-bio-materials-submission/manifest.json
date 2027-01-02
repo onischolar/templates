@@ -5,8 +5,8 @@
     "en": "ACS Applied Electronic Materials / ACS Applied Bio Materials Manuscript"
   },
   "description": {
-    "zh": "适用于 ACS 应用电子材料、生物材料及工程材料期刊的研究论文、短篇与综述投稿，支持独立支持材料和评审材料。",
-    "en": "For ACS applied electronic, bio and engineering materials Articles, Letters and Reviews, with separate supporting and review-only information."
+    "zh": "适用于 ACS 应用电子、生物、工程及光学材料期刊投稿，支持独立支持材料和评审材料。",
+    "en": "For ACS applied electronic, bio, engineering and optical materials manuscripts, with separate supporting and review-only information."
   },
   "category": "journal",
   "lang": "en-US",
@@ -55,7 +55,10 @@
         }
       },
       "setup": true,
-      "description": "Choose the manuscript or separate upload. Label schemes/charts for placement at first citation. Legacy graphs are Figures."
+      "description": {
+        "zh": "选择导出文件；图式/图表按首引放置，旧 graphs 作图；AOM可补≤500字符替代文字。",
+        "en": "Select export. Label schemes/charts for first-citation placement; legacy graphs are Figures. AOM optional alt ≤500 characters."
+      }
     },
     "article_type": {
       "type": "string",
@@ -105,8 +108,8 @@
       },
       "setup": true,
       "description": {
-        "zh": "AEM论文摘要≤300/文献约70；快报≤2500词、摘要<100、文献≤30、关键词5–8。AABM照本刊规则。",
-        "en": "AEM: Article abstract ≤300 words, ~70 refs; Letter ≤2,500 words, abstract <100, ≤30 refs, 5–8 keywords. AABM follows its own guide."
+        "zh": "AEM/AOM论文摘要≤300、文献约70；快报≤2500词、摘要<100、文献≤30；AEM词5–8，AOM5–7。",
+        "en": "AEM/AOM Articles abstract ≤300, ~70 refs; Letters ≤2,500 words, abstract <100, ≤30 refs; keywords AEM 5–8, AOM 5–7. AABM: own guide."
       }
     },
     "target_journal": {
@@ -118,7 +121,8 @@
       "default": "aabm",
       "options": [
         "aabm",
-        "aem"
+        "aem",
+        "aom"
       ],
       "optionLabels": {
         "aabm": {
@@ -128,11 +132,15 @@
         "aem": {
           "zh": "ACS Applied Electronic Materials",
           "en": "ACS Applied Electronic Materials"
+        },
+        "aom": {
+          "zh": "ACS Applied Optical Materials",
+          "en": "ACS Applied Optical Materials"
         }
       },
       "description": {
-        "zh": "选择目标期刊。AEM快报正文无独立小节；综述须先获编辑批准。",
-        "en": "Select the target. AEM Letters use continuous prose; reviews require editorial approval."
+        "zh": "AOM普通投稿选研究论文或快报；AEM/AOM快报不分小节，AEM综述须编辑批准。",
+        "en": "AOM regular submissions: Article or Letter. AEM/AOM Letters have no subheadings; AEM Reviews require editorial approval."
       },
       "setup": true
     }

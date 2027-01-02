@@ -1,0 +1,143 @@
+{
+  "id": "annals-of-the-institute-of-statistical-mathematics-submission",
+  "name": {
+    "zh": "《统计数理研究所年报》投稿稿",
+    "en": "Annals of the Institute of Statistical Mathematics Manuscript"
+  },
+  "description": {
+    "zh": "适用于 AISM 初次投稿PDF，摘要、附录、参考文献及文末独立图表页按现行须知编排。",
+    "en": "For AISM initial-submission PDFs with abstracts, appendices, references, and table/figure pages ordered per the current instructions."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Annals of the Institute of Statistical Mathematics Submission Guidelines",
+    "url": "https://link.springer.com/journal/10463/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-of-the-institute-of-statistical-mathematics-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初稿通常≤35页，摘要≤150词，关键词最多10个。表图各自文末页；补材另导出。",
+        "en": "Normally ≤35 pages, abstract ≤150 words, up to 10 keywords. Tables and figures on separate end pages; export supplements separately."
+      },
+      "setup": true,
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figure pages"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Table pages"
+        },
+        "captions": {
+          "zh": "图表题注",
+          "en": "Figure and table captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "少于60字符（含空格）；短题印在题名页脚注。",
+        "en": "Fewer than 60 characters including spaces; printed in a title-page footnote."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence postal address"
+      },
+      "description": {
+        "zh": "完整邮寄地址及邮政编码。",
+        "en": "Full postal address including ZIP or postal code."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "table-legends",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ethics-approval",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

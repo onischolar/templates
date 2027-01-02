@@ -1,0 +1,188 @@
+{
+  "id": "acs-physical-chemistry-au-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "ACS Physical Chemistry Au 投稿稿",
+    "en": "ACS Physical Chemistry Au manuscript"
+  },
+  "description": {
+    "zh": "适用于 ACS Physical Chemistry Au 正常 Article/Letter 投稿，支持双倍或1.5倍行距、ACS上标及独立SI（含附录）。",
+    "en": "For ACS Physical Chemistry Au Article and Letter submissions, with double or 1.5 spacing, ACS superscript references and separate SI including appendices."
+  },
+  "reference": {
+    "label": "ACS Physical Chemistry Au Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=apcach"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acs-physical-chemistry-au-submission/citation-locator.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supporting",
+        "toc-graphic",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Supporting information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "附录随支持材料另交；正文图表原位；目录图必填。",
+        "en": "Appendices belong in separate Supporting Information; artwork remains inline. A TOC graphic is required."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "letter"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Article"
+        },
+        "letter": {
+          "zh": "快报",
+          "en": "Letter"
+        }
+      },
+      "default": "article",
+      "setup": true,
+      "description": {
+        "zh": "Article摘要≤300词、Letter≤200词且不分小节；关键词5–8。",
+        "en": "Article abstract ≤300 words; Letter ≤200, no conventional section headings. 5–8 keywords."
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "double",
+        "one-and-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-and-half": {
+          "zh": "1.5倍",
+          "en": "1.5 spacing"
+        }
+      },
+      "default": "double",
+      "setup": true
+    },
+    "number_sections": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Number sections"
+      },
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不编号",
+          "en": "No numbering"
+        },
+        "yes": {
+          "zh": "编号",
+          "en": "Number sections"
+        }
+      },
+      "default": "no",
+      "description": {
+        "zh": "Article可用分层编号；Letter保留实际内容但不自动编号。",
+        "en": "Optional decimal headings for Articles; Letters retain user text without automatic numbering."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "experimental-methods",
+    "safety-statement",
+    "safety-statement-blind",
+    "schemes",
+    "charts",
+    "graphs",
+    "tables",
+    "figures",
+    "supporting-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "author-note",
+    "contact-details",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supporting-information",
+    "toc-graphic",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-note",
+      "contact-details",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "safety-statement",
+      "cover-letter"
+    ]
+  }
+}

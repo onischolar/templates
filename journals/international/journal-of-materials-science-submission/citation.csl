@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='utf-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
+  <info>
+    <title>Journal of Materials Science — Physical references adaptation</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-materials-science-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-materials-science-submission/citation.csl" rel="self" />
+    <link href="http://www.zotero.org/styles/springer-basic-author-date" rel="template" />
+    <link href="http://www.springer.com/cda/content/document/cda_downloaddocument/instruct-authors-e.pdf" rel="documentation" />
+    <link href="http://www.springer.com/cda/content/document/cda_downloaddocument/manuscript-guidelines-1.0.pdf" rel="documentation" />
+    <link href="http://www.springer.com/cda/content/document/cda_downloaddocument/Key_Style_Points_1.0.pdf" rel="documentation" />
+    <author>
+      <name>Charles Parnot</name>
+      <email>charles.parnot@gmail.com</email>
+      <uri>http://twitter.com/cparnot</uri>
+    </author>
+    <category citation-format="numeric" />
+    <summary>Springer Numbered Style for the disciplines Medicine, Biomedicine, Life Sciences, Chemistry, Geosciences, Computer Science, Engineering, Economics. This style is based on Harvard style and recommendations of the Council of Biology Editors.</summary>
+    <updated>2027-01-02T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+    <link href="https://link.springer.com/journal/40435/submission-guidelines" rel="documentation" />
+    <link href="https://link.springer.com/journal/10853/submission-guidelines" rel="documentation" />
+  </info>
+  <locale>
+    <terms>
+      <term name="et-al">et al</term>
+    </terms>
+  </locale>
+  <macro name="author">
+    <names variable="author">
+      <name initialize-with="." delimiter=", " delimiter-precedes-last="always" />
+      <substitute>
+        <names variable="editor" />
+        <names variable="translator" />
+      </substitute>
+    </names>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal" />
+          <text value="edn." />
+        </group>
+      </if>
+      <else>
+        <text variable="edition" />
+      </else>
+    </choose>
+  </macro>
+  <macro name="title">
+    <text variable="title" />
+  </macro>
+  <macro name="year-parenth">
+    <date prefix="(" suffix=")" variable="issued">
+      <date-part name="year" />
+    </date>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number" />
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <group delimiter=", ">
+        <text variable="citation-number" />
+        <group delimiter=" ">
+          <label variable="locator" form="short" />
+          <text variable="locator" />
+        </group>
+      </group>
+    </layout>
+  </citation>
+  <bibliography second-field-align="flush">
+    <layout>
+      <text variable="citation-number" suffix=". " />
+      <text macro="author" suffix=", " />
+      <choose>
+        <if type="article-journal">
+          <group delimiter=" ">
+            <text variable="container-title" form="short" />
+            <group delimiter=", ">
+              <text variable="volume" font-weight="bold" />
+              <choose>
+                <if variable="page">
+                  <text variable="page" />
+                </if>
+                <else>
+                  <text variable="number" />
+                </else>
+              </choose>
+            </group>
+            <text macro="year-parenth" />
+          </group>
+        </if>
+        <else-if type="chapter paper-conference" match="any">
+          <group delimiter=", ">
+            <group delimiter=" ">
+              <group delimiter=", ">
+                <text variable="container-title" prefix="in " />
+                <names variable="editor" prefix="ed. by ">
+                  <name initialize-with="." delimiter=", " />
+                </names>
+              </group>
+              <group prefix="(" suffix=")" delimiter=", ">
+              <text variable="publisher" />
+              <text variable="publisher-place" />
+              <date variable="issued">
+                <date-part name="year" />
+              </date>
+              </group>
+            </group>
+            <group delimiter=" ">
+              <label variable="page" form="short" />
+              <text variable="page" />
+            </group>
+          </group>
+        </else-if>
+        <else-if type="book report" match="any">
+          <group delimiter=", ">
+            <group delimiter=" ">
+              <group delimiter=", ">
+                <text variable="title" />
+                <text macro="edition" />
+              </group>
+              <group prefix="(" suffix=")" delimiter=", ">
+              <text variable="publisher" />
+              <text variable="publisher-place" />
+              <date variable="issued">
+                <date-part name="year" />
+              </date>
+              </group>
+            </group>
+            <group delimiter=" ">
+              <label variable="page" form="short" />
+              <text variable="page" />
+            </group>
+          </group>
+        </else-if>
+        <else-if type="webpage post-weblog" match="any">
+          <group delimiter=", ">
+            <group delimiter=" ">
+              <text variable="title" />
+              <group prefix="(" suffix=")" delimiter=", ">
+              <text variable="publisher" />
+              <date variable="issued">
+                <date-part name="year" />
+              </date>
+              </group>
+            </group>
+            <text variable="URL" />
+            <date variable="accessed" prefix="Accessed " delimiter=" ">
+              <date-part name="day" />
+              <date-part name="month" form="long" />
+              <date-part name="year" />
+            </date>
+          </group>
+        </else-if>
+        <else-if type="dataset software" match="any">
+          <group delimiter=", ">
+            <text variable="title" />
+            <text variable="publisher" />
+            <text variable="version" prefix="Version " />
+            <date variable="issued">
+              <date-part name="year" />
+            </date>
+          </group>
+        </else-if>
+        <else>
+          <group delimiter=", ">
+            <text variable="title" />
+            <text variable="container-title" />
+            <text variable="publisher" />
+            <text macro="year-parenth" />
+          </group>
+        </else>
+      </choose>
+      <choose>
+        <if variable="DOI">
+          <text prefix=". https://doi.org/" variable="DOI" />
+        </if>
+        <else-if type="webpage post-weblog" match="any" />
+        <else-if variable="URL">
+          <text prefix=". " variable="URL" />
+        </else-if>
+      </choose>
+    </layout>
+  </bibliography>
+</style>

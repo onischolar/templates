@@ -1,0 +1,151 @@
+{
+  "id": "basin-research-submission",
+  "name": {
+    "zh": "Basin Research 投稿稿",
+    "en": "Basin Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Basin Research 普通论文与综述，含独立亮点、图件、附录及补材。正式投稿另需可编辑 Word 或 LaTeX 源。",
+    "en": "Submission layout for Basin Research articles and reviews, with separate highlights, artwork, appendices and supplements. Editable Word or LaTeX source is required."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Basin Research Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/13652117/homepage/ForAuthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "figures",
+        "tables",
+        "legends",
+        "appendix",
+        "supplement",
+        "highlights"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Combined manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Appendix"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary information"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        }
+      },
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "正文建议≤8000词、≤12图，摘要≤300词，关键词3–7；亮点另件3–5条，每条80–100字符。",
+        "en": "Body ≤8,000 words and ≤12 figures recommended; abstract ≤300 words, 3–7 keywords. Separate 3–5 highlights, each 80–100 chars."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "article",
+      "options": [
+        "article",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "普通论文",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        }
+      },
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "data-availability",
+      "cover-letter",
+      "reviewer-suggestions",
+      "contact-details",
+      "ai-declaration",
+      "permissions",
+      "registration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "body",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "conflicts-blind",
+    "permissions",
+    "permissions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplement-description",
+    "supplement",
+    "cover-letter",
+    "reviewer-suggestions",
+    "contact-details"
+  ]
+}

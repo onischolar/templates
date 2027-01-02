@@ -1,0 +1,190 @@
+{
+  "id": "earth-planets-and-space-submission",
+  "name": {
+    "zh": "Earth, Planets and Space 投稿稿",
+    "en": "Earth, Planets and Space Submission"
+  },
+  "description": {
+    "zh": "适用于 Earth, Planets and Space 全文、快报、技术报告及评论稿投稿。",
+    "en": "Manuscripts for Earth, Planets and Space full papers, express letters, technical reports and comments."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/earth-planets-and-space-submission/citation.csl",
+  "reference": {
+    "label": "Earth, Planets and Space Submission Guidelines and LaTeX Templates",
+    "url": "https://www.earth-planets-space.org/en/submit-manuscript"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "tables",
+        "figures",
+        "legends",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary data"
+        },
+        "graphical-abstract": {
+          "zh": "独立图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "A4 单栏12pt双倍；题名页、摘要与正文、附录、参考文献及文末图表。图文摘要单独导出。",
+        "en": "A4 single column, 12pt and double spaced; title page, text, appendix, references and end figures. Export the graphical abstract separately."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "options": [
+        "research",
+        "express",
+        "technical",
+        "comment",
+        "frontier"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "全文",
+          "en": "Full Paper"
+        },
+        "express": {
+          "zh": "快报",
+          "en": "Express Letter"
+        },
+        "technical": {
+          "zh": "技术报告",
+          "en": "Technical Report"
+        },
+        "comment": {
+          "zh": "评论",
+          "en": "Comment"
+        },
+        "frontier": {
+          "zh": "特邀前沿快报",
+          "en": "Frontier Letter (invited)"
+        }
+      },
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "摘要≤350词；快报正文与图表题合计≤5000词、图表≤5；评论≤1000词。",
+        "en": "Abstract ≤350 words. Express letters ≤5000 words including legends, with up to 5 figures/tables; comments ≤1000 words."
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": {
+        "zh": "填写稿件实际提交日期；如尚未提交可留空。",
+        "en": "Actual submission date, if known."
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent",
+      "data-availability",
+      "cover-letter",
+      "contact-details",
+      "ai-declaration",
+      "materials-availability",
+      "code-availability",
+      "law-compliance"
+    ],
+    "privateFields": [
+      "correspondence_fax"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "supplement-description",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplement",
+    "cover-letter",
+    "contact-details",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "graphical-abstract"
+  ]
+}

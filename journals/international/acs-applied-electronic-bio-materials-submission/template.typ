@@ -9,6 +9,17 @@
   let has(v)=v not in (none,[],[ ],"")
   let mode=g("document_part",d:"main")
   let aem=g("target_journal",d:"aabm")=="aem"
+  let aom=g("target_journal",d:"aabm")=="aom"
+  let alt-values(c)=if c==none{()}else if c.func()==image{(c.at("alt",default:none),)}else{c.at("children",default:()).map(alt-values).flatten()+alt-values(c.at("body",default:none))}
+  show: if aom{oni-figures.with(layout:p=>{
+    if p.kind==image{
+      oni-figure-layout((..p,note:none,footnotes:none))
+      let alt=alt-values(p.body).filter(x=>x not in (none,"") and x!=number-text(p.title)).dedup()
+      if alt.len()>0{block(width:100%,above:4pt,[*Alt text:* #alt.join("; ")])}
+      if p.note!=none{block(above:4pt,p.note)}
+      p.footnotes
+    }else{oni-figure-layout(p)}
+  })}else{body=>body}
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let units(a)=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
@@ -117,7 +128,7 @@
   else{()}
   let print-narrative() = context {
     let art = ("schemes", "charts", "graphs").map(k => groups(s(k), artwork: true).enumerate().map(((i, c)) => (key:k, index:i, body:c))).flatten()
-    let communication = g("article_type",d:"article")=="letter"
+    let communication = g("article_type",d:"article")=="letter" and not aom
     let experimental-run = aem and communication
     let narrative(k) = if (if k=="body" { communication } else { experimental-run }) and has(s(k)) { oni-run-in-headings(s(k), levels:range(1,7)) } else { s(k) }
     let body-groups=groups(narrative("body"))
@@ -126,7 +137,7 @@
     let end=if intro!=none{range(intro+1,body-groups.len()).find(i=>labels(body-groups.at(i)).any(x=>x in ("results","results and discussion","results & discussion","discussion","conclusion","conclusions")))}else{none}
     let known-method=aem and body-groups.any(p=>labels(p).any(x=>x in ("methods","method","experimental","experimental section","materials and methods","methodology")))
     let insert-at=if aem and g("article_type",d:"article")=="article" and not known-method and end!=none{end}else{body-groups.len()}
-    let method-heading=not aem or not method-groups.any(p=>labels(p).any(x=>x in ("methods","method","experimental","experimental section","materials and methods","methodology")))
+    let method-heading=not (aem or aom) or not method-groups.any(p=>labels(p).any(x=>x in ("methods","method","experimental","experimental section","materials and methods","methodology")))
     let paragraphs=body-groups.slice(0,insert-at)+method-groups+body-groups.slice(insert-at)
     let found = query(<acs-artwork-position>).map(m => m.value)
     let main-found = query(<acs-main-position>).map(m => m.value)

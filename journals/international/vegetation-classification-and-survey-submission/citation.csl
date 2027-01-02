@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-GB">
+  <info>
+    <title>Vegetation Classification and Survey</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/vegetation-classification-and-survey-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/vegetation-classification-and-survey-submission/citation.csl" rel="self"/>
+    <link href="http://www.zotero.org/styles/international-journal-of-wildland-fire" rel="template"/>
+    <author>
+      <name>Sebastian Karcher</name>
+    </author>
+    <contributor>
+      <name>Patrick O'Brien</name>
+    </contributor>
+    <category citation-format="author-date"/>
+    <category field="science"/>
+    <updated>2021-01-18T12:19:06+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+    <link href="https://vcs.pensoft.net/about#Authors-Guidelines" rel="documentation"/>
+    <eissn>2683-0671</eissn>
+    <summary>Submission author-year examples in current VCS guide; based on licensed IGS adaptation of International Journal of Wildland Fire.</summary>
+  </info>
+  <locale>
+    <terms>
+      <term name="editor" form="short">
+        <single>Ed.</single>
+        <multiple>Eds</multiple>
+      </term>
+    </terms>
+  </locale>
+  <macro name="editor">
+    <names variable="editor">
+      <name initialize-with="" delimiter=", " name-as-sort-order="all" sort-separator=" "/>
+      <label form="short" prefix=" (" suffix=")"/>
+    </names>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition" form="short" suffix="n." strip-periods="true"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition" suffix="."/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", "/>
+      <label form="short" prefix=" "/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", " initialize-with=""/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="access">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix="https://doi.org/"/>
+      </if>
+      <else>
+        <group delimiter=" ">
+          <text variable="URL"/>
+          <date variable="accessed" form="text" prefix="[accessed " suffix="]"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <macro name="title">
+    <text variable="title" suffix="."/>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=", ">
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+    </group>
+  </macro>
+  <macro name="container-title">
+    <text variable="container-title"/>
+  </macro>
+  <citation collapse="year" et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true">
+    <sort>
+      <key variable="issued"/>
+      <key macro="author-short" names-min="2" names-use-first="1"/>
+      <key variable="title"/>
+    </sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=" ">
+        <text macro="author-short"/>
+        <group>
+          <date variable="issued"><date-part name="year"/></date>
+          <text variable="locator" prefix=": "/>
+        </group>
+      </group>
+    </layout>
+  </citation>
+  <bibliography hanging-indent="true" et-al-min="11" et-al-use-first="9" et-al-use-last="true">
+    <sort>
+      <key macro="author-short" names-min="2" names-use-first="1"/>
+      <key variable="issued"/>
+      <key variable="title"/>
+    </sort>
+    <layout suffix=".">
+      <text macro="author"/>
+      <date variable="issued" prefix=" (" suffix=")">
+        <date-part name="year"/>
+      </date>
+      <choose>
+        <if type="bill book graphic legal_case legislation motion_picture song" match="any">
+          <group prefix=" " delimiter=". ">
+            <text variable="title"/>
+            <text macro="edition"/>
+            <choose>
+              <if variable="author editor" match="all">
+                <text macro="editor"/>
+              </if>
+            </choose>
+            <text macro="publisher"/>
+            <number variable="number-of-pages" suffix=" pp."/>
+          </group>
+        </if>
+        <else-if type="report" match="any">
+          <text variable="title" prefix=" " suffix="."/>
+          <text variable="genre" prefix=" "/>
+          <text variable="number" prefix=" " suffix="."/>
+          <text macro="publisher" prefix=" "/>
+        </else-if>
+        <else-if type="thesis" match="any">
+          <text variable="title" suffix="." prefix=" "/>
+          <group prefix=" " delimiter=", " suffix=".">
+            <text variable="genre"/>
+            <text variable="publisher"/>
+            <text variable="publisher-place"/>
+          </group>
+        </else-if>
+        <else-if type="chapter paper-conference" match="any">
+          <text variable="title" prefix=" " suffix="."/>
+          <group prefix=" " delimiter=". ">
+            <group delimiter=" " prefix="In: ">
+              <text macro="editor"/>
+              <text variable="container-title"/>
+            </group>
+            <text macro="edition"/>
+            <text variable="event"/>
+            <text variable="event-place"/>
+            <text macro="publisher"/>
+            <text variable="page"/>
+          </group>
+        </else-if>
+        <else-if type="software">
+          <text variable="title" prefix=" " suffix="."/>
+          <text variable="version" prefix=" Version " suffix="."/>
+          <text macro="publisher" prefix=" "/>
+        </else-if>
+        <else>
+          <text variable="title" prefix=" " suffix="."/>
+          <group prefix=" " delimiter=" ">
+            <text macro="container-title"/>
+            <group delimiter=": ">
+              <text variable="volume"/>
+              <choose>
+                <if variable="page">
+                  <text variable="page"/>
+                </if>
+                <else>
+                  <text variable="number" prefix="Article "/>
+                </else>
+              </choose>
+            </group>
+          </group>
+        </else>
+      </choose>
+      <text macro="access" prefix=" "/>
+    </layout>
+  </bibliography>
+</style>

@@ -1,0 +1,192 @@
+{
+  "id": "international-journal-of-dynamics-and-control-submission",
+  "name": {
+    "zh": "《动力学与控制国际期刊》投稿稿",
+    "en": "International Journal of Dynamics and Control Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IJDC 和 IJAMT 的投稿稿，按目标期刊配置 Springer iicol 双栏稿式，图表正文原位，需可编辑源。",
+    "en": "For IJDC and IJAMT manuscripts in Springer iicol double columns, with inline figures and tables, and journal-specific declaration arrangements. Provide editable sources."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-dynamics-and-control-submission/citation.csl",
+  "reference": {
+    "label": "International Journal of Dynamics and Control Submission Guidelines",
+    "url": "https://link.springer.com/journal/40435/submission-guidelines"
+  },
+  "params": {
+    "target_journal": {
+      "type": "string",
+      "default": "ijdc",
+      "setup": true,
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "options": [
+        "ijdc",
+        "ijamt"
+      ],
+      "optionLabels": {
+        "ijdc": {
+          "zh": "International Journal of Dynamics and Control",
+          "en": "International Journal of Dynamics and Control"
+        },
+        "ijamt": {
+          "zh": "International Journal of Advanced Manufacturing Technology",
+          "en": "International Journal of Advanced Manufacturing Technology"
+        }
+      },
+      "description": {
+        "zh": "IJDC双匿名；IJAMT单匿名、声明在文献后，系统另答贡献、创新及行业用途。",
+        "en": "IJDC: double blind. IJAMT: single blind, declarations after refs; answer contribution, novelty and industrial use in the portal."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "declarations",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "系统声明核对稿",
+          "en": "Portal declarations copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "导出部分与匿名独立。IJDC主稿双匿名、声明进系统；IJAMT主稿具名、声明在文献后。",
+        "en": "Choose export and anonymity separately. IJDC: blind main, declarations in portal. IJAMT: named main, declarations after references."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "brief"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief Report"
+        }
+      },
+      "description": {
+        "zh": "摘要150–250词、关键词4–6；IJDC特定稿件可450词，IJAMT综述须编辑同意。",
+        "en": "Abstract 150–250 words, 4–6 keywords. IJDC: exceptions up to 450 words. IJAMT: reviews need editor approval."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者机构及邮寄地址。",
+        "en": "Corresponding author’s institutional and postal address."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "title-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "ethics-statement",
+    "consent",
+    "data-availability",
+    "materials-availability",
+    "code-availability",
+    "ai-declaration",
+    "funding-blind",
+    "competing-interests-blind",
+    "author-contributions-blind",
+    "ethics-statement-blind",
+    "consent-blind",
+    "data-availability-blind",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "ai-declaration-blind",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "title-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

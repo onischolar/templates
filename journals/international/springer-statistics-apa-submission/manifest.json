@@ -1,0 +1,163 @@
+{
+  "id": "springer-statistics-apa-submission",
+  "name": {
+    "zh": "Lifetime Data Analysis 与 Sankhya B 投稿稿",
+    "en": "Springer Statistics Manuscript (APA 7)"
+  },
+  "description": {
+    "zh": "适用于 Lifetime Data Analysis 和 Sankhya B，按目标期刊配置投稿稿。",
+    "en": "Submission manuscripts for Lifetime Data Analysis and Sankhya B with journal-specific layout and APA 7 references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/springer-statistics-apa-submission/citation.csl",
+  "reference": {
+    "label": "Lifetime Data Analysis Instructions for Authors",
+    "url": "https://link.springer.com/journal/10985/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "target_journal": {
+      "type": "string",
+      "default": "lda",
+      "setup": true,
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "options": [
+        "lda",
+        "sankhya-b"
+      ],
+      "optionLabels": {
+        "lda": {
+          "zh": "Lifetime Data Analysis",
+          "en": "Lifetime Data Analysis"
+        },
+        "sankhya-b": {
+          "zh": "Sankhya B",
+          "en": "Sankhya B"
+        }
+      },
+      "description": {
+        "zh": "摘要150–250词，4–6个关键词。Sankhya B须填JEL和数据声明。",
+        "en": "150–250 words and 4–6 keywords. Sankhya B requires JEL codes and a data statement."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "declarations",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "声明文件",
+          "en": "Declarations"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "Sankhya B在投稿系统提交利益和贡献声明，声明文件可供核对。",
+        "en": "For Sankhya B, submit competing interests and author contributions through the portal; use the declarations file to review them."
+      }
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类",
+        "en": "JEL classification"
+      },
+      "description": {
+        "zh": "Sankhya B填写JEL分类号。",
+        "en": "Enter JEL classification codes for Sankhya B."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "figure-legends",
+    "table-legends",
+    "notes",
+    "appendix",
+    "bibliography",
+    "source-note",
+    "source-note-blind",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "cover-letter",
+    "supplement",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateSlots": [
+      "source-note",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration",
+      "acknowledgements",
+      "author-note",
+      "contact-details",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

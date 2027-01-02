@@ -1,0 +1,212 @@
+{
+  "id": "acs-earth-and-space-chemistry-submission",
+  "name": {
+    "zh": "ACS 地球与空间化学期刊投稿稿",
+    "en": "ACS Earth and Space Chemistry Manuscript"
+  },
+  "description": {
+    "zh": "适用于 ACS Earth and Space Chemistry 论文、快报、综述、展望和评论投稿，支持独立目录图、投稿信及支持材料。",
+    "en": "Articles, letters, reviews, perspectives and comments for ACS Earth and Space Chemistry, with separate TOC graphic, cover letter and supporting files."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acs-earth-and-space-chemistry-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ACS Earth and Space Chemistry Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=aesccq"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supporting",
+        "review-only",
+        "toc-graphic",
+        "cover-letter"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Supporting information"
+        },
+        "review-only": {
+          "zh": "仅供评审材料",
+          "en": "Review-only information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "投稿信、支持材料和仅供评审材料另交。填写通讯作者邮址、电话、邮箱，目录图独立导出。",
+        "en": "Separate cover letter, supporting and review-only files. Include corresponding author address, phone, email; export TOC graphic separately."
+      },
+      "setup": true
+    },
+    "review_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "default": "onehalf",
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "description": {
+        "zh": "选择便于审阅的1.5倍或双倍行距。",
+        "en": "Choose readable 1.5 or double line spacing."
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "letter",
+        "review",
+        "perspective",
+        "comment"
+      ],
+      "default": "article",
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Article"
+        },
+        "letter": {
+          "zh": "快报",
+          "en": "Letter"
+        },
+        "perspective": {
+          "zh": "展望",
+          "en": "Perspective"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "comment": {
+          "zh": "评论",
+          "en": "Comment"
+        }
+      },
+      "description": {
+        "zh": "摘要150–250词；关键词5–8个；快报约3000词，综述≤15000词，展望≤4000词。",
+        "en": "Abstract 150–250 words; 5–8 keywords. Letters ~3,000 words; reviews ≤15,000; perspectives ≤4,000."
+      },
+      "setup": true
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding author phone"
+      },
+      "description": {
+        "zh": "填写实际通讯作者的电话。",
+        "en": "Enter the corresponding author’s telephone number."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮址",
+        "en": "Corresponding author mailing address"
+      },
+      "description": {
+        "zh": "填写实际通讯作者的邮址。",
+        "en": "Enter the corresponding author’s complete mailing address."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "methods",
+    "experimental-methods",
+    "ai-research",
+    "ai-research-blind",
+    "schemes",
+    "charts",
+    "graphs",
+    "tables",
+    "figures",
+    "figure-legends",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "supporting-note",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplementary-information",
+    "supplementary",
+    "supplementary-caption",
+    "review-only",
+    "toc-graphic",
+    "graphical-abstract",
+    "cover-letter",
+    "author-note",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-research",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

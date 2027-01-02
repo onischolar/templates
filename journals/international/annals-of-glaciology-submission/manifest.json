@@ -1,0 +1,135 @@
+{
+  "id": "annals-of-glaciology-submission",
+  "name": {
+    "zh": "Annals of Glaciology 投稿稿",
+    "en": "Annals of Glaciology manuscript"
+  },
+  "description": {
+    "zh": "适用于 Annals of Glaciology 的投稿稿及录用后分件稿，采用 IGS 格式。",
+    "en": "For Annals of Glaciology submissions and final production files, with IGS reference style."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-of-glaciology-submission/citation.csl",
+  "reference": {
+    "label": "Annals of Glaciology Author Instructions",
+    "url": "https://www.cambridge.org/core/journals/annals-of-glaciology/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "final",
+        "complete",
+        "title",
+        "cover",
+        "tables",
+        "figures",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary data"
+        },
+        "final": {
+          "zh": "录用后主文、附录、图题和表格",
+          "en": "Final production manuscript"
+        }
+      },
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "初稿图表原位；终稿附录、图题、表格排文献后，原图和补材另件。摘要≤200词。",
+        "en": "Initial: artwork inline. Final: appendix, captions, tables after refs; artwork and supplement separate. Abstract ≤200 words."
+      }
+    },
+    "section_numbering": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "标题编号",
+        "en": "Number sections"
+      },
+      "description": {
+        "zh": "需要编号时启用多级编号。",
+        "en": "Use hierarchical section numbering if necessary."
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "contact-details"
+    ],
+    "privateFields": [
+      "correspondence_fax"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "supplement-description",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "supplement",
+    "cover-letter",
+    "contact-details"
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "id": "geostandards-and-geoanalytical-research-submission",
+  "name": {
+    "zh": "Geostandards and Geoanalytical Research 投稿稿",
+    "en": "Geostandards and Geoanalytical Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Geostandards and Geoanalytical Research 投稿，含独立图表、题注和返修图文目录。正式投稿另需可编辑源文件。",
+    "en": "Submission layout for Geostandards and Geoanalytical Research, with separate captions, artwork, tables and revised graphical contents. Editable source is required."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/geostandards-and-geoanalytical-research-submission/citation.csl",
+  "reference": {
+    "label": "Geostandards and Geoanalytical Research Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/1751908x/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "graphical"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Combined manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary information"
+        },
+        "graphical": {
+          "zh": "独立图摘",
+          "en": "Graphical abstract"
+        }
+      },
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "正文双倍单栏、图表另件，关键词≤5；返修图文目录需原图和3条要点（合计≤50词）。",
+        "en": "Double spaced, separate tables and figures, ≤5 keywords. Revision graphical contents: 3 points totaling ≤50 words and original figure."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "article",
+      "options": [
+        "article",
+        "data",
+        "characterisation",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Original research"
+        },
+        "data": {
+          "zh": "数据汇编",
+          "en": "Data compilation"
+        },
+        "characterisation": {
+          "zh": "专题论文",
+          "en": "Characterisation"
+        },
+        "review": {
+          "zh": "综述（先询编辑）",
+          "en": "Review (consult editor first)"
+        }
+      },
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "需要时填通讯作者传真。",
+        "en": "Corresponding author fax, if applicable."
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "cover-letter",
+      "contact-details",
+      "conflicts",
+      "author-contributions"
+    ],
+    "privateFields": [
+      "correspondence_fax"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplement-description",
+    "supplement",
+    "graphical-abstract",
+    "graphical-summary",
+    "cover-letter",
+    "contact-details"
+  ]
+}

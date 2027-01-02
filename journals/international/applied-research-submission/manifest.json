@@ -1,0 +1,185 @@
+{
+  "id": "applied-research-submission",
+  "name": {
+    "zh": "《应用研究》投稿稿",
+    "en": "Applied Research manuscript"
+  },
+  "description": {
+    "zh": "适用于 Wiley Applied Research 的自由格式初投，支持四种常规稿型、原位或独立图表、作者信息、目录图文条目和补充材料。",
+    "en": "For Wiley Applied Research free-format initial submission, with four ordinary manuscript types, inline or separate artwork, author information, a graphical table-of-contents entry and supporting information."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Applied Research Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/27024288/homepage/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/applied-research-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "perspective",
+        "application"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "application": {
+          "zh": "应用简报",
+          "en": "Application Note"
+        }
+      },
+      "description": {
+        "zh": "综述标题编号，以 Summary and Outlook 结尾；研究稿需投稿信；关键词≤7。",
+        "en": "Review: numbered sections, Summary and Outlook. Research: cover letter. Abstract may be structured or unstructured; ≤7 keywords."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "main-separated",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "legends",
+        "supporting-information",
+        "toc",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "初投稿（图表原位）",
+          "en": "Initial manuscript (inline artwork)"
+        },
+        "main-separated": {
+          "zh": "初投稿（图表分件）",
+          "en": "Initial manuscript (separate artwork)"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "legends": {
+          "zh": "图表题注",
+          "en": "Figure and table legends"
+        },
+        "supporting-information": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "toc": {
+          "zh": "目录图文条目",
+          "en": "Table-of-contents entry"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "图表可原位或另交，补材另件；目录图≤50×60mm，文50–60词（≤80词/3句），作者全名、ORCID。",
+        "en": "Initial refs consistent; artwork/supplement separate as needed. TOC: visual ≤50×60 mm, text 50–60 words (≤80/3 sentences), all authors."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "conclusions",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "permissions",
+    "permissions-blind",
+    "registration",
+    "registration-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supporting-information",
+    "toc-text",
+    "toc-graphic",
+    "cover-letter",
+    "author-biographies",
+    "author-portraits",
+    "author-note",
+    "group-authorship"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "consent",
+      "permissions",
+      "registration",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter",
+      "author-biographies",
+      "author-portraits",
+      "author-note",
+      "group-authorship"
+    ]
+  }
+}

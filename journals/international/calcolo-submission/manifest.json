@@ -1,0 +1,171 @@
+{
+  "id": "calcolo-submission",
+  "name": {
+    "zh": "《Calcolo》投稿稿",
+    "en": "Calcolo Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Calcolo 普通投稿，三级十进制标题、MSC分类与数学物理著者年份引文。",
+    "en": "Regular submissions to Calcolo, with decimal headings, MSC classification and the required mathematics author-date reference format."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/calcolo-submission/citation.csl",
+  "reference": {
+    "label": "Calcolo Submission Guidelines",
+    "url": "https://link.springer.com/journal/10092/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "declarations",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "声明核对稿",
+          "en": "Declarations checking copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "摘要150–250词，关键词4–6，须填写MSC分类号；最多三级显示标题。声明置于参考文献前。",
+        "en": "Abstract 150–250 words, 4–6 keywords, MSC required; at most three displayed heading levels. Declarations precede references."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者机构及邮寄地址。",
+        "en": "Corresponding author’s institutional and postal address."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "待确认／另填声明",
+          "en": "Not confirmed / enter statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflict"
+        }
+      },
+      "description": {
+        "zh": "仅确认无利益冲突时选择无，否则填声明。",
+        "en": "Confirm none only when applicable; otherwise enter the disclosure."
+      }
+    },
+    "msc_codes": {
+      "type": "string",
+      "label": {
+        "zh": "MSC分类号",
+        "en": "MSC classification"
+      },
+      "description": {
+        "zh": "填写适用的MSC分类号。",
+        "en": "Enter the appropriate MSC codes."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "title-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "ethics-statement",
+    "consent",
+    "data-availability",
+    "materials-availability",
+    "code-availability",
+    "ai-declaration",
+    "funding-blind",
+    "competing-interests-blind",
+    "author-contributions-blind",
+    "ethics-statement-blind",
+    "consent-blind",
+    "data-availability-blind",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "ai-declaration-blind",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "conflict_status"
+    ],
+    "privateSlots": [
+      "title-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

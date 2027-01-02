@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="minimal" demote-non-dropping-particle="sort-only">
+  <info>
+    <title>Proceedings of the Geologists' Association (author-date, NLM bibliography)</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/proceedings-geologists-association-submission/citation.csl</id>
+    <link rel="self" href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/proceedings-geologists-association-submission/citation.csl"/>
+    <link rel="documentation" href="https://www.sciencedirect.com/journal/proceedings-of-the-geologists-association/publish/guide-for-authors"/>
+    <category citation-format="author-date"/>
+    <issn>0016-7878</issn>
+    <updated>2027-01-02T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0</rights>
+  </info>
+  <macro name="authors">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="" initialize-with-hyphen="false" delimiter=", " delimiter-precedes-et-al="always"/>
+      <substitute><names variable="editor"/><text variable="title" form="short"/></substitute>
+    </names>
+  </macro>
+  <macro name="short-author">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", "/>
+      <substitute><names variable="editor"/><text variable="title" form="short"/></substitute>
+    </names>
+  </macro>
+  <macro name="year">
+    <date variable="issued"><date-part name="year"/></date>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group></if>
+      <else><text variable="edition"/></else>
+    </choose>
+  </macro>
+  <macro name="editors">
+    <names variable="editor">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="" initialize-with-hyphen="false" delimiter=", "/>
+      <label prefix=", " form="long"/>
+    </names>
+  </macro>
+  <macro name="imprint">
+    <group delimiter="; ">
+      <group delimiter=": ">
+        <text variable="publisher-place"/>
+        <text variable="publisher"/>
+      </group>
+      <text macro="year"/>
+    </group>
+  </macro>
+  <macro name="accessed">
+    <date variable="accessed" delimiter=" ">
+      <date-part name="day"/>
+      <date-part name="month"/>
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="locator">
+    <group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group>
+  </macro>
+  <macro name="doi">
+    <text variable="DOI" prefix="https://doi.org/"/>
+  </macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year-suffix" year-suffix-delimiter=", ">
+    <sort><key macro="short-author"/><key macro="year"/></sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", ">
+        <text macro="short-author"/>
+        <text macro="year"/>
+        <text macro="locator"/>
+      </group>
+    </layout>
+  </citation>
+  <bibliography et-al-min="7" et-al-use-first="6" hanging-indent="false">
+    <sort><key macro="authors"/><key macro="year"/></sort>
+    <layout suffix=".">
+      <group delimiter=". ">
+        <text macro="authors"/>
+        <choose>
+          <if type="article-journal article-magazine article-newspaper" match="any">
+            <group delimiter=". ">
+              <text variable="title"/>
+              <group delimiter=" ">
+                <text variable="container-title" form="short" strip-periods="true"/>
+                <group delimiter=";">
+                  <text macro="year"/>
+                  <group delimiter=":">
+                    <group delimiter=""><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group>
+                    <choose><if variable="page"><text variable="page"/></if><else><text variable="number"/></else></choose>
+                  </group>
+                </group>
+              </group>
+            </group>
+          </if>
+          <else-if type="chapter paper-conference" match="any">
+            <group delimiter=". ">
+              <text variable="title"/>
+              <group delimiter=". ">
+                <text macro="editors" prefix="In: "/>
+                <group delimiter=" ">
+                  <text variable="container-title"/>
+                  <text variable="collection-title"/>
+                </group>
+                <text variable="event"/>
+                <text macro="imprint"/>
+                <group delimiter=" "><label variable="page" form="short" plural="never"/><text variable="page"/></group>
+              </group>
+            </group>
+          </else-if>
+          <else-if type="webpage post-weblog" match="any">
+            <group delimiter=", ">
+              <text variable="title"/>
+              <text variable="URL"/>
+              <group delimiter=" "><text macro="year"/><text macro="accessed" prefix="(accessed " suffix=")"/></group>
+            </group>
+          </else-if>
+          <else>
+            <group delimiter=". ">
+              <group delimiter=" ">
+                <text variable="title"/>
+                <choose><if type="dataset"><text value="[dataset]"/></if><else-if type="software"><text value="[software]"/></else-if></choose>
+              </group>
+              <text macro="edition"/>
+              <text variable="genre"/>
+              <text variable="version" prefix="Version "/>
+              <text macro="imprint"/>
+            </group>
+          </else>
+        </choose>
+        <text macro="doi"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

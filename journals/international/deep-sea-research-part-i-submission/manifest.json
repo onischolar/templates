@@ -1,0 +1,142 @@
+{
+  "id": "deep-sea-research-part-i-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Deep Sea Research Part I 投稿稿",
+    "en": "Deep Sea Research Part I: Oceanographic Research Papers manuscript"
+  },
+  "description": {
+    "zh": "适用于 Deep Sea Research Part I 的单盲投稿，支持独立亮点、原图、图形摘要及补材。首投可采用一致完整的作者年份引文格式。",
+    "en": "For Deep Sea Research Part I submissions, with consistent author–date references as one permitted initial-submission format and separate Highlights, artwork, graphical abstract and supplementary files."
+  },
+  "reference": {
+    "label": "Deep Sea Research Part I: Oceanographic Research Papers Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/deep-sea-research-part-i-oceanographic-research-papers/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/deep-sea-research-part-i-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "图表题",
+          "en": "Captions"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supporting information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "摘要≤250词、关键词1–7；必交3–5条亮点，每条≤85字符；原图另交。",
+        "en": "Abstract ≤250 words, 1–7 keywords; required 3–5 Highlights, ≤85 characters each. Original figures are separate."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Article type"
+      },
+      "default": "Research Paper",
+      "options": [
+        "Research Paper",
+        "Short Communication",
+        "Instruments and Methods",
+        "Review"
+      ],
+      "description": {
+        "zh": "研究和仪器方法无正式字数上限；短通讯≤4000词、3图1表；综述约12000词，先联系主编。",
+        "en": "Research/methods: no formal limit. Short ≤4000 words, 3 figs/1 table; review ~12000 words, consult editor first."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "cover-letter",
+    "contact-details",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter",
+      "contact-details",
+      "author-contributions",
+      "ai-declaration"
+    ]
+  }
+}

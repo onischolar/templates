@@ -1,0 +1,133 @@
+{
+  "id": "journal-of-classification-submission",
+  "name": {
+    "zh": "《分类学期刊》投稿稿",
+    "en": "Journal of Classification Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Classification 研究论文、短文及软件摘要投稿稿，采用该刊ASA作者年份格式。",
+    "en": "Submission manuscripts for Journal of Classification, with its ASA author–date reference style."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-classification-submission/references.csl",
+  "reference": {
+    "label": "Journal of Classification Submission Guidelines",
+    "url": "https://link.springer.com/journal/357/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "cover-letter"
+      ],
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "默认具名主稿；双匿名投稿时另开匿名开关，投稿信单独导出。",
+        "en": "Named main by default; select anonymity independently for double-anonymous review. Export the cover letter separately."
+      },
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "在线补充材料",
+          "en": "Online supplement"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Separate cover letter"
+        }
+      }
+    },
+    "manuscript_type": {
+      "type": "string",
+      "default": "article",
+      "setup": true,
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript type"
+      },
+      "options": [
+        "article",
+        "short-note",
+        "software-abstract",
+        "book-review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Article"
+        },
+        "short-note": {
+          "zh": "短文或评论",
+          "en": "Short note or comment"
+        },
+        "software-abstract": {
+          "zh": "软件摘要",
+          "en": "Software abstract"
+        },
+        "book-review": {
+          "zh": "书评",
+          "en": "Book review"
+        }
+      },
+      "description": {
+        "zh": "稿件不超过50页，软件摘要不超过20页；摘要不超过150词。",
+        "en": "Manuscript up to 50 pages, software abstract up to 20 pages; abstract up to 150 words."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "bibliography",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "code-availability",
+      "author-contributions",
+      "cover-letter"
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "id": "numerical-methods-for-partial-differential-equations-submission",
+  "name": {
+    "zh": "《偏微分方程数值方法》投稿稿",
+    "en": "Numerical Methods for Partial Differential Equations Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Numerical Methods for Partial Differential Equations 初投稿与修回稿，支持原位图表及独立图表、附录和字母序数字引文。",
+    "en": "Initial and revised submissions to Numerical Methods for Partial Differential Equations, with optional initial inline figures/tables, separate revision files and alphabetical numbered references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Numerical Methods for Partial Differential Equations Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10982426/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/numerical-methods-for-partial-differential-equations-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "supplement",
+        "cover-letter",
+        "declaration"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "初投稿（图表原位）",
+          "en": "Initial manuscript (inline artwork)"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table checking copy"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Competing interests"
+        },
+        "revision": {
+          "zh": "修回稿正文",
+          "en": "Revised manuscript"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        }
+      },
+      "description": {
+        "zh": "摘要≤250词，关键词7个，全文≤7500词。初稿图表原位，修回图表另件，附录补材另件。",
+        "en": "Abstract ≤250 words, 7 keywords, ≤7,500 words. Initial artwork inline, revised artwork separate. Appendices and SI separate."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "指定一位通讯作者，填写完整邮寄地址。",
+        "en": "Designate one corresponding author and give the full postal address."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "group-members",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "bibliography",
+    "figure-legends",
+    "supplementary",
+    "cover-letter",
+    "contact-details",
+    "group-authorship",
+    "supplementary-caption",
+    "consent",
+    "consent-blind",
+    "permissions",
+    "permissions-blind",
+    "trial-registration",
+    "trial-registration-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "group-members",
+      "data-availability",
+      "ethics-statement",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter",
+      "contact-details",
+      "group-authorship",
+      "consent",
+      "permissions",
+      "trial-registration"
+    ]
+  }
+}

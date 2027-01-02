@@ -1,0 +1,158 @@
+{
+  "id": "anthropocene-review-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "The Anthropocene Review 投稿稿",
+    "en": "The Anthropocene Review manuscript"
+  },
+  "description": {
+    "zh": "适用于 The Anthropocene Review 研究论文、综述和观点争鸣投稿，采用 SAGE Harvard 引文。",
+    "en": "For Research Articles, Reviews, and Perspectives and Controversies submitted to The Anthropocene Review, with SAGE Harvard references."
+  },
+  "reference": {
+    "label": "The Anthropocene Review Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/anr"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/anthropocene-review-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "declarations",
+        "supplement",
+        "cover",
+        "figures",
+        "proposal"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "声明页",
+          "en": "Statements and Declarations"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure files"
+        },
+        "proposal": {
+          "zh": "投稿前简述（可选）",
+          "en": "Presubmission proposal"
+        }
+      },
+      "description": {
+        "zh": "题页列署名、通讯、致谢和声明；双盲请选匿名主稿。摘要100–150词、关键词≥3，图表原位。",
+        "en": "Named title page: authors, contacts, ACK and declarations. Abstract 100–150 words, ≥3 keywords, artwork inline."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "zh": "稿件类别",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "perspectives"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "perspectives": {
+          "zh": "观点与争鸣",
+          "en": "Perspectives and Controversies"
+        }
+      },
+      "description": {
+        "zh": "研究≤6000词（特例10000），综述≤12000，观点≤2000；研究综述可先交≤300词简述。",
+        "en": "Research ≤6000 words (exceptional 10000), review ≤12000, perspectives ≤2000. Optional proposal ≤300 words."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethical-considerations",
+    "ethical-considerations-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "presubmission-proposal",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethical-considerations",
+      "consent-participate",
+      "consent-publication",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "presubmission-proposal",
+      "contact-details"
+    ]
+  }
+}

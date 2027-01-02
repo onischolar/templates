@@ -1,0 +1,170 @@
+{
+  "id": "harold-pinter-review-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "The Harold Pinter Review 投稿稿",
+    "en": "The Harold Pinter Review manuscript"
+  },
+  "description": {
+    "zh": "适用于 The Harold Pinter Review 论文、书评与演出评论投稿，双倍行距、尾注、按该刊指南的引文及独立图表和附录。",
+    "en": "For The Harold Pinter Review essays, book and performance reviews, with double spacing, the journal-specific citation format and separate displays and appendixes."
+  },
+  "reference": {
+    "label": "The Harold Pinter Review Submission Guidelines",
+    "url": "https://www.psupress.org/Journals/SubmissionGuidelines/HaroldPinterReview.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/harold-pinter-review-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "bio",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "图表题和替代文字",
+          "en": "Captions and alt text"
+        },
+        "appendix": {
+          "zh": "附录",
+          "en": "Appendixes"
+        },
+        "bio": {
+          "zh": "作者简介",
+          "en": "Author biography"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supporting information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿双盲；图表、附录、作者简介另交。替代文字≤250字符（不含空格）。",
+        "en": "Enable anonymity for double-blind review. Submit figures, tables, appendixes and biography separately. Alt text: ≤250 non-space characters."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "essay",
+      "setup": true,
+      "options": [
+        "essay",
+        "book-review",
+        "performance-review"
+      ],
+      "optionLabels": {
+        "essay": {
+          "zh": "论文",
+          "en": "Essay"
+        },
+        "book-review": {
+          "zh": "书评",
+          "en": "Book Review"
+        },
+        "performance-review": {
+          "zh": "演出评论",
+          "en": "Performance Review"
+        }
+      },
+      "description": {
+        "zh": "论文≤8000词；书评和演出评≤1000词且不使用尾注（已有注释正文内容会作为普通文字保留）。",
+        "en": "Essay ≤8,000 words; book/performance reviews ≤1,000 and no endnotes. Existing note text is retained as ordinary text."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "tables",
+    "figures",
+    "alt-text",
+    "appendix",
+    "supplementary",
+    "author-biographies",
+    "cover-letter",
+    "contact-details",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-biographies",
+      "cover-letter",
+      "contact-details",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "materials-availability",
+      "code-availability"
+    ]
+  }
+}

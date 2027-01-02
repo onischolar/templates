@@ -1,6 +1,6 @@
 # 中文期刊 · Chinese journals
 
-2101 templates · [全部分类](../../README.zh-CN.md#模板分类) · [All categories](../../README.md#template-categories)
+2102 templates · [全部分类](../../README.zh-CN.md#模板分类) · [All categories](../../README.md#template-categories)
 
 | 模板 | Template | 引文样式 Citation style | 依据 Based on |
 |---|---|---|---|
@@ -458,7 +458,7 @@
 | [国际论坛投稿论文](international-forum-cn-submission) | International Forum Chinese Submission | Zotero 中文样式 | [《国际论坛》现行投稿指南及2026年第1期刊样](https://gjlt.publish.founderss.cn/zh/info/14821/) |
 | [国际贸易投稿](international-trade-cn-submission) | Intertrade Submission | Zotero 中文样式 | [商务部国际贸易经济合作研究院《国际贸易》投稿规范及2026年3月6日更新的写作规范Word](https://www.caitec.org.cn/n9/sy_zkmt_gjmy/json/6260.html) |
 | [国际贸易问题 投稿论文](journal-of-international-trade-cn-submission) | Journal of International Trade Submission | `gb-t-7714-2025-numeric` | [《国际贸易问题》2026-08-19官网投稿指南与2026年第1期正文](https://gjmw.cbpt.cnki.net/portal/journal/portal/client/news/GJMW_2b1566e1-05d8-4eed-bb49-a8a4bf984967) |
-| [《国际商务——对外经济贸易大学学报》投稿稿](uibe-international-business-cn-submission) | International Business (UIBE) Chinese Submission | `gb-t-7714-2015-author-date` | [《国际商务——对外经济贸易大学学报》写作规范及示例](https://dwmy.cbpt.cnki.net/portal/journal/portal/client/index) |
+| [《国际商务——对外经济贸易大学学报》投稿稿](uibe-international-business-cn-submission) | International Business (Journal of University of International Business and Economics) manuscript | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/uibe-international-business-cn-submission/references.csl) | [《国际商务——对外经济贸易大学学报》投稿指南](https://dwmy.cbpt.cnki.net/portal/journal/portal/client/news/DWMY_0a96be87-490b-49ff-90aa-bee7b5d1b2cc) |
 | [国际商务研究投稿](international-business-research-cn-submission) | International Business Research Submission | Zotero 中文样式 | [现行官网投稿指南及2026-07-10《论文修改的体例格式要求》Word原件](https://ibr.suibe.edu.cn/gjswyj/site/menu/20161208022857615) |
 | [《国际税收》投稿稿](international-taxation-in-china-cn-submission) | International Taxation in China Submission | Zotero 中文样式 | [《国际税收》编辑部撰稿须知（2020官方微信文、2026投稿平台更新）](https://eshukan.com/sci/scidisplayj.aspx?jid=7006&jtype=0) |
 | [国际问题研究投稿](international-studies-cn-submission) | International Studies Submission | Zotero 中文样式 | [《国际问题研究》2026年第5期：投稿注意事项、论文样刊](https://www.ciis.org.cn/gjwtyj/qkml/202611/P020261120367374767867.pdf#page=135) |
@@ -1962,6 +1962,7 @@
 | [《中国药物依赖性杂志》投稿稿](chinese-journal-of-drug-dependence-cn-submission) | Chinese Journal of Drug Dependence Submission | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-drug-dependence-cn-submission/references.csl) | [《中国药物依赖性杂志》投稿须知及稿件模板](https://ywyb.cbpt.cnki.net/EditorIN/PromptPageInfo.aspx?c=1&t=v) |
 | [《中国药学杂志》投稿稿](chinese-pharmaceutical-journal-cn-submission) | Chinese Pharmaceutical Journal Submission | `gb-t-7714-2015-numeric` | [《中国药学杂志》官网2024年第1期稿约、2026年第10期实际刊样](https://journal11.magtechjournal.com/Jwk_zgyxzz/CN/item/downloadFile.do?id=4) |
 | [中国冶金投稿论文](china-metallurgy-cn-submission) | China Metallurgy Submission | Zotero 中文样式 | [《中国冶金》官网投稿指南（撰写论文注意事项、参考文献著录方法）](https://www.chinamet.cn/gyby/zgyj/CN/column/column79.shtml) |
+| [《中国野生植物资源》投稿稿](chinese-wild-plant-resources-cn-submission) | Chinese Wild Plant Resources submission manuscript | `gb-t-7714-2015-numeric` | [《中国野生植物资源》投稿须知](https://zysz.cbpt.cnki.net/EditorD2N/PromptPageInfo.aspx?c=1&t=v) |
 | [中国医科大学学报投稿](journal-of-china-medical-university-cn-submission) | Journal of China Medical University Submission | Zotero 中文样式 | [现行出版社及编辑部投稿须知](https://cjournal.hep.com.cn/0258-4646/CN/lxwm) |
 | [《中国医学计算机成像杂志》投稿稿](chinese-computed-medical-imaging-cn-submission) | Chinese Computed Medical Imaging Submission | Zotero 中文样式 | [维普编辑部版2026-08-06征稿条件及2020-10-24公开稿约转载（官网当前不可达）](https://oa.cqvip.com/journal/98509X) |
 | [中国医学科学院学报投稿稿](acta-academiae-medicinae-sinicae-cn-submission) | Acta Academiae Medicinae Sinicae Submission | Zotero 中文样式 | [《中国医学科学院学报》编辑部2026年3月30日现行稿约](https://journal13.magtechjournal.com/yxkxy/attached/file/20260330/20260330130735_781.pdf) |

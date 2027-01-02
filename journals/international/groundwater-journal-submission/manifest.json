@@ -1,0 +1,128 @@
+{
+  "id": "groundwater-journal-submission",
+  "name": {
+    "zh": "Groundwater 投稿稿",
+    "en": "Groundwater Submission"
+  },
+  "description": {
+    "zh": "适用于 Groundwater 研究论文、技术短文及综述等初稿与修订稿，采用修订稿兼容稿式；补材及图文摘要可另交。",
+    "en": "For Groundwater research papers, technical notes and reviews, using a revision-ready layout for initial and revised submissions; optional supplements and graphical abstract separately."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/groundwater-journal-submission/citation.csl",
+  "reference": {
+    "label": "NGWA Groundwater Instructions for Authors",
+    "url": "https://www.ngwa.org/publications-and-news/journals/Groundwater/for-authors-and-reviewers-gw/submission-policies-for-groundwater"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "figures",
+        "legends",
+        "graphical",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件核对稿",
+          "en": "Separate artwork check"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical": {
+          "zh": "独立图文摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supporting information"
+        }
+      },
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "初稿和修回均须双倍及行号；题名<100字符、摘要<250词。原图按需另交。",
+        "en": "Initial/revised: double spaced with line numbers. Title <100 characters, abstract <250 words. Submit original art when required."
+      }
+    },
+    "impact_statement": {
+      "type": "string",
+      "label": {
+        "zh": "文章影响声明",
+        "en": "Article Impact Statement"
+      },
+      "description": {
+        "zh": "必填，≤140字符（含空格及标点）。",
+        "en": "Required, ≤140 characters including spaces and punctuation."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "data-availability",
+      "conflicts",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "bibliography",
+    "supporting-information",
+    "supplement",
+    "supplement-description",
+    "graphical-abstract",
+    "graphical-summary",
+    "cover-letter",
+    "reviewer-suggestions",
+    "contact-details"
+  ]
+}

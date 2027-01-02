@@ -1,0 +1,180 @@
+{
+  "id": "geological-journal-submission",
+  "name": {
+    "zh": "《地质学杂志》投稿稿",
+    "en": "Geological Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Geological Journal 的自由格式初投，按须知编排正文、致谢、书目、附录、表格、图题，并支持独立图件及图形摘要。",
+    "en": "Free-format initial submissions to Geological Journal, with the specified manuscript order and separate artwork, captions and graphical abstract."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Geological Journal Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10991034/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/geological-journal-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review article",
+          "zh": "综述"
+        }
+      },
+      "description": {
+        "en": "Normally up to 12,000 words, excluding figure captions; abstract up to 250 words, no citations, up to seven keywords in alphabetical order.",
+        "zh": "通常不超过12000词（不含图题）；摘要≤250词、不引文献；最多7个关键词、按字母排序。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "declaration",
+        "graphical-abstract",
+        "short-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table checking copy"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Competing interests"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract image",
+          "zh": "独立图形摘要"
+        },
+        "short-abstract": {
+          "en": "Graphical abstract short text",
+          "zh": "图摘要短摘"
+        }
+      },
+      "description": {
+        "zh": "主稿末尾排表与图题；原图和补材另交。研究与综述另交2–3句图摘和50×60毫米图摘图。",
+        "en": "Main ends with tables and captions. Submit original artwork and supplement separately. Graphical abstract: 2–3 sentences and 50 × 60 mm."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "指定一位通讯作者，填写完整邮寄地址。",
+        "en": "Designate one corresponding author and give the full postal address."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "group-members",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "bibliography",
+    "figure-legends",
+    "supplementary",
+    "cover-letter",
+    "contact-details",
+    "group-authorship",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "group-members",
+      "data-availability",
+      "ethics-statement",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter",
+      "contact-details",
+      "group-authorship"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "chinese-wild-plant-resources-cn-submission",
+  "name": {
+    "zh": "《中国野生植物资源》投稿稿",
+    "en": "Chinese Wild Plant Resources submission manuscript"
+  },
+  "description": {
+    "zh": "适用于《中国野生植物资源》研究论文和综述投稿，中英文题名、摘要和关键词，顺序编码参考文献及三线表。",
+    "en": "For submissions to Chinese Wild Plant Resources, with Chinese and English titles, abstracts and keywords, numbered references and three-line tables."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《中国野生植物资源》投稿须知",
+    "url": "https://zysz.cbpt.cnki.net/EditorD2N/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "填写中文题名对应的英文题名；中文题名不超过20字。",
+        "en": "English title corresponding to the Chinese title; Chinese title ≤20 characters."
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "填写基金项目名称及编号。",
+        "en": "Funding project name and grant number."
+      }
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": {
+        "zh": "姓名（出生年—），性别，主要研究方向，邮箱。",
+        "en": "Name (birth year–), gender, principal research interests and email."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-note",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note"
+    ]
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "id": "journal-of-hydro-environment-research-submission",
+  "name": {
+    "zh": "《水环境研究期刊》投稿稿",
+    "en": "Journal of Hydro-environment Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Hydro-environment Research 研究论文、技术交流和综述稿，采用Elsevier Harvard作者年份格式，支持独立原图、图题、亮点与作者简介。",
+    "en": "For Journal of Hydro-environment Research research articles, technical communications and reviews, with Elsevier Harvard references and separate artwork, captions, highlights and author biographies."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of Hydro-environment Research Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-hydro-environment-research/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-hydro-environment-research-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "technical",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "technical": {
+          "zh": "技术交流",
+          "en": "Technical communication"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        }
+      },
+      "description": {
+        "en": "Concise abstract; up to six keywords in American English.",
+        "zh": "简洁摘要，美式英语关键词最多6个。"
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "highlights",
+        "supplement",
+        "cover-letter",
+        "declaration",
+        "graphical-abstract",
+        "biographies",
+        "photos"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table checking copy"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Competing interests"
+        },
+        "graphical-abstract": {
+          "en": "Separate graphical abstract",
+          "zh": "独立图形摘要"
+        },
+        "biographies": {
+          "en": "Separate author biographies",
+          "zh": "独立作者简介"
+        },
+        "photos": {
+          "en": "Author photographs checking copy",
+          "zh": "作者照片核对稿"
+        }
+      },
+      "description": {
+        "zh": "主稿含表及图题；原图、亮点、作者简介和照片另交。利益声明提交可编辑文件。",
+        "en": "Main includes tables and captions. Submit original images, 3–5 highlights, author biographies/photos and the editable interests declaration."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "指定一位通讯作者，填写完整邮寄地址。",
+        "en": "Designate one corresponding author and give the full postal address."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "group-members",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "bibliography",
+    "figure-legends",
+    "highlights",
+    "supplementary",
+    "cover-letter",
+    "contact-details",
+    "group-authorship",
+    "abbreviations",
+    "graphical-abstract",
+    "author-biographies",
+    "author-photos",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "group-members",
+      "data-availability",
+      "ethics-statement",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter",
+      "contact-details",
+      "group-authorship",
+      "author-biographies",
+      "author-photos"
+    ]
+  }
+}

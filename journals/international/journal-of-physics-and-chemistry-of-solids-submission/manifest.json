@@ -27,8 +27,8 @@
         "en": "Target journal"
       },
       "description": {
-        "zh": "图摘JPCS可选、CPI/Next/Vac建议、余必交；数据Carbon/Talanta/Next建议、余链接/理由",
-        "en": "GA: JPCS optional; CPI/Next/Vacuum encouraged; others required. Data: Carbon/Talanta/Next encouraged; others link/reason."
+        "zh": "选择目标期刊；摘要≤250词、关键词1–7。",
+        "en": "Choose the target journal. Abstract ≤250 words; 1–7 keywords. Follow the selected journal’s specific requirements."
       },
       "options": [
         "jpcs",
@@ -39,44 +39,79 @@
         "mtc",
         "talanta-open",
         "next-materials",
-        "vacuum"
+        "vacuum",
+        "ae",
+        "aex",
+        "luminescence",
+        "ijmf",
+        "jgp",
+        "csda",
+        "physica-a"
       ],
       "optionLabels": {
         "jpcs": {
-          "zh": "Journal of Physics and Chemistry of Solids",
-          "en": "Journal of Physics and Chemistry of Solids"
+          "zh": "Journal of Physics and Chemistry of Solids；图摘可选；数据链接或说明",
+          "en": "Journal of Physics and Chemistry of Solids; GA optional; data link or explanation"
         },
         "carbon": {
-          "zh": "Carbon Trends（必交投稿信、百词内简介、头像另交）",
-          "en": "Carbon Trends (cover letter, ≤100-word bios, separate portraits required)"
+          "zh": "Carbon Trends（必交投稿信、百词内简介、头像另交）；图摘必交；数据共享建议",
+          "en": "Carbon Trends (cover letter, ≤100-word bios, separate portraits required); GA required; data sharing encouraged"
         },
         "flatchem": {
-          "zh": "FlatChem",
-          "en": "FlatChem"
+          "zh": "FlatChem；图摘必交；数据链接或说明",
+          "en": "FlatChem; GA required; data link or explanation"
         },
         "cpi": {
-          "zh": "Chemical Physics Impact",
-          "en": "Chemical Physics Impact"
+          "zh": "Chemical Physics Impact；图摘建议；数据链接或说明",
+          "en": "Chemical Physics Impact; GA encouraged; data link or explanation"
         },
         "jms": {
-          "zh": "Journal of Molecular Structure（图随文）",
-          "en": "Journal of Molecular Structure (figures inline)"
+          "zh": "Journal of Molecular Structure（图随文）；图摘必交；数据链接或说明",
+          "en": "Journal of Molecular Structure (figures inline); GA required; data link or explanation"
         },
         "mtc": {
-          "zh": "Materials Today Communications",
-          "en": "Materials Today Communications"
+          "zh": "Materials Today Communications；图摘必交；数据链接或说明",
+          "en": "Materials Today Communications; GA required; data link or explanation"
         },
         "talanta-open": {
-          "zh": "Talanta Open",
-          "en": "Talanta Open"
+          "zh": "Talanta Open；图摘必交；数据共享建议",
+          "en": "Talanta Open; GA required; data sharing encouraged"
         },
         "next-materials": {
           "zh": "Next Materials（图摘建议；数据A建议共享；无亮点规定）",
           "en": "Next Materials (GA encouraged; Data A: sharing encouraged; no highlights requirement)"
         },
         "vacuum": {
-          "zh": "Vacuum（长稿、短稿；综述仅受邀；图摘建议）",
-          "en": "Vacuum (full and short papers; reviews by invitation; GA encouraged)"
+          "zh": "Vacuum（长稿、短稿；综述仅受邀；图摘建议）；数据链接或说明",
+          "en": "Vacuum (full and short papers; reviews by invitation; GA encouraged); data link or explanation"
+        },
+        "ae": {
+          "zh": "Atmospheric Environment（图摘建议；数据链接或说明）",
+          "en": "Atmospheric Environment (GA encouraged; data link or explanation)"
+        },
+        "aex": {
+          "zh": "Atmospheric Environment: X（图摘建议；数据链接或说明）",
+          "en": "Atmospheric Environment: X (GA encouraged; data link or explanation)"
+        },
+        "luminescence": {
+          "zh": "Journal of Luminescence 原著/综述（摘要≤200词含结论；亮点必交，图摘非必填，单通讯）；数据链接或说明",
+          "en": "Journal of Luminescence research/review (abs ≤200 words incl. conclusion; highlights required; GA optional; one correspondent); data link or explanation"
+        },
+        "ijmf": {
+          "zh": "International Journal of Multiphase Flow 普通稿（亮点必交、图摘建议、数据链接或理由；不含Express Track）",
+          "en": "International Journal of Multiphase Flow regular full paper (highlights required; GA encouraged; data link/reason; not Express Track)"
+        },
+        "jgp": {
+          "zh": "Journal of Geometry and Physics（亮点鼓励，AI使用声明必填：未用也须明确填，匿名稿填不具名声明）；图摘可选；数据链接或说明",
+          "en": "Journal of Geometry and Physics (highlights encouraged; author AI-use declaration required even if none used; supply anonymous-safe text when blind); GA optional; data link or explanation"
+        },
+        "csda": {
+          "zh": "Computational Statistics & Data Analysis（初投引文格式一致完整；亮点及数据共享建议；单通讯）",
+          "en": "Computational Statistics & Data Analysis (consistent complete initial citations; highlights and data sharing encouraged; one corresponding author)"
+        },
+        "physica-a": {
+          "zh": "Physica A（普通稿≤30页、mini review≤10页；亮点建议；数据声明）",
+          "en": "Physica A (ordinary manuscripts ≤30 pages; mini reviews ≤10; highlights encouraged; data statement)"
         }
       }
     },
@@ -87,8 +122,8 @@
         "en": "Document output"
       },
       "description": {
-        "zh": "摘要≤250词，关键词1–7；图另交。亮点3–5条各≤85字符：CPI/MTC建议，Next无规定，余必交。",
-        "en": "Abstract ≤250 words; 1–7 keywords; artwork separate. Highlights 3–5, ≤85 chars: CPI/MTC encouraged; Next not specified; others required."
+        "zh": "图另交；亮点3–5×85：CPI/MTC/JGP/CSDA/Physica A建议，Next无规定，余必交。",
+        "en": "Separate figures. Highlights 3–5 × 85: CPI/MTC/JGP/CSDA/Physica A advised; Next unspecified; others required. Abstract ≤250; 1–7 keywords."
       },
       "options": [
         "preview",
@@ -169,8 +204,8 @@
         "en": "Corresponding author"
       },
       "description": {
-        "zh": "填写通讯地址、邮箱。Talanta Open、Next Materials、Vacuum仅勾一位通讯作者，保留其他信息。",
-        "en": "Correspondence address and email. Talanta Open, Next Materials and Vacuum: select one corresponding author. Keep all other authors’ details."
+        "zh": "通信地址、邮箱；按目标期刊规定选通信作者，其他作者信息完整保留。",
+        "en": "Correspondence address and email. Follow the target journal’s contact-author limit; all author details are retained."
       }
     },
     "word_count": {

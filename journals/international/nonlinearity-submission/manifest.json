@@ -1,0 +1,272 @@
+{
+  "id": "nonlinearity-submission",
+  "name": {
+    "zh": "Nonlinearity（非线性）投稿稿",
+    "en": "Nonlinearity Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Nonlinearity 普通研究论文，采用 IOP 允许的初投稿格式，支持正文内图表与独立原图、补材。 亦适用于 Journal of Physics A 的普通论文与快报。 亦适用于 2D Materials、JPhys Materials 和 Smart Materials and Structures。 亦适用于 Nano Express 和 Flexible and Printed Electronics。",
+    "en": "For ordinary research papers submitted to Nonlinearity, with an IOP-compatible initial submission format, embedded figures and tables, separate artwork and supplementary material. Also for Journal of Physics A papers and letters. Also for 2D Materials, JPhys Materials and Smart Materials and Structures. Also for Nano Express and Flexible and Printed Electronics."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Nonlinearity Author Guidelines",
+    "url": "https://publishingsupport.iopscience.iop.org/journals/nonlinearity/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nonlinearity-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "justification",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table checking copy"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "justification": {
+          "zh": "快报理由",
+          "en": "Letter justification"
+        },
+        "graphical-abstract": {
+          "zh": "独立图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "摘要通常≤300词。初投图表原位、至少12pt、无需行号；补材另件。 FPE可选图摘另交原图。",
+        "en": "Abstract normally ≤300 words; ≥12 pt, figures inline, no required line numbers. Supplement separate; FPE optional GA original separate."
+      }
+    },
+    "supplement_title": {
+      "type": "string",
+      "label": {
+        "zh": "补材题名",
+        "en": "Supplement title"
+      },
+      "description": {
+        "zh": "补材题名不超过30字符。",
+        "en": "Up to 30 characters."
+      }
+    },
+    "supplement_description": {
+      "type": "string",
+      "label": {
+        "zh": "补材说明",
+        "en": "Supplement description"
+      },
+      "description": {
+        "zh": "补材说明不超过30词。",
+        "en": "Up to 30 words."
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "nonlinearity",
+      "setup": true,
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "options": [
+        "nonlinearity",
+        "jpa",
+        "2dm",
+        "jpm",
+        "sms",
+        "nano",
+        "fpe"
+      ],
+      "optionLabels": {
+        "nonlinearity": {
+          "zh": "Nonlinearity",
+          "en": "Nonlinearity"
+        },
+        "jpa": {
+          "zh": "Journal of Physics A",
+          "en": "Journal of Physics A"
+        },
+        "2dm": {
+          "zh": "2D Materials",
+          "en": "2D Materials"
+        },
+        "jpm": {
+          "zh": "JPhys Materials",
+          "en": "JPhys Materials"
+        },
+        "sms": {
+          "zh": "Smart Materials and Structures",
+          "en": "Smart Materials and Structures"
+        },
+        "nano": {
+          "zh": "Nano Express",
+          "en": "Nano Express"
+        },
+        "fpe": {
+          "zh": "Flexible and Printed Electronics",
+          "en": "Flexible and Printed Electronics"
+        }
+      },
+      "description": {
+        "zh": "快报：JPA6500、2DM5000、JPM4500、SMS5400词。JPA/SMS/FPE另交理由，2DM投稿信。",
+        "en": "Letter limits: JPA 6500 + reason; 2DM 5000 + mandatory three-point cover; JPM 4500; SMS 5400 + reason. FPE letters need justification."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "paper",
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "options": [
+        "paper",
+        "letter",
+        "technical",
+        "review",
+        "perspective",
+        "tutorial",
+        "roadmap",
+        "comment"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "普通论文",
+          "en": "Paper"
+        },
+        "letter": {
+          "zh": "快报",
+          "en": "Letter"
+        },
+        "technical": {
+          "zh": "技术说明",
+          "en": "Technical Note"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Topical Review"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "tutorial": {
+          "zh": "教程",
+          "en": "Tutorial"
+        },
+        "roadmap": {
+          "zh": "路线图",
+          "en": "Roadmap"
+        },
+        "comment": {
+          "zh": "评论",
+          "en": "Comment"
+        }
+      },
+      "description": {
+        "zh": "JPA/SMS快报另交理由；2DM投稿信写新进展、及时性、重要性；SMS论文≤9000词，技术说明≤7200词。",
+        "en": "JPA/SMS letters: justification. 2DM cover: new developments, timeliness, significance. SMS papers ≤9000, technical notes ≤7200 words."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "figure-legends",
+    "supplementary",
+    "cover-letter",
+    "justification-statement",
+    "cover-letter-blind",
+    "cover-new-results",
+    "cover-new-results-blind",
+    "cover-timeliness",
+    "cover-timeliness-blind",
+    "cover-significance",
+    "cover-significance-blind",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "code-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "cover-letter",
+      "justification-statement",
+      "cover-new-results",
+      "cover-timeliness",
+      "cover-significance"
+    ]
+  }
+}

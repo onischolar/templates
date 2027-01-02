@@ -9,7 +9,7 @@
   let mode=g("document_part",d:"manuscript")
   let target=g("target_journal",d:"generic")
   let jatm=target=="jatm"
-  let end-ack=not jatm and (target in ("neurotox","za","zoology") or g("acknowledgments_placement",d:"title-page")=="end-of-manuscript")
+  let end-ack=not jatm and (target in ("neurotox","za","zoology","ija") or g("acknowledgments_placement",d:"title-page")=="end-of-manuscript")
   let named = not meta.is_blind
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
@@ -33,16 +33,16 @@
   set figure(gap:8pt)
   show figure.caption: set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   show figure.caption: set block(width:100%,below:4pt)
-  show figure.where(kind:image): set figure(supplement:[Fig.]) if g("figure_label",d:"full")=="short" or target in ("za","zoology")
-  show figure.where(kind:table): set figure.caption(position:if g("table_caption_position",d:"top")=="bottom"{bottom}else{top})
+  show figure.where(kind:image): set figure(supplement:[Fig.]) if g("figure_label",d:"full")=="short" or target in ("za","zoology","ija")
+  show figure.where(kind:table): set figure.caption(position:if target!="ija" and g("table_caption_position",d:"top")=="bottom"{bottom}else{top})
   set table(align:left+top,inset:(x:4pt,y:4pt),fill:none)
-  set table(stroke:(x:none,y:.5pt)) if target in ("za","zoology","jatm")
+  set table(stroke:(x:none,y:.5pt)) if target in ("za","zoology","jatm","ija")
   show table.cell: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   show table: set text(size:12pt)
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show raw.where(block:true): oni-raw-block
-  let letter-notes=target in ("neurotox","za","zoology") or g("table_note_style",d:"number")=="letter"
+  let letter-notes=target in ("neurotox","za","zoology","ija") or g("table_note_style",d:"number")=="letter"
   let local-table-notes=letter-notes or jatm
   show footnote.entry:e=>context {if not local-table-notes or (not query(<harvard-table-note>).any(m=>m.value.loc==e.note.location()) and (not jatm or not query(<source-note>).any(m=>m.value==e.note.location()))){e}}
   let table-body(body)=context{
@@ -52,7 +52,7 @@
     {
       show footnote:f=>context{
         tc.step()
-        if target in ("za","zoology"){counter(footnote).update(n=>n - 1)}
+        if target in ("za","zoology","ija"){counter(footnote).update(n=>n - 1)}
         context{
           let mark=numbering(if letter-notes{"a"}else{"1"},tc.get().first())
           [#metadata((owner:owner,loc:f.location(),mark:mark,body:f.body))<harvard-table-note>#super(mark)]
@@ -171,9 +171,9 @@
   let capture(body)={
     show figure.where(kind:image): f=>context{
       let p=oni-parts(f)
-      if p!=none {
+      if p!=none or target=="ija" {
         let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:image)).at(f.location()))}
-        pdf.artifact([#metadata((n:n,supplement:f.supplement,body:p.body,title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes))<artwork-export>])
+        pdf.artifact([#metadata((n:n,supplement:f.supplement,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},note:if p==none{none}else{p.note},translated:if p==none{none}else{p.translated},footnotes:if p==none{none}else{p.footnotes}))<artwork-export>])
       }
     }
     show selector(table).or(figure.where(kind:table)).or(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(pagebreak).or(raw).or(quote).or(line).or(rect):none
@@ -224,19 +224,20 @@
   else if mode=="biography" {first-title(t:[Author biographies]);if named{s("biography")}}
   else if mode=="supplement" {suppl();if available("supplement") or available("appendix"){refs()}}
   else if mode=="highlights" {first-title(t:[Highlights]);first-title();s("highlights")}
-  else if mode=="graphical-abstract"{set page(width:13cm,height:if target=="zoology"{auto}else{5cm},margin:0pt,numbering:none);show image:set image(width:100%,height:if target=="zoology"{auto}else{100%},fit:"contain");show figure:it=>it.body;s("graphical-abstract")}
+  else if mode=="graphical-abstract"{set page(width:13cm,height:if target in ("zoology","ija"){auto}else{5cm},margin:0pt,numbering:none);show image:set image(width:100%,height:if target in ("zoology","ija"){auto}else{100%},fit:"contain");show figure:it=>it.body;s("graphical-abstract")}
   else {
     first-title(t:if available("abbreviations"){[#title#footnote(s("abbreviations"))]}else{title})
     if named{ident()}
     abstract()
     if available("nomenclature"){pagebreak(weak:true);section("Nomenclature","nomenclature");pagebreak(weak:true)}
     let manuscript()={
-      if jatm{counter(heading).update(0)}
+      if jatm or target=="ija"{counter(heading).update(0)}
+      set heading(numbering:"1.1") if target=="ija"
       s("body")
       if available("policy-implications"){heading(numbering:"1.1")[Policy implications];s("policy-implications");parbreak()}
       s("tables");s("figures");appendix()
     }
-    if mode=="manuscript" and (target in ("neurotox","za","zoology","jatm") or g("figure_placement",d:"separate")=="separate"){figures-only(manuscript())}else{manuscript()}
+    if mode=="manuscript" and (target in ("neurotox","za","zoology","jatm","ija") or g("figure_placement",d:"separate")=="separate"){figures-only(manuscript())}else{manuscript()}
     section("Additional figure captions","figure-legends")
     if not named or not available("data-availability"){section("Data availability","data-availability-blind")}
     if named{private()}

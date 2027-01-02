@@ -1,0 +1,209 @@
+<?xml version='1.0' encoding='utf-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
+  <info>
+    <title>CLEAN – Soil, Air, Water submission references</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/clean-soil-air-water-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/clean-soil-air-water-submission/citation.csl" rel="self" />
+    <link href="http://www.zotero.org/styles/small" rel="template" />
+    <link href="https://onlinelibrary.wiley.com/pb-assets/assets/18630669/ag/Author-Guidelines-CLEAN-Soil-Air-Water-1761935730277.pdf" rel="documentation" />
+    <author>
+      <name>Jimmy Lawrence</name>
+      <email>jimmymisc@gmail.com</email>
+      <uri>http://pse.umass.edu</uri>
+    </author>
+    <category citation-format="numeric" />
+    <category field="engineering" />
+    <issn>1863-0650</issn>
+    <eissn>1863-0669</eissn>
+    <summary>CLEAN journal author-guide reference examples, adapted from Advanced Materials.</summary>
+    <updated>2022-06-22T14:43:19+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name initialize-with=". " delimiter=", " delimiter-precedes-last="always" />
+      <substitute>
+        <names variable="editor">
+          <name initialize-with=". " delimiter=", " />
+          <label form="short" prefix=" (" suffix=")" />
+        </names>
+        <names variable="translator" />
+      </substitute>
+    </names>
+  </macro>
+  <macro name="editor">
+    <names variable="editor">
+      <label form="short" text-case="capitalize-first" suffix=": " />
+      <name delimiter-precedes-last="always" initialize-with=". " />
+    </names>
+  </macro>
+  <macro name="year-date">
+    <group font-weight="bold">
+      <choose>
+        <if variable="issued">
+          <date variable="issued">
+            <date-part name="year" />
+          </date>
+        </if>
+        <else>
+          <text term="no date" form="short" />
+        </else>
+      </choose>
+    </group>
+  </macro>
+  <macro name="access">
+    <choose>
+      <if variable="page" match="none">
+        <choose>
+          <if variable="DOI">
+            <text variable="DOI" prefix="DOI " />
+          </if>
+        </choose>
+        <choose>
+          <if type="webpage">
+            <text variable="URL" prefix="can be found under " />
+          </if>
+        </choose>
+      </if>
+    </choose>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=", ">
+      <text variable="publisher" />
+      <text variable="publisher-place" />
+    </group>
+  </macro>
+  <macro name="pages">
+    <label variable="page" form="short" suffix=" " />
+    <text variable="page" />
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number" />
+    </sort>
+    <layout prefix="[" suffix="]" delimiter="," vertical-align="sup">
+      <group delimiter=", ">
+        <text variable="citation-number" />
+        <group delimiter=" ">
+          <label variable="locator" form="short" />
+          <text variable="locator" />
+        </group>
+      </group>
+    </layout>
+  </citation>
+  <bibliography entry-spacing="0" second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="]" />
+      <text macro="author" suffix=", " />
+      <choose>
+        <if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+          <group delimiter=", ">
+            <text variable="title" font-style="italic" />
+            <choose>
+              <if variable="author editor" match="all">
+                <text macro="editor" prefix="(" suffix=")" />
+              </if>
+            </choose>
+            <choose>
+              <if is-numeric="edition">
+                <group delimiter=" ">
+                  <number variable="edition" form="ordinal" />
+                  <text term="edition" form="short" />
+                </group>
+              </if>
+              <else>
+                <text variable="edition" />
+              </else>
+            </choose>
+            <group delimiter=" ">
+              <text macro="publisher" />
+              <date variable="issued">
+                <date-part name="year" />
+              </date>
+            </group>
+          </group>
+        </if>
+        <else-if type="chapter paper-conference" match="any">
+          <group delimiter=", ">
+            <choose>
+              <if variable="container-title">
+                <group delimiter=" ">
+                  <text term="in" />
+                  <text variable="container-title" font-style="italic" />
+                  <group delimiter=" ">
+                    <text term="volume" form="short" text-case="capitalize-first" />
+                    <text variable="volume" />
+                  </group>
+                  <text macro="editor" prefix="(" suffix=")" />
+                </group>
+                <group delimiter=" ">
+                  <text macro="publisher" />
+                  <date variable="issued">
+                    <date-part name="year" />
+                  </date>
+                </group>
+                <text macro="pages" prefix=", " />
+              </if>
+              <else>
+                <group delimiter=", ">
+                  <text variable="title" />
+                  <text variable="event" prefix="presented at " />
+                  <text variable="event-place" />
+                  <date variable="issued" delimiter=" ">
+                    <date-part name="month" />
+                    <date-part name="year" />
+                  </date>
+                </group>
+              </else>
+            </choose>
+          </group>
+        </else-if>
+        <else-if type="patent">
+          <group delimiter=", ">
+            <text variable="title" text-case="title" font-style="italic" />
+            <text macro="year-date" />
+            <text variable="number" />
+          </group>
+        </else-if>
+        <else-if type="thesis">
+          <group delimiter=", ">
+            <text variable="title" text-case="title" />
+            <text variable="genre" />
+            <text variable="publisher" />
+            <text macro="year-date" />
+          </group>
+        </else-if>
+        <else-if type="webpage post post-weblog" match="any">
+          <group delimiter=", ">
+            <text variable="title" quotes="true" />
+            <text macro="access" />
+            <text macro="year-date" />
+          </group>
+        </else-if>
+        <else>
+          <group delimiter=" ">
+            <text variable="container-title" form="short" font-style="italic" />
+            <group delimiter=", ">
+              <text macro="year-date" />
+              <group>
+                <text variable="volume" font-style="italic" />
+              </group>
+              <choose>
+                <if variable="page">
+                  <text variable="page-first" />
+                </if>
+                <else-if variable="number">
+                  <text variable="number" />
+                </else-if>
+                <else>
+                  <text variable="DOI" prefix="DOI: " />
+                </else>
+              </choose>
+            </group>
+          </group>
+          <text macro="access" prefix=", " />
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>

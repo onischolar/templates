@@ -1,0 +1,194 @@
+{
+  "id": "journal-of-applied-crystallography-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "应用晶体学期刊投稿稿",
+    "en": "Journal of Applied Crystallography Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Applied Crystallography 的普通研究、短篇通讯、专题综述和特色文章；正式投稿另提供可编辑源与独立原图。",
+    "en": "Manuscript layout for Journal of Applied Crystallography Research Papers, Short Communications, Feature Articles and Topical Reviews. Editable source and original figure files required."
+  },
+  "reference": {
+    "label": "Journal of Applied Crystallography Notes for Authors",
+    "url": "https://journals.iucr.org/j/services/notesforauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-applied-crystallography-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "declarations",
+        "supplement",
+        "cover",
+        "figures",
+        "tables",
+        "captions",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "声明页",
+          "en": "Statements and Declarations"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立原图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立原表",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "英文摘要、1–2句Synopsis、至少5关键词。投稿信与图摘必交；正文含图表，原图另交。",
+        "en": "English abstract, 1–2 sentence synopsis, ≥5 keywords. Cover letter and GA required. Artwork inline and originals separate."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "short",
+        "feature",
+        "topical-review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research Paper"
+        },
+        "short": {
+          "zh": "短篇通讯",
+          "en": "Short Communication"
+        },
+        "feature": {
+          "zh": "特色文章",
+          "en": "Feature Article"
+        },
+        "topical-review": {
+          "zh": "专题综述",
+          "en": "Topical Review"
+        }
+      },
+      "description": {
+        "zh": "研究约15成刊页/15000词；短篇约2页/1500词；特色约10000词；专题约6000词、≤50条参考文献。",
+        "en": "Research ~15 pages/15,000 words; Short ~2 pages/1,500; Feature ~10,000 words; Topical Review ~6,000, ≤50 refs."
+      }
+    },
+    "submitting_author": {
+      "type": "string",
+      "label": {
+        "zh": "投稿联系人",
+        "en": "Submitting author"
+      },
+      "description": {
+        "zh": "填写唯一投稿联系人姓名及邮箱；最终文章可标多位通讯作者。",
+        "en": "One submitting author’s name and email; publication correspondence may include multiple authors."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "synopsis",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publish",
+    "consent-publish-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "contact-details",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "cover-letter",
+      "contact-details",
+      "consent-participate",
+      "consent-publish"
+    ],
+    "privateFields": [
+      "submitting_author"
+    ]
+  }
+}

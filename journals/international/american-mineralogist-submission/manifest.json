@@ -1,0 +1,139 @@
+{
+  "id": "american-mineralogist-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "American Mineralogist 投稿稿",
+    "en": "American Mineralogist manuscript"
+  },
+  "description": {
+    "zh": "适用于 American Mineralogist 投稿稿，按2026年第111卷的标题格式、双倍行距、尾注及文末图表、替代文字排列。",
+    "en": "For American Mineralogist manuscripts using the volume 111 heading style, double spacing, endnotes, and end-of-manuscript figures, tables and alternative descriptions."
+  },
+  "reference": {
+    "label": "American Mineralogist Manuscript Guidance",
+    "url": "https://ammin.msaweb.org/manuscriptinfo/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/american-mineralogist-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "legends",
+        "tables",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supporting information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿文末排图表；可独立导出图表和在线材料。投稿系统自动加行号。",
+        "en": "Main includes artwork and tables at the end; separate files available. The peer-review system adds line numbers."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "全文字数含文献和图题，不含表格；超过10000词请在投稿信说明。",
+        "en": "Total word count including references and figure captions, excluding tables. Justify manuscripts over 10,000 words in the cover letter."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figure-legends",
+    "alt-text",
+    "tables",
+    "figures",
+    "supplementary",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "cover-letter",
+      "contact-details",
+      "author-contributions",
+      "materials-availability",
+      "code-availability",
+      "ethics",
+      "consent",
+      "ai-declaration"
+    ]
+  }
+}

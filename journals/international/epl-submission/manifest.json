@@ -1,0 +1,168 @@
+{
+  "id": "epl-submission",
+  "name": {
+    "zh": "EPL（欧洲物理快报）投稿稿",
+    "en": "EPL (Europhysics Letters) Manuscript"
+  },
+  "description": {
+    "zh": "适用于 EPL 快报、评论及回复投稿稿，采用现行 OUP Traditional Large 双栏版式。",
+    "en": "EPL Letters, Comments and Replies using the current OUP Traditional Large two-column layout."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "EPL Author Guidelines",
+    "url": "https://academic.oup.com/epl/pages/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/epl-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table checking copy"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿内嵌图表，原图另件；正文图题下填Alt text；补材独件，建议独立投稿信。选一位通讯作者。",
+        "en": "Export main, complete, title page, cover letter, supplement or separate art/captions. The anonymity switch controls private information."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "letter",
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "options": [
+        "letter",
+        "comment",
+        "reply"
+      ],
+      "optionLabels": {
+        "letter": {
+          "zh": "快报",
+          "en": "Letter"
+        },
+        "comment": {
+          "zh": "评论",
+          "en": "Comment"
+        },
+        "reply": {
+          "zh": "回复",
+          "en": "Reply"
+        }
+      },
+      "description": {
+        "zh": "快报≤7排版页，摘要120–160词；评论/回复≤2排版页，无需摘要。受邀观点不属于普通投稿。",
+        "en": "Letters ≤7 typeset pages, 120–160-word abstract. Comments/Replies ≤2 typeset pages, no abstract required. Perspectives are invitation-only."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写所选通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the selected corresponding author."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "teaser-text",
+    "author-note",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "figure-legends",
+    "supplementary",
+    "cover-letter",
+    "cover-letter-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "ai-declaration",
+      "data-availability",
+      "code-availability",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

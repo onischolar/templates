@@ -1,0 +1,221 @@
+{
+  "id": "journal-of-materials-science-submission",
+  "name": {
+    "zh": "《材料科学杂志》投稿稿",
+    "en": "Journal of Materials Science Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Materials Science 和 Food Biophysics 投稿稿，10pt单栏与各刊摘要结构、数字引用格式。正式投稿需可编辑Word或适用LaTeX源。",
+    "en": "For Journal of Materials Science and Food Biophysics manuscripts, 10-point single column with journal-specific abstract and numeric references. Submit editable Word or eligible LaTeX source."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-materials-science-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Materials Science Submission Guidelines",
+    "url": "https://link.springer.com/journal/10853/submission-guidelines"
+  },
+  "params": {
+    "target_journal": {
+      "type": "string",
+      "default": "jms",
+      "setup": true,
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "options": [
+        "jms",
+        "food-biophysics"
+      ],
+      "optionLabels": {
+        "jms": {
+          "zh": "Journal of Materials Science（四段摘要；综述约8000词、≥100篇文献、题名含Review、投稿信建议≥5审稿人）",
+          "en": "Journal of Materials Science (four-part abstract; reviews ~8,000 words, ≥100 references, Review in title, ≥5 suggested reviewers)"
+        },
+        "food-biophysics": {
+          "zh": "Food Biophysics（普通原著一般少于10刊页不含文献、单块摘要；Perspective先联系编辑）",
+          "en": "Food Biophysics (ordinary research usually <10 journal pages excluding references; unstructured abstract; Perspectives require inquiry)"
+        }
+      },
+      "description": {
+        "zh": "按期刊选择摘要与稿型。贡献及利益冲突另填投稿系统；具体要求见各选项。",
+        "en": "Choose journal-specific abstract and article type. Enter contributions and competing interests in the submission portal."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "declarations",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "系统声明核对稿",
+          "en": "Portal declarations copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "具名主稿默认，匿名独立选择；题页、补充材料及声明可独立导出。",
+        "en": "Named main by default; choose anonymity independently. Export title, supplementary and declarations separately."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        }
+      },
+      "description": {
+        "zh": "两刊摘要150–250词、4–6关键词；综述及Perspective要求见目标期刊说明。",
+        "en": "Both journals: abstract 150–250 words and 4–6 keywords. Review and Perspective restrictions are listed under target journal."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者机构及邮寄地址。",
+        "en": "Corresponding author’s institutional and postal address."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "待确认／另填声明",
+          "en": "Not confirmed / enter statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflict"
+        }
+      },
+      "description": {
+        "zh": "仅确认无利益冲突时选择无，否则填声明。",
+        "en": "Confirm none only when applicable; otherwise enter the disclosure."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "trial-registration",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "title-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "ethics-statement",
+    "consent",
+    "data-availability",
+    "materials-availability",
+    "code-availability",
+    "ai-declaration",
+    "funding-blind",
+    "competing-interests-blind",
+    "author-contributions-blind",
+    "ethics-statement-blind",
+    "consent-blind",
+    "data-availability-blind",
+    "materials-availability-blind",
+    "code-availability-blind",
+    "ai-declaration-blind",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "conflict_status"
+    ],
+    "privateSlots": [
+      "title-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration",
+      "cover-letter",
+      "suggested-reviewers"
+    ]
+  }
+}

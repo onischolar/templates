@@ -1,0 +1,200 @@
+{
+  "id": "hepatology-research-submission",
+  "name": {
+    "zh": "Hepatology Research 投稿稿",
+    "en": "Hepatology Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Hepatology Research 研究论文、综述与短篇交流投稿。",
+    "en": "Submissions to Hepatology Research: original articles, reviews and short communications."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Hepatology Research Submission Guidelines",
+    "url": "https://link.springer.com/journal/44569/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/hepatology-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "default": "original",
+      "setup": true,
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "options": [
+        "original",
+        "review",
+        "short"
+      ],
+      "optionLabels": {
+        "original": {
+          "en": "Original Article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review Article",
+          "zh": "综述"
+        },
+        "short": {
+          "en": "Short Communication",
+          "zh": "短篇交流"
+        }
+      },
+      "description": {
+        "zh": "研究≤4000词，短篇≤2000词及4图表，均用四段摘要；综述≤5000词、至多4位作者。",
+        "en": "Original ≤4,000 words; Short ≤2,000/4 figures+tables. Both: Aim/Methods/Results/Conclusions. Review ≤5,000 words, ≤4 authors."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "figures",
+        "tables",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Original artwork",
+          "zh": "独立原图"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "legends": {
+          "en": "Figure legends",
+          "zh": "独立图题"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "独立补材"
+        }
+      },
+      "description": {
+        "zh": "主稿含正文图表；补材可单独导出。利益声明另提交作者签署的官方表。",
+        "en": "Main includes artwork and tables. Export supplements separately. Submit the official signed conflict-of-interest form separately."
+      }
+    },
+    "title_note": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "题名注",
+        "en": "Title note"
+      },
+      "description": {
+        "zh": "题名或作者附注，不加注号。",
+        "en": "Unnumbered note to the title or authors."
+      }
+    },
+    "registration_number": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "注册号",
+        "en": "Registration number"
+      },
+      "description": {
+        "zh": "适用时填写注册号。",
+        "en": "Registration identifier, if applicable."
+      }
+    },
+    "registration_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "注册日期",
+        "en": "Registration date"
+      },
+      "description": {
+        "zh": "适用时填写注册日期。",
+        "en": "Registration date, if applicable."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "group-members",
+    "contact-details",
+    "acknowledgements",
+    "title-funding",
+    "funding",
+    "competing-interests",
+    "ethics-statement",
+    "consent",
+    "data-availability",
+    "author-contributions",
+    "ai-declaration",
+    "figure-legends",
+    "bibliography",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "funding-blind",
+    "competing-interests-blind",
+    "ethics-statement-blind",
+    "consent-blind",
+    "data-availability-blind",
+    "author-contributions-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "title_note"
+    ],
+    "privateSlots": [
+      "group-members",
+      "contact-details",
+      "acknowledgements",
+      "title-funding",
+      "funding",
+      "competing-interests",
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

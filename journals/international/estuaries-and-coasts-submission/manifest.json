@@ -1,0 +1,160 @@
+{
+  "id": "estuaries-and-coasts-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Estuaries and Coasts 投稿稿",
+    "en": "Estuaries and Coasts manuscript"
+  },
+  "description": {
+    "zh": "适用于 Estuaries and Coasts 的原创论文、管理应用和简报，采用 APA 7 引文格式。",
+    "en": "For Original Articles, Management Applications and Brief Reports submitted to Estuaries and Coasts, with APA 7 citations."
+  },
+  "reference": {
+    "label": "Estuaries and Coasts Submission Guidelines",
+    "url": "https://link.springer.com/journal/12237/submission-guidelines"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "declarations",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "声明页",
+          "en": "Statements and Declarations"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "正文10pt、连续行号；图表原位，原图和补材可独立导出。",
+        "en": "10 pt text with continuous line numbering. Figures and tables stay inline; submit original artwork and supplements separately."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "management",
+        "brief"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创论文",
+          "en": "Original Article"
+        },
+        "management": {
+          "zh": "管理应用",
+          "en": "Management Application"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief Report"
+        }
+      },
+      "description": {
+        "zh": "原创论文与管理应用分列 Results 和 Discussion；简报最多4000词（题名至书目）、8个图或表。",
+        "en": "Keep Results and Discussion as separate sections. Brief Reports: up to 4,000 words (title through references) and eight figures or tables."
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿日期",
+        "en": "Submission date"
+      },
+      "default": "",
+      "description": {
+        "zh": "题名页日期，例如 2 January 2027。",
+        "en": "Date of submission, e.g., 2 January 2027."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "cover-letter",
+      "contact-details"
+    ]
+  }
+}

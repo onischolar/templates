@@ -1,0 +1,133 @@
+{
+  "id": "japanese-journal-of-mathematics-submission",
+  "name": {
+    "zh": "Japanese Journal of Mathematics 投稿稿",
+    "en": "Japanese Journal of Mathematics manuscript"
+  },
+  "description": {
+    "zh": "适用于日本数学会 Japanese Journal of Mathematics 的研究综述稿；按投稿規程排法及数字引文。",
+    "en": "Survey submissions to Japanese Journal of Mathematics, following the Mathematical Society of Japan manuscript instructions and numbered references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/japanese-journal-of-mathematics-submission/references.csl",
+  "reference": {
+    "label": "Japanese Journal of Mathematics 投稿規程",
+    "url": "https://www.ms.u-tokyo.ac.jp/~toshi/jjm/JJMJ/JJM_JHP/contents/kitei-2019.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "cover-letter"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "普通研究综述，正文英、法或德语，英文摘要，首页脚注填MSC 2010及关键词。A4边距3cm。",
+        "en": "Research surveys in English, French or German; English abstract, first-page MSC 2010 and keywords. A4, 3 cm margins."
+      }
+    },
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "主要 MSC",
+        "en": "Primary MSC"
+      },
+      "description": {
+        "zh": "仅填写一个主要 MSC 2010 分类号。",
+        "en": "One primary MSC 2010 classification code."
+      }
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "次要 MSC",
+        "en": "Secondary MSC"
+      },
+      "description": {
+        "zh": "次要 MSC 2010 分类号。",
+        "en": "Secondary 2010 Mathematical Subject Classification code(s)."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "首页右上短题，不超过60字符。",
+        "en": "Running title in the upper-right first-page margin, up to 60 characters."
+      }
+    },
+    "proof_recipient": {
+      "type": "string",
+      "label": {
+        "zh": "校样收件人",
+        "en": "Proof recipient"
+      },
+      "description": {
+        "zh": "合著时指定一位校样收件人及联系方式。",
+        "en": "Name and contact details of the single recipient of proofs for joint authorship."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "author-note",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "proof_recipient"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "author-note",
+      "cover-letter",
+      "ai-declaration"
+    ]
+  },
+  "requires": "0.19.0"
+}
