@@ -1,0 +1,171 @@
+{
+  "id": "journal-of-saudi-chemical-society-submission",
+  "name": {
+    "zh": "沙特化学学会期刊投稿稿",
+    "en": "Journal of Saudi Chemical Society Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Saudi Chemical Society 现行 Springer 投稿版式，采用 Springer Basic 顺序编码引文。",
+    "en": "Current Springer submission layout for Journal of Saudi Chemical Society with Springer Basic numbered references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of Saudi Chemical Society Submission Guidelines",
+    "url": "https://link.springer.com/journal/44442/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-saudi-chemical-society-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "description": {
+        "zh": "主稿图表原位；仅大图上传困难时选大图另交。提交摘要150–250词、关键词4–6个。",
+        "en": "Keep artwork inline in the main text; use separate large figures only if the upload is difficult. Abstract 150–250 words; 4–6 keywords."
+      },
+      "options": [
+        "main",
+        "initial",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "supplement",
+        "title",
+        "cover",
+        "declarations"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "大图另交稿",
+          "en": "Main manuscript with large figures separate"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "题注",
+          "en": "Legends"
+        },
+        "appendix": {
+          "zh": "附录",
+          "en": "Appendices"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "declarations": {
+          "zh": "投稿系统声明",
+          "en": "Submission declarations"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Line numbering"
+      },
+      "description": {
+        "zh": "审阅时可选连续行号。",
+        "en": "Optional continuous line numbers for review."
+      },
+      "default": false,
+      "setup": false
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "zh": "不适用声明",
+        "en": "Not applicable declarations"
+      },
+      "description": {
+        "zh": "填已确认不适用的声明标题，以分号隔开。适用声明填写对应栏目。",
+        "en": "List confirmed inapplicable declaration headings separated by semicolons; fill applicable statements separately."
+      },
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "bibliography",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "author-note",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "author-contributions",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "permission",
+      "cover-letter",
+      "author-note",
+      "ai-declaration",
+      "materials-availability",
+      "code-availability",
+      "author-contributions"
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "id": "freshwater-biology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "Freshwater Biology 淡水生物学投稿稿",
+    "en": "Freshwater Biology manuscript"
+  },
+  "description": {
+    "zh": "适用于 Freshwater Biology 的投稿与修订稿，包含主稿、完整核对稿、独立图件、表件和补充材料。",
+    "en": "For initial and revised Freshwater Biology manuscripts, including complete proof, separate artwork, tables and supporting information."
+  },
+  "reference": {
+    "label": "Freshwater Biology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/13652427/homepage/forauthors.html"
+  },
+  "citationStyle": "apa-6th-edition",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "revision",
+        "complete",
+        "title-page",
+        "tables",
+        "figures",
+        "supplement",
+        "cover-letter"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "revision": {
+          "zh": "修订主稿",
+          "en": "Revised main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "初投稿图表可合排；修订稿图表另交。匿名开关只控制身份信息。",
+        "en": "Initial submission may include figures and tables; revision requires separate files. The anonymity switch controls identity only."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类别",
+        "en": "Article type"
+      },
+      "options": [
+        "Research Article",
+        "Review Article",
+        "Opinion Article"
+      ],
+      "default": "Research Article",
+      "setup": true,
+      "description": {
+        "zh": "研究稿建议不超过9000词；Opinion不超过4000词。",
+        "en": "Most papers should not exceed 9,000 words; Opinions are limited to 4,000 words."
+      }
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用类别",
+        "en": "AI use"
+      },
+      "options": [
+        "none",
+        "editing",
+        "content"
+      ],
+      "default": "none",
+      "setup": true,
+      "optionLabels": {
+        "none": {
+          "zh": "无使用",
+          "en": "None"
+        },
+        "editing": {
+          "zh": "仅润色",
+          "en": "Editing only"
+        },
+        "content": {
+          "zh": "用于稿件内容",
+          "en": "Content use"
+        }
+      },
+      "description": {
+        "zh": "作者填写AI声明。仅润色放在致谢；用于稿件内容则在方法和致谢各列出。",
+        "en": "Supply your AI disclosure: editing only belongs in acknowledgments; content use belongs in both Methods and acknowledgments."
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者信息",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "姓名、邮箱及地址。",
+        "en": "Name, email and address."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "ethics-statement",
+      "consent",
+      "ai-declaration",
+      "cover-letter",
+      "contact-details"
+    ]
+  }
+}

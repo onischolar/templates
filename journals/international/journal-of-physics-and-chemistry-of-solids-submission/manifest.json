@@ -27,13 +27,19 @@
         "en": "Target journal"
       },
       "description": {
-        "zh": "Carbon Trends 必交图摘、投稿信、百词内简介、头像另件，数据鼓励共享；FlatChem 必交图摘、数据声明。",
-        "en": "Carbon Trends requires GA, cover, ≤100-word bios and separate portraits; data encouraged. FlatChem requires GA and a data link or reason."
+        "zh": "图摘JPCS可选、CPI/Next/Vac建议、余必交；数据Carbon/Talanta/Next建议、余链接/理由",
+        "en": "GA: JPCS optional; CPI/Next/Vacuum encouraged; others required. Data: Carbon/Talanta/Next encouraged; others link/reason."
       },
       "options": [
         "jpcs",
         "carbon",
-        "flatchem"
+        "flatchem",
+        "cpi",
+        "jms",
+        "mtc",
+        "talanta-open",
+        "next-materials",
+        "vacuum"
       ],
       "optionLabels": {
         "jpcs": {
@@ -41,12 +47,36 @@
           "en": "Journal of Physics and Chemistry of Solids"
         },
         "carbon": {
-          "zh": "Carbon Trends",
-          "en": "Carbon Trends"
+          "zh": "Carbon Trends（必交投稿信、百词内简介、头像另交）",
+          "en": "Carbon Trends (cover letter, ≤100-word bios, separate portraits required)"
         },
         "flatchem": {
           "zh": "FlatChem",
           "en": "FlatChem"
+        },
+        "cpi": {
+          "zh": "Chemical Physics Impact",
+          "en": "Chemical Physics Impact"
+        },
+        "jms": {
+          "zh": "Journal of Molecular Structure（图随文）",
+          "en": "Journal of Molecular Structure (figures inline)"
+        },
+        "mtc": {
+          "zh": "Materials Today Communications",
+          "en": "Materials Today Communications"
+        },
+        "talanta-open": {
+          "zh": "Talanta Open",
+          "en": "Talanta Open"
+        },
+        "next-materials": {
+          "zh": "Next Materials（图摘建议；数据A建议共享；无亮点规定）",
+          "en": "Next Materials (GA encouraged; Data A: sharing encouraged; no highlights requirement)"
+        },
+        "vacuum": {
+          "zh": "Vacuum（长稿、短稿；综述仅受邀；图摘建议）",
+          "en": "Vacuum (full and short papers; reviews by invitation; GA encouraged)"
         }
       }
     },
@@ -57,8 +87,8 @@
         "en": "Document output"
       },
       "description": {
-        "zh": "摘要≤250词，关键词1–7。另交图和3–5条亮点（各≤85字符）；按所选期刊提交其他材料。",
-        "en": "Abstract ≤250 words, 1–7 keywords. Submit artwork and 3–5 highlights (≤85 characters each) separately; other files depend on target journal."
+        "zh": "摘要≤250词，关键词1–7；图另交。亮点3–5条各≤85字符：CPI/MTC建议，Next无规定，余必交。",
+        "en": "Abstract ≤250 words; 1–7 keywords; artwork separate. Highlights 3–5, ≤85 chars: CPI/MTC encouraged; Next not specified; others required."
       },
       "options": [
         "preview",
@@ -85,8 +115,8 @@
           "en": "Main manuscript"
         },
         "highlights": {
-          "zh": "独立亮点（必交）",
-          "en": "Required highlights"
+          "zh": "独立亮点",
+          "en": "Separate highlights"
         },
         "graphical-abstract": {
           "zh": "独立图形摘要",
@@ -138,7 +168,10 @@
         "zh": "通信信息",
         "en": "Corresponding author"
       },
-      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+      "description": {
+        "zh": "填写通讯地址、邮箱。Talanta Open、Next Materials、Vacuum仅勾一位通讯作者，保留其他信息。",
+        "en": "Correspondence address and email. Talanta Open, Next Materials and Vacuum: select one corresponding author. Keep all other authors’ details."
+      }
     },
     "word_count": {
       "type": "string",

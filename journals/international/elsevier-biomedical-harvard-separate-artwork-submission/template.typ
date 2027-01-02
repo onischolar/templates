@@ -8,6 +8,7 @@
   let target=g("target_journal",d:"mce")
   let double-spaced=target=="taap" or g("double_spacing",d:false)
   let a = if meta.is_blind { () } else { meta.authors }
+  let cor(x)=if target in ("qsr","geomorphology","aeolian","jsg"){x==(a.filter(y=>y.at("corresponding",default:false))+a.filter(y=>has(y.at("email",default:"")))).first(default:none)}else{x.at("corresponding",default:false)}
   set document(title: if has(meta.title) { meta.title } else { "Manuscript" }, author: a.map(x => x.name))
   let units(x) = x.at("affiliation_list",default:()).filter(u=>has(u.name))
   let orgs = a.map(units).flatten().dedup(key:u=>u.name)
@@ -27,14 +28,13 @@
     }
   }
   let contact()=if not meta.is_blind{
-    let val=g("correspondence")
-    if has(val){block(width:100%,val)}
+    if has(g("correspondence")){block(width:100%,g("correspondence"))}
     if has(s("contact-details")){s("contact-details");parbreak()}
     for x in a{
       let address=x.at("address",default:"")
       if has(address) and not units(x).any(u=>address in (u.name,u.at("name_en",default:""))){block(width:100%,[#x.name: #address])}
-      if has(x.at("email",default:"")) or x.at("corresponding",default:false){
-        block(width:100%,[#if x.at("corresponding",default:false){[Corresponding author: ]}#x.name#if has(x.at("email",default:"")){[, #x.email]}])
+      if has(x.at("email",default:"")) or cor(x){
+        block(width:100%,[#if cor(x){[Corresponding author: ]}#x.name#if has(x.at("email",default:"")){[, #x.email]}])
       }
       if (target=="jmbbm" or g("include_orcid",d:false)) and has(x.at("orcid",default:"")){block(width:100%,text(size:11pt,[#x.name: #x.orcid]))}
     }
@@ -42,7 +42,7 @@
   let author-front()={
     if has(meta.title){block(width:100%,below:10pt,text(weight:"bold",size:16pt,meta.title))}
     if a.len()>0{
-      block(width:100%,below:8pt,a.map(x=>[#x.name#if has(marks(x)){super(marks(x))}#if x.at("corresponding",default:false){super("*")}#if x in author-notes{footnote([#x.at("note",default:"")#if has(x.at("present_address",default:"")){[ Present address: #x.present_address]}])}]).join(", "))
+      block(width:100%,below:8pt,a.map(x=>[#x.name#if has(marks(x)){super(marks(x))}#if cor(x){super("*")}#if x in author-notes{footnote([#x.at("note",default:"")#if has(x.at("present_address",default:"")){[ Present address: #x.present_address]}])}]).join(", "))
       for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(numbering("a",i+1)) #u.name]))}
     }
     contact()
@@ -72,7 +72,7 @@
   set table(stroke:(x:none,y:.45pt),inset:(x:4pt,y:4pt))
   let capture-figure(f)=context {
     let p=oni-parts(f)
-    if p==none and target=="jmbbm"{p=(body:f.body,title:if f.caption==none{none}else{f.caption.body},note:none,translated:none,footnotes:[])}
+    if p==none and target in ("jmbbm","qsr","geomorphology","aeolian","jsg"){p=(body:f.body,title:if f.caption==none{none}else{f.caption.body},note:none,translated:none,footnotes:[])}
     if p!=none {
       let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
       pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes))<export-art>])
@@ -187,7 +187,7 @@
     }
     author-front()
     if has(s("abstract")) or has(s("trial-registration")){
-      heading(numbering:none,outlined:false,level:1,if target in ("mce","mcn","mi","taap","ejcb","fgb","gene","fisheries","arid","ppees","cbpa","behavioural-processes","tissue-and-cell","bab","jmbbm","qsa"){[Abstract]}else{[Summary]})
+      heading(numbering:none,outlined:false,level:1,if target in ("mce","mcn","mi","taap","ejcb","fgb","gene","fisheries","arid","ppees","cbpa","behavioural-processes","tissue-and-cell","bab","jmbbm","qsa","rsase","rsase-short","awr","qsr","geomorphology","aeolian","jsg"){[Abstract]}else{[Summary]})
       s("abstract")
       if has(s("trial-registration")){parbreak();[#strong[Trial registration:] #s("trial-registration")];parbreak()}
     }
@@ -218,7 +218,7 @@
     bib([References],if target=="taap"{12pt}else{11pt},if target=="taap"{15.6pt}else if double-spaced{14.3pt}else{4pt})
     if part=="main" and target=="jmbbm"{separate-art(image,legends:true,main-captions:true)}else if part=="main" and has(s("figure-legends")){sec("figure-legends",[Figure captions])}
     if part == "main" and target!="jmbbm" {
-      if not meta.is_blind and (has(s("cover-letter")) or has(s("cover-related-work"))){block(width:100%,[The cover letter is submitted separately.])}
+      if not meta.is_blind and (has(s("cover-letter")) or has(s("cover-related-work"))){block(width:100%,if target=="aeolian"{[Cover-letter information is entered in the submission system and retained in the complete proof.]}else{[The cover letter is submitted separately.]})}
       let notices=(
         ("highlights",[Highlights are supplied in a separate file.]),
         ("graphical-abstract",[The graphical abstract is supplied in a separate file.]),
@@ -249,7 +249,7 @@
     if part=="supplement" and has(s("supplementary")) {bib([References],if target=="taap"{12pt}else{11pt},if target=="taap"{15.6pt}else if double-spaced{14.3pt}else{4pt})}
   }
   if part=="preview" and has(s("figure-legends")) {
-    if part=="preview" {pagebreak(weak:true)}
+    pagebreak(weak:true)
     sec("figure-legends",[Figure captions])
   }
   if not meta.is_blind and (part=="biographies" or (part=="preview" and has(s("author-biographies")))) {

@@ -6,7 +6,7 @@
   let g(k, d: "") = meta.at(k, default: d)
   let has(x) = x not in (none, "", [], (), [ ])
   let target = g("target_journal", d: "jpcs")
-  let journal-name = (jpcs: "Journal of Physics and Chemistry of Solids", carbon: "Carbon Trends", flatchem: "FlatChem").at(target, default: "Journal of Physics and Chemistry of Solids")
+  let journal-name = (jpcs: "Journal of Physics and Chemistry of Solids", carbon: "Carbon Trends", flatchem: "FlatChem", cpi: "Chemical Physics Impact", jms: "Journal of Molecular Structure", mtc: "Materials Today Communications", talanta-open: "Talanta Open", next-materials: "Next Materials", vacuum: "Vacuum").at(target, default: "Journal of Physics and Chemistry of Solids")
   let a = if meta.is_blind { () } else { meta.authors }
   let selected=a.filter(x=>x.at("corresponding",default:false))
   let fallback=a.find(x=>has(x.at("email",default:"")))
@@ -175,7 +175,7 @@
   if part=="declaration"{author-front();sec("competing-interests",[Declaration of competing interest]);return}
   if part in ("preview","main"){
     show figure.where(kind:image):f=>context{
-      if part=="main"{
+      if part=="main" and target!="jms"{
         let p=oni-parts(f)
         block(width:100%,breakable:true,{
           if p!=none{block(width:100%,sticky:true,p.captions);if p.note!=none{p.note};p.footnotes}

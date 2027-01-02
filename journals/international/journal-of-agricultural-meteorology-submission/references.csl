@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" demote-non-dropping-particle="never" page-range-format="expanded">
+  <info>
+    <title>Journal of Agricultural Meteorology</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-agricultural-meteorology-submission/references.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-agricultural-meteorology-submission/references.csl" rel="self"/>
+    <link href="https://j-agric-meteorol.net/information-for-contributors/" rel="documentation"/>
+    <author><name>OniScholar Community</name></author>
+    <category citation-format="author-date"/>
+    <issn>0021-8588</issn>
+    <eissn>1881-0136</eissn>
+    <updated>2027-01-02T00:00:00+00:00</updated>
+  </info>
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", " delimiter-precedes-et-al="never"/>
+      <substitute><names variable="editor"/><text variable="title" form="short"/></substitute>
+    </names>
+  </macro>
+  <macro name="author-sort">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", "/>
+      <substitute><names variable="editor"/><text variable="title"/></substitute>
+    </names>
+  </macro>
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", " delimiter-precedes-et-al="always"/>
+      <substitute>
+        <names variable="editor">
+          <name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", "/>
+          <label form="short" prefix=" (" suffix=")"/>
+        </names>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="editors">
+    <names variable="editor">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", " prefix="ed. by "/>
+    </names>
+  </macro>
+  <macro name="year">
+    <choose>
+      <if variable="issued"><date variable="issued"><date-part name="year"/></date></if>
+      <else><text term="no date" form="short"/></else>
+    </choose>
+  </macro>
+  <macro name="title">
+    <text variable="title"/>
+  </macro>
+  <macro name="book-title">
+    <text variable="title" font-style="italic"/>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=", ">
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+    </group>
+  </macro>
+  <macro name="pages">
+    <choose>
+      <if variable="page"><text variable="page" prefix="pp. "/></if>
+      <else><text variable="number-of-pages" prefix="pp. "/></else>
+    </choose>
+  </macro>
+  <macro name="book-pages">
+    <choose>
+      <if variable="editor"><choose><if variable="author"><text macro="pages"/></if><else><choose><if variable="number-of-pages"><text variable="number-of-pages" suffix=" pp."/></if><else><text macro="pages"/></else></choose></else></choose></if>
+      <else><text macro="pages"/></else>
+    </choose>
+  </macro>
+  <macro name="event-date">
+    <date variable="event-date" delimiter=" ">
+      <date-part name="day"/>
+      <date-part name="month" form="long"/>
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="access">
+    <choose>
+      <if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if>
+      <else-if variable="URL"><group delimiter=" "><text variable="URL"/><date variable="accessed" delimiter=" " prefix="(accessed " suffix=")"><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date></group></else-if>
+    </choose>
+  </macro>
+  <macro name="entry">
+    <choose>
+      <if type="article-journal">
+        <group delimiter=". ">
+          <text macro="title"/>
+          <group delimiter=", ">
+            <group delimiter=" ">
+              <text variable="container-title" font-style="italic"/>
+              <text variable="volume" font-weight="bold"/>
+            </group>
+            <choose><if variable="page"><text variable="page"/></if><else><text variable="number"/></else></choose>
+          </group>
+        </group>
+      </if>
+      <else-if type="book">
+        <group delimiter=". ">
+          <text macro="book-title"/>
+          <group delimiter=", "><text macro="publisher"/><text macro="book-pages"/></group>
+        </group>
+      </else-if>
+      <else-if type="chapter">
+        <group delimiter=". ">
+          <text macro="title"/>
+          <group delimiter=" ">
+            <text variable="container-title" font-style="italic" prefix="In "/>
+            <text macro="editors" prefix="(" suffix=")"/>
+          </group>
+          <group delimiter=", "><text macro="publisher"/><text macro="pages"/></group>
+        </group>
+      </else-if>
+      <else-if type="paper-conference">
+        <group delimiter=". ">
+          <text macro="title"/>
+          <group delimiter=" ">
+            <text variable="container-title" font-style="italic"/>
+            <text macro="editors" prefix="(" suffix=")"/>
+          </group>
+          <group delimiter=", "><text macro="event-date"/><text variable="event-place"/><text macro="pages"/></group>
+        </group>
+      </else-if>
+      <else-if type="article-newspaper article-magazine" match="any">
+        <group delimiter=". ">
+          <text macro="title"/>
+          <group delimiter=", "><text variable="container-title" font-style="italic"/><date variable="issued" delimiter=" "><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date><text variable="page"/></group>
+        </group>
+      </else-if>
+      <else>
+        <group delimiter=". "><text macro="title"/><group delimiter=", "><text variable="container-title" font-style="italic"/><text macro="publisher"/><text variable="page"/></group></group>
+      </else>
+    </choose>
+  </macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true">
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", "><text macro="author-short"/><text macro="year"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group>
+    </layout>
+  </citation>
+  <bibliography et-al-min="4" et-al-use-first="3" hanging-indent="true" entry-spacing="0">
+    <sort>
+      <key macro="author-sort" names-min="1000" names-use-first="999"/>
+      <key variable="issued"/>
+      <key variable="title"/>
+    </sort>
+    <layout suffix=".">
+      <group delimiter=": ">
+        <group delimiter=", "><text macro="author"/><text macro="year"/></group>
+        <text macro="entry"/>
+      </group>
+      <text macro="access" prefix=". "/>
+    </layout>
+  </bibliography>
+</style>

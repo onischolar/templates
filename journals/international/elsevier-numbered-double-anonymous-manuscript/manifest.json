@@ -105,8 +105,8 @@
         "en": "Word count"
       },
       "description": {
-        "zh": "稿件字数。",
-        "en": "Manuscript word count."
+        "zh": "JPT普通论文<8000词、案例及政策评论6000词、书评2500词；其他期刊按各自须知。",
+        "en": "JPT: article <8,000 words; case/policy review 6,000; book review 2,500. Other journals follow their guides."
       }
     },
     "double_spacing": {
@@ -237,7 +237,8 @@
         "ctcp",
         "ctox",
         "cement",
-        "nbs"
+        "nbs",
+        "jpt"
       ],
       "optionLabels": {
         "general": {
@@ -259,13 +260,30 @@
         "nbs": {
           "zh": "Nature-Based Solutions",
           "en": "Nature-Based Solutions"
+        },
+        "jpt": {
+          "zh": "Journal of Public Transportation",
+          "en": "Journal of Public Transportation"
         }
       },
       "description": {
-        "zh": "CTCP 250词/关键词1–6；CTox/Cement/NBS 250词/关键词1–7；原图另交；NBS亮点至少两维度",
-        "en": "CTCP 250w, 1–6 kw; CTox/Cement/NBS 250w, 1–7; all four: separate art. NBS Highlights ≥2 social/environmental/economic pillars."
+        "zh": "CTCP/JPT 250词/1–6关键词；CTox/Cement/NBS 250词/1–7；图另交，NBS亮点≥两维度。",
+        "en": "CTCP/JPT 250w, 1–6 kw; CTox/Cement/NBS 250w, 1–7. Separate artwork; NBS Highlights ≥2 social/environmental/economic pillars."
       },
       "setup": true
+    },
+    "group_author": {
+      "type": "string",
+      "label": {
+        "zh": "团体作者",
+        "en": "Group author"
+      },
+      "description": {
+        "zh": "JPT合著团体名称（如适用）；同时在投稿系统登记。",
+        "en": "JPT: name of the collaborative author group, if applicable; register it in the submission system."
+      },
+      "default": "",
+      "setup": false
     }
   },
   "slotOrder": [
@@ -308,7 +326,8 @@
       "author_positions",
       "received",
       "accepted",
-      "revised"
+      "revised",
+      "group_author"
     ],
     "privateSlots": [
       "author-biographies",

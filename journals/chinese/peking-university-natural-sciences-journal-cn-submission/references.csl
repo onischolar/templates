@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="zh-CN" page-range-format="expanded" name-as-sort-order="all" sort-separator=" " initialize-with=" " initialize-with-hyphen="false">
+  <info>
+    <title>北京大学学报（自然科学版）</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/peking-university-natural-sciences-journal-cn-submission/references.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/peking-university-natural-sciences-journal-cn-submission/references.csl" rel="self"/>
+    <link href="https://xbna.pku.edu.cn/CN/column/column3.shtml" rel="documentation"/>
+    <author><name>OniScholar</name></author>
+    <category citation-format="numeric"/>
+    <issn>0479-8023</issn>
+    <updated>2027-01-02T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</rights>
+  </info>
+  <locale xml:lang="zh">
+    <terms><term name="et-al">等</term><term name="page-range-delimiter">-</term><term name="editor" form="short"><single>编</single><multiple>编</multiple></term></terms>
+  </locale>
+  <locale xml:lang="en"><terms><term name="page-range-delimiter">-</term></terms></locale>
+  <macro name="author">
+    <names variable="author">
+      <name delimiter=", "/>
+      <substitute><names variable="editor"/><text variable="title"/></substitute>
+    </names>
+  </macro>
+  <macro name="editor">
+    <names variable="editor"><name delimiter=", "/></names>
+  </macro>
+  <macro name="year">
+    <date variable="issued"><date-part name="year"/></date>
+  </macro>
+  <macro name="place-publisher">
+    <group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group>
+  </macro>
+  <macro name="volume-issue">
+    <group delimiter=""><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group>
+  </macro>
+  <macro name="pages">
+    <choose><if variable="page"><text variable="page"/></if><else><text variable="number"/></else></choose>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group>
+      </if>
+      <else><text variable="edition"/></else>
+    </choose>
+  </macro>
+  <macro name="online-date">
+    <group delimiter="">
+      <text macro="year"/>
+      <date variable="event-date" prefix="(" suffix=")" delimiter="-"><date-part name="year"/><date-part name="month" form="numeric-leading-zeros"/><date-part name="day" form="numeric-leading-zeros"/></date>
+      <date variable="accessed" prefix="[" suffix="]" delimiter="-"><date-part name="year"/><date-part name="month" form="numeric-leading-zeros"/><date-part name="day" form="numeric-leading-zeros"/></date>
+    </group>
+  </macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="[" suffix="]" delimiter=", " vertical-align="sup">
+      <group delimiter=":"><text variable="citation-number"/><text variable="locator"/></group>
+    </layout>
+  </citation>
+  <bibliography et-al-min="4" et-al-use-first="3" second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <group delimiter=". ">
+        <text macro="author"/>
+        <choose>
+          <if type="article-journal article-magazine article-newspaper" match="any">
+            <text variable="title"/>
+            <group delimiter=": ">
+              <group delimiter=", "><text variable="container-title"/><text macro="year"/><text macro="volume-issue"/></group>
+              <text macro="pages"/>
+            </group>
+          </if>
+          <else-if type="chapter paper-conference entry-dictionary entry-encyclopedia" match="any">
+            <group delimiter="//"><text variable="title"/><group delimiter=". "><text macro="editor"/><text variable="container-title"/></group></group>
+            <group delimiter=": "><group delimiter=", "><text macro="place-publisher"/><text macro="year"/></group><text macro="pages"/></group>
+          </else-if>
+          <else-if type="thesis">
+            <text variable="title"/>
+            <group delimiter=", "><text macro="place-publisher"/><text macro="year"/></group>
+          </else-if>
+          <else-if type="webpage post post-weblog database dataset" match="any">
+            <group delimiter=""><text variable="title"/><choose><if type="database dataset" match="any"><text value="[DB/OL]"/></if><else><text value="[EB/OL]"/></else></choose></group>
+            <group delimiter=", "><text macro="place-publisher"/><text macro="online-date"/></group>
+            <text variable="URL"/>
+          </else-if>
+          <else>
+            <text variable="title"/>
+            <text macro="edition"/>
+            <group delimiter=": "><group delimiter=", "><text macro="place-publisher"/><text macro="year"/></group><text macro="pages"/></group>
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>

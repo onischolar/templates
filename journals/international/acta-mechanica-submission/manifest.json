@@ -1,0 +1,150 @@
+{
+  "id": "acta-mechanica-submission",
+  "name": {
+    "zh": "《Acta Mechanica》投稿稿",
+    "en": "Acta Mechanica Submission"
+  },
+  "description": {
+    "zh": "适用于 Acta Mechanica 普通论文，支持 iicol 双栏、单栏、题名页、投稿信、投稿声明及独立补材。PDF 样稿不替代须提交的可编辑源文件。",
+    "en": "Acta Mechanica manuscript preview, with iicol or single-column layout, title page, cover letter, declarations and supplement. Editable submission source remains required."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-mechanica-submission/citation.csl",
+  "reference": {
+    "label": "Acta Mechanica: Submission Guidelines",
+    "url": "https://link.springer.com/journal/707/submission-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "supplement",
+        "cover",
+        "declarations"
+      ],
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "投稿信写原创声明、机构网页及邮箱（无则说明）、3 位建议审稿人姓名、单位和机构邮箱。摘要150–250词。",
+        "en": "Cover: originality, institution URL/email (explain if unavailable), 3 reviewers with names, affiliations and institutional emails."
+      },
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "declarations": {
+          "zh": "投稿声明",
+          "en": "Submission declarations"
+        }
+      }
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Page layout"
+      },
+      "options": [
+        "iicol",
+        "single"
+      ],
+      "default": "iicol",
+      "setup": true,
+      "description": {
+        "zh": "官网推荐 iicol 双栏，也接受 Word 单栏稿；PDF 核对不替代需提交的可编辑源。",
+        "en": "Recommended iicol double column; single column for editable manuscript. PDF proof does not replace required editable source."
+      },
+      "optionLabels": {
+        "iicol": {
+          "zh": "双栏 iicol",
+          "en": "iicol double column"
+        },
+        "single": {
+          "zh": "单栏",
+          "en": "Single column"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "source-note",
+    "source-note-blind",
+    "contact-details",
+    "author-note",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "notes",
+    "supplement",
+    "supplementary-caption",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "source-note",
+      "contact-details",
+      "author-note",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "data-availability",
+      "materials-availability",
+      "code-availability",
+      "ai-declaration",
+      "cover-letter"
+    ],
+    "privateFields": []
+  }
+}

@@ -8,16 +8,15 @@
   let g(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,[],[ ],"")
   let mode=g("document_part",d:"main")
+  let aem=g("target_journal",d:"aabm")=="aem"
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let units(a)=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
   let orgs=authors.map(units).flatten().dedup()
   let contacts=authors.filter(a=>a.at("corresponding",default:false))
-  let section(k,title,allow:true)={
-    if allow and has(s(k)){
-      heading(numbering:none,title)
-      s(k)
-    }
+  let section(k,title,allow:true)=if allow and has(s(k)){
+    heading(numbering:none,title)
+    s(k)
   }
   let toc-content()=context{
     let art=block(width:234pt,{
@@ -28,19 +27,13 @@
     let ratio=if height>126pt{126pt/height*100%}else{100%}
     align(center,scale(x:ratio,y:ratio,reflow:true,art))
   }
-  let refs()={
-    if has(s("bibliography")){
-      heading(numbering:none)[References]
-      render-bib(s("bibliography"),size:11pt,leading:14.3pt,entry-spacing:14.3pt)
-    }else if has(s("bib_manual")){
-      heading(numbering:none)[References]
-      s("bib_manual")
-    }
+  let refs()=if has(s("bibliography")) or has(s("bib_manual")){
+    heading(numbering:none)[References]
+    if has(s("bibliography")){render-bib(s("bibliography"),size:11pt,leading:14.3pt,entry-spacing:14.3pt)}
+    else{s("bib_manual")}
   }
   let notice(body)=block(width:100%,above:6pt,below:6pt,text(style:"italic",body))
-  let title-line()={
-    if has(meta.title){block(width:100%,below:10pt,align(center,text(size:16pt,weight:"bold",meta.title)))}
-  }
+  let title-line()=if has(meta.title){block(width:100%,below:10pt,align(center,text(size:16pt,weight:"bold",meta.title)))}
   set document(title:meta.title,author:authors.map(a=>a.name),keywords:meta.keywords_list)
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:center)
   set text(font:latin-serif,size:12pt,top-edge:.85em,bottom-edge:-.15em)
@@ -53,8 +46,7 @@
   show heading.where(level:4):set text(size:11pt,weight:"regular")
   set figure(gap:6pt)
   show figure.where(kind:table):set figure.caption(position:top)
-  let review=g("article_type",d:"article")=="review"
-  let art-lead=if review{13pt}else{3pt}
+  let art-lead=if g("article_type",d:"article")=="review"{13pt}else{3pt}
   show figure.caption:set text(size:10pt)
   show figure.caption:set par(leading:art-lead,spacing:art-lead,first-line-indent:0pt)
   show table:set text(size:10pt)
@@ -115,28 +107,32 @@
       else { acc.slice(0, -1) + (acc.last() + el,) }
     }).filter(has)
   }
-  let references(c) = {
-    if c.func() == ref { return (c.target,) }
-    if c.has("children") { return c.children.map(references).flatten() }
-    if c.has("body") { return references(c.body) }
-    if c.has("child") { return references(c.child) }
-    ()
-  }
+  let references(c)=if c.func()==ref{(c.target,)}
+  else if c.has("children"){c.children.map(references).flatten()}
+  else if c.has("body") or c.has("child"){references(c.at("body",default:c.at("child",default:none)))}
+  else{()}
+  let labels(c)=if c.func()==heading and c.depth==1{(lower(number-text(c.body)),)}
+  else if c.has("children"){c.children.map(labels).flatten()}
+  else if c.has("body") or c.has("child"){labels(c.at("body",default:c.at("child",default:none)))}
+  else{()}
   let print-narrative() = context {
     let art = ("schemes", "charts", "graphs").map(k => groups(s(k), artwork: true).enumerate().map(((i, c)) => (key:k, index:i, body:c))).flatten()
     let communication = g("article_type",d:"article")=="letter"
-    let experimental-run = false
+    let experimental-run = aem and communication
     let narrative(k) = if (if k=="body" { communication } else { experimental-run }) and has(s(k)) { oni-run-in-headings(s(k), levels:range(1,7)) } else { s(k) }
-    let paragraphs = groups(narrative("body")) + groups(narrative("experimental-methods"))
-    let body-length = groups(narrative("body")).len()
+    let body-groups=groups(narrative("body"))
+    let method-groups=groups(narrative("experimental-methods"))
+    let intro=if aem{body-groups.position(p=>"introduction" in labels(p))}else{none}
+    let end=if intro!=none{range(intro+1,body-groups.len()).find(i=>labels(body-groups.at(i)).any(x=>x in ("results","results and discussion","results & discussion","discussion","conclusion","conclusions")))}else{none}
+    let known-method=aem and body-groups.any(p=>labels(p).any(x=>x in ("methods","method","experimental","experimental section","materials and methods","methodology")))
+    let insert-at=if aem and g("article_type",d:"article")=="article" and not known-method and end!=none{end}else{body-groups.len()}
+    let method-heading=not aem or not method-groups.any(p=>labels(p).any(x=>x in ("methods","method","experimental","experimental section","materials and methods","methodology")))
+    let paragraphs=body-groups.slice(0,insert-at)+method-groups+body-groups.slice(insert-at)
     let found = query(<acs-artwork-position>).map(m => m.value)
     let main-found = query(<acs-main-position>).map(m => m.value)
-    let target-first = art.map(chunk => {
-      let token = (chunk.key, chunk.index)
-      paragraphs.position(paragraph => found.any(m => {
-        (m.key, m.index) == token and m.target != none and m.target in references(paragraph) and found.filter(x => x.target == m.target).len() == 1 and m.target not in main-found
-      }))
-    })
+    let target-first=art.map(chunk=>paragraphs.position(paragraph=>found.any(m=>{
+      (m.key,m.index)==(chunk.key,chunk.index) and m.target!=none and m.target in references(paragraph) and found.filter(x=>x.target==m.target).len()==1 and m.target not in main-found
+    })))
     // Each native artwork gets an independent Scheme/Chart number; the original Figure counter
     // is restored after that element, so an ordinary Figure or a legacy graph remains sequential.
     let put(i, placed) = {
@@ -160,7 +156,8 @@
     }
     let placed = ()
     for (i, paragraph) in paragraphs.enumerate() {
-      if i == body-length and has(s("experimental-methods")) and not experimental-run {
+      let in-method = i >= insert-at and i < insert-at + method-groups.len()
+      if i==insert-at and method-groups.len()>0 and not experimental-run and method-heading {
         heading(numbering:none,outlined:false)[Experimental Section]
       }
       {
@@ -168,7 +165,7 @@
           if f.has("label") { pdf.artifact([#metadata(f.label)<acs-main-position>]) }
           f
         }
-        if (if i < body-length { communication } else { experimental-run }) {
+        if (if in-method {experimental-run}else{communication}) {
           show heading: h => text(size:12pt,weight:"regular",style:"normal",h.body)+[. ]
           paragraph
         } else { paragraph }
@@ -235,17 +232,15 @@
       if has(s(k)){
         pagebreak(weak:true)
         heading(numbering:none,t)
-        if k in ("supporting-information","review-only"){
-          counter(figure.where(kind:image)).update(0)
-          counter(figure.where(kind:table)).update(0)
-          counter(math.equation).update(0)
-          {
-            show figure.where(kind:image):set figure(numbering:n=>"S"+str(n))
-            show figure.where(kind:table):set figure(numbering:n=>"S"+str(n))
-            set math.equation(numbering:n=>[(S#n)])
-            s(k)
-          }
-        }else{s(k)}
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        {
+          show figure.where(kind:image):set figure(numbering:n=>"S"+str(n))
+          show figure.where(kind:table):set figure(numbering:n=>"S"+str(n))
+          set math.equation(numbering:n=>[(S#n)])
+          s(k)
+        }
       }
     }
   }

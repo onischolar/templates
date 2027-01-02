@@ -104,7 +104,37 @@
         }
       },
       "setup": true,
-      "description": "Letters use continuous prose without section headings. Reviews use double spacing including figure captions and table text."
+      "description": {
+        "zh": "AEM论文摘要≤300/文献约70；快报≤2500词、摘要<100、文献≤30、关键词5–8。AABM照本刊规则。",
+        "en": "AEM: Article abstract ≤300 words, ~70 refs; Letter ≤2,500 words, abstract <100, ≤30 refs, 5–8 keywords. AABM follows its own guide."
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "default": "aabm",
+      "options": [
+        "aabm",
+        "aem"
+      ],
+      "optionLabels": {
+        "aabm": {
+          "zh": "ACS Applied Bio Materials",
+          "en": "ACS Applied Bio Materials"
+        },
+        "aem": {
+          "zh": "ACS Applied Electronic Materials",
+          "en": "ACS Applied Electronic Materials"
+        }
+      },
+      "description": {
+        "zh": "选择目标期刊。AEM快报正文无独立小节；综述须先获编辑批准。",
+        "en": "Select the target. AEM Letters use continuous prose; reviews require editorial approval."
+      },
+      "setup": true
     }
   },
   "slotOrder": [

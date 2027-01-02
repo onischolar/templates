@@ -25,8 +25,8 @@
         "en": "Document output"
       },
       "description": {
-        "zh": "主稿保留图题，图原文件另交。亮点、补材、图摘要、利益声明可独立导出。",
-        "en": "Main keeps figure captions. Export artwork, highlights, supplement, graphical abstract or declarations separately."
+        "zh": "主稿留图题，图原件另交；亮点3–5条各≤85字符，补材、图摘、利益声明可另导出。",
+        "en": "Main keeps captions; submit original figures separately. Export highlights (3–5 × 85 chars), supplements, GA and declarations separately."
       },
       "options": [
         "preview",
@@ -101,7 +101,10 @@
         "zh": "通信信息",
         "en": "Corresponding author"
       },
-      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+      "description": {
+        "zh": "RSASE、AWR、QSR、Geomorphology、Aeolian、JSG仅一位通讯，现址填作者资料。",
+        "en": "RSASE/AWR/QSR/Geomorphology/Aeolian/JSG: one correspondent. Give postal contact and present addresses in author records."
+      }
     },
     "word_count": {
       "type": "string",
@@ -110,8 +113,8 @@
         "en": "Word count"
       },
       "description": {
-        "zh": "稿件字数。",
-        "en": "Manuscript word count."
+        "zh": "RSASE 原著约6000词含摘要、注释、图表、文献和附录；短通信≤2500词。其他刊按须知。",
+        "en": "RSASE research ~6,000 words incl. abstract, notes, tables, refs and appendices; shorts ≤2,500 words. Other journals: follow their guides."
       }
     },
     "double_spacing": {
@@ -165,7 +168,14 @@
         "tissue-and-cell",
         "bab",
         "jmbbm",
-        "qsa"
+        "qsa",
+        "rsase",
+        "rsase-short",
+        "awr",
+        "qsr",
+        "geomorphology",
+        "aeolian",
+        "jsg"
       ],
       "default": "mce",
       "setup": true,
@@ -245,11 +255,39 @@
         "qsa": {
           "zh": "Quaternary Science Advances（摘要≤250、1–7关键词、亮点/图摘鼓励）",
           "en": "Quaternary Science Advances (abstract ≤250; 1–7 keywords; highlights/graphical abstract encouraged)"
+        },
+        "rsase": {
+          "zh": "Remote Sensing Applications: Society and Environment 原著（通常6000词，必交亮点）",
+          "en": "Remote Sensing Applications: Society and Environment (research, usually 6,000 words; highlights required)"
+        },
+        "rsase-short": {
+          "zh": "Remote Sensing Applications: Society and Environment 短通信（≤2500词、1表3图）",
+          "en": "Remote Sensing Applications: Society and Environment (short communication, ≤2,500 words, 1 table/3 figures)"
+        },
+        "awr": {
+          "zh": "Advances in Water Resources（摘要≤250词、关键词1–7、必交亮点）",
+          "en": "Advances in Water Resources (abstract ≤250 words, 1–7 keywords; highlights required)"
+        },
+        "qsr": {
+          "zh": "Quaternary Science Reviews 原著（≤13000词不含文献、≤12图；摘要≤250，3–10关键词，亮点必交、图摘鼓励；综述约稿）",
+          "en": "Quaternary Science Reviews (research ≤13k words excl. refs; ≤12 figs; abs ≤250; 3–10 keywords; highlights required; GA opt.; review invited)"
+        },
+        "geomorphology": {
+          "zh": "Geomorphology 原著（通常5000–10000词；摘要≤250，1–7关键词；亮点必交，图摘鼓励）；初投文献格式可一致自选",
+          "en": "Geomorphology (research usually 5–10k words; abs ≤250; 1–7 keywords; highlights required; GA opt.; initial refs flexible)"
+        },
+        "aeolian": {
+          "zh": "Aeolian Research原著（通常≤10000词；摘要≤250、1–7关键词；亮点必交、图摘鼓励；无行号及投稿信；数据链接或原因）",
+          "en": "Aeolian Research (usually ≤10k words; abs ≤250, 1–7 keywords; highlights required, GA opt.; no line numbers or cover; data link/reason)"
+        },
+        "jsg": {
+          "zh": "Journal of Structural Geology原著（摘要≤250、1–7关键词；亮点建议、图摘可选；数据链接或原因）",
+          "en": "Journal of Structural Geology research (abs ≤250, 1–7 keywords; highlights encouraged, GA optional; data link or reason)"
         }
       },
       "description": {
-        "zh": "选择目标期刊，采用相应投稿格式及独立文件要求。",
-        "en": "Choose the target journal to apply its submission format and separate-file requirements."
+        "zh": "RSASE/AWR 摘要≤250词、关键词1–7、亮点3–5条各≤85字符必交，图摘鼓励；提供数据链接或原因。",
+        "en": "RSASE/AWR: abstract ≤250 words; 1–7 keywords; 3–5 highlights ≤85 chars each required; GA encouraged; deposit data or explain."
       }
     },
     "funding_status": {

@@ -1,0 +1,173 @@
+{
+  "id": "results-in-control-and-optimization-submission",
+  "name": {
+    "zh": "《控制与优化成果》投稿稿",
+    "en": "Results in Control and Optimization Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Results in Control and Optimization 的研究论文和微型论文，支持独立图件、亮点和补充材料。",
+    "en": "For Results in Control and Optimization research papers and microarticles, with separate artwork, highlights and supporting material."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Results in Control and Optimization Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/results-in-control-and-optimization/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/results-in-control-and-optimization-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "micro"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Original research paper"
+        },
+        "micro": {
+          "zh": "微型论文",
+          "en": "Microarticle"
+        }
+      },
+      "description": {
+        "zh": "原著通常10页以上；微型论文最多4页。摘要≤250词、关键词1–7个。",
+        "en": "Research usually 10+ pages; microarticle up to four pages. Abstract up to 250 words, 1–7 keywords."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "highlights",
+        "supplement",
+        "cover-letter",
+        "declaration"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table checking copy"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Competing interests"
+        }
+      },
+      "description": {
+        "zh": "主稿保留表格及图题，原图另交；亮点鼓励3–5条，每条≤85字符，补材及声明可独立导出。",
+        "en": "Main keeps tables/captions; separate original figures. Highlights encouraged: 3–5 bullets ≤85 chars. Separate supplements and declarations."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "指定一位通讯作者，填写完整邮寄地址。",
+        "en": "Designate one corresponding author and give the full postal address."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "group-members",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "bibliography",
+    "figure-legends",
+    "highlights",
+    "supplementary",
+    "cover-letter",
+    "contact-details",
+    "group-authorship"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "group-members",
+      "data-availability",
+      "ethics-statement",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter",
+      "contact-details",
+      "group-authorship"
+    ]
+  }
+}

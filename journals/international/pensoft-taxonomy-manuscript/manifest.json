@@ -5,8 +5,8 @@
     "en": "Pensoft Journal Manuscript"
   },
   "description": {
-    "zh": "适用 MycoKeys、PhytoKeys、ZooKeys、Fossil Record、ZSE、Alpine Entomology 及 NeoBiota 投稿与独立图件。",
-    "en": "Submissions for MycoKeys, PhytoKeys, ZooKeys, Fossil Record, ZSE, Alpine Entomology and NeoBiota, with separate artwork."
+    "zh": "适用 MycoKeys、PhytoKeys、ZooKeys、Fossil Record、ZSE、Alpine Entomology、NeoBiota、Swiss Journal of Geosciences、Swiss Journal of Palaeontology、Deutsche Entomologische Zeitschrift。后3刊PDF为稿式预览，正式交Word。",
+    "en": "For MycoKeys, PhytoKeys, ZooKeys, Fossil Record, ZSE, Alpine Entomology, NeoBiota, Swiss Journal of Geosciences, Swiss Journal of Palaeontology and Deutsche Entomologische Zeitschrift. For the last three, PDF previews; submit editable Word."
   },
   "category": "journal",
   "lang": "en-US",
@@ -24,8 +24,8 @@
         "en": "Export file"
       },
       "description": {
-        "zh": "投稿主稿含文末图题、表格随文；原图及补材另交。完整核对稿保留图。",
-        "en": "Main has figure legends after references and inline tables. Artwork and supplements separate; complete proof keeps images."
+        "zh": "主稿文末图题、表随文；原图补材另交，完整稿保留图。Swiss投稿信另交；Swiss/DEZ正式交Word及独立附录。",
+        "en": "Main: end legends, inline tables; separate art/support. Proof retains art. Swiss: separate cover. Swiss/DEZ: editable Word and appendices."
       },
       "setup": true,
       "default": "manuscript",
@@ -35,7 +35,8 @@
         "figures",
         "tables",
         "legends",
-        "supplement"
+        "supplement",
+        "cover"
       ],
       "optionLabels": {
         "manuscript": {
@@ -61,6 +62,10 @@
         "supplement": {
           "zh": "独立补充材料",
           "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "独立投稿信",
+          "en": "Separate cover letter"
         }
       }
     },
@@ -95,8 +100,8 @@
         "en": "Alphabetical keywords"
       },
       "description": {
-        "zh": "按目标期刊须知选择关键词是否按字母排序。",
-        "en": "Sort keywords alphabetically when required by the journal."
+        "zh": "按目标期刊选择。Swiss关键词6–8个，本选项不影响其自动字母排序。",
+        "en": "Select as required by the journal. Swiss keywords: 6–8, always alphabetical."
       }
     },
     "manuscript_profile": {
@@ -114,7 +119,9 @@
         "fossil-record",
         "zse",
         "alpine",
-        "neobiota"
+        "neobiota",
+        "swiss",
+        "dez"
       ],
       "optionLabels": {
         "standard": {
@@ -136,6 +143,14 @@
         "neobiota": {
           "en": "NeoBiota",
           "zh": "NeoBiota"
+        },
+        "swiss": {
+          "zh": "Swiss Journal of Geosciences / Swiss Journal of Palaeontology（单倍、行号；结构摘要150–250词）",
+          "en": "Swiss Journal of Geosciences / Swiss Journal of Palaeontology (single spacing, line numbers, structured abstract 150–250 words)"
+        },
+        "dez": {
+          "zh": "Deutsche Entomologische Zeitschrift（单倍、原位图号；摘要≤250词、关键词≤10）",
+          "en": "Deutsche Entomologische Zeitschrift (single-spaced; figure markers; abstract ≤250 words, ≤10 keywords)"
         }
       },
       "default": "standard",
@@ -148,8 +163,8 @@
         "en": "Running title"
       },
       "description": {
-        "zh": "填写投稿须知要求的简短标题。Fossil Record 在题名下括注短题。",
-        "en": "Enter the short title required by the journal. Fossil Record places it below the manuscript title."
+        "zh": "按须知填短题。Fossil Record题下括注；Swiss不超过50字符。",
+        "en": "Enter the short title. Fossil Record places it below the title; both Swiss journals: max. 50 characters."
       }
     },
     "zse_double_spacing": {
@@ -233,7 +248,8 @@
     "contact-details",
     "present-address",
     "figure-legends",
-    "supplement-description"
+    "supplement-description",
+    "cover-letter"
   ],
   "review": {
     "privateSlots": [
@@ -246,7 +262,8 @@
       "contact-details",
       "present-address",
       "consortium-members",
-      "ai-disclosure"
+      "ai-disclosure",
+      "cover-letter"
     ]
   },
   "class": "article"

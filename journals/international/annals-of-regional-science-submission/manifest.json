@@ -1,12 +1,12 @@
 {
   "id": "annals-of-regional-science-submission",
   "name": {
-    "en": "The Annals of Regional Science",
-    "zh": "区域科学年刊投稿稿"
+    "zh": "Springer 区域与全球变化研究投稿稿",
+    "en": "Springer Regional and Global Change Research Manuscript"
   },
   "description": {
-    "en": "Research manuscripts for The Annals of Regional Science in Springer Basic author-date format.",
-    "zh": "适用于《区域科学年刊》的研究论文投稿，采用 Springer Basic 著者—出版年格式。"
+    "zh": "适用于采用 Springer Basic 著者—出版年格式的区域科学与全球变化研究期刊投稿稿。",
+    "en": "Research submissions for verified Springer regional and global-change journals using Basic author–date references."
   },
   "class": "article",
   "category": "journal",
@@ -17,6 +17,33 @@
     "url": "https://link.springer.com/journal/168/submission-guidelines"
   },
   "params": {
+    "target_journal": {
+      "type": "string",
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "default": "annals",
+      "options": [
+        "annals",
+        "mitigation"
+      ],
+      "optionLabels": {
+        "annals": {
+          "zh": "The Annals of Regional Science",
+          "en": "The Annals of Regional Science"
+        },
+        "mitigation": {
+          "zh": "Mitigation and Adaptation Strategies for Global Change",
+          "en": "Mitigation and Adaptation Strategies for Global Change"
+        }
+      },
+      "description": {
+        "zh": "两刊均双盲；Mitigation 摘要150–250词、关键词4–6，声明在投稿系统填写；无必交亮点。",
+        "en": "Both double-anonymous. Mitigation: abstract 150–250 words, 4–6 keywords; declarations via submission interface; no required highlights."
+      },
+      "setup": true
+    },
     "document_part": {
       "type": "string",
       "label": {
@@ -60,8 +87,8 @@
         }
       },
       "description": {
-        "en": "Double-anonymous; 3–5 highlights, 150–250 abstract words; ≤6,500 words or 43,000 characters incl. references and appendices preferred.",
-        "zh": "双盲；3–5条亮点、摘要150–250词；优先6500词或43000字符以内（含参考文献和附录）。"
+        "zh": "选目标刊；Annals 3–5亮点、优先6500词/43000字符（含文献及附录）；双盲须隐去身份。",
+        "en": "Select journal. Annals: 3–5 highlights; preferably ≤6,500 words/43,000 characters incl. refs & appendices. Double-anonymous review."
       }
     },
     "jel_codes": {
@@ -72,8 +99,8 @@
         "zh": "JEL分类号"
       },
       "description": {
-        "en": "Journal of Economic Literature codes, e.g. R11, O31, D83.",
-        "zh": "JEL分类例：R11、O31、D83。"
+        "zh": "Annals 的JEL分类号，例如 R11、O31、D83。Mitigation 无需填写。",
+        "en": "Annals JEL classification codes, e.g. R11, O31, D83. Not required by Mitigation."
       }
     },
     "original_research": {

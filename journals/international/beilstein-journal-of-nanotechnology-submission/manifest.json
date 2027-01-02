@@ -1,0 +1,167 @@
+{
+  "id": "beilstein-journal-of-nanotechnology-submission",
+  "name": {
+    "zh": "《贝尔斯坦纳米技术杂志》投稿稿",
+    "en": "Beilstein Journal of Nanotechnology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Beilstein Journal of Nanotechnology 普通研究论文、独立图文摘要、补充材料及投稿信。",
+    "en": "For Beilstein Journal of Nanotechnology full research papers, separate graphical abstract, supporting information and cover letter."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Beilstein Journal of Nanotechnology Instructions for Authors",
+    "url": "https://www.beilstein-journals.org/bjnano/authorInstructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/beilstein-journal-of-nanotechnology-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "graphical-abstract",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        }
+      },
+      "description": {
+        "zh": "主稿图表原位。摘要不含引用，关键词5个字母排序；首次投稿另交投稿信和补材。",
+        "en": "Figures/tables inline. Abstract has no citations; five alphabetized keywords. Submit cover letter and supporting files separately."
+      }
+    },
+    "font_style": {
+      "type": "string",
+      "default": "serif",
+      "setup": true,
+      "label": {
+        "zh": "正文字体",
+        "en": "Text font"
+      },
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "Times 类衬线字体",
+          "en": "Times-style serif"
+        },
+        "sans": {
+          "zh": "Arial 类无衬线字体",
+          "en": "Arial-style sans serif"
+        }
+      }
+    },
+    "supporting_filename": {
+      "type": "string",
+      "label": {
+        "zh": "补材文件名",
+        "en": "Supporting file name"
+      },
+      "description": {
+        "zh": "第一份补材的文件名；其他文件可逐条写入Supporting Information。",
+        "en": "File name of first supporting file; describe additional files in the Supporting Information section."
+      }
+    },
+    "supporting_format": {
+      "type": "string",
+      "label": {
+        "zh": "补材格式",
+        "en": "Supporting file format"
+      },
+      "description": {
+        "zh": "例如 PDF；特殊格式写明查看器及链接。",
+        "en": "For example PDF. For unusual formats, give viewer and its URL."
+      }
+    },
+    "supporting_title": {
+      "type": "string",
+      "label": {
+        "zh": "补材题名",
+        "en": "Supporting file title"
+      },
+      "description": {
+        "zh": "第一份补材的短题，最多15词。",
+        "en": "Concise title of the first supporting file, up to 15 words."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "conclusion",
+    "experimental",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "supporting-information",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "cover-letter",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics-approval",
+      "consent",
+      "ai-declaration",
+      "data-availability",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

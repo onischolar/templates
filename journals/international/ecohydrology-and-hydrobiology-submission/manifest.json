@@ -1,0 +1,195 @@
+{
+  "id": "ecohydrology-and-hydrobiology-submission",
+  "name": {
+    "zh": "《生态水文学与水生生物学》投稿稿",
+    "en": "Ecohydrology & Hydrobiology Manuscript"
+  },
+  "description": {
+    "zh": "适用原著、综述和短篇投稿。初投接受PDF，修订稿须另备可编辑文件；主稿图表原位，题名页与作者声明独立导出。",
+    "en": "Initial research, review and short communication submissions: inline figures and tables, separate title page and Authors’ Statements. Editable files required for revision."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ecohydrology-and-hydrobiology-submission/references.csl",
+  "reference": {
+    "label": "Ecohydrology & Hydrobiology Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/ecohydrology-and-hydrobiology/publish/guide-for-authors"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "authors-statements",
+        "supplement",
+        "highlights",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "authors-statements": {
+          "zh": "作者声明",
+          "en": "Authors’ Statements"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supplement"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿图表原位、声明等另交；双匿名主稿由软件匿名开关控制。",
+        "en": "Inline artwork and tables; declarations exported separately. Use the application’s anonymity switch for blinded review."
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "short"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "short": {
+          "zh": "短篇",
+          "en": "Short communication"
+        }
+      },
+      "description": {
+        "zh": "原著36000字符、综述63000字符、短篇18000字符；摘要不超过250词，关键词最多6个。",
+        "en": "Research 36,000 characters; review 63,000; short 18,000. Abstract ≤250 words, keywords ≤6."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写通信作者的完整邮寄地址，包括国家。",
+        "en": "Full postal address of the corresponding author, including country."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认／另填声明",
+          "en": "Not confirmed / enter statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": {
+        "zh": "仅确认无冲突时选择无；否则填写利益冲突栏目。",
+        "en": "Confirm none only if applicable; otherwise provide your disclosure."
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "figure-legends",
+    "bibliography",
+    "contact-details",
+    "acknowledgements",
+    "competing-interests",
+    "ethics-statement",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "ai-declaration",
+    "competing-interests-blind",
+    "ethics-statement-blind",
+    "funding-blind",
+    "author-contributions-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "supplementary",
+    "supplementary-caption",
+    "highlights",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "conflict_status"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "competing-interests",
+      "ethics-statement",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

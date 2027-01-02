@@ -1,0 +1,195 @@
+{
+  "id": "journal-of-agricultural-meteorology-submission",
+  "name": {
+    "zh": "《日本农业气象学杂志》投稿稿",
+    "en": "Journal of Agricultural Meteorology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Agricultural Meteorology 的完整论文、短篇论文及分件投稿。",
+    "en": "For Journal of Agricultural Meteorology full and short papers with separate artwork, caption pages and supplementary material."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Information for Contributors (23 December 2026)",
+    "url": "https://j-agric-meteorol.net/information-for-contributors/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-agricultural-meteorology-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "完整论文摘要≤300词，短篇≤200词；关键词最多5个，字母顺序且不重复题名。",
+        "en": "Full papers: abstract ≤300 words; short papers ≤200. Up to five alphabetically ordered keywords not repeated from the title."
+      },
+      "setup": true,
+      "default": "full",
+      "options": [
+        "full",
+        "short"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整论文",
+          "en": "Full paper"
+        },
+        "short": {
+          "zh": "短篇论文",
+          "en": "Short paper"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含正文、文献、附录、独立图表页及题注页；补材另交，也可分别核对。",
+        "en": "Main includes text, references, appendices, separate figure/table pages and captions. Supplementary material is submitted separately."
+      },
+      "setup": true,
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete checking copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figure pages"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Table pages"
+        },
+        "captions": {
+          "zh": "图表题注",
+          "en": "Figure and table captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "最多50字符（含空格）。",
+        "en": "Up to 50 characters, including spaces."
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence telephone"
+      }
+    },
+    "facsimile": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence facsimile"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence postal address"
+      },
+      "description": {
+        "zh": "完整邮寄地址及邮政编码。",
+        "en": "Full postal address including ZIP or postal code."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿要求连续行号；仅核对阅读稿时可关闭。",
+        "en": "Keep on for submission; turn off only for a reading copy."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "table-legends",
+    "supplementary",
+    "cover-letter",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "telephone",
+      "facsimile",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ethics-approval",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

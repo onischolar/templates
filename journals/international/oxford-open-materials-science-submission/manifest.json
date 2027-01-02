@@ -1,0 +1,195 @@
+{
+  "id": "oxford-open-materials-science-submission",
+  "name": {
+    "zh": "《牛津开放材料科学》投稿稿",
+    "en": "Oxford Open Materials Science — Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Oxford Open Materials Science 的研究论文、综述和短通讯，以及独立图件和补充材料。",
+    "en": "For Oxford Open Materials Science research articles, reviews, short communications, separate figures and supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "oxford-journals-scimed-numeric",
+  "reference": {
+    "label": "Oxford Open Materials Science Author Guidelines",
+    "url": "https://academic.oup.com/ooms/pages/author-guidelines"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "document_mode": {
+      "type": "string",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "figures-file",
+        "supplement",
+        "title-page",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": {
+        "zh": "主稿将表移至文末，参考文献后印图题与替代文字；图原件、补材和能源图文摘要另交。",
+        "en": "Tables at the end; figure legends/alt text follow references. Submit source figures, supplements and Energy graphical abstract separately."
+      },
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核查稿",
+          "en": "Complete checking copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "figures-file": {
+          "zh": "独立图件核对稿",
+          "en": "Separate figure checking copy"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "graphical-abstract": {
+          "zh": "能源图文摘要",
+          "en": "Energy graphical abstract"
+        }
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "description": {
+        "zh": "不超过50个字符。",
+        "en": "Up to 50 characters."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "label": {
+        "zh": "稿型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "short"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "short": {
+          "zh": "短通讯",
+          "en": "Short communication"
+        }
+      },
+      "description": {
+        "zh": "材料科学：研究及综述≤8000词，短通讯2000词，摘要≤250词；能源见目标期刊说明。",
+        "en": "Materials Science: research/review 8,000 words, short 2,000; abstract 250. Energy: see target journal guidance."
+      }
+    },
+    "target_journal": {
+      "type": "string",
+      "default": "materials",
+      "setup": true,
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "options": [
+        "materials",
+        "energy"
+      ],
+      "optionLabels": {
+        "materials": {
+          "zh": "牛津开放材料科学",
+          "en": "Oxford Open Materials Science"
+        },
+        "energy": {
+          "zh": "牛津开放能源",
+          "en": "Oxford Open Energy"
+        }
+      },
+      "description": {
+        "zh": "能源原著摘要≤250词、短通讯≤150词，最多六关键词，选填通俗摘要≤100词与图文摘要。",
+        "en": "Energy: abstract up to 250 words (Short Communication: 150), max. six keywords; optional lay summary up to 100 words and visual abstract."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "lay-summary",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "apc-funding",
+    "author-contributions",
+    "credit",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "graphical-abstract",
+    "supporting-information",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "apc-funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter",
+      "credit",
+      "ai-declaration"
+    ]
+  },
+  "requires": "0.19.0"
+}

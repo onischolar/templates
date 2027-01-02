@@ -1,0 +1,158 @@
+{
+  "id": "acs-agricultural-science-technology-submission",
+  "name": {
+    "zh": "ACS 农业科学与技术投稿稿",
+    "en": "ACS Agricultural Science & Technology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 ACS Agricultural Science & Technology 英文论文投稿，支持连续行号、文末集中图表、独立评审说明及支持材料。",
+    "en": "English submission manuscripts for ACS Agricultural Science & Technology, with continuous line numbers, grouped artwork, separate review statement and supporting materials."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acs-agricultural-science-technology-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ACS Agricultural Science & Technology Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=aastgj"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supporting",
+        "review-only",
+        "toc-graphic",
+        "cover-letter"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Supporting information"
+        },
+        "review-only": {
+          "zh": "仅供评审材料",
+          "en": "Review-only information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "投稿信、支持材料分别导出；三点重要性说明填入仅供评审材料，摘要100–150词。",
+        "en": "Export the cover and supporting files separately. Put the three-point significance statement in Review-only. Abstract: 100–150 words."
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "setup": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "审稿摘要及正文应有连续行号。",
+        "en": "The review abstract and main text require continuous line numbers."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding phone"
+      },
+      "description": {
+        "zh": "通讯作者的含国际区号联系电话。",
+        "en": "Telephone number of the corresponding author, including country code."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "materials-methods",
+    "methods",
+    "experimental-methods",
+    "ai-research",
+    "ai-research-blind",
+    "results-discussion",
+    "conclusions",
+    "abbreviations",
+    "nomenclature",
+    "glossary",
+    "acknowledgements",
+    "supporting-note",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "funding",
+    "funding-blind",
+    "meeting-presentation",
+    "figure-legends",
+    "tables",
+    "figures",
+    "schemes",
+    "charts",
+    "graphs",
+    "toc-graphic",
+    "graphical-abstract",
+    "supplementary-information",
+    "supporting-information",
+    "supplementary",
+    "supplementary-caption",
+    "significance-statement",
+    "review-only",
+    "cover-letter",
+    "author-note",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "meeting-presentation",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "ai-research",
+      "ai-declaration",
+      "author-note",
+      "contact-details",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_phone"
+    ]
+  }
+}

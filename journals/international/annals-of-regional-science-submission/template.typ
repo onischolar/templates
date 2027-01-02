@@ -8,6 +8,7 @@
   let available(k)=has(s(k))
   let mode=g("document_part",d:"manuscript")
   let data-required=g("original_research",d:true)
+  let mitigation=g("target_journal",d:"annals")=="mitigation"
   let named=not meta.is_blind
   let authors=if named{meta.at("authors",default:())}else{()}
   let title=g("title")
@@ -102,9 +103,9 @@
     }
     if not available("abstract") and available("trial-registration"){sect("Trial registration","trial-registration")}
     if meta.keywords_list.len()>0{block(width:100%,above:7pt,[#emph[Keywords:] #meta.keywords_list.join(", ")])}
-    if (has(g("jel_codes")) or available("body") or available("abstract")){block(width:100%,above:7pt,[#strong[JEL classification:] #g("jel_codes")])}
+    if (has(g("jel_codes")) or (not mitigation and (available("body") or available("abstract")))){block(width:100%,above:7pt,[#strong[JEL classification:] #g("jel_codes")])}
   }
-  let highlights()=if available("highlights") or available("body") or available("abstract"){heading(numbering:none)[Highlights];s("highlights");parbreak()}
+  let highlights()=if available("highlights") or (not mitigation and (available("body") or available("abstract"))){heading(numbering:none)[Highlights];s("highlights");parbreak()}
   let refs()=if available("bibliography") or available("bib_manual"){
     heading(numbering:none)[References]
     if available("bibliography"){render-bib(s("bibliography"),size:10pt,leading:4pt,entry-spacing:7pt,hanging-indent:1em)}
@@ -135,7 +136,7 @@
   let supplement()={
     title-block(t:[Supplementary information])
     title-block()
-    block([The Annals of Regional Science])
+    block(if mitigation{[Mitigation and Adaptation Strategies for Global Change]}else{[The Annals of Regional Science]})
     if named{
       let units(a)=a.at("affiliation_list",default:()).map(x=>if has(x.at("name_en",default:"")){x.name_en}else{x.at("name",default:"")}).filter(has).dedup()
       for a in authors{block([#a.name#if units(a).len()>0{[; #units(a).join("; ")]}])}
@@ -162,14 +163,14 @@
     decl("Consent for publication","consent-publication")
     decl("Author contributions","author-contributions")
     decl("Data availability","data-availability",required:data-required)
-    decl("Use of generative AI","ai-declaration")
+    if not mitigation or mode=="statements"{decl("Use of generative AI","ai-declaration")}
   }
   let blind-declarations()={
     sect("Ethics approval","ethics-blind")
     sect("Consent to participate","consent-participate-blind")
     sect("Consent for publication","consent-publication-blind")
     if data-required or available("data-availability-blind"){heading(numbering:none)[Data availability];s("data-availability-blind");parbreak()}
-    sect("Use of generative AI","ai-declaration-blind")
+    if not mitigation or mode=="statements"{sect("Use of generative AI","ai-declaration-blind")}
   }
   let has-private=authors.len()>0 or ("author-note","contact-details","acknowledgements","funding","conflicts","ethics","consent-participate","consent-publication","author-contributions","data-availability","ai-declaration").any(available)
   if mode=="title"{title-block();if named{author-details()};highlights()}
@@ -185,10 +186,21 @@
     }
     abstract()
     highlights()
-    if available("abstract") and available("body"){pagebreak(weak:true);title-block()}
+    if not mitigation and available("abstract") and available("body"){pagebreak(weak:true);title-block()}
     {
       counter(heading).update(0)
-      oni-run-in-headings(s("body"),levels:(4,5))
+      if mitigation{
+        let doc=s("body")
+        let nodes=if has(doc){doc.at("children",default:(doc,))}else{()}
+        let pos=nodes.position(x=>x.func()==heading and x.at("depth",default:1)==1 and lower(number-text(x.body)) in ("methods","method","materials and methods","methodology"))
+        let stop=if pos==none{none}else{range(pos+1,nodes.len()).find(i=>nodes.at(i).func()==heading and nodes.at(i).at("depth",default:1)==1)}
+        let ak=if named{"ai-declaration"}else{"ai-declaration-blind"}
+        if stop!=none{
+          oni-run-in-headings(nodes.slice(0,stop).join(),levels:(4,5))
+          if available(ak){heading(level:2,numbering:none)[Use of generative AI];s(ak)}
+          oni-run-in-headings(nodes.slice(stop).join(),levels:(4,5))
+        }else{oni-run-in-headings(doc,levels:(4,5));sect("Use of generative AI",ak)}
+      }else{oni-run-in-headings(s("body"),levels:(4,5))}
     }
     sect("Policy implications","policy-implications")
     sect("Tables","tables")

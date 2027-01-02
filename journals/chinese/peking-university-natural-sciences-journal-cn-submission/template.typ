@@ -43,30 +43,25 @@
   show figure.caption:set align(center)
   show figure.caption:set text(font:serif,size:10.5pt,weight:"bold")
   show figure.caption:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
-  let table-extra(c,notes)={
-    set figure.caption(position:top)
-    show block.where(above:.35em):x=>if (x.body.func()==align)==notes{
-      printed(x.body,font:if notes{serif}else{latin-serif},size:if notes{9pt}else{10.5pt},place:if notes{left}else{center},keep:not notes)
+  show: oni-figures.with(translated: (image: [Fig.], table: [Table]), layout: p => {
+    if p.above {
+      p.words
+      p.captions
+      if p.kind == table {
+        context {
+          let n = counter(figure.where(kind: table)).get().first()
+          let unit = get("table_units").split("\n").at(calc.max(0,n - 1), default: "")
+          if unit != "" {printed(unit,size:9pt,place:right,keep:true)}
+        }
+      }
+      p.body
+    } else {
+      p.body
+      p.captions
     }
-    c
-  }
-  show figure.where(kind:table):f=>context{
-    let contents=f.body.at("children",default:())
-    let generated=contents.len()==2 and contents.last().func()==(context []).func()
-    let units=get("table_units").split("\n")
-    if f.caption!=none{
-      let n=f.caption.counter.get().first()
-      let unit=units.at(n - 1,default:"")
-      block(above:8pt,below:8pt,breakable:true,{
-        block(sticky:true,{
-          f.caption
-          if generated{table-extra(contents.last(),false)}
-          if unit!=""{printed(unit,size:9pt,place:right,keep:true)}
-        })
-        if generated{contents.first();table-extra(contents.last(),true)}else{f.body}
-      })
-    }else{f}
-  }
+    if p.note != none {printed(p.note,size:9pt,place:left,above:4pt)}
+    p.footnotes
+  })
   set table(inset:(x:4pt,y:3pt),stroke:none)
   show table:set text(size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
@@ -100,9 +95,15 @@
   if meta.keywords_en_list.len()>0{printed([*Keywords:* #meta.keywords_en_list.join("; ")],font:latin-serif,size:10.5pt)}
   slots.body
   if named and has("acknowledgements"){printed(slots.acknowledgements,size:10.5pt,above:6pt)}
-  if slots.bibliography not in (none,[]){
+  let manual = slots.at("bib_manual", default: none)
+  let automatic = slots.at("bibliography", default: none)
+  if manual not in (none,[],[ ]) or automatic not in (none,[],[ ]){
     printed([参考文献],font:sans,weight:"bold",above:6pt,below:4pt,keep:true)
-    render-bib(slots.bibliography,size:10.5pt,leading:5pt,entry-spacing:5pt)
+    if automatic not in (none,[],[ ]){
+      render-bib(automatic,size:10.5pt,leading:5pt,entry-spacing:5pt)
+    }else{
+      render-bib(manual,size:10.5pt,leading:5pt,entry-spacing:5pt)
+    }
   }
   if has("appendix"){
     let appendix-content = slots.appendix

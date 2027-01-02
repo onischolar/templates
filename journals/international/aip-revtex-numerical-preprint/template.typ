@@ -1,12 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  let review-anonymous = meta.is_blind
   let profile=meta.at("submission_profile",default:"general")
   let output=meta.at("document_part",default:"article")
   let bpr=profile=="bpr-original"
   let jpcrd=profile=="jpcrd"
-  let slots = if review-anonymous {
+  let slots = if meta.is_blind {
     let result = slots
     for (original, safe) in (("data-availability", "data-availability-blind"), ("ethics-approval", "ethics-approval-blind"),("competing-interests","competing-interests-blind"),("ai-declaration","ai-declaration-blind"),) {
       if original in result { let _ = result.remove(original) }
@@ -94,6 +93,20 @@
     if f.placement==none{whole}else{place(f.placement,scope:f.scope,float:true,whole)}
   }
   show regex("[!-~]{53,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
+  let image-alt-values(c)=if c==none{()}else if c.func()==image{(c.at("alt",default:none),)}else{c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
+  let alt-line(values:())=block(width:100%,above:3pt,text(size:10pt,[*Alt text:* #if values.len()==0{[Please add alternative text for readers who cannot see this element.]}else{values.join("; ")}]))
+  let supplemental(content)={
+    if profile!="apm"{return content}
+    show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context{
+      let p=oni-parts(f)
+      f
+      if f.kind==image{
+        let values=image-alt-values(if p==none{f.body}else{p.body}).filter(a=>a not in (none,"") and (p==none or p.title==none or a!=number-text(p.title))).dedup()
+        alt-line(values:values)
+      }else if p!=none and (p.note==none or not lower(number-text(p.note)).contains("alt text:")){alt-line()}
+    }
+    content
+  }
   let supplement-only = meta.at("supplement_only", default: false) and output=="article"
   let named = {
     if authors.len() > 0 {
@@ -121,16 +134,16 @@
   let cover()={
     heading(numbering:none)[Cover Letter]
     if meta.title!=""{block(strong(meta.title))}
-    if not review-anonymous{named;slots.at("cover-letter",default:[])}
+    if not meta.is_blind{named;slots.at("cover-letter",default:[])}
   }
   if output=="cover"{cover();return}
   if supplement-only {
     block(sticky: true, below: 12pt, text(size: 15pt, weight: "bold")[Supplementary Material for])
     block(below: 10pt, strong(meta.title))
     pad(left: .5in, named)
-    if has("supplementary-content") or has("supplementary"){slots.at("supplementary-content",default:[]);slots.at("supplementary",default:[])}
+    supplemental(if has("supplementary-content") or has("supplementary"){slots.at("supplementary-content",default:[]);slots.at("supplementary",default:[])}
     else if "appendix" in slots { slots.appendix }
-    else { slots.body }
+    else { slots.body })
     if slots.at("bibliography",default:none) not in (none,[]) {
       heading(outlined:false,numbering:none)[References]
       render-bib(slots.bibliography, size:12pt, leading:6pt, entry-spacing:4pt)
@@ -155,10 +168,7 @@
           show image: it=>{invalid-abstract.update(true);it}
           show math.equation.where(block:true): it=>{invalid-abstract.update(true);it}
           show footnote: it=>{invalid-abstract.update(true);it}
-          show link: it=>{
-            if type(it.dest)==label{invalid-abstract.update(true)}
-            it
-          }
+          show ref: it=>{invalid-abstract.update(true);it}
           block(below:6pt,slots.abstract)
         }
         context if invalid-abstract.get(){
@@ -205,12 +215,12 @@
     }
     sect("supplementary-material", [SUPPLEMENTARY MATERIAL])
     if output=="article" and (has("supplementary-content") or has("supplementary")){block(width:100%,oni-export-notice("Supplementary material is supplied separately.","补充材料另交。","補充材料另交。"))}
-    if output=="article" and not review-anonymous and has("cover-letter"){block(width:100%,oni-export-notice("Cover letter is supplied separately.","投稿信另交。","投稿信另交。"))}
+    if output=="article" and not meta.is_blind and has("cover-letter"){block(width:100%,oni-export-notice("Cover letter is supplied separately.","投稿信另交。","投稿信另交。"))}
     if not meta.is_blind { sect("acknowledgements", [ACKNOWLEDGMENTS]) }
     heading(outlined:false,numbering:none)[AUTHOR DECLARATIONS]
     note-section("competing-interests",[Conflict of Interest],required:true)
     note-section("ethics-approval",[Ethics Approval],required:bpr)
-    if not review-anonymous{
+    if not meta.is_blind{
       heading(level:2,outlined:false,numbering:none)[Author Contributions]
       slots.at("author-contributions",default:[])
       slots.at("credit",default:[])
@@ -241,9 +251,9 @@
     }else if has("bib_manual"){slots.bib_manual}
   }
   if not supplement-only and (has("supplementary-content") or has("supplementary")){
-    if output=="complete"{pagebreak(weak:true);heading(numbering:none)[SUPPLEMENTARY MATERIAL];slots.at("supplementary-content",default:[]);slots.at("supplementary",default:[])}
+    if output=="complete"{pagebreak(weak:true);heading(numbering:none)[SUPPLEMENTARY MATERIAL];supplemental({slots.at("supplementary-content",default:[]);slots.at("supplementary",default:[])})}
   }
-  if not supplement-only and not review-anonymous and has("cover-letter"){
+  if not supplement-only and not meta.is_blind and has("cover-letter"){
     if output=="complete"{pagebreak(weak:true);cover()}
   }
 }

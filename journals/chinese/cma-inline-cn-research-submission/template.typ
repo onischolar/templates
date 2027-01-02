@@ -40,7 +40,10 @@
       if m(ck)!=""{note(ct,ck,en:en,private:true)}
       else{
         let contacts=authors.filter(x=>x.at("corresponding",default:false))
-        if contacts.len()==0{let fallback=authors.find(x=>x.at("email",default:"") not in (none,""));if fallback!=none{contacts=(fallback,)}}
+        if contacts.len()==0{
+          if m("journal_profile")=="preventive" and authors.len()>0{contacts=(authors.first(),)}
+          else{let fallback=authors.find(x=>x.at("email",default:"") not in (none,""));if fallback!=none{contacts=(fallback,)}}
+        }
         if contacts.len()>0{
           let rows=contacts.map(a=>{
             let name=if en and a.at("name_en",default:"")!=""{a.name_en}else{a.name}

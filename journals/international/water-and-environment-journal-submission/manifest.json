@@ -1,0 +1,202 @@
+{
+  "id": "water-and-environment-journal-submission",
+  "name": {
+    "zh": "《水与环境期刊》投稿稿",
+    "en": "Water and Environment Journal — Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Water and Environment Journal 原著、短篇及经编辑沟通的综述等，PDF作稿式预览；正式主稿交Word，研究亮点交可编辑文件。",
+    "en": "For Water and Environment Journal research articles, short articles and reviews after editorial consultation. PDF layout preview; main text requires Word, highlights an editable file."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/water-and-environment-journal-submission/wiley-harvard.csl",
+  "reference": {
+    "label": "Water and Environment Journal Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17476593/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Document part"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "appendix",
+        "supplement",
+        "highlights",
+        "ga-image"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表件",
+          "en": "Tables"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary Information"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Appendix"
+        },
+        "ga-image": {
+          "zh": "独立图形摘要原图（50×60 mm，必交）",
+          "en": "Required graphical abstract image (50 × 60 mm)"
+        },
+        "highlights": {
+          "zh": "独立研究亮点（3–5条，每条≤85字符）",
+          "en": "Research Highlights (3–5, max. 85 characters each)"
+        }
+      },
+      "description": {
+        "zh": "主稿交Word，研究亮点交可编辑文件；GA原图必交，图表随文、图题文末另页，附录/补材及录用后原图另交。",
+        "en": "Word main text; editable highlights. Required GA image; figures/tables inline, end legends. Appendices/support and final art separate."
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "完整通讯信息",
+        "en": "Correspondence details"
+      },
+      "description": {
+        "zh": "只勾选一位通讯作者，填其完整通信地址及电子邮件；保留所有作者资料。",
+        "en": "Select one corresponding author and enter the full postal address and email. Retain all author details."
+      }
+    },
+    "ciwem_memberships": {
+      "type": "string",
+      "label": {
+        "zh": "职衔及会员等级",
+        "en": "Appointments and memberships"
+      },
+      "description": {
+        "zh": "填写各作者职衔及适用专业会员等级；姓名栏可加称号（如MCIWEM, C.WEM）。",
+        "en": "Enter each author’s appointment and applicable memberships; add postnominals after their name, e.g. MCIWEM, C.WEM."
+      },
+      "default": ""
+    },
+    "submission_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "short",
+        "review",
+        "discussion"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著（7500词含文献和图表折算）",
+          "en": "Research article (7,500 word equivalents)"
+        },
+        "short": {
+          "zh": "短篇原著（1500–2500词）",
+          "en": "Short research article (1,500–2,500 words)"
+        },
+        "review": {
+          "zh": "综述（10000词折算，先联系编辑）",
+          "en": "Review (10,000 word equivalents; consult editor first)"
+        },
+        "discussion": {
+          "zh": "讨论（500词）",
+          "en": "Discussion (500 words)"
+        }
+      },
+      "description": {
+        "zh": "原著和综述字数含文献及图表题；小图表折250词，大图表500词。摘要100–200词，关键词≤8。",
+        "en": "Full/review limits include refs and captions: small art/table counts 250 words, large 500. Abstract 100–200 words; up to 8 keywords."
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "ciwem_memberships"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "data-availability",
+      "permission",
+      "registration",
+      "ai-declaration",
+      "author-note",
+      "present-addresses"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "consent",
+    "data-availability",
+    "permission",
+    "registration",
+    "ai-declaration",
+    "bibliography",
+    "figure-legends",
+    "contact-details",
+    "supplement",
+    "funding-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "consent-blind",
+    "data-availability-blind",
+    "permission-blind",
+    "registration-blind",
+    "ai-declaration-blind",
+    "author-note",
+    "present-addresses",
+    "toc-graphic",
+    "highlights"
+  ]
+}

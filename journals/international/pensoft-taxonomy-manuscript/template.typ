@@ -7,7 +7,9 @@
   let has(v)=v not in (none,"",[],[ ],())
   let present(k)=has(s(k))
   let mode=g("document_part",d:"manuscript")
-  let named=not meta.is_blind and mode in ("manuscript","review-copy")
+  let swiss=g("manuscript_profile",d:"standard")=="swiss"
+  let dez=g("manuscript_profile",d:"standard")=="dez"
+  let named=not meta.is_blind and mode in ("manuscript","review-copy","cover")
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
   let alpine=g("manuscript_profile",d:"standard")=="alpine"
@@ -20,7 +22,7 @@
   let lead=if (zse and g("zse_double_spacing",d:false)) or (neo and g("neobiota_double_spacing",d:false)){15.6pt}else if fossil or zse or neo{8.7pt}else{1.8pt}
   let paragraph-gap=if (zse and g("zse_double_spacing",d:false)) or (neo and g("neobiota_double_spacing",d:false)){27.6pt}else if fossil or zse or neo{20.7pt}else{13.8pt}
   set par(first-line-indent:0pt,leading:lead,spacing:paragraph-gap,justify:false)
-  set par.line(numbering:"1",numbering-scope:"document") if ((zse and g("zse_line_numbers",d:false)) or (neo and g("line_numbers",d:true))) and mode in ("manuscript","review-copy")
+  set par.line(numbering:"1",numbering-scope:"document") if ((zse and g("zse_line_numbers",d:false)) or (neo and g("line_numbers",d:true)) or swiss) and mode in ("manuscript","review-copy")
   show figure:set par.line(numbering:none)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
@@ -96,7 +98,7 @@
     section("Contact details","contact-details")
     section("Present address","present-address")
   }
-  let keywords()=if meta.keywords_list.len()>0{block([#strong(local([Keywords:],[Schlüsselwörter:],[Mots-clés :],[Parole chiave:])) #(if g("keyword_order",d:true){meta.keywords_list.sorted()}else{meta.keywords_list}).join(", ")])}
+  let keywords()=if meta.keywords_list.len()>0{block([#strong(local([Keywords:],[Schlüsselwörter:],[Mots-clés :],[Parole chiave:])) #(if swiss or g("keyword_order",d:true){meta.keywords_list.sorted()}else{meta.keywords_list}).join(", ")])}
   let abstract()={
     let parts=(("abstract-introduction",[Introduction]),("abstract-methods",[Methods]),("abstract-results",[Results]),("abstract-conclusions",[Conclusion]))
     if present("abstract") or parts.any(x=>present(x.first())){
@@ -160,13 +162,12 @@
     show figure:f=>context{
       if (f.kind==image and images) or (f.kind==table and tables){
         let p=oni-parts(f)
-        let original=if p==none{f.body}else{p.body}
-        let descriptions=graphic-alt(original).filter(has)
+        let descriptions=graphic-alt(if p==none{f.body}else{p.body}).filter(has)
         let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{[]}else{p.footnotes},supplement:f.supplement,alt:if descriptions.len()>0{descriptions.join("; ")}else{f.at("alt",default:none)}))<submission-art>])
         if not source-only{
           if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,local([\[Insert Table #n here — the table follows References.\]],[Tabelle #n folgt nach der Literatur.],[Le tableau #n figure après les références.],[La tabella #n segue la bibliografia.])))}
-          else{block(width:100%,above:6pt,below:6pt,align(center,if fossil or zse{[(FIGURE #n)]}else{local([Figure #n is submitted separately; its legend follows the references.],[Abbildung #n wird separat eingereicht; die Legende folgt nach der Literatur.],[La figure #n est fournie séparément ; la légende suit les références.],[La figura #n è fornita separatamente; la didascalia segue la bibliografia.])}))}
+          else{block(width:100%,above:6pt,below:6pt,align(center,if fossil or zse or dez{[(FIGURE #n)]}else{local([Figure #n is submitted separately; its legend follows the references.],[Abbildung #n wird separat eingereicht; die Legende folgt nach der Literatur.],[La figure #n est fournie séparément ; la légende suit les références.],[La figura #n è fornita separatamente; la didascalia segue la bibliografia.])}))}
         }
       }else if not source-only{f}
     }
@@ -195,11 +196,10 @@
   let deferred(kind, artwork:false)=context{
     set par(leading:1.8pt,spacing:13.8pt) if neo
     let rows=query(<submission-art>).map(m=>m.value).filter(r=>r.kind==kind)
-    
     if kind==image and not artwork and rows.len()>0 {if mode!="legends"{pagebreak(weak:true)};heading(numbering:none,local([Figure legends],[Abbildungslegenden],[Légendes des figures],[Didascalie delle figure]))}
     for (i,r) in rows.enumerate(){
       if (kind==table and ((i==0 and mode!="tables") or (i>0 and mode=="tables"))) or (artwork and i>0){pagebreak(weak:true)}
-      let caption=if r.n!=none{block(width:100%,above:6pt,below:5pt,sticky:kind==table,[#strong[#if kind==image{if zse{[FIGURE]}else{[Figure]}}else{[Table]} #r.n.] #if r.title!=none{r.title}])}
+      let caption=if r.n!=none{block(width:100%,above:6pt,below:5pt,sticky:kind==table,[#strong[#if kind==image{if zse or dez{[FIGURE]}else{[Figure]}}else{[Table]} #r.n.] #if r.title!=none{r.title}])}
       if kind==table{caption;table-body(r.body)}else if artwork{
         {
           set figure(supplement:r.supplement,numbering:_=>r.n,alt:if has(r.alt){r.alt}else{"Figure"})
@@ -210,10 +210,13 @@
       if r.note!=none{block(r.note)}
       if r.footnotes!=none{r.footnotes}
     }
+    if (swiss or dez) and kind==image and not artwork{
+      if rows.len()==0{section("Figure legends","figure-legends")}else{s("figure-legends")}
+    }
   }
   let main-text()={
     let body=s("body")
-    let ai=if neo{s(if meta.is_blind{"ai-disclosure-blind"}else{"ai-disclosure"})}else{none}
+    let ai=if neo or swiss or dez{s(if meta.is_blind{"ai-disclosure-blind"}else{"ai-disclosure"})}else{none}
     if has(ai){
       let nodes=if has(body){body.at("children",default:(body,))}else{()}
       let i=nodes.position(n=>n.func()==heading and n.depth==1 and lower(number-text(n.body)) in ("methods","materials and methods","material and methods","methodology"))
@@ -226,22 +229,28 @@
   }
   if mode in ("figures","tables","legends"){
     if mode!="legends"{title(t:if mode=="tables"{[Separate tables]}else{[Separate artwork]})}
-    capture({s("abstract");main-text();appendix()},source-only:true,tables:mode=="tables",images:mode!="tables")
-    if mode=="tables"{deferred(table)}else{deferred(image,artwork:mode=="figures");section("Figure legends","figure-legends")}
+    capture({s("abstract");main-text();if not (swiss or dez){appendix()}},source-only:true,tables:mode=="tables",images:mode!="tables")
+    if mode=="tables"{deferred(table)}else{deferred(image,artwork:mode=="figures");if not (swiss or dez) or mode=="figures"{section("Figure legends","figure-legends")}}
   }
-  else if mode=="supplement"{title(t:[Supporting information]);s("supplement");if zse{section("Supplementary material legend","supplement-description")};refs()}
+  else if mode=="cover"{title(t:[Cover letter]);if named{identity();s("cover-letter")}}
+  else if mode=="supplement"{title(t:[Supporting information]);if swiss or dez{appendix()};s("supplement");if zse or swiss or dez{section("Supplementary material legend","supplement-description")};refs()}
   else{
     title()
     if has(g("running_title")){block(width:100%,align(center,[(#g("running_title"))]))}
     if named{identity()}
-    abstract()
-    if mode=="manuscript"{capture(main-text(),tables:alpine)}else{main-text()}
+    if (swiss or dez) and mode=="manuscript"{capture({abstract();main-text()})}
+    else{abstract();if mode=="manuscript"{capture(main-text(),tables:alpine)}else{main-text()}}
     declarations()
-    if mode=="manuscript"{capture(appendix(),tables:alpine)}else{appendix()}
+    if (swiss or dez) and mode=="manuscript"{if present("appendix"){notice("Appendix is supplied as a separate supplementary file.","附录作为补充材料另交。","附錄作為補充資料另交。")}}
+    else if mode=="manuscript"{capture(appendix(),tables:alpine)}else{appendix()}
     refs()
     if mode=="manuscript"{if alpine{deferred(table)};deferred(image)}
-    {set par(leading:1.8pt,spacing:13.8pt) if neo;section("Figure legends","figure-legends")}
+    {set par(leading:1.8pt,spacing:13.8pt) if neo;if not (swiss or dez) or mode!="manuscript"{section("Figure legends","figure-legends")}}
     section("Supplementary material","supplement-description")
+    if (swiss or dez) and named and present("cover-letter"){
+      if mode=="review-copy"{pagebreak(weak:true);section("Cover letter","cover-letter")}
+      else{notice("Cover letter is submitted separately.","投稿信另交。","投稿信另交。")}
+    }
     if present("supplement"){
       if mode=="review-copy"{section("Supporting information","supplement")}
       else{notice(local("Supporting information is submitted separately.","Ergänzendes Material wird separat eingereicht.","Le matériel supplémentaire est soumis séparément.","Il materiale supplementare è inviato separatamente."),"补充材料另行提交。","補充資料另行提交。")}

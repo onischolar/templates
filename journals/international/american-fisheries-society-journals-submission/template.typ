@@ -1,9 +1,8 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta: (:), slots: (:)) = {
-  let review-anonymous = meta.is_blind
-  let slots = if review-anonymous {
+  let mcf=lower(meta.at("journal_name",default:""))=="marine and coastal fisheries"
+  let slots = if meta.is_blind {
     let result = slots
     for (original, safe) in (("data-availability", "data-availability-blind"), ("ethics", "ethics-blind"),) {
       if original in result { let _ = result.remove(original) }
@@ -14,7 +13,32 @@
   let image-alt-values(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
   let meaningful-alt(body,title)=image-alt-values(body).filter(a=>a not in (none,"") and a!=number-text(title)).dedup()
   let alt-line(values)=block(width:100%,above:4pt,align(left,[*Alt text:* #if values.len()==0 {[Please add a description of this figure for readers who cannot see it.]} else {values.join("; ")}]))
-  let alt-layout(p)=if p.kind!=image {oni-figure-layout(p)} else {
+  let table-body(body)=context{
+    let start=here()
+    counter("mcf-table-note").update(0)
+    {
+      show footnote:f=>{
+        counter("mcf-table-note").step()
+        context{
+          let mark=numbering("a",counter("mcf-table-note").get().first())
+          [#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<mcf-table-note>]
+        }
+      }
+      body
+    }
+    context{
+      for m in query(selector(<mcf-table-note>).after(start).before(here())){
+        block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])
+      }
+    }
+  }
+  let alt-layout(p)=if mcf and p.kind==table{
+    p.words
+    if p.above{p.captions;v(6pt,weak:true)}
+    table-body(p.body)
+    if not p.above{v(6pt,weak:true);p.captions}
+    if p.note!=none{block(width:100%,p.note)}
+  }else if p.kind!=image {oni-figure-layout(p)} else {
     oni-figure-layout((..p,note:none,footnotes:none))
     alt-line(meaningful-alt(p.body,p.title))
     if p.note!=none {block(above:0.35em,align(left,text(size:0.85em,p.note)))}
@@ -39,16 +63,14 @@
   let affname(u) = if u.at("name_en", default: "") != "" {u.name_en} else {u.at("name", default: "")}
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
   let all-units = authors.map(units).flatten().dedup()
-  let part(k, title) = {
-    if has(k) {
-      let content = slot(k)
-      let children = content.fields().at("children", default: (content,))
-      if not children.any(x => x.func() == heading and x.fields().at("depth", default: 0) == 1) {
-        heading(numbering: none, title)
-      }
-      content
-      parbreak()
+  let part(k, title) = if has(k) {
+    let content = slot(k)
+    let children = content.fields().at("children", default: (content,))
+    if not children.any(x => x.func() == heading and x.fields().at("depth", default: 0) == 1) {
+      heading(numbering: none, title)
     }
+    content
+    parbreak()
   }
   let field(k, label) = {
     let value = get(k)
@@ -65,7 +87,6 @@
   show heading: set text(size: 12pt, weight: "bold")
   show heading: set block(above: 24.6pt, below: 15.6pt, sticky: true)
   show heading: set par(first-line-indent: 0pt)
-  show heading.where(level: 2): set text(size: 12pt, weight: "bold")
   show heading.where(level: 3): set text(size: 12pt, style: "italic")
   show heading.where(level: 4): set text(size: 12pt, weight: "regular", style: "italic")
   show heading.where(level: 5): set text(size: 12pt, weight: "regular")
@@ -87,9 +108,26 @@
   show footnote.entry: set text(size: 12pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 15.6pt, spacing: 15.6pt)
   set footnote.entry(clearance: 12pt, gap: 5pt)
-  show footnote.entry:f=>context {if not query(<visible-hidden-note>).any(m=>m.value==f.note.location()){f}}
+  show footnote.entry:f=>context{
+    if not query(<visible-hidden-note>).any(m=>m.value==f.note.location()) and (not mcf or (not query(<mcf-table-note>).any(m=>m.value.loc==f.note.location()) and not query(<mcf-endnote>).any(m=>m.value.origin==f.note.location()))){f}
+  }
+  let endnote(f)=context{
+    counter("mcf-endnote").step()
+    context{
+      let n=counter("mcf-endnote").get().first()
+      [#metadata((n:n,body:f.body,origin:f.location()))<mcf-endnote>#link(label("mcf-note-"+str(n)),super(str(n)))]
+    }
+  }
+  show footnote:f=>if mcf and mode in ("review-copy","anonymous-main"){endnote(f)}else{f}
+  let endnotes()=context{
+    let notes=query(<mcf-endnote>).map(m=>m.value)
+    if notes.len()>0{
+      heading(numbering:none)[Footnotes]
+      for n in notes{block(width:100%,[#metadata(none)#label("mcf-note-"+str(n.n))#super(str(n.n)) #n.body])}
+    }
+  }
+  let art-slots=("abstract","abstract-objective","abstract-methods","abstract-results","abstract-conclusion","native-language-abstract","introduction","methods","results","body","discussion","conclusion","tables","figures")+(if mcf{("appendix",)}else{()})
   let source-art(content)={
-
     show selector(figure.where(kind:image)).or(figure.where(kind:table)):f=>context {
       let p=oni-parts(f)
       if p!=none {pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,captions:p.captions,note:p.note,translated:p.translated,footnotes:p.footnotes))<visible-art>])}
@@ -99,47 +137,39 @@
     show footnote:f=>context {pdf.artifact([#metadata(f.location())<visible-hidden-note>])}
     pdf.artifact(content)
   }
-  let images-file()={
-    set footnote.entry(separator:none)
-    source-art(("abstract","abstract-objective","abstract-methods","abstract-results","abstract-conclusion","native-language-abstract","introduction","methods","results","body","discussion","conclusion","tables","figures").map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
-    context {for (i,x) in query(<visible-art>).filter(m=>m.value.kind==image).enumerate(){if i>0{pagebreak(weak:true)};align(center,x.value.body)}}
+  let refs()=if has("bibliography") or has("bib_manual"){
+    heading(numbering:none)[References]
+    if has("bibliography"){render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16.6pt)}
+    else{slot("bib_manual")}
   }
-  if mode == "supplement" {
+  if mode in ("graphical-abstract","featured-image","cover-letter"){
+    if mode!="cover-letter" or not meta.is_blind{slot(mode)}
+  }else if mode == "supplement" {
     if filled(meta.title) {block(below: 12pt, text(size: 14pt, weight: "bold", meta.title))}
     part("supporting-information", "Supporting information")
-    part("appendix", "Appendix")
-    if (has("supporting-information") or has("appendix")) and has("bibliography") {
-      heading(numbering: none)[References]
-      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
-    } else if (has("supporting-information") or has("appendix")) and has("bib_manual") {
-      heading(numbering: none)[References]
-      slot("bib_manual")
-    }
-  } else if mode == "figures-file" {
-    images-file()
-  } else if mode == "tables-file" {
+    if not mcf{part("appendix", "Appendix")}
+    if has("supporting-information") or (not mcf and has("appendix")){refs()}
+  } else if mode in ("figures-file","tables-file","legends-file"){
     set footnote.entry(separator:none)
-    source-art(("abstract","abstract-objective","abstract-methods","abstract-results","abstract-conclusion","native-language-abstract","introduction","methods","results","body","discussion","conclusion","tables","figures").map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
-    context {
-      for (i,x) in query(<visible-art>).map(m=>m.value).filter(x=>x.kind==table).enumerate(){
-        if i>0{pagebreak(weak:true)}
-        if x.captions!=[] {block(width:100%,sticky:true,x.captions)}
-        x.body
-        if x.note!=none{block(x.note)}
-        x.footnotes
+    source-art(art-slots.map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
+    context{
+      let kind=if mode=="tables-file"{table}else{image}
+      for (i,x) in query(<visible-art>).map(m=>m.value).filter(x=>x.kind==kind).enumerate(){
+        if mode!="legends-file" and i>0{pagebreak(weak:true)}
+        if mode=="figures-file"{align(center,x.body)}
+        else if mode=="tables-file"{
+          if x.captions!=[]{block(width:100%,sticky:true,x.captions)}
+          if mcf{table-body(x.body)}else{x.body}
+          if x.note!=none{block(x.note)}
+          if not mcf{x.footnotes}
+        }else{
+          x.captions
+          alt-line(meaningful-alt(x.body,x.title))
+          if x.note!=none{block(x.note)}
+        }
       }
     }
-  } else if mode == "legends-file" {
-    set footnote.entry(separator:none)
-    source-art(("abstract","abstract-objective","abstract-methods","abstract-results","abstract-conclusion","native-language-abstract","introduction","methods","results","body","discussion","conclusion","tables","figures").map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
-    context {
-      for x in query(<visible-art>).map(m=>m.value).filter(m=>m.kind==image) {
-        x.captions
-        alt-line(meaningful-alt(x.body,x.title))
-        if x.note!=none {block(x.note)}
-      }
-    }
-    part("figure-legends", "Figure legends")
+    if mode=="legends-file"{part("figure-legends","Figure legends")}
   } else {
     if filled(meta.title) {
       block(width: 100%, below: 12pt, sticky: authors.len() > 0, text(size: 12pt, weight: "bold", meta.title))
@@ -182,19 +212,20 @@
       if named {part("author-contributions", "Author contributions")}
       if meta.keywords_list.len() > 0 {[*Keywords:* #meta.keywords_list.join(", ")]; parbreak()}
     } else {
-      if has("abstract") or has("abstract-objective") or has("abstract-methods") or has("abstract-results") or has("abstract-conclusion") {
+      if mcf or has("abstract") or has("abstract-objective") or has("abstract-methods") or has("abstract-results") or has("abstract-conclusion") {
         heading(numbering: none)[Abstract]
         if has("abstract") {slot("abstract"); parbreak()}
-        if has("abstract-objective") {[#strong("Objective:") #slot("abstract-objective")];parbreak()}
-        if has("abstract-methods") {[#strong("Methods:") #slot("abstract-methods")];parbreak()}
-        if has("abstract-results") {[#strong("Results:") #slot("abstract-results")];parbreak()}
-        if has("abstract-conclusion") {[#strong("Conclusion:") #slot("abstract-conclusion")];parbreak()}
+        if mcf or has("abstract-objective") {[#strong("Objective:") #slot("abstract-objective")];parbreak()}
+        if mcf or has("abstract-methods") {[#strong("Methods:") #slot("abstract-methods")];parbreak()}
+        if mcf or has("abstract-results") {[#strong("Results:") #slot("abstract-results")];parbreak()}
+        if mcf or has("abstract-conclusion") {[#strong("Conclusion:") #slot("abstract-conclusion")];parbreak()}
       }
+      if mcf{part("native-language-abstract", "Native-language abstract")}
       if meta.keywords_list.len() > 0 {[*Keywords:* #meta.keywords_list.join(", ")];parbreak()}
-      part("native-language-abstract", "Native-language abstract")
+      if not mcf{part("native-language-abstract", "Native-language abstract")}
       part("lay-summary", "Lay summary")
       part("introduction", "Introduction")
-      part("methods", "Materials and Methods")
+      part("methods", if mcf{"Methods"}else{"Materials and Methods"})
       part("results", "Results")
       if has("body") {slot("body");parbreak()}
       part("discussion", "Discussion")
@@ -203,17 +234,26 @@
       if named {part("funding", "Funding")}
       if named {part("author-contributions", "Author contributions")}
       if named {part("competing-interests", "Conflict of interest")}
-      part("ethics", "Ethical statement")
+      part("ethics", if mcf{"Ethics Statement"}else{"Ethical statement"})
       part("data-availability", "Data availability")
-      if has("bibliography") {
-        heading(numbering: none)[References]
-        render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
-      }
+      refs()
+      if mcf{endnotes()}
       part("tables", "Tables")
       part("figures", "Figures")
       part("figure-legends", "Figure legends")
       part("appendix", "Appendix")
-      part("supporting-information", "Supporting information")
+      if not mcf or mode=="review-copy"{part("supporting-information", "Supporting information")}
+      else if has("supporting-information"){[Supporting information is supplied separately.];parbreak()}
+      if mcf{
+        for (k,title) in (("graphical-abstract","Graphical abstract"),("featured-image","Featured image")){
+          if mode=="review-copy"{part(k,title)}
+          else if has(k){[#title is supplied separately.];parbreak()}
+        }
+        if named and has("cover-letter"){
+          if mode=="review-copy"{part("cover-letter","Cover letter")}
+          else{[The cover letter is supplied separately.];parbreak()}
+        }
+      }
     }
   }
 }

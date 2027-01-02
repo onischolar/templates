@@ -1,0 +1,187 @@
+{
+  "id": "rsc-energy-water-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "RSC 能源与水资源期刊投稿稿",
+    "en": "RSC Energy Advances / Water Research & Technology / Mechanochemistry"
+  },
+  "description": {
+    "zh": "适用于 Energy Advances、Environmental Science: Water Research & Technology 与 RSC Mechanochemistry 的投稿稿和分件核对。",
+    "en": "Manuscript layout for Energy Advances, Environmental Science: Water Research & Technology and RSC Mechanochemistry, with separate submission components."
+  },
+  "reference": {
+    "label": "Energy Advances author guidelines",
+    "url": "https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/energy-advances"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rsc-energy-water-article-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "导出部分与匿名独立。SI、投稿信、回复及目录图文另交；修回图8×4厘米、文字≤250字符。",
+        "en": "Choose export independently of anonymity. SI, cover, response and TOC are separate; revision TOC image 8 × 4 cm, text ≤250 characters."
+      },
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "toc-graphic",
+        "toc-text",
+        "cover",
+        "revision-response"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        },
+        "toc-text": {
+          "zh": "目录文字",
+          "en": "TOC text"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "revision-response": {
+          "zh": "修回说明",
+          "en": "Response to reviewers"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "column_layout": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Layout"
+      },
+      "description": "Select two-column article layout or a single-column review manuscript.",
+      "options": [
+        "article",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "双栏稿",
+          "en": "Two-column article"
+        },
+        "review": {
+          "zh": "单栏审阅稿",
+          "en": "Single-column review"
+        }
+      },
+      "default": "article",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "按所投期刊选择稿型。摘要单段约50–250词。",
+        "en": "Select an accepted article type for the target journal. Abstract: one paragraph, about 50–250 words."
+      },
+      "options": [
+        "Full paper",
+        "Communication",
+        "Review",
+        "Perspective"
+      ],
+      "optionLabels": {
+        "Full paper": {
+          "zh": "研究论文",
+          "en": "Full paper"
+        },
+        "Communication": {
+          "zh": "通讯",
+          "en": "Communication"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "Perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        }
+      },
+      "default": "Full paper",
+      "setup": true
+    },
+    "journal_name": {
+      "type": "string",
+      "label": {
+        "zh": "期刊名",
+        "en": "Journal name"
+      },
+      "description": {
+        "zh": "水资源刊图表随主稿提交，须写 Water Impact Statement（≤60词）。",
+        "en": "Water Research & Technology requires a Water Impact Statement (≤60 words) in the manuscript."
+      },
+      "setup": true,
+      "default": "Energy Advances",
+      "options": [
+        "Energy Advances",
+        "Environmental Science: Water Research & Technology",
+        "RSC Mechanochemistry"
+      ]
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "water-impact-statement",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "notes",
+    "bibliography",
+    "supplementary-information",
+    "toc-graphic",
+    "toc-text",
+    "cover-letter",
+    "revision-response",
+    "revision-response-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}
