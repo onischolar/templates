@@ -1,0 +1,207 @@
+{
+  "id": "social-psychological-bulletin-submission",
+  "name": {
+    "zh": "《社会心理学通报》投稿稿",
+    "en": "Social Psychological Bulletin Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Social Psychological Bulletin 普通研究、综述与短报等投稿稿预览，APA 7、独立具名投稿信；官方提交DOC/DOCX/RTF。",
+    "en": "For ordinary Social Psychological Bulletin manuscript-format preview, with APA 7 and a separate named cover letter; submissions require DOC/DOCX/RTF."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Social Psychological Bulletin Author Guidelines",
+    "url": "https://spb.psychopen.eu/index.php/spb/author-guidelines"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "description": {
+        "zh": "主稿图表原位；双盲时开启匿名，关闭后导出独立具名投稿信。",
+        "en": "Inline artwork. Enable anonymity for review; disable it to export the separate named cover letter."
+      },
+      "options": [
+        "initial",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "supplement",
+        "title",
+        "cover"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "完整主稿（图表原位）",
+          "en": "Main manuscript (inline artwork)"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "题注",
+          "en": "Legends"
+        },
+        "appendix": {
+          "zh": "附录",
+          "en": "Appendices"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "title": {
+          "zh": "具名投稿资料",
+          "en": "Named submission information"
+        },
+        "cover": {
+          "zh": "独立投稿信",
+          "en": "Separate cover letter"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "不超过50字符（含空格），首页显示。",
+        "en": "Up to 50 characters including spaces, printed once."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "按文章类型填写字数；研究与综述≤8000词，短报≤3500。",
+        "en": "Enter the article word count; research/review up to 8,000 words, short reports up to 3,500."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Article type"
+      },
+      "options": [
+        "Research Article",
+        "Review",
+        "Short Research Report",
+        "Target Article",
+        "Methodological Article",
+        "Commentary"
+      ],
+      "optionLabels": {
+        "Research Article": {
+          "en": "Research Article",
+          "zh": "研究论文"
+        },
+        "Review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "Short Research Report": {
+          "en": "Short Research Report",
+          "zh": "研究短报"
+        },
+        "Target Article": {
+          "en": "Target Article",
+          "zh": "目标论文"
+        },
+        "Methodological Article": {
+          "en": "Methodological Article",
+          "zh": "方法论文"
+        },
+        "Commentary": {
+          "en": "Commentary",
+          "zh": "评述"
+        }
+      },
+      "default": "Research Article",
+      "setup": true
+    },
+    "early_career_eligibility": {
+      "type": "string",
+      "label": {
+        "zh": "青年奖资格",
+        "en": "Early-career award eligibility"
+      },
+      "description": {
+        "zh": "如申请评奖，填写真实资格说明。",
+        "en": "If applying, enter the actual eligibility information."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "highlights",
+    "acknowledgements",
+    "preregistration",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "author-contributions",
+    "ethics",
+    "reviewer-suggestions",
+    "contact-details",
+    "author-note",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "early_career_eligibility"
+    ],
+    "privateSlots": [
+      "cover-letter",
+      "highlights",
+      "acknowledgements",
+      "preregistration",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "author-contributions",
+      "ethics",
+      "reviewer-suggestions",
+      "contact-details",
+      "author-note",
+      "ai-declaration"
+    ]
+  }
+}

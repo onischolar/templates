@@ -48,7 +48,7 @@
   }
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:bottom+right)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,top-edge:1em,bottom-edge:0pt,hyphenate:false,lang:"en",region:"US")
-  set par(leading:15.6pt,spacing:12pt,justify:false,first-line-indent:0pt)
+  set par(leading:15.6pt,spacing:15.6pt,justify:false,first-line-indent:0pt)
   let part=g("document_part",d:"main")
   let journal="Advances in Simulation"
   set heading(numbering:none)

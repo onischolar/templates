@@ -1,0 +1,261 @@
+{
+  "id": "journal-of-physics-and-chemistry-of-solids-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《固体物理与化学杂志》投稿稿",
+    "en": "Journal of Physics and Chemistry of Solids Manuscript"
+  },
+  "description": {
+    "zh": "适用于本刊及共版期刊投稿，支持独立图件、亮点、图形摘要和数据可用性声明。",
+    "en": "For Journal of Physics and Chemistry of Solids and matching journal submissions, with separate artwork, highlights, graphical abstract and data statements."
+  },
+  "reference": {
+    "label": "Journal of Physics and Chemistry of Solids — Guide for authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-physics-and-chemistry-of-solids/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-physics-and-chemistry-of-solids-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "target_journal": {
+      "type": "string",
+      "default": "jpcs",
+      "setup": true,
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "description": {
+        "zh": "Carbon Trends 必交图摘、投稿信、百词内简介、头像另件，数据鼓励共享；FlatChem 必交图摘、数据声明。",
+        "en": "Carbon Trends requires GA, cover, ≤100-word bios and separate portraits; data encouraged. FlatChem requires GA and a data link or reason."
+      },
+      "options": [
+        "jpcs",
+        "carbon",
+        "flatchem"
+      ],
+      "optionLabels": {
+        "jpcs": {
+          "zh": "Journal of Physics and Chemistry of Solids",
+          "en": "Journal of Physics and Chemistry of Solids"
+        },
+        "carbon": {
+          "zh": "Carbon Trends",
+          "en": "Carbon Trends"
+        },
+        "flatchem": {
+          "zh": "FlatChem",
+          "en": "FlatChem"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "摘要≤250词，关键词1–7。另交图和3–5条亮点（各≤85字符）；按所选期刊提交其他材料。",
+        "en": "Abstract ≤250 words, 1–7 keywords. Submit artwork and 3–5 highlights (≤85 characters each) separately; other files depend on target journal."
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter",
+        "declaration",
+        "portraits"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点（必交）",
+          "en": "Required highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Separate graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "declaration": {
+          "zh": "利益声明",
+          "en": "Competing interests declaration"
+        },
+        "portraits": {
+          "zh": "独立作者头像",
+          "en": "Separate author portraits"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "稿件字数。",
+        "en": "Manuscript word count."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "可选双倍行距，普通投稿须知未规定。",
+        "en": "Optional double spacing; the ordinary submission guide does not specify spacing."
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "funding_status": {
+      "type": "boolean",
+      "label": {
+        "zh": "无专项基金",
+        "en": "No specific funding"
+      },
+      "default": false,
+      "description": {
+        "zh": "确认本研究无专项资助时启用。",
+        "en": "Enable only if this research received no specific funding."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "author-biographies",
+    "author-photographs",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "cover-related-work",
+    "group-authorship",
+    "group-members",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "funding-blind",
+    "author-contributions-blind",
+    "supplementary-main"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "cover-related-work",
+      "group-authorship",
+      "group-members",
+      "ethics-statement",
+      "consent",
+      "author-photographs"
+    ]
+  }
+}

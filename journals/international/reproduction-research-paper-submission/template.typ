@@ -54,7 +54,7 @@
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:center)
   set par.line(numbering:n=>text(size:8pt,str(n)),numbering-scope:"document",number-margin:left,number-align:right,number-clearance:6pt) if g("line_numbers",d:true) and part in ("main","revision-main","complete")
   set text(font:latin-serif,size:12pt,top-edge:.85em,bottom-edge:-.15em)
-  set par(leading:15.6pt,spacing:13.8pt,justify:false,first-line-indent:0pt)
+  set par(leading:15.6pt,spacing:15.6pt,justify:false,first-line-indent:0pt)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)

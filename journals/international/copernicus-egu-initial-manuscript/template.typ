@@ -8,6 +8,7 @@
   let jm=get("journal_profile")=="jm"
   let npg=get("journal_profile")=="npg"
   let wcd=get("journal_profile")=="wcd"
+  let three-line=jm or get("journal_profile") in ("geochronology","ejm")
   let letter-notes=jbji or npg or wcd
   show footnote.entry:f=>context {
     if not letter-notes or not query(<jbji-table-note>).any(m=>m.value.loc==f.note.location()){f}
@@ -30,7 +31,7 @@
     header:none,footer-descent:17pt,numbering:none,footer:context align(center,text(font:latin-serif,size:12pt,str(counter(page).get().first()))))
   set text(font:latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:0pt,justify:true,leading:8.7pt,spacing:8.7pt)
-  set par.line(numbering:if (jbji or jm or npg or wcd) and not meta.at("jbji_line_numbers",default:true){none}else{n=>if calc.rem(n,5)==0{text(font:latin-serif,size:8pt,str(n))}else{[]}},
+  set par.line(numbering:if (jbji or three-line or npg or wcd) and not meta.at("jbji_line_numbers",default:true){none}else{n=>if calc.rem(n,5)==0{text(font:latin-serif,size:8pt,str(n))}else{[]}},
     number-margin:left,number-clearance:11.35pt,number-align:right,numbering-scope:"document")
   let head-text(body,sz,lead,before,after,bold:false)=block(width:100%,above:before,below:after,{
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
@@ -84,7 +85,7 @@
   show figure.caption.where(position:top):set block(sticky:true)
   show figure:set par.line(numbering:none)
   show table:set par.line(numbering:none)
-  set table(stroke:if jm {(_, y)=>if y==0{(top:.75pt,bottom:.45pt)}} else {.45pt},inset:3pt)
+  set table(stroke:if three-line {(_, y)=>if y==0{(top:.75pt,bottom:.45pt)}} else {.45pt},inset:3pt)
   show table:set text(size:10pt)
   show table:set par(leading:2pt,spacing:2pt)
   show footnote.entry:set par.line(numbering:none)

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" demote-non-dropping-particle="sort-only">
+  <info>
+    <title>Photogrammetric Engineering &amp; Remote Sensing author-date</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/photogrammetric-engineering-and-remote-sensing-submission/references.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/photogrammetric-engineering-and-remote-sensing-submission/references.csl" rel="self" />
+    <author>
+      <name>Jens Allmer</name>
+      <email>jens@allmer.de</email>
+      <uri>http://jens.allmer.de</uri>
+    </author>
+    <contributor>
+      <name>Sebastian Karcher</name>
+    </contributor>
+    <category citation-format="author-date" />
+    <summary>ASPRS PE&amp;RS author-date references, based on the current peer-review formatting instructions.</summary>
+    <updated>2019-09-25T12:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+    <link href="https://my.asprs.org/PERS/PERS/Submit/Author-Guideline.aspx" rel="documentation" />
+    <link href="https://my.asprs.org/common/Uploaded%20files/PERS/detailed%20formatting%20instructions.pdf" rel="documentation" />
+  </info>
+  <macro name="author-short">
+    <names variable="author"><name form="short" and="text" delimiter=", "/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names>
+  </macro>
+  <macro name="author-long">
+    <names variable="author"><name name-as-sort-order="first" sort-separator=", " initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="always"/><substitute><names variable="editor"/><text variable="title"/></substitute></names>
+  </macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="loc"><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></macro>
+  <macro name="publisher"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+  <macro name="access"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><text variable="URL"/></else-if></choose></macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year">
+    <sort><key macro="author-short"/><key macro="year"/></sort>
+    <layout delimiter="; " prefix="(" suffix=")"><group delimiter=", "><group delimiter=" "><text macro="author-short"/><text macro="year"/></group><text macro="loc"/></group></layout>
+  </citation>
+  <macro name="details-web">
+    <group delimiter=" "><text variable="container-title"/><text variable="URL" prefix="URL: "/><text variable="publisher"/><text variable="publisher-place"/><date variable="accessed" prefix="(last date accessed: " suffix=")" delimiter=" "><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date></group>
+  </macro>
+  <bibliography hanging-indent="true">
+    <sort><key macro="author-long"/><key macro="year"/><key variable="title"/></sort>
+    <layout>
+      <group delimiter=". ">
+        <text macro="author-long"/>
+        <text macro="year"/>
+        <choose>
+          <if type="article-journal"><group delimiter=". "><text variable="title"/><group delimiter=" "><text variable="container-title"/><group delimiter=":"><group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><text variable="page"/></group></group></group></if>
+          <else-if type="chapter"><group delimiter=". "><text variable="title"/><group delimiter=", " prefix="In "><text variable="container-title"/><names variable="editor"><name initialize-with=". " and="text"/><label form="short" prefix=" (" suffix=")"/></names></group><group delimiter=", "><text macro="publisher"/><text variable="page" prefix="pp. "/></group></group></else-if>
+          <else-if type="book"><group delimiter=" "><text variable="title"/><text variable="publisher"/><text variable="publisher-place"/><text variable="number-of-pages" suffix=" p."/></group></else-if>
+          <else-if type="paper-conference"><group delimiter=", "><text variable="title"/><group delimiter=" "><text variable="container-title"/><text variable="event"/><date variable="event-date"><date-part name="day" suffix=" "/><date-part name="month" suffix=" "/><date-part name="year"/></date><text variable="event-place"/><group prefix="(" suffix=")" delimiter=" "><text variable="collection-title"/><text variable="publisher"/><text variable="publisher-place"/></group><text variable="page" prefix="pp. "/><text variable="genre"/></group></group></else-if>
+          <else-if type="thesis"><group delimiter=" "><text variable="title"/><text variable="genre"/><text variable="publisher"/><text variable="publisher-place"/><text variable="number-of-pages" suffix=" p."/></group></else-if>
+          <else-if type="webpage post-weblog" match="any"><group delimiter=" "><text variable="title"/><text macro="details-web"/></group></else-if>
+          <else><group delimiter=". "><text variable="title"/><text variable="publisher"/><text variable="publisher-place"/><text variable="version" prefix="Version "/></group></else>
+        </choose>
+        <choose><if type="webpage post-weblog" match="none"><text macro="access"/></if></choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>

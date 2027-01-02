@@ -1,0 +1,259 @@
+{
+  "id": "seminars-in-ultrasound-ct-and-mri-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "超声、CT与MRI专题论文投稿稿",
+    "en": "Seminars in Ultrasound, CT and MRI Submission"
+  },
+  "description": {
+    "zh": "适用于 Seminars in Ultrasound, CT and MRI 的英文原创稿，采用 AMA 第11版引文，支持独立题名页及图说明。",
+    "en": "English original submissions to Seminars in Ultrasound, CT and MRI, with AMA 11 references and separate title page and figure legends."
+  },
+  "reference": {
+    "label": "Seminars in Ultrasound, CT and MRI — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/seminars-in-ultrasound-ct-and-mri/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/seminars-in-ultrasound-ct-and-mri-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿末排表和图题；原图、亮点（可选3–5条各≤85字符）、图摘分件；利益声明另交Word。",
+        "en": "Main ends with tables and captions. Export artwork and optional 3–5 highlights (≤85 chars) separately; submit the COI form in Word."
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "declaration",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "declaration": {
+          "zh": "竞争利益声明核对稿",
+          "en": "Competing interests proof"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Optional cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "填写通讯作者的邮寄地址、邮箱等联系信息。",
+        "en": "Corresponding author’s postal address and contact details."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "原创论文正文不含参考文献最多3500词。摘要至多250词，关键词1–5个。",
+        "en": "Original manuscript ≤3,500 words excluding references; structured abstract ≤250 words; 1–5 keywords."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "审稿需双倍行距时启用。",
+        "en": "Enable for a double-spaced review manuscript if requested."
+      }
+    },
+    "review_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "1.5倍行距",
+        "en": "1.5 line spacing"
+      },
+      "description": {
+        "zh": "审稿需1.5倍行距时启用。",
+        "en": "Enable for 1.5 line spacing if requested; leave double spacing off."
+      },
+      "default": false,
+      "setup": true
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后打印作者 ORCID。",
+        "en": "Show the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结构",
+        "en": "Abstract format"
+      },
+      "description": {
+        "zh": "结构化摘要可直接填完整原文或按分项填写（至多250词）。",
+        "en": "Provide the structured abstract as one text or in individual sections (≤250 words)."
+      },
+      "options": [
+        "standard",
+        "structured"
+      ],
+      "default": "structured",
+      "setup": true,
+      "optionLabels": {
+        "standard": {
+          "zh": "完整摘要原文",
+          "en": "Abstract text"
+        },
+        "structured": {
+          "zh": "五段结构摘要",
+          "en": "Five-part structured abstract"
+        }
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "确认所有作者均无竞争利益后勾选；有声明时填写竞争利益栏目。",
+        "en": "Select only if all authors have no competing interests; otherwise supply their declaration."
+      },
+      "default": false,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "supplementary-caption",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ethics-statement",
+      "cover-letter"
+    ]
+  }
+}

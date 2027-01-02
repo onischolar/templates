@@ -1,0 +1,123 @@
+{
+  "id": "journal-of-southern-african-studies-submission",
+  "name": {
+    "zh": "《南部非洲研究杂志》投稿稿",
+    "en": "Journal of Southern African Studies Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Southern African Studies 普通投稿，连续页下注、文末表及另导图件和题注。",
+    "en": "For Journal of Southern African Studies submissions, with continuous page footnotes, end tables and separate figures/captions."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of Southern African Studies Instructions for Authors",
+    "url": "https://jsas.blog/instructions-for-authors/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-southern-african-studies-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "description": {
+        "zh": "主稿连续页下注、文末表；图件和题注另交。保留手录文献。",
+        "en": "Main manuscript uses page footnotes and end tables. Export figures and captions separately. Manual references are retained."
+      },
+      "options": [
+        "initial",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "references",
+        "title",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "文字主稿",
+          "en": "Text manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "references": {
+          "zh": "文献核对稿",
+          "en": "References proof"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "author-note",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "permission",
+      "cover-letter",
+      "author-note",
+      "ai-declaration",
+      "materials-availability",
+      "code-availability",
+      "author-contributions"
+    ]
+  }
+}

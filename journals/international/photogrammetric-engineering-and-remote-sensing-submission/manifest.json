@@ -1,0 +1,177 @@
+{
+  "id": "photogrammetric-engineering-and-remote-sensing-submission",
+  "name": {
+    "zh": "《摄影测量工程与遥感》投稿稿",
+    "en": "Photogrammetric Engineering & Remote Sensing Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Photogrammetric Engineering & Remote Sensing 匿名审稿稿，Arial 11pt、双倍行距、逐页行号及独立附信。",
+    "en": "For Photogrammetric Engineering & Remote Sensing review manuscripts, with 11-point Arial, double spacing, per-page line numbers and separate cover letter."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "PE&RS Author Guidelines and Peer-Review Formatting Instructions",
+    "url": "https://my.asprs.org/PERS/PERS/Submit/Author-Guideline.aspx"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/photogrammetric-engineering-and-remote-sensing-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "description": {
+        "zh": "审稿开启匿名，正文第二页起；关闭匿名可预览具名信息及独立附信。",
+        "en": "Anonymous review begins with the title and abstract; use named mode for author information and separate cover letter."
+      },
+      "options": [
+        "initial",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "supplement",
+        "title",
+        "cover",
+        "declarations"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "完整主稿（图表原位）",
+          "en": "Main manuscript (inline artwork)"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "题注",
+          "en": "Legends"
+        },
+        "appendix": {
+          "zh": "附录",
+          "en": "Appendices"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "declarations": {
+          "zh": "投稿系统声明",
+          "en": "Submission declarations"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "us-letter": {
+          "zh": "美式 Letter",
+          "en": "US Letter"
+        }
+      },
+      "default": "us-letter",
+      "setup": true
+    },
+    "toc_summary": {
+      "type": "string",
+      "label": {
+        "zh": "目录说明",
+        "en": "Contents summary"
+      },
+      "description": {
+        "zh": "填写与题名同行的实际一句目录内容说明。",
+        "en": "Enter the author’s one-sentence description for the table of contents."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "bibliography",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "author-note",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "author-biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "permission",
+      "cover-letter",
+      "author-note",
+      "ai-declaration",
+      "materials-availability",
+      "code-availability",
+      "author-contributions",
+      "author-biography"
+    ]
+  }
+}

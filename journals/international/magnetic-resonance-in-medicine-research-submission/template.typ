@@ -12,7 +12,7 @@
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:bottom+right)
   set text(font:("Times New Roman",)+latin-serif,size:11pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
-  set par(leading:8pt,spacing:6pt,justify:false)
+  set par(leading:8pt,spacing:8pt,justify:false)
   set heading(numbering:none)
   show heading:set text(size:11pt,weight:"bold")
   show heading:set block(width:100%,above:13pt,below:13pt,sticky:true)

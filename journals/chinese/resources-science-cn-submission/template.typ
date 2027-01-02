@@ -58,7 +58,18 @@
   if has-note { counter(footnote).update(0) }
   if authors.len() > 0 { front(byline(), font: zh-kai, size: 12pt, position: center, sticky: true) }
   if org-names.len() > 0 { front([（#affiliations-line()）], size: 9pt, position: center, sticky: true) }
-  if has("abstract") { front([#text(font: zh-sans, weight: "bold")[摘要：]#part("abstract")]) }
+  let abstract(en:false)={
+    let k=if en{"en"}else{"zh"}
+    let labels=if en{([Objective:],[Methods:],[Results:],[Conclusion:])}else{([目的：],[方法：],[结果：],[结论：])}
+    let raw=part(if en{"abstract-en"}else{"abstract"})
+    if raw not in (none,[],[ ]){raw;parbreak()}
+    for (j,field) in ("objective","methods","results","conclusions").enumerate(){
+      let body=part("abstract-"+k+"-"+field)
+      if body not in (none,[],[ ]){strong(labels.at(j));body;parbreak()}
+    }
+  }
+  let has-abstract(en:false)=has(if en{"abstract-en"}else{"abstract"}) or ("objective","methods","results","conclusions").any(k=>has("abstract-"+(if en{"en"}else{"zh"})+"-"+k))
+  if has-abstract() { front([#text(font: zh-sans, weight: "bold")[摘要：]#abstract()]) }
   if meta.keywords_list.len() > 0 { front([#text(font: zh-sans, weight: "bold")[关键词：]#meta.keywords_list.join("；")]) }
   let body = part("body")
   set heading(numbering: "1.1")
@@ -85,28 +96,9 @@
       if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
       else { numbering("A.1", ..ns) }
     })
-    let nodes = doc.fields().at("children", default: (doc,))
-    let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
-    let part(content, letter) = {
-      for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
-      counter(math.equation).update(0)
-      let num(n) = letter + str(n)
-      show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
-      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
-      content
-    }
-    if cuts.len() == 0 {
-      heading(numbering: none)[附录 A]
-      counter(heading).update((1,))
-      part(doc, "A")
-    } else {
-      for (i, start) in cuts.enumerate() {
-        let stop = cuts.at(i + 1, default: nodes.len())
-        nodes.at(start)
-        let prefix = if i == 0 { nodes.slice(0, start) } else { () }
-        part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
-      }
-    }
+    let nodes=doc.fields().at("children",default:(doc,))
+    if not nodes.any(it=>it.func()==heading and it.depth==1){heading[附加材料]}
+    doc
   }
   if has("appendix") { render-appendix(part("appendix")) }
   if not meta.is_blind and has("acknowledgements") {
@@ -124,6 +116,6 @@
   if value("title_en") != "" { front(value("title_en"), font: latin-serif, size: 14pt, weight: "bold", position: center, gap: 8pt, sticky: true) }
   if authors.any(a => a.at("name_en", default: "") != "") { front(byline(en: true), font: latin-serif, size: 11pt, position: center, sticky: true) }
   if org-names.any(n => english-unit(n) != none) { front([(#affiliations-line(en: true))], font: latin-serif, size: 9pt, position: center, sticky: true) }
-  if has("abstract-en") { front([#strong[Abstract: ]#part("abstract-en")], font: latin-serif) }
+  if has-abstract(en:true) { front([#strong[Abstract: ]#abstract(en:true)], font: latin-serif) }
   if meta.keywords_en_list.len() > 0 { front([#strong[Key words: ]#meta.keywords_en_list.join("; ")], font: latin-serif) }
 }

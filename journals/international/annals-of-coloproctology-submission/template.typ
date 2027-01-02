@@ -47,7 +47,7 @@
   }
   set page(paper:g("paper",d:"a4"),margin:1in,numbering:"1",number-align:bottom+right)
   set text(font:("Times New Roman",)+latin-serif,hyphenate:false,size:11pt,top-edge:1em,bottom-edge:0pt)
-  set par(leading:14.3pt,spacing:12pt,justify:false,first-line-indent:0pt)
+  set par(leading:14.3pt,spacing:14.3pt,justify:false,first-line-indent:0pt)
   set heading(numbering:none)
   show heading:set text(size:11pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)

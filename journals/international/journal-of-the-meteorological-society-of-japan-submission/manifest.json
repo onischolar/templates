@@ -1,0 +1,189 @@
+{
+  "id": "journal-of-the-meteorological-society-of-japan-submission",
+  "name": {
+    "zh": "《日本气象学会杂志》投稿稿",
+    "en": "Journal of the Meteorological Society of Japan Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of the Meteorological Society of Japan 普通研究论文及短篇通信投稿稿，提供双倍行距、连续页码及行号、参考文献后声明。",
+    "en": "For original research and communications submitted to the Journal of the Meteorological Society of Japan, with double spacing, continuous line and page numbers, and declarations after references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of the Meteorological Society of Japan Submission Guidelines",
+    "url": "https://link.springer.com/journal/44394/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-meteorological-society-of-japan-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "description": {
+        "zh": "图表随文，大图上传受限时可另交；题名页独立导出。",
+        "en": "Inline artwork normally; separate large figures if file upload size requires. Title page can be exported separately."
+      },
+      "options": [
+        "initial",
+        "large-figures",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "supplement",
+        "title",
+        "cover",
+        "declarations"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "正文图表主稿",
+          "en": "Main manuscript with inline art"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "题注",
+          "en": "Legends"
+        },
+        "appendix": {
+          "zh": "附录",
+          "en": "Appendices"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "large-figures": {
+          "zh": "大图另交主稿",
+          "en": "Main manuscript, separate large artwork"
+        },
+        "declarations": {
+          "zh": "投稿系统声明",
+          "en": "Submission declarations"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Line numbering"
+      },
+      "description": {
+        "zh": "审稿主稿保留连续行号。",
+        "en": "Keep continuous line numbering in the review manuscript."
+      },
+      "default": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "communication",
+        "interdisciplinary"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Original article"
+        },
+        "communication": {
+          "zh": "短篇通信",
+          "en": "Communication"
+        },
+        "interdisciplinary": {
+          "zh": "跨学科论文",
+          "en": "Interdisciplinary article"
+        }
+      },
+      "description": {
+        "zh": "研究论文正文至多18,000词；短篇通信至多4,500词。",
+        "en": "Original articles: at most 18,000 words; communications: at most 4,500 words."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "bibliography",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "author-note",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "author-contributions",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "permission",
+      "cover-letter",
+      "author-note",
+      "ai-declaration",
+      "materials-availability",
+      "code-availability",
+      "author-contributions"
+    ]
+  }
+}

@@ -49,7 +49,7 @@
   }
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:center)
   set text(font:latin-serif,size:12pt,top-edge:.85em,bottom-edge:-.15em)
-  set par(leading:9pt,spacing:8pt,justify:false,first-line-indent:0pt)
+  set par(leading:9pt,spacing:9pt,justify:false,first-line-indent:0pt)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)

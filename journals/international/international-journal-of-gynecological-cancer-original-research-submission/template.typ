@@ -17,7 +17,7 @@
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:top+right)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt,hyphenate:false)
-  set par(leading:lead,spacing:12pt,first-line-indent:0pt,justify:false)
+  set par(leading:lead,spacing:lead,first-line-indent:0pt,justify:false)
   set par.line(numbering:n=>text(size:9pt,str(n)),numbering-scope:"document",number-margin:left,number-align:right,number-clearance:10pt) if m("line_numbers",d:false)
   show figure:set par.line(numbering:none)
   show raw:set par.line(numbering:none)

@@ -13,7 +13,7 @@
   set document(title:title,author:if mode=="manuscript" or mode=="complete" or mode=="title"{authors.map(a=>a.name)}else{()})
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+right)
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:0pt,leading:8.7pt,spacing:7pt,justify:false)
+  set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
   show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set block(width:100%,above:12pt,below:6pt,sticky:true)

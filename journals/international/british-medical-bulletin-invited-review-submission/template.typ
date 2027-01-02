@@ -22,7 +22,7 @@
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:bottom+right,header:if has(m("short_title")){align(right,text(size:10pt,m("short_title")))}else{none})
   set text(font:latin-serif,size:12pt,lang:"en",region:"GB",top-edge:1em,bottom-edge:0pt,hyphenate:false)
-  set par(leading:8.7pt,spacing:8pt,justify:false,first-line-indent:0pt)
+  set par(leading:8.7pt,spacing:8.7pt,justify:false,first-line-indent:0pt)
   set heading(numbering:none)
   show heading:set text(weight:"bold",size:12pt)
   show heading:set block(above:12pt,below:6pt,sticky:true)

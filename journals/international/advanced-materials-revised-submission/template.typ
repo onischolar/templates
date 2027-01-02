@@ -133,10 +133,14 @@
     if not title-statements{section([Conflict of Interest],if meta.is_blind{"conflict-of-interest-blind"}else{"conflict-of-interest"});section([Data Availability Statement],if meta.is_blind{"data-availability-blind"}else{"data-availability"})}
   }
   if "appendix" in slots and (not support or "supporting-information" not in slots){slots.appendix}
-  if slots.bibliography!=none and slots.bibliography!=[]{
+  if has("bibliography") or has("bib_manual"){
     heading[References]
-    render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt)
-  }else if therap and has("bib_manual"){heading[References];slots.at("bib_manual")}
+    if has("bibliography"){
+      render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt)
+    }else{
+      slots.at("bib_manual")
+    }
+  }
   if not support{
     if not meta.is_blind {section([Author Biographies],"author-biographies")}
     let graphic=slots.at("toc-graphic",default:[])

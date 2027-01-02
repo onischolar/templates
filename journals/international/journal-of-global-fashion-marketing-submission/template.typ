@@ -12,7 +12,7 @@
   set document(title:g("title"),author:authors.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:bottom+left)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:0pt,leading:8.7pt,spacing:8pt,justify:false)
+  set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
   set heading(numbering:(..n)=>if n.pos().len()<=3{numbering("1.1.",..n.pos())}else{none})
   show heading:set text(size:12pt,weight:"bold")
   show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set block(width:100%,above:18pt,below:8pt,sticky:true)

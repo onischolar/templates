@@ -1,0 +1,146 @@
+{
+  "id": "guangxi-normal-university-journal-philosophy-social-sciences-cn-submission",
+  "name": {
+    "zh": "《广西师范大学学报》（哲学社会科学版）投稿稿",
+    "en": "Journal of Guangxi Normal University (Philosophy and Social Sciences) Manuscript"
+  },
+  "description": {
+    "zh": "适用于《广西师范大学学报》（哲学社会科学版）中文投稿，按刊规逐页圈码脚注、文末英文信息。",
+    "en": "For Chinese manuscripts submitted to the Journal of Guangxi Normal University (Philosophy and Social Sciences), with page-based circled footnotes and English end matter."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/guangxi-normal-university-journal-philosophy-social-sciences-cn-submission/references.csl",
+  "reference": {
+    "label": "《广西师范大学学报（哲学社会科学版）》投稿须知及论文模板",
+    "url": "https://gxss.cbpt.cnki.net/EditorAN/PromptPageInfo.aspx?c=3&t=v"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "default": "",
+      "description": {
+        "zh": "英文论文题名。",
+        "en": "English manuscript title."
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "default": "",
+      "description": {
+        "zh": "项目中文全称及批准编号。",
+        "en": "Full Chinese project name and grant number."
+      }
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "default": "",
+      "description": {
+        "zh": "姓名、出生年、单位职称、学位及研究方向。",
+        "en": "Author names, birth year, institution, title, degree and interests."
+      }
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者姓名、地址、邮编和邮箱。",
+        "en": "Corresponding author name, address, postal code and email."
+      }
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "default": "",
+      "description": {
+        "zh": "编辑部填写的日期，如2026-01-01。",
+        "en": "Date supplied by the editor, e.g. 2026-01-01."
+      }
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "default": "",
+      "description": {
+        "zh": "编辑部填写的日期。",
+        "en": "Revision date supplied by the editor."
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "references"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿稿",
+          "en": "Submission"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "references": {
+          "zh": "文献核对稿",
+          "en": "References proof"
+        }
+      },
+      "description": {
+        "zh": "投稿稿按刊规仅排页下注；核对稿可查手录和自动文献。",
+        "en": "Submission uses footnotes only, as required. Proofs retain manual and automatic reference entries."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "abstract-en",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact",
+      "received_date",
+      "revised_date"
+    ]
+  }
+}

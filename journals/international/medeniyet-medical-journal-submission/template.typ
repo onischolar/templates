@@ -47,7 +47,7 @@
   }
   set page(paper:"a4",margin:2.5cm,numbering:"1",number-align:bottom+right,header:if has(g("short_title")){pdf.artifact(text(size:10pt,g("short_title")))}else{none})
   set text(font:("Times New Roman",)+latin-serif,hyphenate:false,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(leading:15.6pt,spacing:12pt,justify:false,first-line-indent:0pt)
+  set par(leading:15.6pt,spacing:15.6pt,justify:false,first-line-indent:0pt)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)

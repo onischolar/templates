@@ -14,7 +14,7 @@
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+center)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:0pt,leading:8.7pt,spacing:8pt,justify:false)
+  set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
   set heading(numbering:(..n)=>if n.pos().len()<=3{numbering("1.1",..n)}else{none})
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(width:100%,above:12pt,below:6pt,sticky:true)

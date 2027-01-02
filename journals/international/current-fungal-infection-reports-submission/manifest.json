@@ -1,0 +1,184 @@
+{
+  "id": "current-fungal-infection-reports-submission",
+  "name": {
+    "zh": "《当代真菌感染报告》综述投稿稿",
+    "en": "Current Fungal Infection Reports Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Current Fungal Infection Reports 综述投稿稿及特邀评论，采用顺序编码引文和文献前声明。",
+    "en": "For Current Fungal Infection Reports review submissions and invited commentaries, with numbered references and declarations before references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Current Fungal Infection Reports Submission Guidelines",
+    "url": "https://link.springer.com/journal/12281/submission-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/current-fungal-infection-reports-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "description": {
+        "zh": "图表随文，大图上传受限时可另交；题名页独立导出。",
+        "en": "Inline artwork normally; separate large figures if file upload size requires. Title page can be exported separately."
+      },
+      "options": [
+        "initial",
+        "large-figures",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "supplement",
+        "title",
+        "cover",
+        "declarations"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "正文图表主稿",
+          "en": "Main manuscript with inline art"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "题注",
+          "en": "Legends"
+        },
+        "appendix": {
+          "zh": "附录",
+          "en": "Appendices"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "large-figures": {
+          "zh": "大图另交主稿",
+          "en": "Main manuscript, separate large artwork"
+        },
+        "declarations": {
+          "zh": "投稿系统声明",
+          "en": "Submission declarations"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Line numbering"
+      },
+      "description": {
+        "zh": "需要核对时可开启连续行号。",
+        "en": "Use optional continuous line numbers for review copies."
+      },
+      "default": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "review",
+      "options": [
+        "review",
+        "commentary"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "commentary": {
+          "zh": "特邀评论",
+          "en": "Invited commentary"
+        }
+      },
+      "description": {
+        "zh": "普通综述投稿；评论仅受邀。摘要150–250词、关键词4–6个。",
+        "en": "Unsolicited reviews; invited commentaries only. Abstract 150–250 words, 4–6 keywords."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "bibliography",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "author-note",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "materials-availability",
+    "materials-availability-blind",
+    "code-availability",
+    "code-availability-blind",
+    "author-contributions",
+    "author-contributions-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "permission",
+      "cover-letter",
+      "author-note",
+      "ai-declaration",
+      "materials-availability",
+      "code-availability",
+      "author-contributions"
+    ]
+  }
+}

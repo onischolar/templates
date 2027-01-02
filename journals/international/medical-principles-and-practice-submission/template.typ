@@ -48,7 +48,7 @@
   }
   set page(paper:"a4",margin:(left:25mm,right:25mm,top:25mm,bottom:20mm),numbering:"1",number-align:bottom+right,header:if has(g("short_title")){align(left,g("short_title"))})
   set text(font:("Calibri",)+latin-sans,size:11pt,top-edge:1em,bottom-edge:0pt,hyphenate:false)
-  set par(leading:8pt,spacing:6pt,justify:false,first-line-indent:0pt)
+  set par(leading:8pt,spacing:8pt,justify:false,first-line-indent:0pt)
   set heading(numbering:none)
   show heading:set text(font:("Cambria",)+latin-serif,size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)

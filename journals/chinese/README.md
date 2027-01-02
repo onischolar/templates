@@ -1,6 +1,6 @@
 # 中文期刊 · Chinese journals
 
-2100 templates · [全部分类](../../README.zh-CN.md#模板分类) · [All categories](../../README.md#template-categories)
+2101 templates · [全部分类](../../README.zh-CN.md#模板分类) · [All categories](../../README.md#template-categories)
 
 | 模板 | Template | 引文样式 Citation style | 依据 Based on |
 |---|---|---|---|
@@ -427,6 +427,7 @@
 | [《广西科学》投稿稿](guangxi-sciences-cn-submission) | Guangxi Sciences Submission | Zotero 中文样式 | [《广西科学》官方网站投稿须知及2022年第1期投稿指南](http://gxkx.ijournal.cn/gxkx/ch/first_menu.aspx?parent_id=20180724042800297) |
 | [广西民族大学学报（哲学社会科学版）投稿论文](journal-of-guangxi-minzu-university-social-sciences-cn-submission) | Journal of Guangxi Minzu University (Philosophy and Social Science) Submission | Zotero 中文样式 | [期刊2025年第三期稿约及2026年网络首发论文版式](https://gxzs.cbpt.cnki.net/portal/journal/portal/client/paper/468431e4392c20099bd95132b94233ca) |
 | [广西民族研究 投稿论文](guangxi-ethnic-studies-cn-submission) | Guangxi Ethnic Studies Submission | `gb-t-7714-2015-numeric` | [《广西民族研究》2025年12月2日投稿须知及2025年第6期原刊首页](https://eshukan.com/sci/scidisplayj.aspx?jid=13428&jtype=0) |
+| [《广西师范大学学报》（哲学社会科学版）投稿稿](guangxi-normal-university-journal-philosophy-social-sciences-cn-submission) | Journal of Guangxi Normal University (Philosophy and Social Sciences) Manuscript | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/guangxi-normal-university-journal-philosophy-social-sciences-cn-submission/references.csl) | [《广西师范大学学报（哲学社会科学版）》投稿须知及论文模板](https://gxss.cbpt.cnki.net/EditorAN/PromptPageInfo.aspx?c=3&t=v) |
 | [广西师范大学学报（自然科学版）投稿论文](journal-of-guangxi-normal-university-natural-science-edition-cn-submission) | Journal of Guangxi Normal University (Natural Science Edition) Submission | `gb-t-7714-2015-numeric` | [官方投稿系统投稿须知及征稿简则](https://gxsf.cbpt.cnki.net/EditorAN/PromptPageInfo.aspx?c=1&t=v) |
 | [广西植物 投稿稿](guihaia-cn-submission) | Guihaia Submission | Zotero 中文样式 | [《广西植物》稿件新模板（2026年7月1日修订，2026-12-02官方附件）](https://gxzw.ijournals.cn/gxzw/ch/reader/view_news.aspx?id=20151209024552409) |
 | [广州大学学报（社会科学版）投稿](journal-of-guangzhou-university-social-science-cn-submission) | Journal of Guangzhou University (Social Science Edition) Submission | `gb-t-7714-2025-numeric` | [广州大学学报社科版官网现行投稿须知及2026年后新参考文献要求](https://journal.gzhu.edu.cn/tgxz/shkxbtgxz.htm) |
@@ -2072,7 +2073,7 @@
 | [中外葡萄与葡萄酒 投稿稿](journal-sino-overseas-grapevine-and-wine-cn-submission) | Journal Sino-Overseas Grapevine and Wine Submission | `gb-t-7714-2015-numeric` | [《中外葡萄与葡萄酒》官网投稿须知及论文模板](https://ptzp.cbpt.cnki.net/EditorB2N/PromptPageInfo.aspx?t=v&c=3) |
 | [《中文信息学报》投稿稿](jcip-cn-submission) | Journal of Chinese Information Processing Submission | Zotero 中文样式 | [中文信息学报正刊投稿模板与2026参考文献规范](https://jcip.cipsc.org.cn/download-center) |
 | [《中小学管理》中文投稿稿](primary-and-middle-school-management-cn-submission) | Primary and Middle School Management Chinese Submission | `gb-t-7714-2015-numeric` | [《中小学管理》2026年第6期刊内稿件基本要求（万维书刊转载）](https://eshukan.com/sci/scidisplayj.aspx?jid=9271&jtype=0) |
-| [《中小学外语教学》（中学篇）投稿稿](foreign-language-teaching-in-schools-secondary-cn-submission) | Foreign Language Teaching in Schools (Secondary School Edition) Submission | Zotero 中文样式 | [《中小学外语教学》（中学篇）稿件格式要求（2026-08-25）](https://flts.bnu.edu.cn/index.php/node/86) |
+| [《中小学外语教学》（中学篇）投稿稿](foreign-language-teaching-in-schools-secondary-cn-submission) | Foreign Language Teaching in Schools (Secondary School Edition) Submission | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/foreign-language-teaching-in-schools-secondary-cn-submission/references.csl) | [《中小学外语教学》（中学篇）稿件格式要求（2026-08-25）](https://flts.bnu.edu.cn/index.php/node/86) |
 | [中小学英语教学与研究投稿](english-teaching-research-notes-cn-submission) | English Teaching & Research Notes Submission | Zotero 中文样式 | [《中小学英语教学与研究》论文格式要求（2022-02-26，官网现行）](https://etrn.ecnu.edu.cn/CN/column/item8.shtml) |
 | [《中兴通讯技术》投稿稿](zhongxing-communications-cn-submission) | Zhongxing Tongxun Jishu Submission | `gb-t-7714-2015-numeric` | [投稿须知](https://zxtx.cbpt.cnki.net/EditorE3N/PromptPageInfo.aspx?c=1&t=v) |
 | [中学语文教学投稿](middle-school-chinese-teaching-cn-submission) | Middle School Chinese Teaching Submission | `gb-t-7714-2015-numeric` | [《中学语文教学》2026年8月编辑部征稿条件、2017年第7期刊载投稿规范及2026年第10期论文](https://oa.cqvip.com/journal/81937X) |
@@ -2089,7 +2090,7 @@
 | [周易研究投稿论文](studies-of-zhouyi-cn-submission) | Studies of Zhouyi Submission | Zotero 中文样式 | [《周易研究》2025年10月24日投稿格式及官方稿件模板](https://zhouyi.sdu.edu.cn/info/1140/1491.htm) |
 | [《轴承》投稿论文](bearing-cn-submission) | Bearing Submission | Zotero 中文样式 | [《轴承》编辑部](https://www.chinabearing.com.cn/) |
 | [《装饰》投稿稿](zhuangshi-design-journal-submission) | Zhuangshi Submission | `gb-t-7714-2025-note` | [《装饰》杂志社投稿须知](https://www.izhsh.com.cn/about/tougaoxuzhi) |
-| [《资源科学》中文投稿稿](resources-science-cn-submission) | Resources Science Submission | Zotero 中文样式 | [资源科学 \| 投稿指南](https://www.resci.cn/CN/column/item762.shtml) |
+| [《资源科学》中文投稿稿](resources-science-cn-submission) | Resources Science Submission | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/resources-science-cn-submission/references.csl) | [资源科学 \| 投稿指南](https://www.resci.cn/CN/column/item762.shtml) |
 | [《自动化学报》中文投稿稿](acta-automatica-sinica-cn-submission) | Acta Automatica Sinica Chinese submission | `ieee` | [《自动化学报》投稿须知及投稿排版建议](https://www.aas.net.cn/news/lunwenmoban.htm) |
 | [《自然保护地》投稿稿](natural-protected-areas-cn-submission) | Natural Protected Areas Submission | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/natural-protected-areas-cn-submission/references.csl) | [《自然保护地》现行官方投稿须知](https://www.npa.net.cn/news/41) |
 | [自然辩证法通讯投稿](journal-of-dialectics-of-nature-cn-submission) | Journal of Dialectics of Nature Submission | `gb-t-7714-2015-numeric` | [《自然辩证法通讯》现行投稿须知及2026年第48卷第10期、提前发布的2027年第49卷第1期](https://jdn.ucas.ac.cn/home/tougao/index) |

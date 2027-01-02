@@ -1,0 +1,136 @@
+{
+  "id": "siam-online-journal-submission",
+  "name": {
+    "zh": "SIAM 在线期刊投稿稿",
+    "en": "SIAM Online Journal Submission"
+  },
+  "description": {
+    "zh": "适用于 JUQ、SIADS、SIAGA、SIFIN、SIIMS、SIMODS 等采用 SIAM 在线专用版式的期刊投稿稿。",
+    "en": "For SIAM journals using the dedicated online layout, including JUQ, SIADS, SIAGA, SIFIN, SIIMS, and SIMODS."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/siam-online-journal-submission/citation.csl",
+  "reference": {
+    "label": "SIAM Online Journal Macros and Formatting Documentation",
+    "url": "https://epubs.siam.org/pb-assets/macros/online/docsiamonline.pdf"
+  },
+  "params": {
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "奇数页页眉短题名",
+        "en": "Short running title on odd pages"
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "偶数页页眉作者姓名缩写",
+        "en": "Abbreviated author names on even pages"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿日期",
+        "en": "Submission date"
+      },
+      "description": "Date of manuscript submission."
+    },
+    "msc_codes": {
+      "type": "string",
+      "label": {
+        "zh": "数学主题分类号",
+        "en": "MSC codes"
+      },
+      "description": "Mathematics Subject Classification 2020 codes, e.g. 65N30, 65F10."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "cover-letter",
+        "significance"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "significance": {
+          "zh": "意义说明",
+          "en": "Significance statement"
+        }
+      },
+      "description": {
+        "zh": "选择主稿、完整核对稿或单独投稿文件。JUQ 的意义说明另填投稿系统。",
+        "en": "Export the manuscript, complete proof, or separate files. JUQ asks for a separate significance statement."
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "审稿行号",
+        "en": "Review line numbers"
+      },
+      "default": true,
+      "description": "Keep review line numbers; turn them off for PDF/UA-1 if necessary."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "running_authors"
+    ],
+    "privateSlots": [
+      "author-notes",
+      "acknowledgements",
+      "funding",
+      "prior-publication-note",
+      "cover-letter",
+      "ai-declaration",
+      "significance-statement"
+    ]
+  },
+  "slotOrder": [
+    "prior-publication-note",
+    "prior-publication-note-blind",
+    "author-notes",
+    "abstract",
+    "body",
+    "conclusion",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplementary-information",
+    "cover-letter",
+    "cover-letter-blind",
+    "significance-statement",
+    "significance-statement-blind"
+  ],
+  "requires": "0.19.0"
+}
