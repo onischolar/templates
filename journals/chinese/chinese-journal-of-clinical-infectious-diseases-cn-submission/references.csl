@@ -32,6 +32,13 @@
       <term name="close-quote">”</term>
       <term name="open-inner-quote">‘</term>
       <term name="close-inner-quote">’</term>
+    <term name="ordinal">th</term>
+      <term name="ordinal-01" match="last-digit">st</term>
+      <term name="ordinal-02" match="last-digit">nd</term>
+      <term name="ordinal-03" match="last-digit">rd</term>
+      <term name="ordinal-11" match="last-two-digits">th</term>
+      <term name="ordinal-12" match="last-two-digits">th</term>
+      <term name="ordinal-13" match="last-two-digits">th</term>
     </terms>
   </locale>
   <locale>
@@ -287,6 +294,20 @@
       </else>
     </choose>
   </macro>
+  <macro name="edition-native-cn">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="numeric"/>
+          <label variable="edition" form="short"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="edition-translated-en"><choose><if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text value="ed."/></group></if><else><text variable="edition"/></else></choose></macro>
   <!-- 连续出版物的年卷期 -->
   <macro name="year-volume-issue">
     <group delimiter=", ">
@@ -423,6 +444,57 @@
           <text macro="title"/>
           <text macro="secondary-contributors"/>
           <text macro="edition"/>
+          <text macro="publisher"/>
+        </else>
+      </choose>
+      <text macro="access"/>
+    </group>
+  </macro>
+  <macro name="entry-layout-native-cn">
+    <group delimiter=". ">
+      <text macro="author"/>
+      <choose>
+        <if type="periodical">
+          <!-- 4.3 连续出版物 -->
+          <text macro="title"/>
+          <text macro="year-volume-issue"/>
+          <text macro="publisher"/>
+        </if>
+        <else-if type="article-journal article-magazine article-newspaper" match="any">
+          <!-- 4.4 连续出版物中的析出文献 -->
+          <text macro="title"/>
+          <text macro="container-periodical"/>
+        </else-if>
+        <else-if type="patent">
+          <!-- 4.5 专利文献 -->
+          <text macro="title"/>
+          <text macro="publisher"/>
+        </else-if>
+        <else-if type="dataset post post-weblog software webpage" match="any">
+          <!-- 4.6 电子资源 -->
+          <text macro="title"/>
+          <text macro="publisher"/>
+        </else-if>
+        <else-if type="chapter entry-dictionary entry-encyclopedia paper-conference" variable="container-title" match="any">
+          <!-- 4.2 专著中的析出文献 -->
+          <group delimiter="//">
+            <group delimiter=". ">
+              <text macro="title"/>
+              <text macro="secondary-contributors"/>
+            </group>
+            <group delimiter=". ">
+              <text macro="container-contributors"/>
+              <text macro="container-booklike"/>
+            </group>
+          </group>
+          <text macro="edition-native-cn"/>
+          <text macro="publisher"/>
+        </else-if>
+        <else>
+          <!-- 4.1 专著 -->
+          <text macro="title"/>
+          <text macro="secondary-contributors"/>
+          <text macro="edition-native-cn"/>
           <text macro="publisher"/>
         </else>
       </choose>
@@ -668,7 +740,7 @@
             </else-if>
             <else>
               <text macro="title-ZHtoEN"/>
-              <text macro="edition"/>
+              <text macro="edition-translated-en"/>
               <text macro="publisher-ZHtoEN"/>
             </else>
           </choose>
@@ -686,7 +758,7 @@
       <group delimiter=":"><text variable="citation-number"/><text variable="locator"/></group></layout>
   </citation>
   <bibliography entry-spacing="0" et-al-min="4" et-al-use-first="3" hanging-indent="true">
-    <layout locale="zh"><text variable="citation-number" prefix="[" suffix="]&#9;"/><text macro="entry-layout" suffix="."/><choose><if type="article-journal article-magazine article-newspaper" match="any"><choose><if variable="original-author original-title original-container-title" match="all"><text macro="entry-layout-ZHtoEN" suffix=". (in Chinese)" display="block"/></if><else-if variable="author editor" match="none"><choose><if variable="original-title original-container-title" match="all"><text macro="entry-layout-ZHtoEN" suffix=". (in Chinese)" display="block"/></if></choose></else-if></choose></if>
+    <layout locale="zh"><text variable="citation-number" prefix="[" suffix="]&#9;"/><text macro="entry-layout-native-cn" suffix="."/><choose><if type="article-journal article-magazine article-newspaper" match="any"><choose><if variable="original-author original-title original-container-title" match="all"><text macro="entry-layout-ZHtoEN" suffix=". (in Chinese)" display="block"/></if><else-if variable="author editor" match="none"><choose><if variable="original-title original-container-title" match="all"><text macro="entry-layout-ZHtoEN" suffix=". (in Chinese)" display="block"/></if></choose></else-if></choose></if>
         <else-if type="book thesis report" match="any"><choose><if variable="original-author original-title original-publisher-place original-publisher" match="all"><text macro="entry-layout-ZHtoEN" suffix=". (in Chinese)" display="block"/></if><else-if variable="author editor" match="none"><choose><if variable="original-title original-publisher-place original-publisher" match="all"><text macro="entry-layout-ZHtoEN" suffix=". (in Chinese)" display="block"/></if></choose></else-if></choose></else-if>
         <else-if type="chapter entry-dictionary entry-encyclopedia paper-conference" match="any"><choose><if variable="original-author original-title original-container-title original-publisher-place original-publisher" match="all"><text macro="entry-layout-ZHtoEN" suffix=". (in Chinese)" display="block"/></if><else-if variable="author editor" match="none"><choose><if variable="original-title original-container-title original-publisher-place original-publisher" match="all"><text macro="entry-layout-ZHtoEN" suffix=". (in Chinese)" display="block"/></if></choose></else-if></choose></else-if>
         <else-if type="dataset post post-weblog software webpage" match="any"><choose><if variable="original-author original-title" match="all"><text macro="entry-layout-ZHtoEN" suffix=". (in Chinese)" display="block"/></if><else-if variable="author editor" match="none"><choose><if variable="original-title" match="all"><text macro="entry-layout-ZHtoEN" suffix=". (in Chinese)" display="block"/></if></choose></else-if></choose></else-if>

@@ -33,6 +33,13 @@
       <term name="close-quote">”</term>
       <term name="open-inner-quote">‘</term>
       <term name="close-inner-quote">’</term>
+    <term name="ordinal">th</term>
+      <term name="ordinal-01" match="last-digit">st</term>
+      <term name="ordinal-02" match="last-digit">nd</term>
+      <term name="ordinal-03" match="last-digit">rd</term>
+      <term name="ordinal-11" match="last-two-digits">th</term>
+      <term name="ordinal-12" match="last-two-digits">th</term>
+      <term name="ordinal-13" match="last-two-digits">th</term>
     </terms>
   </locale>
   <locale>
@@ -253,6 +260,20 @@
       </else>
     </choose>
   </macro>
+  <macro name="edition-native-cn">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="numeric"/>
+          <label variable="edition" form="short"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="edition-translated-en"><choose><if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text value="ed."/></group></if><else><text variable="edition"/></else></choose></macro>
   <macro name="year-volume-issue">
     <group delimiter=", ">
       <text macro="issued-year"/>
@@ -371,6 +392,51 @@
           <text macro="title"/>
           <text macro="secondary-contributors"/>
           <text macro="edition"/>
+          <text macro="publisher"/>
+        </else>
+      </choose>
+      <text macro="access"/>
+    </group>
+  </macro>
+  <macro name="entry-layout-native-cn">
+    <group delimiter=". ">
+      <text macro="author"/>
+      <choose>
+        <if type="periodical">
+          <text macro="title"/>
+          <text macro="year-volume-issue"/>
+          <text macro="publisher"/>
+        </if>
+        <else-if type="article-journal article-magazine article-newspaper" match="any">
+          <text macro="title"/>
+          <text macro="container-periodical"/>
+        </else-if>
+        <else-if type="patent">
+          <text macro="title"/>
+          <text macro="publisher"/>
+        </else-if>
+        <else-if type="dataset post post-weblog software webpage" match="any">
+          <text macro="title"/>
+          <text macro="publisher"/>
+        </else-if>
+        <else-if type="chapter entry-dictionary entry-encyclopedia paper-conference" variable="container-title" match="any">
+          <group delimiter="//">
+            <group delimiter=". ">
+              <text macro="title"/>
+              <text macro="secondary-contributors"/>
+            </group>
+            <group delimiter=". ">
+              <text macro="container-contributors"/>
+              <text macro="container-booklike"/>
+            </group>
+          </group>
+          <text macro="edition-native-cn"/>
+          <text macro="publisher"/>
+        </else-if>
+        <else>
+          <text macro="title"/>
+          <text macro="secondary-contributors"/>
+          <text macro="edition-native-cn"/>
           <text macro="publisher"/>
         </else>
       </choose>
@@ -538,7 +604,7 @@
             </else-if>
             <else>
               <text macro="title-ZHtoEN"/>
-              <text macro="edition"/>
+              <text macro="edition-translated-en"/>
               <text macro="publisher-ZHtoEN"/>
             </else>
           </choose>
@@ -562,7 +628,7 @@
   <bibliography entry-spacing="0" et-al-min="4" et-al-use-first="3" hanging-indent="true">
     <layout locale="zh">
       <text variable="citation-number" prefix="[" suffix="]&#9;"/>
-      <text macro="entry-layout" suffix="."/>
+      <text macro="entry-layout-native-cn" suffix="."/>
       <choose>
         <if variable="original-title">
           <text macro="entry-layout-ZHtoEN" suffix="." display="block"/>

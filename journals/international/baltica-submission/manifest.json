@@ -1,0 +1,128 @@
+{
+  "id": "baltica-submission",
+  "name": {
+    "zh": "Baltica 期刊投稿",
+    "en": "Baltica Research Article"
+  },
+  "description": {
+    "zh": "适用于 Baltica 普通研究论文的完整排版核对与投稿分件。期刊正式投稿要求 Word 主文、表格和图题文件。",
+    "en": "For ordinary Baltica research articles and separate manuscript components. Formal submission requires Word text, tables and figure captions."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/baltica-submission/citation.csl",
+  "reference": {
+    "label": "Baltica Information to Authors (2026)",
+    "url": "https://baltica.gamtc.lt/administravimas/uploads/information2026_694b294f907ab.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "bibliography",
+    "figure-legends",
+    "cover-letter",
+    "supplement"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图",
+          "en": "Figures preview"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表",
+          "en": "Tables preview"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "完整稿保全部；投稿主文、表、图题、原图及附信分别导出。",
+        "en": "Complete copy retains all material; export text, tables, figure captions, figures and cover separately."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及邮编。",
+        "en": "Full correspondence postal address and postcode."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter"
+    ]
+  }
+}

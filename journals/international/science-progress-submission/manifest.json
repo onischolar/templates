@@ -1,0 +1,215 @@
+{
+  "id": "science-progress-submission",
+  "name": {
+    "zh": "《科学进展》投稿稿",
+    "en": "Science Progress Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Science Progress 普通研究论文、普通综述和系统综述投稿，含双倍行距、连续行号、图件分件和声明。",
+    "en": "Research articles, narrative and systematic reviews for Science Progress, with double spacing, continuous line numbers, separate artwork and declarations."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Science Progress Author Instructions",
+    "url": "https://journals.sagepub.com/author-instructions/sci"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/science-progress-submission/references.csl",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "原著/综述3000–5000词、图表≤5、文献≤50；原著/系统综述结构摘要250–300词，普通综述150–250词。",
+        "en": "Original/review 3000–5000 words; ≤5 figures/tables and ≤50 refs. Original/systematic abstract 250–300 structured; review 150–250 plain."
+      },
+      "options": [
+        "original",
+        "review",
+        "systematic"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original Research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Narrative Review"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic Review"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "description": {
+        "zh": "主稿保留表格；独立原图，正文红字提示；完整稿用于核对。",
+        "en": "Main retains editable tables; separate original artworks with red insertion marks. Complete preview retains all."
+      },
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "supplement",
+        "cover",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "原图",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Font size"
+      },
+      "description": {
+        "zh": "双倍行距，10或12磅。",
+        "en": "Double-spaced, 10 or 12 pt."
+      },
+      "options": [
+        "12",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        },
+        "10": {
+          "zh": "10 pt",
+          "en": "10 pt"
+        }
+      },
+      "default": "12"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿保持开启；阅读核对时可关闭。",
+        "en": "Keep on for submission. Switch off for accessible reading copy."
+      },
+      "default": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整地址。",
+        "en": "Corresponding author postal address."
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者的电话。",
+        "en": "Corresponding author telephone."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "telephone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note",
+      "trial-registration"
+    ]
+  }
+}

@@ -126,6 +126,10 @@
     })
   }
   s("body")
+  if named and has(s("acknowledgements")) {
+    if meta.at("output_part",default:"complete")=="complete"{par([#strong[致谢：] #s("acknowledgements")])}
+    else{par([致谢内容保留在完整核对稿。])}
+  }
   if has(s("appendix")) { render-appendix(s("appendix")) }
   if emit-auto { parbreak(); slots.at("bibliography", default: none) }
   else if slots.at("bib_manual", default: none) not in (none, [], [ ]) {

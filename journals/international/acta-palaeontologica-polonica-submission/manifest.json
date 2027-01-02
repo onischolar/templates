@@ -1,0 +1,131 @@
+{
+  "id": "acta-palaeontologica-polonica-submission",
+  "name": {
+    "zh": "Acta Palaeontologica Polonica 研究论文投稿",
+    "en": "Acta Palaeontologica Polonica Research Article"
+  },
+  "description": {
+    "zh": "适用于 Acta Palaeontologica Polonica 普通研究论文完整核对与图表、补材分件，正式投稿需 Word 正文及单独图表文件。",
+    "en": "For ordinary Acta Palaeontologica Polonica research articles and separate components. Formal submission requires a Word manuscript and separate artwork/tables."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-palaeontologica-polonica-submission/citation.csl",
+  "reference": {
+    "label": "Acta Palaeontologica Polonica Instructions for Authors (2024-01-03)",
+    "url": "https://e-system.app.pan.pl/app/journal/for_authors/"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "tables",
+    "figures",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "cover-letter",
+    "supplement"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图",
+          "en": "Figures preview"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表",
+          "en": "Tables preview"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "完整稿保全部；主文、图表、附信和补材分别导出。",
+        "en": "Complete copy retains all material; export text, figures, tables, cover and supplement separately."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及邮编。",
+        "en": "Full correspondence postal address and postcode."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter"
+    ]
+  }
+}

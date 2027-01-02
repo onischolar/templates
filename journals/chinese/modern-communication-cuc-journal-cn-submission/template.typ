@@ -79,6 +79,9 @@
      [#metadata(actual)<mc-authored-note>#super(link(label("mc-note-"+str(i)),numbering("①",i)))]
    }
    slots.body
+   if named and has(slots.at("acknowledgements",default:none)) {
+     line([#strong[致谢：] #slots.at("acknowledgements")],above:8pt)
+   }
    if "appendix" in slots {
     let appendix-content = slots.appendix
     context {

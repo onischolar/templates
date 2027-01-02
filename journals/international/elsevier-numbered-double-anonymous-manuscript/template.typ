@@ -6,8 +6,7 @@
   let g(k, d: "") = meta.at(k, default: d)
   let has(x) = x not in (none, "", [], (), [ ])
   let a = if meta.is_blind { () } else { meta.authors }
-  let title = if has(meta.title) { meta.title } else { "Manuscript" }
-  set document(title: title, author: a.map(x => x.name))
+  set document(title: if has(meta.title) {meta.title} else {"Manuscript"}, author: a.map(x=>x.name))
   let units(x) = x.at("affiliation_list",default:()).filter(u=>has(u.name))
   let orgs = a.map(units).flatten().dedup(key:u=>u.name)
   let author-notes=a.filter(x=>has(x.at("note",default:"")) or has(x.at("present_address",default:"")))
@@ -153,6 +152,7 @@
   let part=g("document_part",d:"main")
   let ctcp=g("target_journal",d:"general")=="ctcp"
   let ctox=g("target_journal",d:"general")=="ctox"
+  let shared-plain=g("target_journal",d:"general") in ("cement","nbs")
   if part in ("figures","tables","captions"){
     set page(numbering:none)
     set footnote.entry(separator:none)
@@ -180,7 +180,7 @@
   }
   if part in ("preview","main"){
     show figure.where(kind:image):f=>context{
-      if part=="main" and (ctcp or ctox or g("figure_placement",d:"inline")=="separate"){
+      if part=="main" and (ctcp or ctox or shared-plain or g("figure_placement",d:"inline")=="separate"){
         let p=oni-parts(f)
         block(width:100%,breakable:true,{
           if p!=none{block(width:100%,sticky:true,p.captions);if p.note!=none{p.note};p.footnotes}
@@ -194,7 +194,7 @@
     if (g("abstract_format",d:"standard") == "structured" and has(s("abstract"))) or structured-abstract.any(x=>has(s(x.first()))) {
       heading(numbering:none,outlined:false,level:1,[Abstract])
       for (k,label) in structured-abstract {
-        if has(s(k)) {block(width:100%,below:4pt,[#strong(label): #s(k)])}
+        if has(s(k)) {if shared-plain {[#s(k) ]}else{block(width:100%,below:4pt,[#strong(label): #s(k)])}}
       }
       if has(s("abstract")) {s("abstract")}
     } else {sec("abstract",[Abstract])}
@@ -204,7 +204,7 @@
     sec("notation",[Nomenclature])
     s("body")
     if not meta.is_blind {sec("funding",[Funding]);sec("author-contributions",[CRediT authorship contribution statement])}
-    if part=="preview" or ctox or meta.is_blind{sec("competing-interests",[Declaration of competing interest])}else if has(s("competing-interests")){block(width:100%,[The declaration of competing interest is included in the separate title page.])}
+    if part=="preview" or ctox or (meta.is_blind and not shared-plain){sec("competing-interests",[Declaration of competing interest])}else if not meta.is_blind and has(s("competing-interests")){block(width:100%,[The declaration of competing interest is included in the separate title page.])}
     sec("data-availability",[Data availability])
     sec("tables",[Tables])
     sec("figures",[Figures])
@@ -234,7 +234,7 @@
   if part=="preview" and not meta.is_blind and (has(s("cover-letter")) or has(s("cover-related-work"))){pagebreak(weak:true);cover()}
   if part=="highlights" or (part=="preview" and has(s("highlights"))) {
     if part=="preview"{pagebreak(weak:true)}
-    sec("highlights",[Highlights])
+    if g("target_journal",d:"general")=="nbs" and not has(s("highlights")){heading(numbering:none)[Highlights]}else{sec("highlights",[Highlights])}
   }
   if part=="graphical-abstract" {
     set page(width:13cm,height:auto,margin:0pt,numbering:none)

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="expanded">
+  <info>
+    <title>Advances in Geometry</title>
+    <id>https://onischolar.com/styles/advances-in-geometry-submission</id>
+    <link href="https://onischolar.com/styles/advances-in-geometry-submission" rel="self"/>
+    <link href="https://www.degruyterbrill.com/publication/journal_key/ADVG/downloadAsset/ADVG_Instruction%20for%20Authors.pdf" rel="documentation"/>
+    <category citation-format="numeric"/>
+    <updated>2027-01-02T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</rights>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="never"/>
+      <substitute><names variable="editor"/><text variable="title"/></substitute>
+    </names>
+  </macro>
+  <macro name="editors">
+    <choose>
+      <if variable="author editor" match="all">
+        <names variable="editor" prefix="(" suffix=")">
+          <name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="never"/>
+          <label form="short" prefix=", "/>
+        </names>
+      </if>
+    </choose>
+  </macro>
+  <macro name="year">
+    <date variable="issued"><date-part name="year"/></date>
+  </macro>
+  <macro name="place">
+    <group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/><text macro="year"/></group>
+  </macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group>
+    </layout>
+  </citation>
+  <bibliography hanging-indent="true">
+    <sort><key variable="author"/><key variable="issued"/><key variable="title"/></sort>
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="] "/>
+      <group delimiter=", ">
+        <text macro="author"/>
+        <text variable="title"/>
+        <choose>
+          <if type="article-journal article-magazine" match="any">
+            <group delimiter=", ">
+              <group delimiter=" ">
+                <text variable="container-title" form="short"/>
+                <text variable="volume"/>
+                <text macro="year" prefix="(" suffix=")"/>
+              </group>
+              <text variable="page"/>
+              <choose><if variable="page" match="none"><text variable="DOI" prefix="doi: "/></if></choose>
+            </group>
+          </if>
+          <else-if type="chapter paper-conference" match="any">
+            <group delimiter=", "><group delimiter=" "><text variable="container-title" prefix="in: "/><text macro="editors"/></group><text variable="page"/><text macro="place"/></group>
+          </else-if>
+          <else-if type="book">
+            <group delimiter=", "><text macro="editors"/><text variable="publisher"/><text macro="year"/></group>
+          </else-if>
+          <else>
+            <group delimiter=", "><text variable="container-title"/><text macro="place"/><text variable="page"/><text variable="DOI" prefix="doi: "/><text variable="URL"/></group>
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>

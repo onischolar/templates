@@ -1,0 +1,180 @@
+{
+  "id": "proceedings-japan-academy-series-b-submission",
+  "name": {
+    "zh": "《日本学士院纪要 B 辑》投稿稿",
+    "en": "Proceedings of the Japan Academy, Series B — Initial Manuscript"
+  },
+  "description": {
+    "zh": "适用于日本学士院纪要 B 辑普通研究论文、综述的首投稿，含完整作者、独立补充材料与初投稿全作者文献。",
+    "en": "Initial research and review manuscripts for Proceedings of the Japan Academy, Series B, with full author references and separate supplementary materials."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "PJA Series B Instructions to Authors (November 2026)",
+    "url": "https://www.japan-acad.go.jp/en/publishing/pja_b/instructions.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/proceedings-japan-academy-series-b-submission/references.csl",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "首投稿：研究≤5000词，综述≤8000词；不含摘要等。",
+        "en": "Initial research ≤5000 words; review ≤8000, excluding abstract and references."
+      },
+      "options": [
+        "Research Article",
+        "Review"
+      ],
+      "optionLabels": {
+        "Research Article": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "default": "Research Article",
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "description": {
+        "zh": "主稿含文末图表；投稿信另交，补材与图文摘要分件。",
+        "en": "Main includes endmatter artwork. Submit cover letter separately; supplementary/graphical abstracts are separate."
+      },
+      "options": [
+        "main",
+        "complete",
+        "title",
+        "cover",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary materials"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "引言至致谢的实际英文词数。",
+        "en": "Word count from Introduction through Acknowledgements."
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要字数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "实际摘要词数，至多200。",
+        "en": "Actual abstract word count, up to 200."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "官稿 Word 样张带行号；正式须知允许其他格式。",
+        "en": "Optional line numbers as in the Word example."
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "body",
+    "appendix",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "supplementary-list",
+    "figure-legends",
+    "figures",
+    "tables",
+    "supplementary",
+    "graphical-abstract",
+    "cover-letter",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "competing-interests",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics",
+      "data-availability",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

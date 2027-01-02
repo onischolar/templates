@@ -1,0 +1,202 @@
+{
+  "id": "science-and-justice-submission",
+  "name": {
+    "zh": "Science & Justice 投稿稿",
+    "en": "Science & Justice Submission"
+  },
+  "description": {
+    "zh": "适用于 Science & Justice 原著、综述和简报投稿，支持独立题名页、亮点、伦理声明和原创性说明。",
+    "en": "Original, review and short communication submissions to Science & Justice, with separate title page, highlights, ethics and novelty statements."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/science-and-justice-submission/citation.csl",
+  "reference": {
+    "label": "Science & Justice Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/science-and-justice/publish/guide-for-authors"
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "novelty-statement",
+    "graphical-abstract",
+    "body",
+    "appendix",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplement",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "ethics-statement",
+        "novelty",
+        "highlights",
+        "graphical-abstract",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "figures": {
+          "zh": "原图",
+          "en": "Figures"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "ethics-statement": {
+          "zh": "伦理声明",
+          "en": "Ethics Statement"
+        },
+        "novelty": {
+          "zh": "原创性说明",
+          "en": "Novelty Statement"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        }
+      },
+      "description": {
+        "zh": "完整核对稿保留全部内容；亮点必填3–5条，每条约8–10词；原创性说明最多150词。",
+        "en": "Complete preview retains all material. Required Highlights: 3–5 items, about 8–10 words each; Novelty Statement up to 150 words."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及邮编。",
+        "en": "Full correspondence postal address and postcode."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "setup": true,
+      "options": [
+        "original",
+        "review",
+        "short"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原著",
+          "en": "Original Research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "short": {
+          "zh": "简报",
+          "en": "Short Communication"
+        }
+      },
+      "description": {
+        "zh": "原著和简报需独立伦理声明；简报不超过3000词。",
+        "en": "Original and Short require a separate Ethics Statement; Short Communication up to 3,000 words."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "conflicts",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "acknowledgements",
+      "ai-declaration",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  }
+}

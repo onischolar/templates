@@ -87,7 +87,7 @@
   let front()={
     section("Abstract","abstract")
     if meta.keywords_list.len()>0{block(width:100%,[*Keywords:* #meta.keywords_list.join(" · ")])}
-    if has(msc) or acm or extremes or spain or palermo or mz{block(width:100%,[*MSC Classification* #msc])}
+    if has(msc) or acm or extremes or spain or palermo or mz or venue=="Afrika Matematika"{block(width:100%,[*MSC Classification* #msc])}
   }
   let supplement()={
     title();block(venue);identity();heading(numbering:none)[Supplementary material]

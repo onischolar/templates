@@ -1,0 +1,220 @@
+{
+  "id": "climate-resilience-and-sustainability-submission",
+  "name": {
+    "zh": "Climate Resilience and Sustainability 投稿",
+    "en": "Climate Resilience and Sustainability Submission"
+  },
+  "description": {
+    "zh": "适用于 Climate Resilience and Sustainability 普通研究论文、综述的主稿、强制图文摘要及补材核对。",
+    "en": "For ordinary research and review articles in Climate Resilience and Sustainability, including the separate graphical abstract and supporting information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/climate-resilience-and-sustainability-submission/citation.csl",
+  "reference": {
+    "label": "Climate Resilience and Sustainability Author Guidelines",
+    "url": "https://rmets.onlinelibrary.wiley.com/hub/journal/26924587/about/author-guidelines"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "supporting-information",
+    "bibliography",
+    "figure-legends",
+    "graphical-abstract-text",
+    "graphical-abstract",
+    "cover-letter",
+    "supplement"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "graphical-abstract",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图",
+          "en": "Figures preview"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表",
+          "en": "Tables preview"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "完整稿保全部；原著、综述图摘另交，文字≤80词/3句，原图适合50×60mm。",
+        "en": "Complete copy retains all content. Research/review graphical abstract separate, ≤80 words/3 sentences; original art 50 × 60 mm."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及邮编。",
+        "en": "Full correspondence postal address and postcode."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不足70个字符的短标题。",
+        "en": "Running title shorter than 70 characters."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "case-study",
+        "policy",
+        "perspective",
+        "short"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原创论著",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "case-study": {
+          "zh": "案例研究",
+          "en": "Case study"
+        },
+        "policy": {
+          "zh": "政策与实践",
+          "en": "Policy and Practice Paper"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "short": {
+          "zh": "短文",
+          "en": "Short Communication"
+        }
+      },
+      "default": "research",
+      "setup": true,
+      "description": {
+        "zh": "原著8000、综述10000、案例3000、短文1500词；政策和观点1500–2000词。",
+        "en": "Research 8,000; review 10,000; case 3,000; short 1,500; policy/perspective 1,500–2,000 words."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "description": {
+        "zh": "作者确认无利益冲突才勾选。",
+        "en": "Select only if the authors confirm no conflict of interest."
+      },
+      "default": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "cover-letter",
+      "permission"
+    ]
+  }
+}

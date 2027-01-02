@@ -1,0 +1,112 @@
+{
+  "id": "quarterly-journal-of-mathematics-submission",
+  "name": {
+    "zh": "《数学季刊》投稿稿（牛津）",
+    "en": "The Quarterly Journal of Mathematics Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 The Quarterly Journal of Mathematics 投稿的普通论文，采用姓氏字母序数字文献和独立基金栏目。",
+    "en": "Initial research manuscripts for The Quarterly Journal of Mathematics, with alphabetical numbered references, dataset tags and a separate Funding section."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "The Quarterly Journal of Mathematics Information for Authors",
+    "url": "https://academic.oup.com/qjmath/pages/General_Instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/quarterly-journal-of-mathematics-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "description": {
+        "zh": "主稿、完整核对稿或独立补材/投稿信。",
+        "en": "Main manuscript, complete proof, or separate supplementary material/cover letter."
+      },
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "主题分类",
+        "en": "Subject classification"
+      },
+      "description": {
+        "zh": "作者实际选择的MSC号（选填）。",
+        "en": "Author-selected MSC codes, if applicable."
+      }
+    },
+    "funding_details": {
+      "type": "string",
+      "label": {
+        "zh": "资助详情",
+        "en": "Funding details"
+      },
+      "description": {
+        "zh": "如有资助，填写完整机构名、[grant number …]及适用作者缩写。",
+        "en": "Use the full agency name, [grant number …], and recipient initials where applicable."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "funding",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "figure-legends",
+    "supplementary",
+    "cover-letter",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "funding_details"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "data-availability",
+      "competing-interests",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

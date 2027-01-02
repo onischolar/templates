@@ -1,6 +1,6 @@
 # 中文期刊 · Chinese journals
 
-2099 templates · [全部分类](../../README.zh-CN.md#模板分类) · [All categories](../../README.md#template-categories)
+2100 templates · [全部分类](../../README.zh-CN.md#模板分类) · [All categories](../../README.md#template-categories)
 
 | 模板 | Template | 引文样式 Citation style | 依据 Based on |
 |---|---|---|---|
@@ -1562,6 +1562,7 @@
 | [遥感技术与应用投稿稿](remote-sensing-technology-and-application-cn-submission) | Remote Sensing Technology and Application Submission | Zotero 中文样式 | [《遥感技术与应用》2025年第40卷第2期原刊（368–375页）](https://www.researching.cn/ArticlePdf/m00129/2025/40/2/368.pdf#page=1) |
 | [《遥感信息》投稿稿](remote-sensing-information-cn-submission) | Remote Sensing Information Submission | `gb-t-7714-2015-numeric` | [编辑部现行投稿须知及官方《遥感信息》论文模板（2022年修订）](https://ygxx.cbpt.cnki.net/EditorAN/PromptPageInfo.aspx?c=3&t=v) |
 | [《遥感学报》中文论文投稿](journal-of-remote-sensing-cn-submission) | National Remote Sensing Bulletin Chinese Submission | Zotero 中文样式 | [《遥感学报》2025年3月中文稿件模板](https://www.ygxb.ac.cn/cn/information/detail/1623) |
+| [药物不良反应杂志投稿](adverse-drug-reactions-journal-cn-submission) | Adverse Drug Reactions Journal Submission | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/adverse-drug-reactions-journal-cn-submission/references.csl) | [药物不良反应杂志稿约](https://www.cadrj.com/CN/column/item14.shtml) |
 | [《药物分析杂志》投稿稿](chinese-journal-of-pharmaceutical-analysis-cn-submission) | Chinese Journal of Pharmaceutical Analysis Submission | Zotero 中文样式 | [《药物分析杂志》2026年官方研究类、综述类论文模板](https://ywfx.nidc.org.cn/CN/column/column6.shtml) |
 | [药物评价研究投稿论文](drug-evaluation-research-cn-submission) | Drug Evaluation Research Chinese Submission | Zotero 中文样式 | [投稿须知](https://www.tiprpress.com/ywpjyj/site/menu/20100208111146001) |
 | [药学学报投稿](acta-pharmaceutica-sinica-cn-submission) | Acta Pharmaceutica Sinica Submission | Zotero 中文样式 | [《药学学报》2019年第1期投稿须知及2026年第61卷正式刊样](https://castjournals.cast.org.cn/joweb/yxxb/CN/2026/61/5) |
@@ -1887,7 +1888,7 @@
 | [中国石油勘探投稿稿](china-petroleum-exploration-cn-submission) | China Petroleum Exploration Submission | Zotero 中文样式 | [《中国石油勘探》期刊官网及2026正刊稿约、原刊](https://www.cped.cn/) |
 | [中国实验动物学报投稿稿](acta-laboratorium-animalis-scientia-sinica-cn-submission) | Acta Laboratorium Animalis Scientia Sinica Submission | Zotero 中文样式 | [2026年第8期编辑部稿约及现行官网格式要求](https://coaa.istic.ac.cn/openjournal/periodicalArticle/0120260801453671) |
 | [《中国实验方剂学杂志》投稿稿](chinese-journal-of-experimental-traditional-medical-formulae-cn-submission) | Chinese Journal of Experimental Traditional Medical Formulae Submission | Zotero 中文样式 | [编辑部投稿须知（现行PDF）](https://www.syfjxzz.com/rc-pub/api/files/96175621) |
-| [中国实验血液学杂志投稿](journal-of-experimental-hematology-cn-submission) | Journal of Experimental Hematology Submission | Zotero 中文样式 | [现行官方投稿简则，图表题及内容注明仅英文，参考文献不加文献类型标识](https://xysy.cbpt.cnki.net/EditorB3N/PromptPageInfo.aspx?c=1&t=v) |
+| [中国实验血液学杂志投稿](journal-of-experimental-hematology-cn-submission) | Journal of Experimental Hematology Submission | [citation.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-experimental-hematology-cn-submission/citation.csl) | [中国实验血液学杂志投稿简则](https://xysy.cbpt.cnki.net/EditorB3N/PromptPageInfo.aspx?c=1&t=v) |
 | [《中国实用儿科杂志》投稿稿](chinese-journal-of-practical-pediatrics-cn-submission) | Chinese Journal of Practical Pediatrics Submission | `gb-t-7714-2015-numeric` | [《中国实用儿科杂志》官方投稿指南（另按2025-04-29官方微信新版稿约）](https://www.zgsyz.com/zgsyek/CN/column/item2.shtml) |
 | [《中国实用妇科与产科杂志》论著投稿稿](chinese-journal-of-practical-gynecology-and-obstetrics-cn-submission) | Chinese Journal of Practical Gynecology and Obstetrics Research Submission | Zotero 中文样式 | [《中国实用妇科与产科杂志》投稿须知（现行，含2024版核心目录及卓越行动计划二期）](https://www.zgsyz.com/zgsyfck/CN/column/column3.shtml) |
 | [《中国实用口腔科杂志》投稿稿](chinese-journal-of-practical-stomatology-cn-submission) | Chinese Journal of Practical Stomatology Submission | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-practical-stomatology-cn-submission/references.csl) | [《中国实用口腔科杂志》稿约（2024年第1期）](https://www.zgsyz.com/zgsykqk/fileup/1674-1595/ITEM/20240828140209.pdf) |
@@ -2019,7 +2020,7 @@
 | [《中华检验医学杂志》投稿稿](chinese-journal-of-laboratory-medicine-cn-submission) | Chinese Journal of Laboratory Medicine Submission | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-laboratory-medicine-cn-submission/references.csl) | [《中华检验医学杂志》稿约](https://cs.medjournals.cn/cn/zhjyyxzz/authors) |
 | [《中华健康管理学杂志》投稿稿](chinese-journal-of-health-management-cn-submission) | Chinese Journal of Health Management Submission | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-health-management-cn-submission/references.csl) | [《中华健康管理学杂志》稿约](https://cs.medjournals.cn/cn/zhjkglxzz/authors) |
 | [中华结核和呼吸杂志投稿](chinese-journal-of-tuberculosis-and-respiratory-diseases-cn-submission) | Chinese Journal of Tuberculosis and Respiratory Diseases Submission | Zotero 中文样式 | [中华结核和呼吸杂志官网现行作者须知](https://cs.medjournals.cn/cn/zhjhhhxzz/authors) |
-| [中华口腔医学杂志投稿论文](chinese-journal-of-stomatology-cn-submission) | Chinese Journal of Stomatology Submission | Zotero 中文样式 | [《中华口腔医学杂志》现行作者须知（2023年新版采编系统）](https://cs.medjournals.cn/cn/zhkqyxzz/authors) |
+| [中华口腔医学杂志投稿论文](chinese-journal-of-stomatology-cn-submission) | Chinese Journal of Stomatology Submission | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-stomatology-cn-submission/references.csl) | [《中华口腔医学杂志》稿约](https://cs.medjournals.cn/cn/zhkqyxzz/authors) |
 | [中华劳动卫生职业病杂志投稿稿](chinese-journal-of-industrial-hygiene-and-occupational-diseases-cn-submission) | Chinese Journal of Industrial Hygiene and Occupational Diseases Submission | Zotero 中文样式 | [中华医学会杂志社现行作者须知](https://cs.medjournals.cn/cn/zhldwszybzz/authors) |
 | [中华老年心脑血管病杂志投稿](chinese-journal-of-geriatric-heart-brain-and-vessel-diseases-cn-submission) | Chinese Journal of Geriatric Heart Brain and Vessel Diseases Submission | `gb-t-7714-2025-numeric` | [2026现行《中华老年心脑血管病杂志》作者须知（2.2基金脚注、2.10文后图表、2.13 GB/T7714—2025）](https://lnxg.cbpt.cnki.net/portal/journal/portal/client/news/lnxg_7038e925-43b6-4285-b5ae-9ffc13e50a00) |
 | [《中华临床感染病杂志（中英文）》投稿稿](chinese-journal-of-clinical-infectious-diseases-cn-submission) | Chinese Journal of Clinical Infectious Diseases Submission | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/chinese-journal-of-clinical-infectious-diseases-cn-submission/references.csl) | [《中华临床感染病杂志（中英文）》稿约](https://cs.medjournals.cn/cn/zhlcgrbzz/authors) |

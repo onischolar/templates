@@ -101,11 +101,16 @@
   if meta.keywords_list.len()>0{par([#text(font:zh-sans,weight:"bold",[关键词：])#meta.keywords_list.join("　")])}
   v(13pt)
   s("body")
+  if not meta.is_blind and p(s("acknowledgements")){
+   if meta.at("output_part",default:"complete")=="complete"{par([#strong[致谢：] #s("acknowledgements")])}
+   else{par([致谢内容保留在完整核对稿。])}
+  }
   if p(s("appendix")){render-appendix(s("appendix"))}
   if other-style and slots.at("bibliography", default: none) not in (none, [], [ ]) {
     parbreak()
     slots.at("bibliography", default: none)
   } else if not other-style and slots.at("bib_manual", default: none) not in (none, [], [ ]) {
+    parbreak()
     slots.at("bib_manual", default: none)
   }
  }

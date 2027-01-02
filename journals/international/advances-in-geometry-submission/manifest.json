@@ -1,0 +1,111 @@
+{
+  "id": "advances-in-geometry-submission",
+  "name": {
+    "zh": "《几何学进展》投稿稿",
+    "en": "Advances in Geometry Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Advances in Geometry 英文初投稿，含字母序数字引文、文末作者地址、独立图件。",
+    "en": "English initial manuscripts for Advances in Geometry, with alphabetical numbered references, end-of-paper author addresses and separate figures."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Advances in Geometry Instructions for Authors",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/ADVG/downloadAsset/ADVG_Instruction%20for%20Authors.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/advances-in-geometry-submission/references.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "description": {
+        "zh": "首投单PDF，图件独立；完整稿用于核对。",
+        "en": "Initial single PDF with separate artwork. Complete preview retains original figures."
+      },
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC 2010",
+        "en": "MSC 2010"
+      },
+      "description": {
+        "zh": "填写作者选择的数学主题分类号。",
+        "en": "Author-selected Mathematics Subject Classification 2010 codes."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过80字符，含空格。",
+        "en": "At most 80 characters including spaces."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

@@ -41,12 +41,12 @@
 
 ## 模板分类
 
-共 10908 套模板。点开分类可以看到每套模板的引文样式和依据的格式规范。
+共 10929 套模板。点开分类可以看到每套模板的引文样式和依据的格式规范。
 
 | 分类 | 数量 |
 |---|---:|
-| [中文期刊](journals/chinese) | 2099 |
-| [国际期刊](journals/international) | 6090 |
+| [中文期刊](journals/chinese) | 2100 |
+| [国际期刊](journals/international) | 6110 |
 | [会议论文](conferences) | 395 |
 | [内地高校学位论文](universities/theses-mainland-china) | 568 |
 | [港澳台及海外高校学位论文](universities/theses-worldwide) | 1269 |

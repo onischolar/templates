@@ -1,0 +1,279 @@
+{
+  "id": "adverse-drug-reactions-journal-cn-submission",
+  "name": {
+    "zh": "药物不良反应杂志投稿",
+    "en": "Adverse Drug Reactions Journal Submission"
+  },
+  "description": {
+    "zh": "适用于《药物不良反应杂志》论著、综述中文稿件投稿。",
+    "en": "For original articles and reviews submitted to Adverse Drug Reactions Journal."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/adverse-drug-reactions-journal-cn-submission/references.csl",
+  "reference": {
+    "label": "药物不良反应杂志稿约",
+    "url": "https://www.cadrj.com/CN/column/item14.shtml"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "中文一般25字以内，英文对应题名不宜超过10个实词。",
+        "en": "Chinese title generally ≤25 characters; the corresponding English title ≤10 significant words."
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "课题中文正式名称及编号；列在中文关键词后。",
+        "en": "Official Chinese funding source and grant number after Chinese keywords."
+      },
+      "default": ""
+    },
+    "funding_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名基金说明",
+        "en": "Anonymous funding"
+      },
+      "description": {
+        "zh": "不含作者或机构身份的基金声明。",
+        "en": "Funding without identifying details."
+      },
+      "default": ""
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "English funding"
+      },
+      "description": {
+        "zh": "课题英文正式名称及编号；列在英文关键词后。",
+        "en": "Official English funding source and grant number after English keywords."
+      },
+      "default": ""
+    },
+    "funding_en_blind": {
+      "type": "string",
+      "label": {
+        "zh": "英文匿名基金",
+        "en": "Anonymous English funding"
+      },
+      "description": {
+        "zh": "不含身份信息的英文基金声明。",
+        "en": "English funding statement without identifying details."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "论著四项摘要，一般400字内；其他稿型指示性摘要，一般200字内。",
+        "en": "Structured abstract for original articles (about 400 Chinese characters); narrative abstract for reviews (about 200)."
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原创论著",
+          "en": "Original research"
+        },
+        "review": {
+          "zh": "综述或其他",
+          "en": "Review or other"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录补录",
+        "en": "English reference supplement"
+      },
+      "description": {
+        "zh": "无原生英译时，每行引用键=完整英文题录；原生英译不重复。",
+        "en": "One citation key=complete English entry per line when native translation is absent; native translations are not repeated."
+      },
+      "default": ""
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写第一作者的姓名、学位、职称和研究方向。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、单位和联系邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "corresponding_name": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者姓名",
+        "en": "Corresponding author name"
+      },
+      "description": "填写作者列表中的姓名。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence_en": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "填写电子邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "填写利益冲突声明。",
+      "default": "",
+      "setup": false
+    },
+    "contributions": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "填写各作者贡献。",
+      "default": "",
+      "setup": false
+    },
+    "registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "description": "填写注册机构名称和注册号。",
+      "default": "",
+      "setup": false
+    },
+    "registration_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文试验注册",
+        "en": "Trial registration in English"
+      },
+      "description": "填写注册机构英文名称和注册号。",
+      "default": "",
+      "setup": false
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "description": "填写伦理批准机构和文号。",
+      "default": "",
+      "setup": false
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "填写编辑部确认的DOI。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-zh-objective",
+    "abstract-zh-methods",
+    "abstract-zh-results",
+    "abstract-zh-conclusions",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "introduction",
+    "trial-registration",
+    "trial-registration-blind",
+    "trial-registration-en",
+    "trial-registration-en-blind",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "conflict",
+      "contributions",
+      "correspondence",
+      "correspondence_en",
+      "corresponding_name",
+      "doi",
+      "ethics",
+      "funding",
+      "funding_en",
+      "registration",
+      "registration_en"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "trial-registration",
+      "ai-disclosure",
+      "trial-registration-en"
+    ]
+  }
+}

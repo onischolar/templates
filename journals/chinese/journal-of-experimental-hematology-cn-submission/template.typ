@@ -52,12 +52,23 @@
     line-row(byline(en: true), font: latin-serif, en: true, edge: center)
     if has(addresses(en: true)) { line-row([(#addresses(en: true))], font: latin-serif, en: true, edge: center) }
   }
+  let abstract-content(en: false) = {
+    let labels = if en { ("Objective", "Methods", "Results", "Conclusion") } else { ("目的", "方法", "结果", "结论") }
+    let keys = ("objective", "methods", "results", "conclusions")
+    let prefix = if en { "abstract-en-" } else { "abstract-" }
+    let raw = s(if en { "abstract-en" } else { "abstract" })
+    let sections = keys.zip(labels).map(((k,l)) => {
+      if has(s(prefix + k)) { [#strong(l) #s(prefix + k)] }
+    }).filter(has)
+    if has(raw) { raw }
+    if sections.len() > 0 { if has(raw) { parbreak() }; sections.join(parbreak()) }
+  }
   let chinese-abstract = {
-    field([摘要：], s("abstract"))
+    field([摘要：], abstract-content())
     if meta.keywords_list.len() > 0 { field([关键词：], meta.keywords_list.join("；")) }
   }
   let english-abstract = {
-    field([Abstract: ], s("abstract-en"), en: true)
+    field([Abstract: ], abstract-content(en:true), en: true)
     if meta.keywords_en_list.len() > 0 { field([Key words: ], meta.keywords_en_list.join("; "), en: true) }
   }
   chinese-abstract

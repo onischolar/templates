@@ -1,0 +1,193 @@
+{
+  "id": "animal-reproduction-submission",
+  "name": {
+    "zh": "《动物繁殖》投稿稿",
+    "en": "Animal Reproduction Submission"
+  },
+  "description": {
+    "zh": "适用于 Animal Reproduction 原著、综述和简报投稿，独立题名页、投稿信、图表；正式投稿另交可编辑Word稿。",
+    "en": "Original, review and short communication manuscripts for Animal Reproduction, with separate cover material and artwork. Submit editable Word files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/animal-reproduction-submission/citation.csl",
+  "reference": {
+    "label": "Animal Reproduction Instructions for Authors",
+    "url": "https://www.animal-reproduction.org/instructions"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "cover-letter",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "agreement",
+    "supplement"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "figures": {
+          "zh": "原图",
+          "en": "Figures"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "cover": {
+          "zh": "投稿信和声明",
+          "en": "Cover letter and declarations"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        }
+      },
+      "description": {
+        "zh": "投稿图表自动按规定分件。完整核对稿含所有已填内容。",
+        "en": "Submission mode places tables at the end and separates figures. Complete review copy includes all supplied material."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及邮编。",
+        "en": "Full correspondence postal address and postcode."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "Original Article",
+      "setup": true,
+      "options": [
+        "Original Article",
+        "Review",
+        "Short Communication"
+      ],
+      "optionLabels": {
+        "Original Article": {
+          "zh": "原著",
+          "en": "Original Article"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "Short Communication": {
+          "zh": "简报",
+          "en": "Short Communication"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过50字符的短题。",
+        "en": "A running title of no more than 50 characters."
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "permission",
+      "trial-registration",
+      "cover-letter",
+      "agreement"
+    ]
+  }
+}

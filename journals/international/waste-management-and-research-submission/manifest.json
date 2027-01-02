@@ -1,0 +1,224 @@
+{
+  "id": "waste-management-and-research-submission",
+  "name": {
+    "zh": "《废物管理与研究》投稿稿",
+    "en": "Waste Management & Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Waste Management & Research 普通研究论文、综述、简短综述及短通讯，双倍行距、六项声明和独立图表题注核对。",
+    "en": "Original research, reviews, mini-reviews and short communications for Waste Management & Research, with double spacing, six declarations and separate artwork legends."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Waste Management & Research Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/wmr"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/waste-management-and-research-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "字符含空格：原著2.5–3.5万、综述7–8万、简综4–5万、短通讯1–1.5万。",
+        "en": "Characters incl. spaces: original 25–35k; review 70–80k; mini-review 40–50k; short 10–15k."
+      },
+      "options": [
+        "original",
+        "review",
+        "mini-review",
+        "short"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "mini-review": {
+          "zh": "简短综述",
+          "en": "Mini-review"
+        },
+        "short": {
+          "zh": "短通讯",
+          "en": "Short communication"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "description": {
+        "zh": "主稿随文图表；题注另页，图源另交。完整稿附题注核对。",
+        "en": "Main includes inline artwork; export captions on separate pages and submit originals. Complete preview includes legends."
+      },
+      "options": [
+        "main",
+        "complete",
+        "captions",
+        "figures",
+        "title",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "captions": {
+          "zh": "题注",
+          "en": "Figure and table legends"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": {
+        "zh": "10或12磅双倍行距。",
+        "en": "10 or 12 pt, double spaced."
+      },
+      "options": [
+        "12",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        },
+        "10": {
+          "zh": "10 pt",
+          "en": "10 pt"
+        }
+      },
+      "default": "12"
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整地址。",
+        "en": "Full postal address of corresponding author."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "仅在作者确认不存在利益冲突时选。",
+        "en": "Select only if the authors confirm that no competing interests exist."
+      },
+      "default": false
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无基金",
+        "en": "No funding"
+      },
+      "description": {
+        "zh": "仅在作者确认未受基金资助时选。",
+        "en": "Select only if the authors confirm no funding was received."
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "trial-registration-blind",
+    "body",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "author-contributions",
+    "author-contributions-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "no_competing_interests",
+      "no_funding"
+    ],
+    "privateSlots": [
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "competing-interests",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

@@ -8,9 +8,9 @@
   let g(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
   let has(v)=v not in (none,"",[],[ ],())
-  let journal=(emss:"EMS Surv. Math. Sci.",cmh:"Comment. Math. Helv.",qt:"Quantum Topol.",aihpc:"Ann. Inst. H. Poincaré C Anal. Non Linéaire",focm:"Found. Comput. Math.",jfg:"J. Fractal Geom.",jca:"J. Comb. Algebra",ifb:"Interfaces Free Bound.",ggd:"Groups Geom. Dyn.",jncg:"J. Noncommut. Geom.",jst:"J. Spectr. Theory",dm:"Doc. Math.").at(g("journal_layout",d:"emss"))
-  let next=g("journal_layout",d:"emss") in ("ggd","jncg","jst","dm")
-  let large=g("journal_layout",d:"emss") in ("cmh","qt","jfg","jca","jst")
+  let journal=(emss:"EMS Surv. Math. Sci.",cmh:"Comment. Math. Helv.",qt:"Quantum Topol.",aihpc:"Ann. Inst. H. Poincaré C Anal. Non Linéaire",aihpd:[Ann. Inst. H. Poincaré D#linebreak()Comb. Phys. Interact.],focm:"Found. Comput. Math.",jfg:"J. Fractal Geom.",jca:"J. Comb. Algebra",ifb:"Interfaces Free Bound.",ggd:"Groups Geom. Dyn.",jncg:"J. Noncommut. Geom.",jst:"J. Spectr. Theory",dm:"Doc. Math.").at(g("journal_layout",d:"emss"))
+  let next=g("journal_layout",d:"emss") in ("ggd","jncg","jst","dm","aihpd")
+  let large=g("journal_layout",d:"emss") in ("cmh","qt","jfg","jca","jst","aihpd")
   let dm=g("journal_layout",d:"emss")=="dm"
   let msg(en,fr,de)=if dm and meta.lang_code=="fr"{fr}else if dm and meta.lang_code=="de"{de}else{en}
   let size=if large{10.46pt}else{9.96pt}

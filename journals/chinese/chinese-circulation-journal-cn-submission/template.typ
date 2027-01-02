@@ -37,8 +37,8 @@
       let c=s("abstract-"+(if en{"en"}else{"zh"})+"-"+k)
       if ok(c){[#strong(t) #c]}
     }).filter(x=>x!=none)
-    if content.len()>0 and s(if en{"abstract-en"}else{"abstract"}) not in (none,[],[ ],"") {block(width:100%,oni-export-notice("The structured abstract is used; clear its component fields to use the unstructured abstract.","当前使用分项摘要；清空分项后可改用整段摘要。","目前使用分項摘要；清空分項後可改用整段摘要。"))}
-    let a=if content.len()>0{content.join(linebreak())}else{s(if en{"abstract-en"}else{"abstract"})}
+    let raw=s(if en{"abstract-en"}else{"abstract"})
+    let a=if content.len()>0{if raw not in (none,[],[ ],""){[#raw#parbreak()#content.join(linebreak())]}else{content.join(linebreak())}}else{raw}
     if ok(a){row([#strong(if en{[Abstract]}else{[摘要]})　#a],font:if en{latin-serif}else{zh-serif})}
   }
   row(meta.title,font:zh-strong,fs:18pt,pitch:25pt,where:center,weight:"bold")

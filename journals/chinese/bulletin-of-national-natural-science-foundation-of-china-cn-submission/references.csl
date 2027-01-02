@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" name-as-sort-order="all" sort-separator=" " demote-non-dropping-particle="never" initialize-with=" " initialize-with-hyphen="false" page-range-format="expanded" default-locale="zh-CN">
   <info>
     <title>中国科学基金 (Bulletin of National Natural Science Foundation of China), 2025</title>
@@ -24,6 +24,13 @@
       <term name="close-quote">”</term>
       <term name="open-inner-quote">‘</term>
       <term name="close-inner-quote">’</term>
+    <term name="ordinal">th</term>
+      <term name="ordinal-01" match="last-digit">st</term>
+      <term name="ordinal-02" match="last-digit">nd</term>
+      <term name="ordinal-03" match="last-digit">rd</term>
+      <term name="ordinal-11" match="last-two-digits">th</term>
+      <term name="ordinal-12" match="last-two-digits">th</term>
+      <term name="ordinal-13" match="last-two-digits">th</term>
     </terms>
   </locale>
   <locale>
@@ -62,7 +69,7 @@
   <macro name="title">
     <group delimiter=": ">
       <text variable="title"/>
-      <group delimiter="&#8195;">
+      <group delimiter=" ">
         <choose>
           <if variable="container-title" type="chapter entry-dictionary entry-encyclopedia paper-conference" match="none">
             <text macro="volume"/>
@@ -87,7 +94,7 @@
   <macro name="title-ZHtoEN">
     <group delimiter=": ">
       <text variable="original-title"/>
-      <group delimiter="&#8195;">
+      <group delimiter=" ">
         <choose>
           <if variable="original-container-title" type="chapter entry-dictionary entry-encyclopedia paper-conference" match="none">
             <text macro="volume"/>
@@ -262,6 +269,20 @@
       </else>
     </choose>
   </macro>
+  <macro name="edition-native-cn">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="numeric"/>
+          <label variable="edition" form="short"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="edition-translated-en"><choose><if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text value="ed."/></group></if><else><text variable="edition"/></else></choose></macro>
   <!-- 连续出版物的年卷期 -->
   <macro name="year-volume-issue">
     <group delimiter=", ">
@@ -476,6 +497,54 @@
       <text macro="access"/>
     </group>
   </macro>
+  <macro name="entry-layout-native-cn">
+    <group delimiter=". ">
+      <text macro="author"/>
+      <choose>
+        <if type="periodical">
+          <!-- 4.3 连续出版物 -->
+          <text macro="title"/>
+          <text macro="year-volume-issue"/>
+          <text macro="publisher"/>
+        </if>
+        <else-if type="article-journal article-magazine article-newspaper" match="any">
+          <!-- 4.4 连续出版物中的析出文献 -->
+          <text macro="title"/>
+          <text macro="container-periodical"/>
+        </else-if>
+        <else-if type="patent">
+          <!-- 4.5 专利文献 -->
+          <text macro="title"/>
+          <text macro="publisher"/>
+        </else-if>
+        <else-if type="dataset post post-weblog software webpage" match="any">
+          <!-- 4.6 电子资源 -->
+          <text macro="title"/>
+          <text macro="publisher"/>
+        </else-if>
+        <else-if type="chapter entry-dictionary entry-encyclopedia paper-conference" variable="container-title" match="any">
+          <!-- 4.2 专著中的析出文献 -->
+          <group delimiter="//">
+            <group delimiter=". ">
+              <text macro="title"/>
+              <text macro="secondary-contributors"/>
+            </group>
+            <text macro="container-booklike"/>
+          </group>
+          <text macro="edition-native-cn"/>
+          <text macro="publisher"/>
+        </else-if>
+        <else>
+          <!-- 4.1 专著 -->
+          <text macro="title"/>
+          <text macro="secondary-contributors"/>
+          <text macro="edition-native-cn"/>
+          <text macro="publisher"/>
+        </else>
+      </choose>
+      <text macro="access"/>
+    </group>
+  </macro>
   <macro name="entry-layout-ZHtoEN">
     <group delimiter=". ">
       <text macro="author-ZHtoEN"/>
@@ -507,13 +576,14 @@
             <text macro="title-ZHtoEN"/>
             <text macro="container-booklike-ZHtoEN"/>
           </group>
-          <text macro="edition"/>
+          <text macro="edition-translated-en"/>
           <text macro="publisher-ZHtoEN"/>
         </else-if>
         <else>
           <!-- 4.1 专著 -->
           <text macro="title-ZHtoEN"/>
-          <text macro="publisher-ZHtoEN"/>
+          <text macro="edition-translated-en"/>
+        <text macro="publisher-ZHtoEN"/>
         </else>
       </choose>
       <text macro="access"/>
@@ -532,9 +602,14 @@
       <text variable="citation-number" prefix="[" suffix="]&#9;"/>
       <text macro="entry-layout" suffix="."/>
     </layout>
-    <layout>
+    <layout locale="zh">
       <text variable="citation-number" prefix="[" suffix="]&#9;"/>
-      <text macro="entry-layout" suffix="."/>
+      <text macro="entry-layout-native-cn" suffix="."/>
+      <choose><if type="article-journal book" match="any"><text macro="entry-layout-ZHtoEN" display="block" suffix=". (in Chinese)"/></if></choose>
+    </layout>
+  <layout>
+      <text variable="citation-number" prefix="[" suffix="]&#9;"/>
+      <text macro="entry-layout-native-cn" suffix="."/>
       <choose><if type="article-journal book" match="any"><text macro="entry-layout-ZHtoEN" display="block" suffix=". (in Chinese)"/></if></choose>
     </layout>
   </bibliography>

@@ -1,0 +1,129 @@
+{
+  "id": "journal-of-combinatorial-designs-submission",
+  "name": {
+    "zh": "《组合设计期刊》投稿稿",
+    "en": "Journal of Combinatorial Designs Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Combinatorial Designs 普通论文首投与返修稿，含文末表格、独立图件及补充材料。",
+    "en": "Journal of Combinatorial Designs research manuscripts, with initial and revision layouts, separate artwork, appendices and supporting information."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of Combinatorial Designs Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15206610/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-combinatorial-designs-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "description": {
+        "zh": "首投图表可随文；返修文末表格、图件另交；附录独立，完整稿核对。",
+        "en": "Initial inline artwork; revision tables at end and figures separate. Separate appendix; complete proof retains all."
+      },
+      "options": [
+        "initial",
+        "revision",
+        "complete",
+        "figures",
+        "tables",
+        "captions",
+        "appendix",
+        "supplement",
+        "title",
+        "cover"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "首投稿",
+          "en": "Initial manuscript"
+        },
+        "revision": {
+          "zh": "返修主稿",
+          "en": "Revision manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "题注",
+          "en": "Legends"
+        },
+        "appendix": {
+          "zh": "附录",
+          "en": "Appendices"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "permission",
+    "permission-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "bibliography",
+    "supplementary",
+    "cover-letter",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "permission",
+      "trial-registration",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

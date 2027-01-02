@@ -51,8 +51,8 @@
       let c=s("abstract-"+(if en{"en"}else{"zh"})+"-"+k)
       if c!=[]{[#strong(label)#h(.55em)#c]}
     }).filter(x=>x!=none)
-    if a.len()>0 and s(if en{"abstract-en"}else{"abstract"}) not in (none,[],[ ],"") {block(width:100%,oni-export-notice("The structured abstract is used; clear its component fields to use the unstructured abstract.","当前使用分项摘要；清空分项后可改用整段摘要。","目前使用分項摘要；清空分項後可改用整段摘要。"))}
-    let data=if a.len()>0{a.join([　])}else{s(if en{"abstract-en"}else{"abstract"})}
+    let raw=s(if en{"abstract-en"}else{"abstract"})
+    let data=if a.len()>0{if raw not in (none,[],[ ],""){[#raw#parbreak()#a.join([　])]}else{a.join([　])}}else{raw}
     if data!=[]{
       show figure.where(kind: image): _ => if en{[ (Figure omitted from abstract; move to the main text.) ]}else{[（摘要中的图未排入，请移至正文。）]}
       show figure.where(kind: table): _ => if en{[ (Table omitted from abstract; move to the main text.) ]}else{[（摘要中的表未排入，请移至正文。）]}

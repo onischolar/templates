@@ -46,7 +46,8 @@
       let c=s("abstract-"+(if en{"en"}else{"zh"})+"-"+k)
       if c!=[]{[#strong(label)#h(.55em)#c]}
     }).filter(x=>x!=none)
-    let data=if a.len()>0{a.join([　])}else{s(if en{"abstract-en"}else{"abstract"})}
+    let raw=s(if en{"abstract-en"}else{"abstract"})
+    let data=if a.len()>0{if raw not in (none,[],[ ],""){[#raw#parbreak()#a.join([　])]}else{a.join([　])}}else{raw}
     if data!=[]{
       show figure.where(kind: image): _ => if en{[ (Figure omitted from abstract; move to the main text.) ]}else{[（摘要中的图未排入，请移至正文。）]}
       show figure.where(kind: table): _ => if en{[ (Table omitted from abstract; move to the main text.) ]}else{[（摘要中的表未排入，请移至正文。）]}
@@ -158,7 +159,8 @@
   if not blind and s("acknowledgements")!=[]{plain([#strong[志谢　]#s("acknowledgements")])}
   note([数据可用性声明　],"data_availability",private:true)
   if blind{note([AI技术声明　],"ai_statement_blind")}else{note([AI技术声明　],"ai_statement",private:true)}
-  if slots.bib_entries.len()>0 or s("bibliography") not in (none,[],[ ]){
+  let has-native-line(c)=c.func()==linebreak or c.fields().at("children",default:()).any(has-native-line)
+  if slots.bib_entries.len()>0 or s("bibliography") not in (none,[],[ ]) or slots.at("bib_manual",default:none) not in (none,[],[ ]){
     block(sticky:true,plain([参考文献],fs:12pt,weight:"bold",edge:center))
     let translations=m("reference_translation").split("\n").map(l=>l.split("｜")).filter(v=>v.len()==2 and v.last()!="")
     set text(size:9pt)
@@ -166,7 +168,7 @@
     if manual not in (none,[],[ ]) { render-bib(manual,size:9pt,leading:14.4pt,entry-spacing:14.4pt) }
     if slots.bib_entries.len()>0 { oni-bib-default(entries:slots.bib_entries.map(e=>{
       let t=translations.find(v=>v.first()==e.key)
-      if e.lang=="zh" and t!=none{e.insert("body",[#e.body#linebreak()#text(t.last(),font:latin-serif)])}
+      if e.lang=="zh" and t!=none and not has-native-line(e.body){e.insert("body",[#e.body#linebreak()#text(t.last(),font:latin-serif)])}
       e
     }),leading:14.4pt,entry-spacing:14.4pt) }
   }

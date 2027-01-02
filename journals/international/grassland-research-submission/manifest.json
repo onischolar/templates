@@ -1,0 +1,238 @@
+{
+  "id": "grassland-research-submission",
+  "name": {
+    "zh": "《草地研究》投稿稿",
+    "en": "Grassland Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Grassland Research 原著、综述、简报及技术稿投稿，支持独立摘要图、通俗摘要、声明及修回材料。",
+    "en": "Research, review, short and technical manuscripts for Grassland Research, with separate abstract figure, popular summary, declarations and revision material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Grassland Research Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/27701743/homepage/author-guidelines"
+  },
+  "slotOrder": [
+    "graphical-abstract",
+    "popular-science-summary",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-contributions",
+    "author-contributions-blind",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "funding-blind",
+    "data-availability",
+    "data-availability-blind",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "permission",
+    "permission-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "cover-letter",
+    "revision-response"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export section"
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "main",
+        "revision",
+        "title-page",
+        "complete",
+        "figures",
+        "captions",
+        "tables",
+        "abstract-figure",
+        "popular-summary",
+        "declarations",
+        "cover",
+        "response",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "revision": {
+          "zh": "修回稿",
+          "en": "Revised manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "figures": {
+          "zh": "原图",
+          "en": "Figures"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "abstract-figure": {
+          "zh": "摘要图",
+          "en": "Abstract Figure"
+        },
+        "popular-summary": {
+          "zh": "通俗摘要",
+          "en": "Popular Science Summary"
+        },
+        "declarations": {
+          "zh": "声明",
+          "en": "Author declarations"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "回复信",
+          "en": "Response to reviewers"
+        },
+        "supplement": {
+          "zh": "附录和补材",
+          "en": "Appendices and supplement"
+        }
+      },
+      "description": {
+        "zh": "默认完整核对稿保留全部内容；投稿主稿按要求分件。通俗摘要少于100词。",
+        "en": "Complete review copy preserves all content; Main manuscript follows submission separation. Popular Science Summary <100 words."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址及邮编。",
+        "en": "Full correspondence postal address and postcode."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Corresponding author telephone number."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "short",
+        "technical-note",
+        "perspective"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "short": {
+          "zh": "简报",
+          "en": "Short Communication"
+        },
+        "technical-note": {
+          "zh": "技术报告",
+          "en": "Technical Note"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        }
+      },
+      "description": {
+        "zh": "原著、简报及技术稿为四段摘要，摘要不超过200词，关键词最多8个。",
+        "en": "Research, Short and Technical Note use four abstract headings. Abstract ≤200 words; up to 8 keywords."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题少于50字符，论文题名少于40词。",
+        "en": "Running title under 50 characters and manuscript title under 40 words."
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent",
+      "permission",
+      "trial-registration",
+      "cover-letter",
+      "revision-response"
+    ]
+  }
+}

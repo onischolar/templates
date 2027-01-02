@@ -35,7 +35,9 @@
       },font:if en {latin-serif}else{zh-kai},sz:12pt,advance:16pt,locale:if en {"en"}else{"zh"})))
     }
   }
+  let supplied-ack=slots.at("acknowledgements",default:none)
   let band=("title_note","secondary_unit_note").map(val).filter(v=>named and present(v))
+  let band=band + if named and supplied-ack not in (none,"",[],[ ]) {([致谢：#supplied-ack],)}else{()}
   let label-field(k,v,sticky:false)=if present(v) {block(sticky:sticky,above:4pt,[#text(font:zh-sans,weight:"bold",k)#v])}
   let section(title)=block(sticky:true,above:9pt,below:5pt,text(font:zh-sans,weight:"bold",size:10.5pt,title))
   let jel=if present(val("jel")) {val("jel").split(";").filter(present)}else{()}

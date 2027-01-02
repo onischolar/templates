@@ -90,6 +90,11 @@
   let core()={
     show link:l=>if not other-style and (l.dest in native) {l.body}else{l}
     notes(slots.body)
+    let supplied-ack=slots.at("acknowledgements",default:none)
+    if not meta.is_blind and supplied-ack not in (none,"",[],[ ]) {
+      if meta.at("output_part",default:"complete")=="complete"{notes([#strong[致谢：] #supplied-ack])}
+      else{par([致谢内容保留在完整核对稿。])}
+    }
     let render-appendix(doc, lab: "附录", formula-label: [式], flow: x => x, heading-style: none) = {
       counter(heading).update(0)
       set heading(supplement: lab, numbering: (..args) => {
@@ -135,6 +140,7 @@
     parbreak()
     slots.bibliography
   } else if not other-style and manual-bib not in (none, [], [ ], "") {
+    parbreak()
     slots.at("bib_manual", default: none)
   }
 }

@@ -32,9 +32,24 @@
         let provided=all-units.find(x=>x.name==u and x.at("name_en",default:"") not in ("",none))
         if provided==none{""}else{provided.name_en}
       }
-      if txt not in ("",none){plain([#if us.len()>1{[#(i+1). ]}#txt],font:if en{latin-serif}else{cn},style:if en{"italic"}else{"normal"})}
+      if txt not in ("",none){plain([#if us.len()>1{[#super(str(i+1)) ]}#txt],font:if en{latin-serif}else{cn},style:if en{"italic"}else{"normal"})}
     }
-    note(if en{[Corresponding author: ]}else{[通信作者：]},if en{"correspondence_en"}else{"correspondence"},en:en,private:true)
+    let ck=if en{"correspondence_en"}else{"correspondence"}
+    let ct=if en{[Corresponding author: ]}else{[通信作者：]}
+    if not blind{
+      if m(ck)!=""{note(ct,ck,en:en,private:true)}
+      else{
+        let contacts=authors.filter(x=>x.at("corresponding",default:false))
+        if contacts.len()==0{let fallback=authors.find(x=>x.at("email",default:"") not in (none,""));if fallback!=none{contacts=(fallback,)}}
+        if contacts.len()>0{
+          let rows=contacts.map(a=>{
+            let name=if en and a.at("name_en",default:"")!=""{a.name_en}else{a.name}
+            [#name#if a.at("email",default:"") not in ("",none){[, #a.email]}]
+          })
+          plain([#strong(ct)#rows.join(if en{"; "}else{"；"})],font:if en{latin-serif}else{cn})
+        }
+      }
+    }
   }
   let abstract(en:false)={
     let en-labels=("Objective","Methods","Results","Conclusions")
@@ -44,7 +59,8 @@
       let c=s("abstract-"+(if en{"en"}else{"zh"})+"-"+k)
       if c!=[]{[#strong(label)#h(.55em)#c]}
     }).filter(x=>x!=none)
-    let data=if a.len()>0{a.join([　])}else{s(if en{"abstract-en"}else{"abstract"})}
+    let raw=s(if en{"abstract-en"}else{"abstract"})
+    let data=if a.len()>0{if raw not in (none,[],[ ],""){[#raw#parbreak()#a.join([　])]}else{a.join([　])}}else{raw}
     if data!=[]{
       show figure.where(kind: image): _ => if en{[ (Figure omitted from abstract; move to the main text.) ]}else{[（摘要中的图未排入，请移至正文。）]}
       show figure.where(kind: table): _ => if en{[ (Table omitted from abstract; move to the main text.) ]}else{[（摘要中的表未排入，请移至正文。）]}
@@ -59,6 +75,10 @@
   set page(paper:"a4",margin:(x:20mm,y:20mm),header:none,footer:none)
   set text(font:cn,size:10.5pt,top-edge:1em,bottom-edge:0pt,lang:"zh")
   set par(leading:12.9pt,spacing:12.9pt,first-line-indent:(amount:21pt,all:true),justify:true)
+  set footnote.entry(separator:none)
+  show footnote.entry:f=>context {
+    if not query(<cma-local-table-note>).any(m=>m.value.loc==f.note.location()){f}
+  }
   plain(meta.title,fs:16pt,pitch:31.2pt,weight:"bold")
   bylines()
   note([DOI: ],"doi",private:true)
@@ -98,6 +118,23 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
+  let with-table-notes(content)=context {
+    let start=here()
+    counter("cma-local-table-note").update(0)
+    {
+      show footnote:f=>{
+        counter("cma-local-table-note").step()
+        context {
+          let mark=numbering("a",counter("cma-local-table-note").get().first())
+          [#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<cma-local-table-note>]
+        }
+      }
+      content
+    }
+    context for n in query(selector(<cma-local-table-note>).after(start).before(here())){
+      plain([#super(n.value.mark) #n.value.body],fs:9pt,pitch:14.4pt)
+    }
+  }
   let rows(k,n)=m(k).split("\n").map(v=>v.split("｜")).filter(x=>x.len()==2 and x.first()==str(n))
   set figure(gap:5pt)
   show figure.caption:set align(left)
@@ -117,7 +154,7 @@
           if y==0{(top:.8pt,bottom:.45pt)}
           else if str(y) in selected{(top:.45pt)}
         })
-        f
+        with-table-notes(f)
       };context{
         for x in rows("table_notes",index()){plain(x.last(),fs:9pt,pitch:14.4pt)}
       }}else{context{
@@ -131,6 +168,7 @@
   }
   note([伦理审批：],"ethics",private:true)
   body
+  s("tables");s("figures")
   if s("appendix")!=[]{heading(numbering:none)[附录];s("appendix")}
   note([利益冲突　],"conflict",private:true)
   if not blind and s("acknowledgements")!=[]{plain([#strong[志谢　]#s("acknowledgements")])}
